@@ -1,0 +1,86 @@
+{
+  "README.md": {
+    "bytes": 10331,
+    "sha256": "138ce356397746d65a9efbc0c8fe13063c23574abbe9b852c8e99d9cdc88d40f"
+  },
+  "SUMMARY.md": {
+    "bytes": 927,
+    "sha256": "c26f336085ac06cf236bc771d8bdb1e4d2349af94b47df492c3b212c3581876e"
+  },
+  "capture-inputs.ts": {
+    "bytes": 6636,
+    "sha256": "62b47aee9ba3654398f932c5cd6bbf9d0e3a5da4ad7288bfe72cd78b04aee575"
+  },
+  "check-evidence.py": {
+    "bytes": 1936,
+    "sha256": "83ceb6d2e0eb6cf8bb4b780044ffd164b847c82c13ebf0f3175a5e23c8f7d9f2"
+  },
+  "exact137.json.gz": {
+    "bytes": 10471,
+    "sha256": "a5215920efd6c7945460c9e5b346950aae8f02a03d252194cefd5c2364337de0"
+  },
+  "frozen927-native.json.gz": {
+    "bytes": 38605,
+    "sha256": "d3f4cc8d37792c182a4c35bfba9a5f3c6a0a7e709914e713685eb7bc42449f83"
+  },
+  "frozen927-surfaces.json.gz": {
+    "bytes": 14363,
+    "sha256": "ec21a15061b9dc0c0fb488e430242e639b90a513cf3645a3f5bc02d23aa2333b"
+  },
+  "input-capture-summary.json": {
+    "bytes": 978,
+    "sha256": "e4a733f6a5a83498c375e4c83902b029c5cb94bfbfe0e73ef850f96838ee186b"
+  },
+  "inputs137.json.gz": {
+    "bytes": 12749,
+    "sha256": "dc7b63875a28a69fc481f5dfe80809eac696e41e8d7830996effd474cd975d57"
+  },
+  "locale78-native.json.gz": {
+    "bytes": 38604,
+    "sha256": "7079ddcaaaba2bc13a34976fa4eb58e50010ded6949c11fd10c53fea9b40b302"
+  },
+  "locale78-surfaces.json.gz": {
+    "bytes": 14362,
+    "sha256": "046509a51cae61caec7deee5ad06ae5c1b88232f744eb971829e4a4e469b2e11"
+  },
+  "native-comparison.json": {
+    "bytes": 77,
+    "sha256": "f56fe554a3c0b391768853b6da17d6c1aed66b3dbba0e16fcfab1040bdb985b4"
+  },
+  "probe-bounds.ts": {
+    "bytes": 1153,
+    "sha256": "709430d97cd41dfd2d4cf1e7c2dde21c8f239f4f82708b82d0e0faeec8138925"
+  },
+  "probe-native.ts": {
+    "bytes": 3483,
+    "sha256": "d2fa7aabde81524ffbd6c4e98a5a51b956b68fc26d14c71cacc75783154bfd40"
+  },
+  "probe-reference.ts": {
+    "bytes": 1062,
+    "sha256": "355d589ad7193c35732a40bc81cbc364e0977a9a78b8a89b2998602e4b49f4f8"
+  },
+  "probe-surfaces.ts": {
+    "bytes": 2329,
+    "sha256": "0d485b0fcc9974c2036b7a9d505cfe12598a59e542ff1a08174ddb7f38c3b096"
+  },
+  "radar-bound-proof.json": {
+    "bytes": 2765,
+    "sha256": "071d59c5cc1d177b499b10baa4dfaf8cf5cbb81c45233ff3e55529a38fe9bbe9"
+  },
+  "reference12.2.json": {
+    "bytes": 5153,
+    "sha256": "a83f36d60d35e178d9f3725e7c154ab14baeebec47cb2520d4ade74fcb8e7d37"
+  },
+  "source-excerpts.json": {
+    "bytes": 78361,
+    "sha256": "a7fe240616d4573255d966d99a387e2d2e61f9ac1b4850c751f175ed9be624a0"
+  },
+  "svg-xml-validation.json": {
+    "bytes": 7685,
+    "sha256": "ba4f7b3af97b49998cf521c77377740a7245570d7a8ad15a867b9d0334f6afd5"
+  },
+  "triage137.json": {
+    "bytes": 411111,
+    "sha256": "e774978d3a4be8540c2a8605952c70413d5eef24fe0c7bf5f4957298fecbd405"
+  }
+}

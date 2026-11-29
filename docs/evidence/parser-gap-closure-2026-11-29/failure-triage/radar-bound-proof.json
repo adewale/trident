@@ -1,0 +1,114 @@
+[
+  {
+    "artifact": "frozen927",
+    "ticks": 33,
+    "source": "radar-beta\naxis A,B,C\ncurve c{1,2,3}\nticks 33",
+    "renderMermaidSVG": {
+      "bytes": 7706
+    },
+    "renderMermaidASCII": {
+      "bytes": 129
+    }
+  },
+  {
+    "artifact": "frozen927",
+    "ticks": 64,
+    "source": "radar-beta\naxis A,B,C\ncurve c{1,2,3}\nticks 64",
+    "renderMermaidSVG": {
+      "bytes": 11746
+    },
+    "renderMermaidASCII": {
+      "bytes": 129
+    }
+  },
+  {
+    "artifact": "frozen927",
+    "ticks": 65,
+    "source": "radar-beta\naxis A,B,C\ncurve c{1,2,3}\nticks 65",
+    "renderMermaidSVG": {
+      "error": {
+        "name": "Error",
+        "message": "Radar ticks must be an integer from 1 through 64, got \"65\"."
+      }
+    },
+    "renderMermaidASCII": {
+      "error": {
+        "name": "Error",
+        "message": "Radar ticks must be an integer from 1 through 64, got \"65\"."
+      }
+    }
+  },
+  {
+    "artifact": "frozen927",
+    "ticks": 1000000,
+    "source": "radar-beta\naxis A,B,C\ncurve c{1,2,3}\nticks 1000000",
+    "renderMermaidSVG": {
+      "error": {
+        "name": "Error",
+        "message": "Radar ticks must be an integer from 1 through 64, got \"1000000\"."
+      }
+    },
+    "renderMermaidASCII": {
+      "error": {
+        "name": "Error",
+        "message": "Radar ticks must be an integer from 1 through 64, got \"1000000\"."
+      }
+    }
+  },
+  {
+    "artifact": "locale78",
+    "ticks": 33,
+    "source": "radar-beta\naxis A,B,C\ncurve c{1,2,3}\nticks 33",
+    "renderMermaidSVG": {
+      "bytes": 7706
+    },
+    "renderMermaidASCII": {
+      "bytes": 129
+    }
+  },
+  {
+    "artifact": "locale78",
+    "ticks": 64,
+    "source": "radar-beta\naxis A,B,C\ncurve c{1,2,3}\nticks 64",
+    "renderMermaidSVG": {
+      "bytes": 11746
+    },
+    "renderMermaidASCII": {
+      "bytes": 129
+    }
+  },
+  {
+    "artifact": "locale78",
+    "ticks": 65,
+    "source": "radar-beta\naxis A,B,C\ncurve c{1,2,3}\nticks 65",
+    "renderMermaidSVG": {
+      "error": {
+        "name": "Error",
+        "message": "Radar ticks must be an integer from 1 through 64, got \"65\"."
+      }
+    },
+    "renderMermaidASCII": {
+      "error": {
+        "name": "Error",
+        "message": "Radar ticks must be an integer from 1 through 64, got \"65\"."
+      }
+    }
+  },
+  {
+    "artifact": "locale78",
+    "ticks": 1000000,
+    "source": "radar-beta\naxis A,B,C\ncurve c{1,2,3}\nticks 1000000",
+    "renderMermaidSVG": {
+      "error": {
+        "name": "Error",
+        "message": "Radar ticks must be an integer from 1 through 64, got \"1000000\"."
+      }
+    },
+    "renderMermaidASCII": {
+      "error": {
+        "name": "Error",
+        "message": "Radar ticks must be an integer from 1 through 64, got \"1000000\"."
+      }
+    }
+  }
+]
