@@ -912,7 +912,7 @@ const C4 = {
         const nodeType = { Node: 'node', Node_L: 'nodeL', Node_R: 'nodeR', Deployment_Node: 'node' }[item.macro]
         if (!(item.macro in C4_BOUNDARY_MACRO) && item.macro !== 'Boundary' && !nodeType) return hooks.unavailable('agentic-mermaid C4 boundary macro ' + item.macro)
         return { alias: item.id, label: text(item.label), type: { text: item.type ?? C4_BOUNDARY_MACRO[item.macro] ?? (nodeType ? 'node' : 'system') },
-          ...(nodeType ? { descr: text(item.description), nodeType } : {}), parentBoundary: item.parentId ?? 'global', ...optional(['tags', 'link'], { tags: tags(item.tags ?? []), link: item.link }) }
+          ...(nodeType ? { descr: text(item.description), nodeType } : {}), parentBoundary: item.parentId ?? 'global', ...optional(['sprite', 'tags', 'link'], { sprite: item.sprite, tags: tags(item.tags ?? []), link: item.link }) }
       }),
       rels: () => raw.relationships.map(item => ({ type: C4_REL_MACRO[item.macro] ?? hooks.unavailable('agentic-mermaid C4 relation macro ' + item.macro), from: item.from, to: item.to, label: text(item.label), techn: text(item.technology), descr: text(item.description), ...optional(['sprite', 'tags', 'link'], { sprite: item.sprite, tags: tags(item.tags ?? []), link: item.link }) })),
       absent: { shape: WRAP('agentic-mermaid'), boundary: WRAP('agentic-mermaid'), rel: WRAP('agentic-mermaid') },
