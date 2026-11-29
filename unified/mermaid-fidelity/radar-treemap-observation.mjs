@@ -22,7 +22,10 @@ export function observedRadar(raw, hooks) {
   const refuse = () => hooks.unavailable('Agentic Radar observations do not cover the returned native axes, curves and options')
   const events = eventsFor(raw, 'radar', refuse)
   if (events === undefined) return undefined
-  if (!Array.isArray(raw.axes) || raw.axes.length === 0 || !Array.isArray(raw.curves)) return refuse()
+  // The public editing parser also accepts an empty Radar draft. Empty native
+  // arrays need zero identity writes; the same complete coverage checks apply.
+  if (!Array.isArray(raw.axes) || !Array.isArray(raw.curves)) return refuse()
+  if (raw.axes.length === 0 && raw.curves.length !== 0) return refuse()
   const axes = new Map(raw.axes.map(axis => [axis.id, axis])), curves = new Map(raw.curves.map(curve => [curve.id, curve]))
   if (axes.size !== raw.axes.length || curves.size !== raw.curves.length || [...axes.keys(), ...curves.keys()].some(id => typeof id !== 'string')) return refuse()
   const options = [], kinds = new Map(), keyed = new Map(), resolvedAxes = new Map()

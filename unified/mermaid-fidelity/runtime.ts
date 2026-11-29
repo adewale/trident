@@ -9,7 +9,7 @@ import { persistentBridge } from './bridge-client.mjs'
 import { nativeAstView, mermaidConstants } from './schema-views.mjs'
 import { importFamily } from './namespace.mjs'
 import { parseAgenticSource } from './agentic-parser.mjs'
-import { observeAgenticParse } from './agentic-observation.mjs'
+import { observeAgenticParse, observeAgenticRegisteredParse } from './agentic-observation.mjs'
 import { unsupportedKind, type UnsupportedKind, type UnsupportedProvenance } from './outcome-kinds.ts'
 import { unboundNativeCapability } from './native-capabilities.mjs'
 
@@ -494,7 +494,7 @@ function nativeParse(family: string, source: string) {
       throw error
     }
     if (typeof api.parseRegisteredMermaid !== 'function') return gap('Agentic no longer exports its editing parser and has no reviewed source parser for ' + family)
-    const observed = invokeParser(() => observeAgenticParse(api, family, 'parseRegisteredMermaid', source, observationApi))
+    const observed = invokeParser(() => observeAgenticRegisteredParse(api, family, source, observationApi))
     const result = observed.value, parserApi = observed.observation ? observationApi : api
     if (result?.then) return gap('Asynchronous parser cannot supply the original synchronous parse interface')
     if (!result.ok) {

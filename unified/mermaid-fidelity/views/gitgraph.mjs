@@ -26,6 +26,9 @@ class Absent {
   }
 }
 const no = reason => new Absent(reason)
+class DeferredField {
+  constructor(read) { this.read = read }
+}
 
 // Mermaid's commitType codes (gitGraphTypes.ts), by native spelling folded to upper case.
 const COMMIT_TYPE = { NORMAL: 0, REVERSE: 1, HIGHLIGHT: 2, MERGE: 3, CHERRYPICK: 4 }
@@ -485,12 +488,21 @@ const AST_FIELDS = {
 }
 /** A Langium AST node whose Absent fields are unsupported. */
 function gitAst(type, fields, hooks) {
-  const present = {}, absent = {}
+  const present = {}, absent = {}, deferred = []
   for (const [key, value] of Object.entries(fields)) {
     if (value instanceof Absent) absent[key] = value.reason
+    else if (value instanceof DeferredField) deferred.push([key, value.read])
     else present[key] = value
   }
-  return record({ $type: type, ...present }, type, AST_FIELDS[type], absent, hooks)
+  const node = { $type: type, ...present }
+  for (const [key, read] of deferred) {
+    let resolved = false, value
+    Object.defineProperty(node, key, { enumerable: true, get: () => {
+      if (!resolved) { value = read(); resolved = true }
+      return value instanceof Absent ? hooks.unsupported(value.reason) : value
+    } })
+  }
+  return record(node, type, AST_FIELDS[type], absent, hooks)
 }
 /** A model with no statement list: only the document-level fields it carries. */
 const graphOnlyAst = (statements, extra) => (raw, hooks) => gitAst('GitGraph', { statements: no(statements), ...extra(raw) }, hooks)
@@ -554,10 +566,16 @@ const written = (label, name, reason) => (label !== name ? label : no(reason))
 // as a node whose label folds name and entries into one display string, and skips title,
 // accessibility, axis and option lines.
 function agenticRadar(raw, hooks) {
-  const observed = observedRadar(raw, hooks)
+  // Native fields remain readable without asking for a new observation-derived
+  // projection. Validate that projection only when entries/options are read.
+  let checked = false, projection
+  const observed = () => {
+    if (!checked) { projection = observedRadar(raw, hooks); checked = true }
+    return projection
+  }
   const label = item => written(item.label, item.id, 'agentic-mermaid stores an unlabelled radar axis or curve with its name as label')
-  const entries = curve => observed
-    ? observed.kinds.get(curve.id) === 'positional'
+  const entries = curve => observed()
+    ? observed().kinds.get(curve.id) === 'positional'
       ? curve.values.map(value => gitAst('Entry', { value, axis: undefined }, hooks))
       : no('Agentic Radar structured observations retain distinct keyed values but omit duplicate keyed-entry occurrences')
     : no("agentic-mermaid resolves a curve's entries to one value per axis in axis order; the written entries are not kept")
@@ -569,8 +587,8 @@ function agenticRadar(raw, hooks) {
     accTitle: raw.accessibilityTitle,
     accDescr: raw.accessibilityDescription,
     axes: raw.axes.map(axis => gitAst('Axis', { name: axis.id, label: label(axis) }, hooks)),
-    curves: raw.curves.map(curve => gitAst('Curve', { name: curve.id, label: label(curve), entries: entries(curve) }, hooks)),
-    options: observed ? observed.options.map(option => gitAst('Option', option, hooks)) : no('agentic-mermaid merges radar option defaults, so the written options are not kept'),
+    curves: raw.curves.map(curve => gitAst('Curve', { name: curve.id, label: label(curve), entries: new DeferredField(() => entries(curve)) }, hooks)),
+    options: new DeferredField(() => observed() ? observed().options.map(option => gitAst('Option', option, hooks)) : no('agentic-mermaid merges radar option defaults, so the written options are not kept')),
   }, hooks)
 }
 function dartRadar(raw, hooks) {

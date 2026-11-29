@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test'
 import captured from './fixtures/agentic-head-radar-treemap-observations.json'
+import emptyCaptures from './fixtures/agentic-radar-empty-native.json'
 import { nativeAstView } from '../unified/mermaid-fidelity/schema-views.mjs'
 
 const project = 'adewale/agentic-mermaid'
@@ -9,6 +10,31 @@ const hooks = {
 }
 const fixture = (id: keyof typeof captured.probes): any => structuredClone(captured.probes[id].raw)
 const view = (type: string, raw: any) => nativeAstView(project, type, raw, hooks)
+const observedRead = (type: string, raw: any) => type === 'Radar' ? view(type, raw).options : view(type, raw).TreemapRows
+
+test('all44 actual pinned empty Radar sources preserve accepted AST identity and native envelope fields', () => {
+  expect(emptyCaptures.cases).toHaveLength(44)
+  for (const captured of emptyCaptures.cases) {
+    const ast = view('Radar', structuredClone(captured.raw))
+    expect(ast.$type).toBe('Radar')
+    expect(ast.title).toBe(captured.raw.title)
+    expect(ast.accTitle).toBe(captured.raw.accessibilityTitle)
+    expect(ast.accDescr).toBe(captured.raw.accessibilityDescription)
+    expect(ast.axes).toEqual([])
+    expect(ast.curves).toEqual([])
+    expect(ast.options).toEqual([])
+  }
+})
+
+test('invalid observer projections cannot block unrelated native Radar fields', () => {
+  const raw = fixture('radar-defaults'); raw.nativeParserObservation.protocol = 'invalid'
+  const ast = view('Radar', raw)
+  expect(ast.$type).toBe('Radar')
+  expect(ast.axes.map((axis: any) => axis.name)).toEqual(['A', 'B'])
+  expect(ast.curves[0].name).toBe('X')
+  expect(() => ast.curves[0].entries).toThrow('gap:')
+  expect(() => ast.options).toThrow('gap:')
+})
 
 test('actual Radar positional entries and explicitly written typed options use structured observations', () => {
   for (const id of ['radar-exact-p1', 'radar-exact-p2', 'radar-exact-p3'] as const) {
@@ -61,21 +87,21 @@ test('observation envelopes, native identities and final values must match the r
       (raw: any) => { raw.nativeParserObservation.events[0].family = 'other' },
     ]) {
       const raw = fixture(id); change(raw)
-      expect(() => view(type, raw)).toThrow('gap:')
+      expect(() => observedRead(type, raw)).toThrow('gap:')
     }
   }
   const radar = fixture('radar-options-written'); radar.curves[0].values[0] = 99
-  expect(() => view('Radar', radar)).toThrow('gap:')
+  expect(() => view('Radar', radar).options).toThrow('gap:')
   const axes = fixture('radar-options-written'); axes.axes[0].id = 'foreign'
-  expect(() => view('Radar', axes)).toThrow('gap:')
+  expect(() => view('Radar', axes).options).toThrow('gap:')
   const option = fixture('radar-options-written'); option.ticks = 6
-  expect(() => view('Radar', option)).toThrow('gap:')
+  expect(() => view('Radar', option).options).toThrow('gap:')
   const truncated = fixture('radar-options-written'); truncated.nativeParserObservation.events.pop()
-  expect(() => view('Radar', truncated)).toThrow('gap:')
+  expect(() => view('Radar', truncated).options).toThrow('gap:')
   const duplicate = fixture('radar-options-written'); duplicate.axes[1].id = duplicate.axes[0].id
-  expect(() => view('Radar', duplicate)).toThrow('gap:')
+  expect(() => view('Radar', duplicate).options).toThrow('gap:')
   const unknown = fixture('radar-options-written'); unknown.nativeParserObservation.events.push({ family: 'radar', unit: 'mutation', kind: 'unknown-write', value: 1 })
-  expect(() => view('Radar', unknown)).toThrow('gap:')
+  expect(() => view('Radar', unknown).options).toThrow('gap:')
   const tree = fixture('treemap-class-before'); tree.nodes[1].label = 'Foreign'
   expect(() => view('Treemap', tree)).toThrow('gap:')
   const styles = fixture('treemap-class-before'); styles.classDefs.blue.fill = 'red'

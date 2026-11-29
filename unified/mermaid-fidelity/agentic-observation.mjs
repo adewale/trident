@@ -8,6 +8,14 @@ export function observeAgenticParse(api, family, operation, source, observationA
   return { value, observation: { protocol: 'agentic-parser-observation-v1', family, operation, events } }
 }
 
+// Only these editing-model views consume a root parser trace. Keep other
+// families on their original public entry: layoutMermaid is exported by
+// agent/core, and its GraphCustody belongs to that same bundle's parse.
+export function observeAgenticRegisteredParse(api, family, source, observationApi) {
+  const observed = ['treeview', 'railroad', 'radar', 'treemap'].includes(family) ? observationApi : undefined
+  return observeAgenticParse(api, family, 'parseRegisteredMermaid', source, observed)
+}
+
 // Successful strict parsing distinguishes native-skipped statements from the
 // same unrecognized event emitted just before a syntax error. A recognized
 // directive (including autonumber off) is never an ignored statement.
