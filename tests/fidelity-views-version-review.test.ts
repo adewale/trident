@@ -112,8 +112,13 @@ test('Frankenmermaid central connections come only from recorded message metadat
 })
 
 
-test('Agentic unreleased model review admits only the captured HEAD revision', () => {
-  expect(unreviewedViewGap('adewale/agentic-mermaid', '0.5.7', '927b907d79325d8db5b6b892f51fd7b3fd7c94d6')).toBeUndefined()
+test('Agentic unreleased model review requires captured archive bytes as well as the declared HEAD revision', () => {
+  const revision = '927b907d79325d8db5b6b892f51fd7b3fd7c94d6', archiveSha256 = '98a0cc422976e479c25010ac3ebfe8b1c08a70ac26470050c6a6f92f8ce984bb'
+  expect(unreviewedViewGap('adewale/agentic-mermaid', '0.5.7', revision, undefined, archiveSha256)).toBeUndefined()
+  // A later archive cannot inherit this review by repeating its claimed commit.
+  expect(unreviewedViewGap('adewale/agentic-mermaid', '0.5.7', revision, undefined, 'b'.repeat(64))).toContain('archive')
+  expect(unreviewedViewGap('adewale/agentic-mermaid', '0.5.7', revision)).toContain('archive')
+  expect(unreviewedViewGap('adewale/agentic-mermaid', '0.5.7', 'b'.repeat(40), undefined, archiveSha256)).toContain('view not reviewed')
   expect(unreviewedViewGap('adewale/agentic-mermaid', '0.5.7', '0000000000000000000000000000000000000000')).toContain('view not reviewed')
   expect(unreviewedViewGap('adewale/agentic-mermaid', '0.5.7')).toContain('view not reviewed')
 })

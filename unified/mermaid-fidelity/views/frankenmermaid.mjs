@@ -99,9 +99,17 @@ function sequence(ir, hooks) {
         if (type === undefined) return hooks.unavailable(`${NAME} sequence arrow ${item.arrow}`)
         edgeEntry[edge++] = entries.length
         const central = item.extras?.sequence_central_connection
-        const centralCode = { to: 59, from: 60, both: 61 }[central]
+        const centralCode = { target: LINE.CENTRAL_CONNECTION, source: LINE.CENTRAL_CONNECTION_REVERSE, both: LINE.CENTRAL_CONNECTION_DUAL }[central]
         if (central !== undefined && centralCode === undefined) return hooks.unavailable(`${NAME} unknown central connection ${central}`)
-        entries.push({ from: endpoint(ir, item.from, hooks), to: endpoint(ir, item.to, hooks), message: labelOf(ir, item.label) ?? '', type, activate: false, ...(centralCode !== undefined ? { centralConnection: centralCode } : {}) })
+        const from = endpoint(ir, item.from, hooks), to = endpoint(ir, item.to, hooks)
+        const targetCentral = central === 'target' || central === 'both'
+        entries.push({ from, to, message: labelOf(ir, item.label) ?? '', type, activate: targetCentral, ...(centralCode !== undefined ? { centralConnection: centralCode } : {}) })
+        // Central endpoints produce their own sequenceDb entries after the message,
+        // target first. Activation ranges remain unsupported by placed(): they do not
+        // establish where additional authored activation statements were written.
+        const marker = (type, from) => ({ from, to: undefined, message: '', type, activate: false, centralConnection: 0 })
+        if (targetCentral) entries.push(marker(LINE.CENTRAL_CONNECTION, to))
+        if (central === 'source' || central === 'both') entries.push(marker(LINE.CENTRAL_CONNECTION_REVERSE, from))
       } else if (kind === 'Note') {
         const item = notes[note++]
         if (!(item.position in NOTE_PLACEMENT)) return hooks.unavailable(`${NAME} sequence note position ${item.position}`)

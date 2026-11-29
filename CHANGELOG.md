@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Correct Agentic sequence ordering/lifecycle/wrap and Frankenmermaid central
+  connections from captured native models. Match parser sharing to final measured
+  rows, align the Mermaid ASCII release pin, and allow canonical artifact-cache paths.
+- Bind reviewed Agentic HEAD evidence to its verified archive as well as declared
+  commit. Isolate Rust build outputs by revision and reject unsafe legacy local
+  build receipts; validate optional candidate provenance consistently.
+
 - Remove obsolete managed pages during results regeneration, and make
   `results:snapshot --check` reject them while preserving independently maintained docs.
 

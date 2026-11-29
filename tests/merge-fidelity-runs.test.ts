@@ -97,6 +97,43 @@ test('a partial re-run replaces only its projects, and only against the publishe
   expect(() => mergeIntoPublished(unordered, [run([reference, candidate('a', 3, 1)])])).toThrow('records no ordinal control digest')
 })
 
+test('shared parser claims are derived from assessed final rows, including separately collected peers', () => {
+  const dart = { ...candidate('orestesgaolin/mermaid', 3, 1), version: '0.5.0' }
+  // This identity is available even with only Flutter in --prepared. Prepared
+  // Dart peers excluded by --projects must not decide the final relationship.
+  const flutter = { ...candidate('pub:mermaid_flutter', 3, 1), version: '0.9.0', parserProject: dart.project, parserVersion: '0.5.0' }
+  const own = mergeFidelityRuns([run([reference, flutter])])
+  expect(own.results.find(row => row.project === flutter.project)).not.toHaveProperty('sharedParserWith')
+  const combined = mergeFidelityRuns([run([reference, flutter]), run([reference, dart])])
+  expect(combined.results.find(row => row.project === flutter.project)).toMatchObject({ sharedParserWith: dart.project, parserVersion: '0.5.0' })
+  const outdated = mergeFidelityRuns([run([reference, { ...dart, version: '0.3.2' }, { ...flutter, sharedParserWith: dart.project }])])
+  expect(outdated.results.find(row => row.project === flutter.project)).toMatchObject({ parserProject: dart.project, parserVersion: '0.5.0' })
+  expect(outdated.results.find(row => row.project === flutter.project)).not.toHaveProperty('sharedParserWith')
+  const unboundOwner = mergeFidelityRuns([run([reference, flutter, { ...candidate(dart.project, 0, 0), version: '0.5.0' }])])
+  expect(unboundOwner.results.find(row => row.project === flutter.project)).not.toHaveProperty('sharedParserWith')
+})
+
+test('partial reruns recompute parser sharing for new and retained rows in either direction', () => {
+  const dart = { ...candidate('orestesgaolin/mermaid', 3, 1), version: '0.5.0' }
+  const flutter = { ...candidate('pub:mermaid_flutter', 3, 1), version: '0.9.0', parserProject: dart.project, parserVersion: '0.5.0' }
+  const published = mergeFidelityRuns([run([reference, dart, flutter])])
+  // Flutter-only prepared/selected, Dart measured earlier at the same version.
+  const flutterOnly = mergeIntoPublished(published, [run([reference, flutter])])
+  expect(flutterOnly.results.find((row: any) => row.project === flutter.project)).toHaveProperty('sharedParserWith', dart.project)
+  // A Dart-only update must also revisit a retained Flutter row.
+  const changedOwner = mergeIntoPublished(published, [run([reference, { ...dart, version: '0.3.2' }])])
+  expect(changedOwner.results.find((row: any) => row.project === flutter.project)).not.toHaveProperty('sharedParserWith')
+  const restoredOwner = mergeIntoPublished(changedOwner, [run([reference, dart])])
+  expect(restoredOwner.results.find((row: any) => row.project === flutter.project)).toHaveProperty('sharedParserWith', dart.project)
+  // An old same-parser flag from a run with an excluded prepared Dart peer
+  // cannot override the actual older Dart row retained by this publication.
+  const staleClaim = mergeIntoPublished(changedOwner, [run([reference, { ...flutter, sharedParserWith: dart.project }])])
+  expect(staleClaim.results.find((row: any) => row.project === flutter.project)).not.toHaveProperty('sharedParserWith')
+  const blockedOwner = mergeIntoPublished(published, [run([reference], { blocked: [{ project: dart.project, reason: 'parser unavailable' }] })])
+  expect(blockedOwner.results.find((row: any) => row.project === flutter.project)).not.toHaveProperty('sharedParserWith')
+  expect(published.results.find((row: any) => row.project === flutter.project)).toHaveProperty('sharedParserWith', dart.project)
+})
+
 test('shared gaps use file-local callback ordinals across file completion orders and repeated titles', () => {
   const control = { ...reference, cases: [
     { file: 'packages/mermaid/src/diagrams/x/x.spec.ts', name: 'same', status: 'passed' },

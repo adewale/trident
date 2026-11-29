@@ -1,6 +1,6 @@
 import { createRequire, isBuiltin } from 'node:module'
 import { resolve, dirname } from 'node:path'
-import { readFileSync } from 'node:fs'
+import { readFileSync, realpathSync } from 'node:fs'
 import ts from 'typescript'
 import { sourcePlugins } from './source-plugins.ts'
 
@@ -14,7 +14,7 @@ export default {
   resolve: { alias: { vitest: resolve(dirname(require.resolve('vitest/package.json')), 'dist/index.js') } },
   // Keep Vite's cache in the runner kit, never in the pinned upstream checkout.
   cacheDir: resolve(job.runtime, 'node_modules/.vite'),
-  server: { fs: { allow: [job.upstream, job.reference, job.runtime, resolve(import.meta.dirname, '../..'), ...(job.target.root ? [job.target.root] : [])] } },
+  server: { fs: { allow: [...new Set([job.upstream, job.reference, job.runtime, resolve(import.meta.dirname, '../..'), ...(job.target.root ? [job.target.root] : [])].flatMap(path => [path, realpathSync(path)]))] } },
   plugins: [
     ...await sourcePlugins(job.upstream, job.runtime),
     {

@@ -22,8 +22,18 @@ export interface CommunitySourceArtifact {
   sha256: string
   sourceRoot: string
   buildCommand: string[]
+  buildRecipeId?: string
   boundary: 'cold-public-cli'
   defaults: string
+}
+
+const rustBuildRecipe = 'source-cli-rust-revision-target-v2'
+
+/** Older local Rust receipts may seal another revision's shared Cargo output.
+ * A matching recorded digest cannot rehabilitate that source attribution. */
+export function verifyCommunitySourceBuildRecipe(artifact: { buildRecipeId?: string }) {
+  const command = (artifact as Partial<CommunitySourceArtifact>).buildCommand
+  if (Array.isArray(command) && command.includes('--bin') && artifact.buildRecipeId !== rustBuildRecipe) throw Error('Local Rust artifact requires the revision-owned build recipe; prepare it again')
 }
 
 interface Adapter {
@@ -159,7 +169,7 @@ export async function prepareCommunitySource(node: CommunitySourceNode, cacheRoo
     log = resolve(directory, 'acquisition.log')
   if (existsSync(manifest)) {
     const previous = JSON.parse(readFileSync(manifest, 'utf8')) as CommunitySourceArtifact
-    if (previous.revision === revision && existsSync(previous.executable) && byteDigest(previous.executable) === previous.sha256) {
+    if (previous.revision === revision && (adapter.runtime !== 'rust' || previous.buildRecipeId === rustBuildRecipe) && existsSync(previous.executable) && byteDigest(previous.executable) === previous.sha256) {
       // Tags only label the request: this recipe builds the same commit with
       // the same flags. Keep shared physical metadata independent of call order.
       const current = { ...previous, ...reviewedCommunitySourcePresentation(node), version: sourceVersion }
@@ -171,7 +181,9 @@ export async function prepareCommunitySource(node: CommunitySourceNode, cacheRoo
   using build = exclusiveFile(resolve(directory, '.preparation.lock'))
   const env: NodeJS.ProcessEnv = { ...process.env, NO_COLOR: '1', TERM: 'dumb' }
   env.CARGO_BUILD_JOBS ??= '2'
-  env.CARGO_TARGET_DIR = resolve(cache, '.cargo-target')
+  // Cargo's own build lock ends before the executable is copied below. Keep
+  // that output private to this source revision through the complete copy.
+  env.CARGO_TARGET_DIR = resolve(directory, '.cargo-target')
   env.GOCACHE ??= resolve(cache, '.go-build')
   env.GOPATH ??= resolve(cache, '.go')
   mkdirSync(sourceRoot, { recursive: true })
@@ -204,6 +216,7 @@ export async function prepareCommunitySource(node: CommunitySourceNode, cacheRoo
     sha256: byteDigest(executable),
     sourceRoot,
     buildCommand,
+    ...(adapter.runtime === 'rust' ? { buildRecipeId: rustBuildRecipe } : {}),
     boundary: 'cold-public-cli',
   }
   atomicWrite(manifest, JSON.stringify(artifact, null, 2) + '\n')

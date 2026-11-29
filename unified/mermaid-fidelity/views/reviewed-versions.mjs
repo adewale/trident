@@ -14,6 +14,8 @@
 // { note, revisions: { <source revision>: note } }, for a project whose artifact records a
 // source revision and can be rebuilt under the same version (a source distribution). A
 // candidate whose artifact revision is not listed for such an entry is unreviewed.
+// An optional archives map also requires an exact verified npm tarball SHA-256:
+// a caller's declared source revision cannot authenticate different packed bytes.
 //
 // Versions of the 0.3.0 release (results/release/mermaid-fidelity.json) are the ones the
 // views were written and audited against. Later versions record their review below.
@@ -59,7 +61,7 @@ export const REVIEWED_VIEW_VERSIONS = {
     "0.5.0": "2026-11-29: 689 successful models in both versions; 358 differ from reviewed mermaid_core 0.3.2. Labels now use public LabelText.text (semantic plain text, with markup already removed by the parser). The generated bridge tags that concrete class and the view unwraps only tagged LabelText objects. Ordinary text-bearing model records remain records; old string labels remain supported for mermaid_flutter 0.3.2. Other differences are parser value changes; no removed model paths. Evidence: docs/evidence/parser-version-review-2026-11-29/review.json.", '0.3.2': '0.3.0 release (mermaid_core 0.3.2). 2026-11-14 model-concept review (docs/evidence/fidelity-model-concept-review-2026-11-14.json): an ER entity label that differs from its id is its alias, now read' },
   'pub:mermaid_flutter': { '0.5.0': '2026-11-29: native app lock resolves mermaid_flutter and mermaid_core 0.5.0. Flutter MermaidParser calls the same public core parser unchanged; the Dart 0.5.0 LabelText review applies. Native Linux release and drawing bundles rebuilt, sealed and smoke-tested at this lock.', '0.3.2': '0.3.0 release (calls mermaid_core 0.3.2 unchanged). 2026-11-14 model-concept review: as Mermaid Dart' },
   'adewale/agentic-mermaid': {
-    "0.5.7": {"note": "2026-11-29: Only this source revision is reviewed. Compare 1,084 corpus sources: 937 native models at released 0.5.6 versus 1,058 at HEAD. Existing class, sequence, ER, usecase and agentflow public source-parser fixture models checked against HEAD; first four unchanged, agentflow adds node labelContent not consumed by views. HEAD editingModel sequence notes and activations are typed and ordered; now bound directly by kind, actorIds/actorId, text, position and activate. Raw source lines are never interpreted. Real typed-sequence capture and regression test retained. Other reviewed fields keep their encodings; richer class/ER editing models do not replace the bound public source-parser models. Evidence: docs/evidence/parser-version-review-2026-11-29/review.json.", "revisions": {"927b907d79325d8db5b6b892f51fd7b3fd7c94d6": "the exact source artifact reviewed above"}}, '0.5.6': '0.3.0 release. 2026-11-14 model-concept review (docs/evidence/fidelity-model-concept-review-2026-11-14.json): meta.accessibility descr (flowchart, ER, gantt, class, radar), class style objects, a written edge animate and subgraph class assignments are now read' },
+    "0.5.7": {"note": "2026-11-29: Only this source revision is reviewed. Compare 1,084 corpus sources: 937 native models at released 0.5.6 versus 1,058 at HEAD. Existing class, sequence, ER, usecase and agentflow public source-parser fixture models checked against HEAD; first four unchanged, agentflow adds node labelContent not consumed by views. HEAD editingModel sequence notes and activations are typed and ordered; now bound directly by kind, actorIds/actorId, text, position and activate. Raw source lines are never interpreted. Real typed-sequence capture and regression test retained. Other reviewed fields keep their encodings; richer class/ER editing models do not replace the bound public source-parser models. Evidence: docs/evidence/parser-version-review-2026-11-29/review.json.", "revisions": {"927b907d79325d8db5b6b892f51fd7b3fd7c94d6": "the exact source artifact reviewed above"}, "archives": {"98a0cc422976e479c25010ac3ebfe8b1c08a70ac26470050c6a6f92f8ce984bb": "verified npm-packed artifact captured in agentic-head-build.json"}}, '0.5.6': '0.3.0 release. 2026-11-14 model-concept review (docs/evidence/fidelity-model-concept-review-2026-11-14.json): meta.accessibility descr (flowchart, ER, gantt, class, radar), class style objects, a written edge animate and subgraph class assignments are now read' },
   '1jehuang/mermaid-rs-renderer': { '0.3.1': '0.3.0 release' },
   'AlexanderGrooff/mermaid-ascii': {
     "1.6.2": {"note": "2026-11-29: 253 successful native parser models in both versions; 252 identical to reviewed 1.6.1. One flowchart value changes; no removed, added or type-changed fields. Source parser changes stadium/circle/quoted fanout handling without changing consumed structs. Evidence: docs/evidence/parser-version-review-2026-11-29/review.json.", "revisions": {"e7a2d2f81cdb71e7db47db63f8317dd2aba86284": "the exact source artifact reviewed above"}}, '1.6.1': '0.3.0 release' },
@@ -81,17 +83,20 @@ export const REVIEWED_VIEW_VERSIONS = {
 }
 
 /** The gap reason when a project's views have not been reviewed for its version (and,
- * where the entry names revisions, for its artifact's source revision), else undefined.
+ * where specified, its source revision and verified packed bytes), else undefined.
  * @param {string} project
  * @param {string} version
  * @param {string | undefined} [revision]
- * @param {Record<string, Record<string, string | { note: string, revisions?: Record<string, string> }>>} [registry]
+ * @param {Record<string, Record<string, string | { note: string, revisions?: Record<string, string>, archives?: Record<string, string> }>>} [registry]
+ * @param {string | undefined} [archiveSha256]
  * @returns {string | undefined} */
-export function unreviewedViewGap(project, version, revision, registry = REVIEWED_VIEW_VERSIONS) {
+export function unreviewedViewGap(project, version, revision, registry = REVIEWED_VIEW_VERSIONS, archiveSha256) {
   const reviewed = registry[project]
   if (!reviewed) return undefined
   if (!Object.hasOwn(reviewed, String(version))) return `view not reviewed for ${project} ${version}`
   const entry = reviewed[String(version)]
-  if (typeof entry === 'string' || !entry.revisions || Object.hasOwn(entry.revisions, String(revision))) return undefined
-  return `view not reviewed for ${project} ${version} at revision ${revision ?? '(none recorded)'}`
+  if (typeof entry === 'string') return undefined
+  if (entry.revisions && !Object.hasOwn(entry.revisions, String(revision))) return `view not reviewed for ${project} ${version} at revision ${revision ?? '(none recorded)'}`
+  if (entry.archives && !Object.hasOwn(entry.archives, String(archiveSha256))) return `view not reviewed for ${project} ${version} at archive ${archiveSha256 ?? '(none recorded)'}`
+  return undefined
 }

@@ -3197,8 +3197,8 @@
       ],
       "license": "MIT",
       "release": {
-        "tag": "1.6.1",
-        "commit": "5f00e3d9ac9fc96a19859d502333e35b87d2ffea"
+        "tag": "1.6.2",
+        "commit": "e7a2d2f81cdb71e7db47db63f8317dd2aba86284"
       },
       "runtime": "Go",
       "outputs": [

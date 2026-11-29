@@ -147,7 +147,7 @@ test('a packed candidate is admitted at its own version while measured bytes and
   const revision = 'a'.repeat(40)
   const candidate = preparationCandidate(new Map([['--candidate-tarball', tarball], ['--candidate-source-revision', revision]]), ['fixture/peer'])!
   const selected = node('fixture/peer', { adapter: 'declared', package: 'fixture', version: '1.0.0' })
-  const peer: any = { node: selected, artifact: { kind: 'node', module, version: '2.0.0', revision, sha256: createHash('sha256').update('export const value = 1').digest('hex'), candidate } }
+  const peer: any = { node: selected, artifact: { kind: 'node', module, version: '2.0.0', revision, sourceRevision: revision, sha256: createHash('sha256').update('export const value = 1').digest('hex'), candidate } }
   expect(() => verifyBenchmarkArtifact(peer, selected)).not.toThrow()
   peer.artifact.revision = 'b'.repeat(40)
   expect(() => verifyBenchmarkArtifact(peer, selected)).toThrow('provenance')

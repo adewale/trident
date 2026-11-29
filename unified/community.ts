@@ -17,12 +17,18 @@ import type { UnifiedRunOptions, UnifiedWorkload } from './types.ts'
 import { communityCorpus, } from './corpus.ts'
 import { communityCatalogFile } from './trident-paths.ts'
 import { candidateKey, candidatePackage, verifyCandidateArchive, verifyCandidateDependencyPayload, type NpmCandidate } from './candidate-packages.ts'
+import { verifyCommunitySourceBuildRecipe } from './community-source-prepare.ts'
 export { candidatePackage } from './candidate-packages.ts'
 
 export const normalizeCommunityOutput = (output: string): string => (({ 'ascii-unicode': 'terminal', ascii: 'terminal', unicode: 'terminal', ast: 'parse', 'mermaid-text': 'source' }) as Record<string, string>)[output] ?? output
 const safe = (id: string) => id.replace(/[^a-z0-9._-]+/gi, '_')
 function writePreparationCheckpoint(path: string, value: unknown) { atomicWrite(path, JSON.stringify(value, null, 2)) }
 const artifactDigest = byteDigest
+function npmCandidateSourceRevision(candidate: NpmCandidate) {
+  const revision = candidate.sourceRevision
+  if (revision !== undefined && (typeof revision !== 'string' || !/^[a-f0-9]{40}$/.test(revision))) throw Error('Candidate source revision must be a full Git commit')
+  return revision
+}
 /** The fixed core, frozen with the corpus: six independently labelled repeat inputs. */
 export function communityCoreWorkloads(): UnifiedWorkload[] {
   return communityCorpus().core.map(workload => ({ ...workload }))
@@ -108,7 +114,7 @@ async function npmArtifact(node: CommunityNode, cache: string, pinned = false, c
     const pkg = candidatePackage(candidate.tarball)
     if (pkg.name !== name) throw new Error(`Candidate tarball holds ${pkg.name}; ${node.id} benchmarks ${name}`)
     version = pkg.version
-    if (candidate.sourceRevision && !/^[a-f0-9]{40}$/.test(candidate.sourceRevision)) throw Error('Candidate source revision must be a full Git commit')
+    npmCandidateSourceRevision(candidate)
   } else if (!config.version && config.versionPolicy !== 'recorded' && !pinned && process.env.AM_COMMUNITY_VERSION_POLICY !== 'recorded') {
     const response = await fetch(`https://registry.npmjs.org/${encodeURIComponent(name)}/latest`)
     if (!response.ok) throw new Error(`${name} registry HTTP ${response.status}`)
@@ -206,7 +212,11 @@ async function npmArtifact(node: CommunityNode, cache: string, pinned = false, c
 }
 
 export function verifyProvidedCommunityArtifact(artifact: CommunityArtifact): void {
-  if (artifact.candidate && 'tarball' in artifact.candidate && artifact.candidate.sourceRevision && (!/^[a-f0-9]{40}$/.test(artifact.candidate.sourceRevision) || artifact.revision !== artifact.candidate.sourceRevision)) throw Error('Candidate source revision differs from its recorded provenance')
+  verifyCommunitySourceBuildRecipe(artifact)
+  if (artifact.candidate && 'tarball' in artifact.candidate) {
+    const revision = npmCandidateSourceRevision(artifact.candidate)
+    if (artifact.revision !== revision || artifact.sourceRevision !== revision) throw Error('Candidate source revision differs from its recorded provenance')
+  }
   if (artifact.candidate && 'tarball' in artifact.candidate) for (const archive of [artifact.candidate, ...(artifact.candidate.dependencies ?? [])]) verifyCandidateArchive(archive)
   for (const variant of artifact.additionalCli ?? []) if (variant.artifact) verifyProvidedCommunityArtifact(variant.artifact)
   const entry = artifact.kind === 'cli' || artifact.kind === 'jsonl-worker' ? artifact.executable : artifact.kind === 'python' ? (artifact.python ?? artifact.executable) : (artifact.module ?? artifact.executable)
@@ -263,6 +273,7 @@ function validateFrozenCommunityEntry(entry: PreparedCommunity, node: CommunityN
     if (node.benchmark?.adapter === 'source-cli' && artifact.revision !== (revision ?? node.release?.commit ?? node.head)) throw Error('Native artifact revision differs from recorded source pin')
     if (node.benchmark?.adapter === 'franken' && artifact.revision !== node.distribution?.revision) throw Error('WASM artifact revision differs from frozen distribution')
     if (!!artifact.candidate !== !!candidate || (candidate && artifact.candidate && candidateKey(artifact.candidate) !== candidateKey(candidate))) throw Error('Frozen artifact and the requested candidate differ')
+    if (candidate && 'tarball' in candidate && artifact.candidate && 'tarball' in artifact.candidate && npmCandidateSourceRevision(candidate) !== artifact.candidate.sourceRevision) throw Error('Frozen candidate source revision differs from the requested source revision')
     if (artifact.candidate && 'tarball' in artifact.candidate && (!existsSync(artifact.candidate.tarball) || artifactDigest(artifact.candidate.tarball) !== artifact.candidate.sha256)) throw Error('Frozen candidate tarball differs from its SHA-256')
     if (node.benchmark?.package) {
       if (!artifact.root) throw Error('Frozen npm artifact has no installed package root')

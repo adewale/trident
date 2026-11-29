@@ -9,7 +9,7 @@ import { tridentDirectory } from './trident-paths.ts'
 import type { UnifiedRunOptions } from './types.ts'
 import { byteDigest } from '../portable/artifacts.ts'
 
-const usage = `prepare --catalog FROZEN_CATALOG --out FRESH_DIRECTORY [--projects IDS]
+const usage = `prepare --catalog FROZEN_CATALOG --out FRESH_DIRECTORY [--projects IDS] [--candidate-tarball FILE [--candidate-source-revision FULL_SHA]]
 Acquires and installs the catalog version of every selected comparison project
 (default: all of them) with the shared community preparation, without running a benchmark.
 Writes FRESH_DIRECTORY/community-prepared.json (the --prepared list for davebench:terminal

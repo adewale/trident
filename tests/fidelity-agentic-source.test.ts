@@ -135,3 +135,51 @@ test('Agentic HEAD typed notes and activation statements retain their source ord
   altered.editingModel.statements.filter((s: any) => s.kind === 'activation').forEach((s: any) => s.rawLine = 'unrelated source text')
   expect(nativeSchemaView('adewale/agentic-mermaid', 'sequence', altered, hooks).getMessages().map((m: any) => m.type)).toEqual([2, 0, 17, 1, 18])
 })
+
+// Untouched native records from the frozen 0.5.7 archive (927b907d); the final
+// case is an additional public-parser probe of that same immutable archive.
+const sequenceOrder = require('./fixtures/agentic-head-sequence-order.json').cases
+const sequenceCapture = (id: string, editing = false) => {
+  const raw = revive(sequenceOrder[id].value)
+  return nativeSchemaView('adewale/agentic-mermaid', 'sequence', editing ? raw.editingModel : raw, hooks)
+}
+
+test('Agentic HEAD branch statement slots retain adjacent notes after the final message', () => {
+  const view = sequenceCapture('handle-par-over-statements')
+  expect(view.getMessages().map((message: any) => [message.id, message.type, message.message])).toEqual([
+    ['0', 32, 'Parallel overlap'], ['1', 0, 'Message'], ['2', 2, 'Alice note'], ['3', 2, 'Bob note'], ['4', 21, ''],
+  ])
+})
+
+test('Agentic HEAD nested fragment slots recurse through notes and activations, including an empty message branch', () => {
+  const view = sequenceCapture('nested-fragments-and-activations')
+  expect(view.getMessages().map((message: any) => [message.type, message.message])).toEqual([
+    [10, 'Outer'], [2, 'before'], [0, 'outer'], [12, 'First'], [17, ''], [1, 'inner'], [18, ''], [13, 'Second'], [2, 'after'], [14, ''], [2, 'tail'], [11, ''],
+  ])
+})
+
+test('Agentic HEAD nested unparsed records keep ordered views unavailable and use the same render fallback as top-level unparsed records', () => {
+  expect(() => sequenceCapture('handle-no-label-opt', true).getMessages()).toThrow('unsupported:')
+  // The render model records this opt block's start/end ambiguously, so it
+  // cannot repair the exact list. No source text is interpreted to fill it in.
+  expect(() => sequenceCapture('handle-no-label-opt').getMessages()).toThrow('unsupported:')
+})
+
+for (const [id, expected] of [
+  ['handle-simple-actor-creation', [[0, 'Hello Bob?'], [1, 'Hello c!'], [0, 'Hello b?'], [0, 'Hello Donald?']]],
+  ['handle-simple-actor-destruction', [[0, 'Hello Bob?'], [1, 'Hello Alice!'], [0, 'Where is Alice?'], [0, 'Where are you?']]],
+  ['creation-and-destruction-of-the-same-actor', [[0, 'Hello Bob?'], [0, 'Hello c!'], [0, 'Hello b?'], [0, 'Bye c !']]],
+] as const) test(`Agentic HEAD ${id} adds no message-list entries for lifecycle directives`, () => {
+  const messages = sequenceCapture(id).getMessages()
+  expect(messages.map((message: any) => [message.type, message.message])).toEqual(expected)
+  expect(messages.map((message: any) => message.id)).toEqual(['0', '1', '2', '3'])
+})
+
+test('Agentic HEAD authored note wrap and nowrap flags survive the ordered editing-model projection', () => {
+  const wrapped = sequenceCapture('handle-notes-and-messages-with-wrap-specified').getMessages()
+  expect(wrapped.map((message: any) => [message.type, message.wrap])).toEqual([[0, true], [2, true], [0, true], [2, true]])
+  const inherited = sequenceCapture('handle-notes-and-messages-without-wrap-specified').getMessages()
+  expect([inherited[2].wrap, inherited[3].wrap, inherited[6].wrap, inherited[7].wrap]).toEqual([false, false, false, false])
+  expect(() => inherited[1].wrap).toThrow('unsupported:')
+  expect(() => inherited[5].wrap).toThrow('unsupported:')
+})
