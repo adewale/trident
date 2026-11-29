@@ -1,0 +1,74 @@
+{
+  "protocol": "native-parser-observation-portable-evidence-v1",
+  "family": "class",
+  "artifacts": [
+    {
+      "name": "frozen927",
+      "version": "0.5.7",
+      "revision": "927b907d79325d8db5b6b892f51fd7b3fd7c94d6",
+      "archiveSha256": "98a0cc422976e479c25010ac3ebfe8b1c08a70ac26470050c6a6f92f8ce984bb"
+    },
+    {
+      "name": "localE78",
+      "version": "0.5.7",
+      "revision": "e78e68a7448b13ff54668578e9b29ca8b59f4b6c",
+      "archiveSha256": "3931cbb2e33af62364028ce06ac6e1e68301f53918e4b4a3952f3059df651d54"
+    }
+  ],
+  "results": {
+    "unitRed": {
+      "tests": 6,
+      "passed": 0,
+      "failed": 6
+    },
+    "relatedGreen": {
+      "tests": 66,
+      "passed": 66,
+      "failed": 0
+    },
+    "scope": "Native class style-order projection regression evidence. Final pinned callbacks are collected separately."
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "70da8552e7852f2a531158aba81be3d8f1e0a6e1e65f921d2748edcde4055b9b"
+    },
+    {
+      "path": "green-initial.log",
+      "sha256": "5a2e723202e45e124aed03b21f4fe0e72052f5dbdbbcc27de94630148841b47e"
+    },
+    {
+      "path": "green-related.log",
+      "sha256": "165fa2d4c455bc4736bb44c5d92c23344a3592adbf6fbb7be0a307a0029e95e3"
+    },
+    {
+      "path": "lint.log",
+      "sha256": "ee60c092c590320282e45eeb370c22c8fdf38a25010d79ad175b9ed0670d0995"
+    },
+    {
+      "path": "portable-typecheck.log",
+      "sha256": "d76793afbbb0f20c1a50a08831428a5f8dc627169847d9278a96cfc6079c70e0"
+    },
+    {
+      "path": "red.log",
+      "sha256": "a8d999b560e7599b9a15680cb9a863894a95671f2f306f286f0bf3b019427dfd"
+    },
+    {
+      "path": "reproduce.mjs",
+      "sha256": "ee50d23508c9355b9e93d2bc681fd116e3f10b3962f46e596e063b59977cc922"
+    },
+    {
+      "path": "typecheck.log",
+      "sha256": "d76793afbbb0f20c1a50a08831428a5f8dc627169847d9278a96cfc6079c70e0"
+    },
+    {
+      "path": "../../../../tests/fixtures/agentic-class-observation-models.json",
+      "sha256": "b6f8dd32fe7f0bea850905f765aab386c39726647bf8d0218b46d353a4f6a317"
+    },
+    {
+      "path": "../../../../tests/fidelity-agentic-class-observation.test.ts",
+      "sha256": "dedfcf395aa9dc05054f5027b355387277af1c0eb9801cceb6447cae5665a273"
+    }
+  ],
+  "portableReproducer": "Portable CLI-path adaptation of the recorded procedure. Packaged without additional SDK parser calls or benchmark runs."
+}

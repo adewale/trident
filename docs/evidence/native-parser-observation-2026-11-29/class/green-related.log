@@ -1,0 +1,82 @@
+bun test v1.4.5 (a7733435c)
+
+tests/fidelity-views-misc.test.ts:
+(pass) class members: Mermaid display details from structured fields, or from a member's own display text [1.94ms]
+(pass) class cssClasses: a class with both assigned classes and a click keeps no statement order [0.62ms]
+(pass) ER: class assignments, styles and classDefs where kept; subgraphs from agentic-mermaid groups in closing order [0.98ms]
+(pass) flowchart: reviewed records are refined, not replaced; a model without arrowheads declares edge type absent [1.04ms]
+(pass) flowchart: agentic-mermaid edge ids follow Mermaid (a written id once, generated L_ ids otherwise) [0.50ms]
+(pass) flowchart: Grok keeps a start-only or mixed pair of heads in its own spelling [0.29ms]
+(pass) kanban, gantt, mindmap and architecture translate what each model keeps [5.09ms]
+(pass) requirement and C4: vocabulary words are translated; collapsed forms are unsupported [1.00ms]
+(pass) agentic-mermaid: a shape written as @{ shape: X } is the vertex type X [3.12ms]
+(pass) a native map a bridge prints as a JSON object is the Map a Mermaid getter returns [0.58ms]
+(pass) merslim flowchart: shapes only where its kind names one; no arrowheads, subgraph members or classDefs [0.30ms]
+(pass) merman flowchart (OpenCode, kitlangton): edges from its flags, subgraphs inner first [0.49ms]
+(pass) XMermaid cynefin and wardley [0.48ms]
+(pass) mermaid-rs-renderer requirement relationships: source to destination, typed by the edge word [0.09ms]
+(pass) ishikawa trees: agentic-mermaid parent ids, XMermaid depth and parent label [0.48ms]
+(pass) Latias merman's flowchart classDefs read as Mermaid's classDef records [0.28ms]
+(pass) vitepress-plugin-mermaid-diagram's subgraph members are its nodeIds; layout data never meets a subgraph without members as a Trident error [0.74ms]
+(pass) the radar database's axes, curves and options from each model that keeps them [0.57ms]
+
+tests/fidelity-agentic-source.test.ts:
+(pass) no jison-style location is added to Agentic parse errors, as none is added for any other candidate [0.02ms]
+(pass) Agentic source parser capability selection preserves the full input and never retries a rejection through the editing parser [0.26ms]
+(pass) Agentic source classes expose native attributes, methods, annotations, styles and nested namespace declarations [1.78ms]
+(pass) Agentic class mapping retains unknown declaration and classifier information instead of inventing it [0.49ms]
+(pass) Agentic source sequence can observe notes, boxes and actors independently of ambiguous statement order [1.34ms]
+(pass) Agentic source sequence interleaves unambiguous notes and activation markers with native arrow ends [0.31ms]
+(pass) Agentic source sequence preserves exact editing-model order where semantic records exist [0.29ms]
+(pass) Agentic public ER model exposes typed attributes, cardinalities and class definitions [0.37ms]
+(pass) Agentic public UseCase model retains declaration order, source spans and typed AST tables [0.71ms]
+(pass) Agentic public AgentFlow model uses its existing reviewed graph and metadata view [0.43ms]
+(pass) Agentic HEAD typed notes and activation statements retain their source order without reading raw lines [0.45ms]
+(pass) Agentic HEAD branch statement slots retain adjacent notes after the final message [0.15ms]
+(pass) Agentic HEAD nested fragment slots recurse through notes and activations, including an empty message branch [0.23ms]
+(pass) Agentic HEAD nested unparsed records keep ordered views unavailable and use the same render fallback as top-level unparsed records [0.22ms]
+(pass) Agentic HEAD handle-simple-actor-creation adds no message-list entries for lifecycle directives [0.21ms]
+(pass) Agentic HEAD handle-simple-actor-destruction adds no message-list entries for lifecycle directives [0.12ms]
+(pass) Agentic HEAD creation-and-destruction-of-the-same-actor adds no message-list entries for lifecycle directives [0.18ms]
+(pass) Agentic HEAD authored note wrap and nowrap flags survive the ordered editing-model projection [0.30ms]
+
+tests/fidelity-class-namespaces.test.ts:
+(pass) mermaid_core: Mermaid's namespace hierarchy from the recorded dotted ids; a brace-nested block keeps its bare id [0.98ms]
+(pass) zombie-mermaid, beautiful-mermaid, ascii-mermaid, vitepress and XMermaid derive the same hierarchy from their written names [1.17ms]
+(pass) Frankenmermaid: dotted keys follow the shared rule; a brace-nested child keeps its bare key and stays unmapped [0.63ms]
+(pass) agentic-mermaid's view builds its qualified paths with the same shared rule [0.43ms]
+
+tests/fidelity-schema-views.test.ts:
+(pass) an index-addressed graph maps identities, markers and strokes into Mermaid vocabulary [0.27ms]
+(pass) a concept the native model does not carry is unsupported; an unmapped expected field is a gap [0.18ms]
+(pass) ER cardinalities follow Mermaid: cardA from the right-hand marker, IDENTIFYING for a solid line [0.18ms]
+(pass) class relations, notes and absent notes [0.29ms]
+(pass) Ondine has no model, and an AST view claims only what a resolved database can tell apart [0.49ms]
+(pass) zombie-mermaid: crow's-foot words map to Mermaid cardinalities; beautiful-mermaid's association is not a recorded marker [0.27ms]
+(pass) XMermaid: exactly_one is ONLY_ONE, and normalized class relations are unsupported [0.17ms]
+(pass) XMermaid flowchart: a null label is the id on a bare node; style words and markers make the edge type [0.52ms]
+(pass) agentic-mermaid class relations: markerAt and kind give each end; notes keep their class [0.17ms]
+(pass) VitePress relations keep no marker side; Merslim ER keeps keys but not cardinalities [0.41ms]
+(pass) Frankenmermaid flowchart IR: arrow words name both ends and the line; subgraphs come out innermost first [0.75ms]
+(pass) C4 views: Mermaid shape types, the global boundary, and what each model keeps [0.67ms]
+(pass) sequence: block events flatten into Mermaid start, section and end markers in source order [1.10ms]
+(pass) ports: kanban sections and getData nodes; treeView root [0.39ms]
+(pass) Pele and Bezel event modeling relations expose only each endpoint's frame id [0.20ms]
+(pass) Pele's XY chart keeps axes and plots; a plot's colour is Mermaid's theme [0.16ms]
+(pass) Pele's requirement edges follow Mermaid's id translation; their styling is the renderer's [0.16ms]
+(pass) a bridged port's requirements are a Map, and its Kanban section keeps its icon [0.10ms]
+(pass) a tree view AST gets a directory's trailing slash back; an ambiguous icon is not guessed [0.09ms]
+(pass) Loom's mindmap maps each node's text and nesting; its ids and shapes stay unmapped [0.07ms]
+
+tests/fidelity-agentic-class-observation.test.ts:
+(pass) frozen927: actual class observations retain definition/assignment order [1.80ms]
+(pass) frozen927: missing/invalid trace and mismatched native body remain binding gaps [0.88ms]
+(pass) frozen927: an unobserved cssClass assignment between definitions stays a gap [0.14ms]
+(pass) localE78: actual class observations retain definition/assignment order [0.73ms]
+(pass) localE78: missing/invalid trace and mismatched native body remain binding gaps [0.63ms]
+(pass) localE78: an unobserved cssClass assignment between definitions stays a gap [0.06ms]
+
+ 66 pass
+ 0 fail
+ 396 expect() calls
+Ran 66 tests across 5 files. [66.00ms]

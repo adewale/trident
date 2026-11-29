@@ -1,0 +1,91 @@
+{
+  "protocol": "native-parser-observation-portable-evidence-v1",
+  "family": "sequence",
+  "artifacts": [
+    {
+      "revision": "927b907d79325d8db5b6b892f51fd7b3fd7c94d6",
+      "archiveSha256": "98a0cc422976e479c25010ac3ebfe8b1c08a70ac26470050c6a6f92f8ce984bb",
+      "rootModuleSha256": "666fea316cbe97e242102a17895ac52db7b69b42cc66bc5d8bcc9b50ba7c9e52"
+    },
+    {
+      "revision": "e78e68a7448b13ff54668578e9b29ca8b59f4b6c",
+      "archiveSha256": "3931cbb2e33af62364028ce06ac6e1e68301f53918e4b4a3952f3059df651d54",
+      "rootModuleSha256": "b8c6cd08c6f280b08db6f782170fc89bb89f954d587b1dece6ca3c03f74c5799"
+    }
+  ],
+  "results": {
+    "baseline71": {
+      "distinctCallbacks": 3,
+      "artifacts": 2,
+      "passed": 0,
+      "failed": 6
+    },
+    "current": {
+      "distinctCallbacks": 3,
+      "artifacts": 2,
+      "passed": 6,
+      "failed": 0
+    },
+    "isolatedRegressionTests": {
+      "passed": 23,
+      "failed": 0,
+      "assertions": 175
+    },
+    "scope": "Original pinned getter assertions against both actual public SDKs, isolated view closures; not a full Fidelity campaign."
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "3660405cac033a5c278fc59ecb82289889e89b3b0d9935aac1091670935cdd35"
+    },
+    {
+      "path": "baseline71-callback-proof.json",
+      "sha256": "c9573205bd422c463dc1ad0f46daecae30ed79cfba5bf1b8bd642c3c4471d462"
+    },
+    {
+      "path": "baseline71-red.log",
+      "sha256": "c9573205bd422c463dc1ad0f46daecae30ed79cfba5bf1b8bd642c3c4471d462"
+    },
+    {
+      "path": "baseline71-sources.json",
+      "sha256": "7ae09cb87c0001677ccecbf04853407b10722d810bba2a16ba7a2a848ccb7cc4"
+    },
+    {
+      "path": "current-callback-proof.json",
+      "sha256": "b29c59674ae8277c027717a372dc5550268f8e9861e64dac9d20baeab26aa1b9"
+    },
+    {
+      "path": "current-green.log",
+      "sha256": "b29c59674ae8277c027717a372dc5550268f8e9861e64dac9d20baeab26aa1b9"
+    },
+    {
+      "path": "current-sources.json",
+      "sha256": "afc51b112e20f13fff4ad778c24131a76aa732efa4dca95fa4c6d5ee1d2f0d1c"
+    },
+    {
+      "path": "guard-review.json",
+      "sha256": "281b693733486c27d25f9854ec234304f4f001f69b50a18b4d5d88fd33c68d9a"
+    },
+    {
+      "path": "isolated-tests-green.log",
+      "sha256": "b6c86c59c3180a43eb8eb0a2675bf9f899d6fdc552dd281d5d9ad4832b4a9e6e"
+    },
+    {
+      "path": "reproduce.mjs",
+      "sha256": "577711e69ca30ffdcd551bbf17a52e1631673724a21e204bf12e4e7b3c460d7e"
+    },
+    {
+      "path": "reviewed-files.json",
+      "sha256": "e33d3b4354f370847d05bb6b0ad24a3a00f6337dda2003923f626c9dc58885b6"
+    },
+    {
+      "path": "../../../../tests/fixtures/agentic-head-sequence-observations.json",
+      "sha256": "6f877e094aec8aa677cd6ce45e65ffe908d06856f9c5355ceec0aa5f7c0fb9c4"
+    },
+    {
+      "path": "../../../../tests/fidelity-agentic-sequence-observation.test.ts",
+      "sha256": "c6d2065d40509532c79201fc94865baae7619f08ba259303a5138b44da37f9fa"
+    }
+  ],
+  "portableReproducer": "Portable CLI-path adaptation of the recorded procedure. Packaged without additional SDK parser calls or benchmark runs."
+}

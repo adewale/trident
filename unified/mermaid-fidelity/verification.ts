@@ -57,9 +57,11 @@ export function unsupportedVerdicts(row: { reason?: unknown; unsupportedVerdicts
 
 export interface AssessmentArtifact { version: string; revision?: string }
 export interface AssessmentConfirmations { confirmed(project: string, reason: string, artifact?: AssessmentArtifact): boolean; files: number }
+interface DisproofArtifact { version: string; revision: string | null }
 
-/** Confirmations from capability and model-concept review files. Only a verdict that is
- * exactly `confirmed` counts; `disproved`, partial verdicts and unprobed entries do not. */
+/** Confirmations from capability and model-concept review files. A scoped `disproved`
+ * vetoes the exact artifact's historical/global or scoped confirmation, independently
+ * of file order. Historical unscoped disproofs do not revoke other artifacts. */
 /** Reasons as review files record them: the merged result's reason tables, which the
  * model-concept review was drawn from, replace every number with N ("per CN element" for
  * the verdict "per C4 element"), so reasons are compared in that form. */
@@ -67,18 +69,21 @@ const reasonKey = (reason: string) => reason.replace(/\d+/g, 'N')
 
 export function assessmentConfirmations(reviews: readonly any[]): AssessmentConfirmations {
   const byBasis = new Set<string>(), byReason = new Set<string>()
-  const scopedReasons = new Map<string, AssessmentArtifact[]>()
+  const scopedReasons = new Map<string, AssessmentArtifact[]>(), scopedDisproofs = new Map<string, DisproofArtifact[]>()
   for (const review of reviews) {
-    if (review?.protocol === 'fidelity-model-concept-review-v1' || review?.protocol === 'fidelity-model-concept-review-v2') {
-      const scoped = review.protocol === 'fidelity-model-concept-review-v2'
-      if (scoped && (!Array.isArray(review.artifacts) || !review.artifacts.length || review.artifacts.some((artifact: any) => typeof artifact.project !== 'string' || typeof artifact.version !== 'string' || !/^[a-f0-9]{40}$/.test(artifact.revision)))) throw Error('A revision-scoped model review requires explicit artifact identities')
+    const disproofOnly = review?.protocol === 'fidelity-model-concept-disproof-v1'
+    if (review?.protocol === 'fidelity-model-concept-review-v1' || review?.protocol === 'fidelity-model-concept-review-v2' || disproofOnly) {
+      const scoped = review.protocol === 'fidelity-model-concept-review-v2' || disproofOnly
+      if (scoped && (!Array.isArray(review.artifacts) || !review.artifacts.length || review.artifacts.some((artifact: any) => !artifact || typeof artifact !== 'object' || Array.isArray(artifact) || typeof artifact.project !== 'string' || !artifact.project.trim() || typeof artifact.version !== 'string' || !artifact.version.trim() || !(disproofOnly && artifact.revision === null) && (typeof artifact.revision !== 'string' || !/^[a-f0-9]{40}$/.test(artifact.revision))))) throw Error('A revision-scoped model review requires explicit artifact identities')
+      if (disproofOnly && (!Array.isArray(review.concepts) || !review.concepts.length || review.concepts.some((concept: any) => concept?.verdict !== 'disproved'))) throw Error('A scoped disproof file can only revoke confirmations')
       for (const concept of review.concepts ?? [])
-        if (concept.verdict === 'confirmed' && !concept.supersededBy) for (const [project, reasons] of Object.entries(concept.projects ?? {})) for (const reason of Object.keys(reasons as object)) {
+        if ((concept.verdict === 'confirmed' || scoped && concept.verdict === 'disproved') && !concept.supersededBy) for (const [project, reasons] of Object.entries(concept.projects ?? {})) for (const reason of Object.keys(reasons as object)) {
           const key = project + '\u0000' + reasonKey(reason)
           if (scoped) {
             const artifacts = review.artifacts.filter((artifact: any) => artifact.project === project)
             if (!artifacts.length) throw Error('Model review has no artifact identity for ' + project)
-            scopedReasons.set(key, [...(scopedReasons.get(key) ?? []), ...artifacts])
+            if (concept.verdict === 'disproved') scopedDisproofs.set(key, [...(scopedDisproofs.get(key) ?? []), ...artifacts])
+            else scopedReasons.set(key, [...(scopedReasons.get(key) ?? []), ...artifacts])
           } else byReason.add(key)
         }
     } else if (Array.isArray(review?.assessments)) {
@@ -91,6 +96,7 @@ export function assessmentConfirmations(reviews: readonly any[]): AssessmentConf
     confirmed(project, reason, artifact) {
       const basis = assessmentBasis(reason)
       const key = project + '\u0000' + reasonKey(reason)
+      if (artifact && (scopedDisproofs.get(key) ?? []).some(reviewed => reviewed.version === artifact.version && (reviewed.revision === null ? artifact.revision === undefined : reviewed.revision === artifact.revision))) return false
       return basis === 'model-concept' ? byReason.has(key) || !!artifact && (scopedReasons.get(key) ?? []).some(reviewed => reviewed.version === artifact.version && reviewed.revision === artifact.revision) : byBasis.has(basis + '\u0000' + project)
     },
   }

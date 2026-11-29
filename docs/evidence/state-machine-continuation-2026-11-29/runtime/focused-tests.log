@@ -1,0 +1,48 @@
+bun test v1.4.5 (a7733435c)
+
+tests/fidelity-environments.test.ts:
+(pass) environment receipts reject wrong globals, duplicate files and receipts outside the plan [0.38ms]
+51 |   writeFileSync(jobPath, JSON.stringify(lifecycle))
+52 |   const failed = spawnSync('node', [join(require.resolve('vitest/package.json'), '..', 'vitest.mjs'), 'run', '--config', resolve(import.meta.dirname, '../unified/mermaid-fidelity/config.ts')], { cwd: root, env: { ...process.env, TRIDENT_FIDELITY_JOB: jobPath }, encoding: 'utf8', timeout: 30000 })
+53 |   expect(failed.status).toBe(1)
+54 |   const audit = readFileSync(lifecycle.audit, 'utf8').trim().split('\n').map(line => JSON.parse(line))
+55 |   expect(audit.map(row => [row.index, row.fullName])).toEqual([[0, 'first > cleanup'], [1, 'second'], [2, 'namespace'], [3, 'computed import']])
+56 |   expect(audit[1]!.gaps).toContain('Native host configuration export is not bound: saveConfigFromInitialize')
+                              ^
+error: expect(received).toContain(expected)
+
+Expected to contain: "Native host configuration export is not bound: saveConfigFromInitialize"
+Received: [ "No candidate operation was exercised by this test" ]
+
+      at <anonymous> (/workspace/trident/tests/fidelity-environments.test.ts:56:26)
+(fail) the actual Vitest configuration routes separate files to Node and JSDOM [5192.70ms]
+(pass) the actual Vitest runner loads a public native package from a separate artifact cache (symlink=%s) [1577.52ms]
+(pass) the actual Vitest runner loads a public native package from a separate artifact cache (symlink=%s) [1442.68ms]
+
+tests/fidelity-session-owner.test.ts:
+(pass) foreground cancellation reaps a busy parser through bridge (primed=false) [1206.67ms]
+(pass) foreground cancellation reaps a busy parser through bridge (primed=true) [1243.23ms]
+(pass) foreground cancellation reaps a busy parser through native (primed=false) [1111.06ms]
+(pass) foreground cancellation reaps a busy parser through native (primed=true) [1189.33ms]
+
+tests/fidelity-session.test.ts:
+(pass) worker startup errors return transport failures and allow another attempt [172.86ms]
+(pass) persistent replies preserve Unicode, own a request identity, and restart after a deadline [1149.12ms]
+(pass) a marked stale reply cannot be attributed to the current request [70.54ms]
+(pass) stopping a bridge reaps its process, after a deadline and on close [1169.90ms]
+(pass) a parser that exits before replying does not leave its supervisor behind [135.61ms]
+(pass) failed parser process creation stays a transport gap and can be retried [80.01ms]
+
+tests/fidelity-control.test.ts:
+(pass) the executing import rewriter belongs to the sealed runtime dependency closure [112.57ms]
+(pass) control reuse binds selected source and installed bytes while allowing relocation [1698.47ms]
+(pass) a reuse receipt cannot bless altered or missing native/audit evidence [1.26ms]
+(pass) release labels and notes preserve Node qualification; dependency bytes and assertions revoke it [980.38ms]
+(pass) worker identity follows transitive imports and reexports without including inactive sources [12.84ms]
+(pass) a changed bridge invalidates only its own candidate qualification [389.63ms]
+(pass) package scope affects execution even though the release label does not [0.87ms]
+
+ 20 pass
+ 1 fail
+ 76 expect() calls
+Ran 21 tests across 4 files. [18.97s]

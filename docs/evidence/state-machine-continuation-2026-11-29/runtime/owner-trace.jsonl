@@ -1,0 +1,4 @@
+{"state": {"owner": true, "supervisor": "absent", "parser": "absent", "reused": false, "wrongSignal": false}}
+{"state": {"owner": true, "supervisor": "running", "parser": "busy"}}
+{"state": {"owner": false}}
+{"state": {"owner": false, "supervisor": "exited", "parser": "reaped"}}

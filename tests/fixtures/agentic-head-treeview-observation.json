@@ -1,0 +1,4372 @@
+{
+  "frozen927": {
+    "artifact": {
+      "version": "0.5.7",
+      "revision": "927b907d79325d8db5b6b892f51fd7b3fd7c94d6",
+      "sha256": "98a0cc422976e479c25010ac3ebfe8b1c08a70ac26470050c6a6f92f8ce984bb"
+    },
+    "cases": {
+      "quoted-root": {
+        "source": "treeView-beta\n\"Root\"",
+        "model": {
+          "kind": "treeview",
+          "nodes": [
+            {
+              "id": "treeview-0",
+              "label": "Root",
+              "nodeType": "file"
+            }
+          ]
+        },
+        "events": [
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "\"Root\"",
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-0",
+              "label": "Root",
+              "nodeType": "file"
+            },
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          }
+        ]
+      },
+      "multiword-root": {
+        "source": "treeView-beta\n\"Multi Word Root\"",
+        "model": {
+          "kind": "treeview",
+          "nodes": [
+            {
+              "id": "treeview-0",
+              "label": "Multi Word Root",
+              "nodeType": "file"
+            }
+          ]
+        },
+        "events": [
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "\"Multi Word Root\"",
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-0",
+              "label": "Multi Word Root",
+              "nodeType": "file"
+            },
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          }
+        ]
+      },
+      "children": {
+        "source": "treeView-beta\n\"Root\"\n    \"Child1\"\n    \"Child2\"\n        \"Child3\"",
+        "model": {
+          "kind": "treeview",
+          "nodes": [
+            {
+              "id": "treeview-0",
+              "label": "Root",
+              "nodeType": "file"
+            },
+            {
+              "id": "treeview-1",
+              "label": "Child1",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            },
+            {
+              "id": "treeview-2",
+              "label": "Child2",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            },
+            {
+              "id": "treeview-3",
+              "label": "Child3",
+              "nodeType": "file",
+              "parentId": "treeview-2"
+            }
+          ]
+        },
+        "events": [
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "\"Root\"",
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-0",
+              "label": "Root",
+              "nodeType": "file"
+            },
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "    \"Child1\"",
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-1",
+              "label": "Child1",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            },
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "    \"Child2\"",
+            "source": {
+              "line": 4,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-2",
+              "label": "Child2",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            },
+            "source": {
+              "line": 4,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "        \"Child3\"",
+            "source": {
+              "line": 5,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-3",
+              "label": "Child3",
+              "nodeType": "file",
+              "parentId": "treeview-2"
+            },
+            "source": {
+              "line": 5,
+              "unit": "normalized"
+            }
+          }
+        ]
+      },
+      "bare-directory": {
+        "source": "treeView-beta\nsrc/\n    index.js",
+        "model": {
+          "kind": "treeview",
+          "nodes": [
+            {
+              "id": "treeview-0",
+              "label": "src",
+              "nodeType": "directory"
+            },
+            {
+              "id": "treeview-1",
+              "label": "index.js",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            }
+          ]
+        },
+        "events": [
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "src/",
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-0",
+              "label": "src",
+              "nodeType": "directory"
+            },
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "    index.js",
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-1",
+              "label": "index.js",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            },
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          }
+        ]
+      },
+      "one-tab": {
+        "source": "treeView-beta\n\t\"Root\"\n\t\t\"Child\"",
+        "model": {
+          "kind": "treeview",
+          "nodes": [
+            {
+              "id": "treeview-0",
+              "label": "Root",
+              "nodeType": "file"
+            },
+            {
+              "id": "treeview-1",
+              "label": "Child",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            }
+          ]
+        },
+        "events": [
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "\t\"Root\"",
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-0",
+              "label": "Root",
+              "nodeType": "file"
+            },
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "\t\t\"Child\"",
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-1",
+              "label": "Child",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            },
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          }
+        ]
+      },
+      "mixed-tabs": {
+        "source": "treeView-beta\n \t\"Root\"\n \t \t\"Child\"",
+        "model": {
+          "kind": "treeview",
+          "nodes": [
+            {
+              "id": "treeview-0",
+              "label": "Root",
+              "nodeType": "file"
+            },
+            {
+              "id": "treeview-1",
+              "label": "Child",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            }
+          ]
+        },
+        "events": [
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": " \t\"Root\"",
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-0",
+              "label": "Root",
+              "nodeType": "file"
+            },
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": " \t \t\"Child\"",
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-1",
+              "label": "Child",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            },
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          }
+        ]
+      },
+      "root-four-spaces": {
+        "source": "treeView-beta\n    \"Root\"",
+        "model": {
+          "kind": "treeview",
+          "nodes": [
+            {
+              "id": "treeview-0",
+              "label": "Root",
+              "nodeType": "file"
+            }
+          ]
+        },
+        "events": [
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "    \"Root\"",
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-0",
+              "label": "Root",
+              "nodeType": "file"
+            },
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          }
+        ]
+      },
+      "box-variable-width": {
+        "source": "treeView-beta\nroot/\n\u2514\u2500\u2500\u2500\u2500\u2500 child",
+        "model": {
+          "kind": "treeview",
+          "nodes": [
+            {
+              "id": "treeview-0",
+              "label": "root",
+              "nodeType": "directory"
+            },
+            {
+              "id": "treeview-1",
+              "label": "child",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            }
+          ]
+        },
+        "events": [
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "root/",
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-0",
+              "label": "root",
+              "nodeType": "directory"
+            },
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "    child",
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-1",
+              "label": "child",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            },
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          }
+        ]
+      },
+      "box-tabs": {
+        "source": "treeView-beta\nroot/\n\t\u2514\u2500\u2500 child",
+        "model": {
+          "kind": "treeview",
+          "nodes": [
+            {
+              "id": "treeview-0",
+              "label": "root",
+              "nodeType": "directory"
+            },
+            {
+              "id": "treeview-1",
+              "label": "child",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            }
+          ]
+        },
+        "events": [
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "root/",
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-0",
+              "label": "root",
+              "nodeType": "directory"
+            },
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "        child",
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-1",
+              "label": "child",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            },
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          }
+        ]
+      },
+      "flat list-indent": {
+        "source": "treeView-beta\n    src/\n        index.js\n        App.tsx\n    package.json",
+        "model": {
+          "kind": "treeview",
+          "nodes": [
+            {
+              "id": "treeview-0",
+              "label": "src",
+              "nodeType": "directory"
+            },
+            {
+              "id": "treeview-1",
+              "label": "index.js",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            },
+            {
+              "id": "treeview-2",
+              "label": "App.tsx",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            },
+            {
+              "id": "treeview-3",
+              "label": "package.json",
+              "nodeType": "file"
+            }
+          ]
+        },
+        "events": [
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "    src/",
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-0",
+              "label": "src",
+              "nodeType": "directory"
+            },
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "        index.js",
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-1",
+              "label": "index.js",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            },
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "        App.tsx",
+            "source": {
+              "line": 4,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-2",
+              "label": "App.tsx",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            },
+            "source": {
+              "line": 4,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "    package.json",
+            "source": {
+              "line": 5,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-3",
+              "label": "package.json",
+              "nodeType": "file"
+            },
+            "source": {
+              "line": 5,
+              "unit": "normalized"
+            }
+          }
+        ]
+      },
+      "flat list-box": {
+        "source": "treeView-beta\n\u251c\u2500\u2500 src/\n\u2502   \u251c\u2500\u2500 index.js\n\u2502   \u2514\u2500\u2500 App.tsx\n\u2514\u2500\u2500 package.json",
+        "model": {
+          "kind": "treeview",
+          "nodes": [
+            {
+              "id": "treeview-0",
+              "label": "src",
+              "nodeType": "directory"
+            },
+            {
+              "id": "treeview-1",
+              "label": "index.js",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            },
+            {
+              "id": "treeview-2",
+              "label": "App.tsx",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            },
+            {
+              "id": "treeview-3",
+              "label": "package.json",
+              "nodeType": "file"
+            }
+          ]
+        },
+        "events": [
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "    src/",
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-0",
+              "label": "src",
+              "nodeType": "directory"
+            },
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "        index.js",
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-1",
+              "label": "index.js",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            },
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "        App.tsx",
+            "source": {
+              "line": 4,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-2",
+              "label": "App.tsx",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            },
+            "source": {
+              "line": 4,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "    package.json",
+            "source": {
+              "line": 5,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-3",
+              "label": "package.json",
+              "nodeType": "file"
+            },
+            "source": {
+              "line": 5,
+              "unit": "normalized"
+            }
+          }
+        ]
+      },
+      "nested directories-indent": {
+        "source": "treeView-beta\n    src/\n        components/\n            Button.tsx\n            Modal.tsx\n        utils/\n            helpers.ts\n    README.md",
+        "model": {
+          "kind": "treeview",
+          "nodes": [
+            {
+              "id": "treeview-0",
+              "label": "src",
+              "nodeType": "directory"
+            },
+            {
+              "id": "treeview-1",
+              "label": "components",
+              "nodeType": "directory",
+              "parentId": "treeview-0"
+            },
+            {
+              "id": "treeview-2",
+              "label": "Button.tsx",
+              "nodeType": "file",
+              "parentId": "treeview-1"
+            },
+            {
+              "id": "treeview-3",
+              "label": "Modal.tsx",
+              "nodeType": "file",
+              "parentId": "treeview-1"
+            },
+            {
+              "id": "treeview-4",
+              "label": "utils",
+              "nodeType": "directory",
+              "parentId": "treeview-0"
+            },
+            {
+              "id": "treeview-5",
+              "label": "helpers.ts",
+              "nodeType": "file",
+              "parentId": "treeview-4"
+            },
+            {
+              "id": "treeview-6",
+              "label": "README.md",
+              "nodeType": "file"
+            }
+          ]
+        },
+        "events": [
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "    src/",
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-0",
+              "label": "src",
+              "nodeType": "directory"
+            },
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "        components/",
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-1",
+              "label": "components",
+              "nodeType": "directory",
+              "parentId": "treeview-0"
+            },
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "            Button.tsx",
+            "source": {
+              "line": 4,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-2",
+              "label": "Button.tsx",
+              "nodeType": "file",
+              "parentId": "treeview-1"
+            },
+            "source": {
+              "line": 4,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "            Modal.tsx",
+            "source": {
+              "line": 5,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-3",
+              "label": "Modal.tsx",
+              "nodeType": "file",
+              "parentId": "treeview-1"
+            },
+            "source": {
+              "line": 5,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "        utils/",
+            "source": {
+              "line": 6,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-4",
+              "label": "utils",
+              "nodeType": "directory",
+              "parentId": "treeview-0"
+            },
+            "source": {
+              "line": 6,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "            helpers.ts",
+            "source": {
+              "line": 7,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-5",
+              "label": "helpers.ts",
+              "nodeType": "file",
+              "parentId": "treeview-4"
+            },
+            "source": {
+              "line": 7,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "    README.md",
+            "source": {
+              "line": 8,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-6",
+              "label": "README.md",
+              "nodeType": "file"
+            },
+            "source": {
+              "line": 8,
+              "unit": "normalized"
+            }
+          }
+        ]
+      },
+      "nested directories-box": {
+        "source": "treeView-beta\n\u251c\u2500\u2500 src/\n\u2502   \u251c\u2500\u2500 components/\n\u2502   \u2502   \u251c\u2500\u2500 Button.tsx\n\u2502   \u2502   \u2514\u2500\u2500 Modal.tsx\n\u2502   \u2514\u2500\u2500 utils/\n\u2502       \u2514\u2500\u2500 helpers.ts\n\u2514\u2500\u2500 README.md",
+        "model": {
+          "kind": "treeview",
+          "nodes": [
+            {
+              "id": "treeview-0",
+              "label": "src",
+              "nodeType": "directory"
+            },
+            {
+              "id": "treeview-1",
+              "label": "components",
+              "nodeType": "directory",
+              "parentId": "treeview-0"
+            },
+            {
+              "id": "treeview-2",
+              "label": "Button.tsx",
+              "nodeType": "file",
+              "parentId": "treeview-1"
+            },
+            {
+              "id": "treeview-3",
+              "label": "Modal.tsx",
+              "nodeType": "file",
+              "parentId": "treeview-1"
+            },
+            {
+              "id": "treeview-4",
+              "label": "utils",
+              "nodeType": "directory",
+              "parentId": "treeview-0"
+            },
+            {
+              "id": "treeview-5",
+              "label": "helpers.ts",
+              "nodeType": "file",
+              "parentId": "treeview-4"
+            },
+            {
+              "id": "treeview-6",
+              "label": "README.md",
+              "nodeType": "file"
+            }
+          ]
+        },
+        "events": [
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "    src/",
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-0",
+              "label": "src",
+              "nodeType": "directory"
+            },
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "        components/",
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-1",
+              "label": "components",
+              "nodeType": "directory",
+              "parentId": "treeview-0"
+            },
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "            Button.tsx",
+            "source": {
+              "line": 4,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-2",
+              "label": "Button.tsx",
+              "nodeType": "file",
+              "parentId": "treeview-1"
+            },
+            "source": {
+              "line": 4,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "            Modal.tsx",
+            "source": {
+              "line": 5,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-3",
+              "label": "Modal.tsx",
+              "nodeType": "file",
+              "parentId": "treeview-1"
+            },
+            "source": {
+              "line": 5,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "        utils/",
+            "source": {
+              "line": 6,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-4",
+              "label": "utils",
+              "nodeType": "directory",
+              "parentId": "treeview-0"
+            },
+            "source": {
+              "line": 6,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "            helpers.ts",
+            "source": {
+              "line": 7,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-5",
+              "label": "helpers.ts",
+              "nodeType": "file",
+              "parentId": "treeview-4"
+            },
+            "source": {
+              "line": 7,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "    README.md",
+            "source": {
+              "line": 8,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-6",
+              "label": "README.md",
+              "nodeType": "file"
+            },
+            "source": {
+              "line": 8,
+              "unit": "normalized"
+            }
+          }
+        ]
+      },
+      "with annotations-indent": {
+        "source": "treeView-beta\n    src/\n        App.tsx :::highlight ## main component\n        index.js ## entry point\n    package.json",
+        "model": {
+          "kind": "treeview",
+          "nodes": [
+            {
+              "id": "treeview-0",
+              "label": "src",
+              "nodeType": "directory"
+            },
+            {
+              "id": "treeview-1",
+              "label": "App.tsx",
+              "nodeType": "file",
+              "className": "highlight",
+              "description": "main component",
+              "parentId": "treeview-0"
+            },
+            {
+              "id": "treeview-2",
+              "label": "index.js",
+              "nodeType": "file",
+              "description": "entry point",
+              "parentId": "treeview-0"
+            },
+            {
+              "id": "treeview-3",
+              "label": "package.json",
+              "nodeType": "file"
+            }
+          ]
+        },
+        "events": [
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "    src/",
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-0",
+              "label": "src",
+              "nodeType": "directory"
+            },
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "        App.tsx :::highlight ## main component",
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-1",
+              "label": "App.tsx",
+              "nodeType": "file",
+              "className": "highlight",
+              "description": "main component",
+              "parentId": "treeview-0"
+            },
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "        index.js ## entry point",
+            "source": {
+              "line": 4,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-2",
+              "label": "index.js",
+              "nodeType": "file",
+              "description": "entry point",
+              "parentId": "treeview-0"
+            },
+            "source": {
+              "line": 4,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "    package.json",
+            "source": {
+              "line": 5,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-3",
+              "label": "package.json",
+              "nodeType": "file"
+            },
+            "source": {
+              "line": 5,
+              "unit": "normalized"
+            }
+          }
+        ]
+      },
+      "with annotations-box": {
+        "source": "treeView-beta\n\u251c\u2500\u2500 src/\n\u2502   \u251c\u2500\u2500 App.tsx :::highlight ## main component\n\u2502   \u2514\u2500\u2500 index.js ## entry point\n\u2514\u2500\u2500 package.json",
+        "model": {
+          "kind": "treeview",
+          "nodes": [
+            {
+              "id": "treeview-0",
+              "label": "src",
+              "nodeType": "directory"
+            },
+            {
+              "id": "treeview-1",
+              "label": "App.tsx",
+              "nodeType": "file",
+              "className": "highlight",
+              "description": "main component",
+              "parentId": "treeview-0"
+            },
+            {
+              "id": "treeview-2",
+              "label": "index.js",
+              "nodeType": "file",
+              "description": "entry point",
+              "parentId": "treeview-0"
+            },
+            {
+              "id": "treeview-3",
+              "label": "package.json",
+              "nodeType": "file"
+            }
+          ]
+        },
+        "events": [
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "    src/",
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-0",
+              "label": "src",
+              "nodeType": "directory"
+            },
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "        App.tsx :::highlight ## main component",
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-1",
+              "label": "App.tsx",
+              "nodeType": "file",
+              "className": "highlight",
+              "description": "main component",
+              "parentId": "treeview-0"
+            },
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "        index.js ## entry point",
+            "source": {
+              "line": 4,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-2",
+              "label": "index.js",
+              "nodeType": "file",
+              "description": "entry point",
+              "parentId": "treeview-0"
+            },
+            "source": {
+              "line": 4,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "    package.json",
+            "source": {
+              "line": 5,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-3",
+              "label": "package.json",
+              "nodeType": "file"
+            },
+            "source": {
+              "line": 5,
+              "unit": "normalized"
+            }
+          }
+        ]
+      },
+      "deeply nested (4 levels)-indent": {
+        "source": "treeView-beta\n    a/\n        b/\n            c/\n                d.txt\n            e.txt\n        f.txt",
+        "model": {
+          "kind": "treeview",
+          "nodes": [
+            {
+              "id": "treeview-0",
+              "label": "a",
+              "nodeType": "directory"
+            },
+            {
+              "id": "treeview-1",
+              "label": "b",
+              "nodeType": "directory",
+              "parentId": "treeview-0"
+            },
+            {
+              "id": "treeview-2",
+              "label": "c",
+              "nodeType": "directory",
+              "parentId": "treeview-1"
+            },
+            {
+              "id": "treeview-3",
+              "label": "d.txt",
+              "nodeType": "file",
+              "parentId": "treeview-2"
+            },
+            {
+              "id": "treeview-4",
+              "label": "e.txt",
+              "nodeType": "file",
+              "parentId": "treeview-1"
+            },
+            {
+              "id": "treeview-5",
+              "label": "f.txt",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            }
+          ]
+        },
+        "events": [
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "    a/",
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-0",
+              "label": "a",
+              "nodeType": "directory"
+            },
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "        b/",
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-1",
+              "label": "b",
+              "nodeType": "directory",
+              "parentId": "treeview-0"
+            },
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "            c/",
+            "source": {
+              "line": 4,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-2",
+              "label": "c",
+              "nodeType": "directory",
+              "parentId": "treeview-1"
+            },
+            "source": {
+              "line": 4,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "                d.txt",
+            "source": {
+              "line": 5,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-3",
+              "label": "d.txt",
+              "nodeType": "file",
+              "parentId": "treeview-2"
+            },
+            "source": {
+              "line": 5,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "            e.txt",
+            "source": {
+              "line": 6,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-4",
+              "label": "e.txt",
+              "nodeType": "file",
+              "parentId": "treeview-1"
+            },
+            "source": {
+              "line": 6,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "        f.txt",
+            "source": {
+              "line": 7,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-5",
+              "label": "f.txt",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            },
+            "source": {
+              "line": 7,
+              "unit": "normalized"
+            }
+          }
+        ]
+      },
+      "deeply nested (4 levels)-box": {
+        "source": "treeView-beta\n\u2514\u2500\u2500 a/\n    \u251c\u2500\u2500 b/\n    \u2502   \u251c\u2500\u2500 c/\n    \u2502   \u2502   \u2514\u2500\u2500 d.txt\n    \u2502   \u2514\u2500\u2500 e.txt\n    \u2514\u2500\u2500 f.txt",
+        "model": {
+          "kind": "treeview",
+          "nodes": [
+            {
+              "id": "treeview-0",
+              "label": "a",
+              "nodeType": "directory"
+            },
+            {
+              "id": "treeview-1",
+              "label": "b",
+              "nodeType": "directory",
+              "parentId": "treeview-0"
+            },
+            {
+              "id": "treeview-2",
+              "label": "c",
+              "nodeType": "directory",
+              "parentId": "treeview-1"
+            },
+            {
+              "id": "treeview-3",
+              "label": "d.txt",
+              "nodeType": "file",
+              "parentId": "treeview-2"
+            },
+            {
+              "id": "treeview-4",
+              "label": "e.txt",
+              "nodeType": "file",
+              "parentId": "treeview-1"
+            },
+            {
+              "id": "treeview-5",
+              "label": "f.txt",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            }
+          ]
+        },
+        "events": [
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "    a/",
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-0",
+              "label": "a",
+              "nodeType": "directory"
+            },
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "        b/",
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-1",
+              "label": "b",
+              "nodeType": "directory",
+              "parentId": "treeview-0"
+            },
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "            c/",
+            "source": {
+              "line": 4,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-2",
+              "label": "c",
+              "nodeType": "directory",
+              "parentId": "treeview-1"
+            },
+            "source": {
+              "line": 4,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "                d.txt",
+            "source": {
+              "line": 5,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-3",
+              "label": "d.txt",
+              "nodeType": "file",
+              "parentId": "treeview-2"
+            },
+            "source": {
+              "line": 5,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "            e.txt",
+            "source": {
+              "line": 6,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-4",
+              "label": "e.txt",
+              "nodeType": "file",
+              "parentId": "treeview-1"
+            },
+            "source": {
+              "line": 6,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "        f.txt",
+            "source": {
+              "line": 7,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-5",
+              "label": "f.txt",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            },
+            "source": {
+              "line": 7,
+              "unit": "normalized"
+            }
+          }
+        ]
+      },
+      "frontmatter": {
+        "source": "---\ntitle: Tree\n---\ntreeView-beta\n  \"Root\"\n      \"Child\"",
+        "model": {
+          "kind": "treeview",
+          "nodes": [
+            {
+              "id": "treeview-0",
+              "label": "Root",
+              "nodeType": "file"
+            },
+            {
+              "id": "treeview-1",
+              "label": "Child",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            }
+          ],
+          "title": "Tree"
+        },
+        "events": [
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "  \"Root\"",
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-0",
+              "label": "Root",
+              "nodeType": "file"
+            },
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "      \"Child\"",
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-1",
+              "label": "Child",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            },
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          }
+        ]
+      },
+      "leadingBlank": {
+        "source": "\n\ntreeView-beta\n  \"Root\"\n      \"Child\"",
+        "model": {
+          "kind": "treeview",
+          "nodes": [
+            {
+              "id": "treeview-0",
+              "label": "Root",
+              "nodeType": "file"
+            },
+            {
+              "id": "treeview-1",
+              "label": "Child",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            }
+          ]
+        },
+        "events": [
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "  \"Root\"",
+            "source": {
+              "line": 4,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-0",
+              "label": "Root",
+              "nodeType": "file"
+            },
+            "source": {
+              "line": 4,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "      \"Child\"",
+            "source": {
+              "line": 5,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-1",
+              "label": "Child",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            },
+            "source": {
+              "line": 5,
+              "unit": "normalized"
+            }
+          }
+        ]
+      },
+      "crlf": {
+        "source": "treeView-beta\r\n  \"Root\"\r\n      \"Child\"",
+        "model": {
+          "kind": "treeview",
+          "nodes": [
+            {
+              "id": "treeview-0",
+              "label": "Root",
+              "nodeType": "file"
+            },
+            {
+              "id": "treeview-1",
+              "label": "Child",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            }
+          ]
+        },
+        "events": [
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "  \"Root\"",
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-0",
+              "label": "Root",
+              "nodeType": "file"
+            },
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "      \"Child\"",
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-1",
+              "label": "Child",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            },
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "locale78": {
+    "artifact": {
+      "version": "0.5.7",
+      "revision": "e78e68a7448b13ff54668578e9b29ca8b59f4b6c",
+      "sha256": "3931cbb2e33af62364028ce06ac6e1e68301f53918e4b4a3952f3059df651d54"
+    },
+    "cases": {
+      "quoted-root": {
+        "source": "treeView-beta\n\"Root\"",
+        "model": {
+          "kind": "treeview",
+          "nodes": [
+            {
+              "id": "treeview-0",
+              "label": "Root",
+              "nodeType": "file"
+            }
+          ]
+        },
+        "events": [
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "\"Root\"",
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-0",
+              "label": "Root",
+              "nodeType": "file"
+            },
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          }
+        ]
+      },
+      "multiword-root": {
+        "source": "treeView-beta\n\"Multi Word Root\"",
+        "model": {
+          "kind": "treeview",
+          "nodes": [
+            {
+              "id": "treeview-0",
+              "label": "Multi Word Root",
+              "nodeType": "file"
+            }
+          ]
+        },
+        "events": [
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "\"Multi Word Root\"",
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-0",
+              "label": "Multi Word Root",
+              "nodeType": "file"
+            },
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          }
+        ]
+      },
+      "children": {
+        "source": "treeView-beta\n\"Root\"\n    \"Child1\"\n    \"Child2\"\n        \"Child3\"",
+        "model": {
+          "kind": "treeview",
+          "nodes": [
+            {
+              "id": "treeview-0",
+              "label": "Root",
+              "nodeType": "file"
+            },
+            {
+              "id": "treeview-1",
+              "label": "Child1",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            },
+            {
+              "id": "treeview-2",
+              "label": "Child2",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            },
+            {
+              "id": "treeview-3",
+              "label": "Child3",
+              "nodeType": "file",
+              "parentId": "treeview-2"
+            }
+          ]
+        },
+        "events": [
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "\"Root\"",
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-0",
+              "label": "Root",
+              "nodeType": "file"
+            },
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "    \"Child1\"",
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-1",
+              "label": "Child1",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            },
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "    \"Child2\"",
+            "source": {
+              "line": 4,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-2",
+              "label": "Child2",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            },
+            "source": {
+              "line": 4,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "        \"Child3\"",
+            "source": {
+              "line": 5,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-3",
+              "label": "Child3",
+              "nodeType": "file",
+              "parentId": "treeview-2"
+            },
+            "source": {
+              "line": 5,
+              "unit": "normalized"
+            }
+          }
+        ]
+      },
+      "bare-directory": {
+        "source": "treeView-beta\nsrc/\n    index.js",
+        "model": {
+          "kind": "treeview",
+          "nodes": [
+            {
+              "id": "treeview-0",
+              "label": "src",
+              "nodeType": "directory"
+            },
+            {
+              "id": "treeview-1",
+              "label": "index.js",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            }
+          ]
+        },
+        "events": [
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "src/",
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-0",
+              "label": "src",
+              "nodeType": "directory"
+            },
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "    index.js",
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-1",
+              "label": "index.js",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            },
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          }
+        ]
+      },
+      "one-tab": {
+        "source": "treeView-beta\n\t\"Root\"\n\t\t\"Child\"",
+        "model": {
+          "kind": "treeview",
+          "nodes": [
+            {
+              "id": "treeview-0",
+              "label": "Root",
+              "nodeType": "file"
+            },
+            {
+              "id": "treeview-1",
+              "label": "Child",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            }
+          ]
+        },
+        "events": [
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "\t\"Root\"",
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-0",
+              "label": "Root",
+              "nodeType": "file"
+            },
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "\t\t\"Child\"",
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-1",
+              "label": "Child",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            },
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          }
+        ]
+      },
+      "mixed-tabs": {
+        "source": "treeView-beta\n \t\"Root\"\n \t \t\"Child\"",
+        "model": {
+          "kind": "treeview",
+          "nodes": [
+            {
+              "id": "treeview-0",
+              "label": "Root",
+              "nodeType": "file"
+            },
+            {
+              "id": "treeview-1",
+              "label": "Child",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            }
+          ]
+        },
+        "events": [
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": " \t\"Root\"",
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-0",
+              "label": "Root",
+              "nodeType": "file"
+            },
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": " \t \t\"Child\"",
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-1",
+              "label": "Child",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            },
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          }
+        ]
+      },
+      "root-four-spaces": {
+        "source": "treeView-beta\n    \"Root\"",
+        "model": {
+          "kind": "treeview",
+          "nodes": [
+            {
+              "id": "treeview-0",
+              "label": "Root",
+              "nodeType": "file"
+            }
+          ]
+        },
+        "events": [
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "    \"Root\"",
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-0",
+              "label": "Root",
+              "nodeType": "file"
+            },
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          }
+        ]
+      },
+      "box-variable-width": {
+        "source": "treeView-beta\nroot/\n\u2514\u2500\u2500\u2500\u2500\u2500 child",
+        "model": {
+          "kind": "treeview",
+          "nodes": [
+            {
+              "id": "treeview-0",
+              "label": "root",
+              "nodeType": "directory"
+            },
+            {
+              "id": "treeview-1",
+              "label": "child",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            }
+          ]
+        },
+        "events": [
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "root/",
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-0",
+              "label": "root",
+              "nodeType": "directory"
+            },
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "    child",
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-1",
+              "label": "child",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            },
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          }
+        ]
+      },
+      "box-tabs": {
+        "source": "treeView-beta\nroot/\n\t\u2514\u2500\u2500 child",
+        "model": {
+          "kind": "treeview",
+          "nodes": [
+            {
+              "id": "treeview-0",
+              "label": "root",
+              "nodeType": "directory"
+            },
+            {
+              "id": "treeview-1",
+              "label": "child",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            }
+          ]
+        },
+        "events": [
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "root/",
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-0",
+              "label": "root",
+              "nodeType": "directory"
+            },
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "        child",
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-1",
+              "label": "child",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            },
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          }
+        ]
+      },
+      "flat list-indent": {
+        "source": "treeView-beta\n    src/\n        index.js\n        App.tsx\n    package.json",
+        "model": {
+          "kind": "treeview",
+          "nodes": [
+            {
+              "id": "treeview-0",
+              "label": "src",
+              "nodeType": "directory"
+            },
+            {
+              "id": "treeview-1",
+              "label": "index.js",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            },
+            {
+              "id": "treeview-2",
+              "label": "App.tsx",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            },
+            {
+              "id": "treeview-3",
+              "label": "package.json",
+              "nodeType": "file"
+            }
+          ]
+        },
+        "events": [
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "    src/",
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-0",
+              "label": "src",
+              "nodeType": "directory"
+            },
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "        index.js",
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-1",
+              "label": "index.js",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            },
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "        App.tsx",
+            "source": {
+              "line": 4,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-2",
+              "label": "App.tsx",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            },
+            "source": {
+              "line": 4,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "    package.json",
+            "source": {
+              "line": 5,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-3",
+              "label": "package.json",
+              "nodeType": "file"
+            },
+            "source": {
+              "line": 5,
+              "unit": "normalized"
+            }
+          }
+        ]
+      },
+      "flat list-box": {
+        "source": "treeView-beta\n\u251c\u2500\u2500 src/\n\u2502   \u251c\u2500\u2500 index.js\n\u2502   \u2514\u2500\u2500 App.tsx\n\u2514\u2500\u2500 package.json",
+        "model": {
+          "kind": "treeview",
+          "nodes": [
+            {
+              "id": "treeview-0",
+              "label": "src",
+              "nodeType": "directory"
+            },
+            {
+              "id": "treeview-1",
+              "label": "index.js",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            },
+            {
+              "id": "treeview-2",
+              "label": "App.tsx",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            },
+            {
+              "id": "treeview-3",
+              "label": "package.json",
+              "nodeType": "file"
+            }
+          ]
+        },
+        "events": [
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "    src/",
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-0",
+              "label": "src",
+              "nodeType": "directory"
+            },
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "        index.js",
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-1",
+              "label": "index.js",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            },
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "        App.tsx",
+            "source": {
+              "line": 4,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-2",
+              "label": "App.tsx",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            },
+            "source": {
+              "line": 4,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "    package.json",
+            "source": {
+              "line": 5,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-3",
+              "label": "package.json",
+              "nodeType": "file"
+            },
+            "source": {
+              "line": 5,
+              "unit": "normalized"
+            }
+          }
+        ]
+      },
+      "nested directories-indent": {
+        "source": "treeView-beta\n    src/\n        components/\n            Button.tsx\n            Modal.tsx\n        utils/\n            helpers.ts\n    README.md",
+        "model": {
+          "kind": "treeview",
+          "nodes": [
+            {
+              "id": "treeview-0",
+              "label": "src",
+              "nodeType": "directory"
+            },
+            {
+              "id": "treeview-1",
+              "label": "components",
+              "nodeType": "directory",
+              "parentId": "treeview-0"
+            },
+            {
+              "id": "treeview-2",
+              "label": "Button.tsx",
+              "nodeType": "file",
+              "parentId": "treeview-1"
+            },
+            {
+              "id": "treeview-3",
+              "label": "Modal.tsx",
+              "nodeType": "file",
+              "parentId": "treeview-1"
+            },
+            {
+              "id": "treeview-4",
+              "label": "utils",
+              "nodeType": "directory",
+              "parentId": "treeview-0"
+            },
+            {
+              "id": "treeview-5",
+              "label": "helpers.ts",
+              "nodeType": "file",
+              "parentId": "treeview-4"
+            },
+            {
+              "id": "treeview-6",
+              "label": "README.md",
+              "nodeType": "file"
+            }
+          ]
+        },
+        "events": [
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "    src/",
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-0",
+              "label": "src",
+              "nodeType": "directory"
+            },
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "        components/",
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-1",
+              "label": "components",
+              "nodeType": "directory",
+              "parentId": "treeview-0"
+            },
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "            Button.tsx",
+            "source": {
+              "line": 4,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-2",
+              "label": "Button.tsx",
+              "nodeType": "file",
+              "parentId": "treeview-1"
+            },
+            "source": {
+              "line": 4,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "            Modal.tsx",
+            "source": {
+              "line": 5,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-3",
+              "label": "Modal.tsx",
+              "nodeType": "file",
+              "parentId": "treeview-1"
+            },
+            "source": {
+              "line": 5,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "        utils/",
+            "source": {
+              "line": 6,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-4",
+              "label": "utils",
+              "nodeType": "directory",
+              "parentId": "treeview-0"
+            },
+            "source": {
+              "line": 6,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "            helpers.ts",
+            "source": {
+              "line": 7,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-5",
+              "label": "helpers.ts",
+              "nodeType": "file",
+              "parentId": "treeview-4"
+            },
+            "source": {
+              "line": 7,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "    README.md",
+            "source": {
+              "line": 8,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-6",
+              "label": "README.md",
+              "nodeType": "file"
+            },
+            "source": {
+              "line": 8,
+              "unit": "normalized"
+            }
+          }
+        ]
+      },
+      "nested directories-box": {
+        "source": "treeView-beta\n\u251c\u2500\u2500 src/\n\u2502   \u251c\u2500\u2500 components/\n\u2502   \u2502   \u251c\u2500\u2500 Button.tsx\n\u2502   \u2502   \u2514\u2500\u2500 Modal.tsx\n\u2502   \u2514\u2500\u2500 utils/\n\u2502       \u2514\u2500\u2500 helpers.ts\n\u2514\u2500\u2500 README.md",
+        "model": {
+          "kind": "treeview",
+          "nodes": [
+            {
+              "id": "treeview-0",
+              "label": "src",
+              "nodeType": "directory"
+            },
+            {
+              "id": "treeview-1",
+              "label": "components",
+              "nodeType": "directory",
+              "parentId": "treeview-0"
+            },
+            {
+              "id": "treeview-2",
+              "label": "Button.tsx",
+              "nodeType": "file",
+              "parentId": "treeview-1"
+            },
+            {
+              "id": "treeview-3",
+              "label": "Modal.tsx",
+              "nodeType": "file",
+              "parentId": "treeview-1"
+            },
+            {
+              "id": "treeview-4",
+              "label": "utils",
+              "nodeType": "directory",
+              "parentId": "treeview-0"
+            },
+            {
+              "id": "treeview-5",
+              "label": "helpers.ts",
+              "nodeType": "file",
+              "parentId": "treeview-4"
+            },
+            {
+              "id": "treeview-6",
+              "label": "README.md",
+              "nodeType": "file"
+            }
+          ]
+        },
+        "events": [
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "    src/",
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-0",
+              "label": "src",
+              "nodeType": "directory"
+            },
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "        components/",
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-1",
+              "label": "components",
+              "nodeType": "directory",
+              "parentId": "treeview-0"
+            },
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "            Button.tsx",
+            "source": {
+              "line": 4,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-2",
+              "label": "Button.tsx",
+              "nodeType": "file",
+              "parentId": "treeview-1"
+            },
+            "source": {
+              "line": 4,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "            Modal.tsx",
+            "source": {
+              "line": 5,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-3",
+              "label": "Modal.tsx",
+              "nodeType": "file",
+              "parentId": "treeview-1"
+            },
+            "source": {
+              "line": 5,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "        utils/",
+            "source": {
+              "line": 6,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-4",
+              "label": "utils",
+              "nodeType": "directory",
+              "parentId": "treeview-0"
+            },
+            "source": {
+              "line": 6,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "            helpers.ts",
+            "source": {
+              "line": 7,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-5",
+              "label": "helpers.ts",
+              "nodeType": "file",
+              "parentId": "treeview-4"
+            },
+            "source": {
+              "line": 7,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "    README.md",
+            "source": {
+              "line": 8,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-6",
+              "label": "README.md",
+              "nodeType": "file"
+            },
+            "source": {
+              "line": 8,
+              "unit": "normalized"
+            }
+          }
+        ]
+      },
+      "with annotations-indent": {
+        "source": "treeView-beta\n    src/\n        App.tsx :::highlight ## main component\n        index.js ## entry point\n    package.json",
+        "model": {
+          "kind": "treeview",
+          "nodes": [
+            {
+              "id": "treeview-0",
+              "label": "src",
+              "nodeType": "directory"
+            },
+            {
+              "id": "treeview-1",
+              "label": "App.tsx",
+              "nodeType": "file",
+              "className": "highlight",
+              "description": "main component",
+              "parentId": "treeview-0"
+            },
+            {
+              "id": "treeview-2",
+              "label": "index.js",
+              "nodeType": "file",
+              "description": "entry point",
+              "parentId": "treeview-0"
+            },
+            {
+              "id": "treeview-3",
+              "label": "package.json",
+              "nodeType": "file"
+            }
+          ]
+        },
+        "events": [
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "    src/",
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-0",
+              "label": "src",
+              "nodeType": "directory"
+            },
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "        App.tsx :::highlight ## main component",
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-1",
+              "label": "App.tsx",
+              "nodeType": "file",
+              "className": "highlight",
+              "description": "main component",
+              "parentId": "treeview-0"
+            },
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "        index.js ## entry point",
+            "source": {
+              "line": 4,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-2",
+              "label": "index.js",
+              "nodeType": "file",
+              "description": "entry point",
+              "parentId": "treeview-0"
+            },
+            "source": {
+              "line": 4,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "    package.json",
+            "source": {
+              "line": 5,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-3",
+              "label": "package.json",
+              "nodeType": "file"
+            },
+            "source": {
+              "line": 5,
+              "unit": "normalized"
+            }
+          }
+        ]
+      },
+      "with annotations-box": {
+        "source": "treeView-beta\n\u251c\u2500\u2500 src/\n\u2502   \u251c\u2500\u2500 App.tsx :::highlight ## main component\n\u2502   \u2514\u2500\u2500 index.js ## entry point\n\u2514\u2500\u2500 package.json",
+        "model": {
+          "kind": "treeview",
+          "nodes": [
+            {
+              "id": "treeview-0",
+              "label": "src",
+              "nodeType": "directory"
+            },
+            {
+              "id": "treeview-1",
+              "label": "App.tsx",
+              "nodeType": "file",
+              "className": "highlight",
+              "description": "main component",
+              "parentId": "treeview-0"
+            },
+            {
+              "id": "treeview-2",
+              "label": "index.js",
+              "nodeType": "file",
+              "description": "entry point",
+              "parentId": "treeview-0"
+            },
+            {
+              "id": "treeview-3",
+              "label": "package.json",
+              "nodeType": "file"
+            }
+          ]
+        },
+        "events": [
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "    src/",
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-0",
+              "label": "src",
+              "nodeType": "directory"
+            },
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "        App.tsx :::highlight ## main component",
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-1",
+              "label": "App.tsx",
+              "nodeType": "file",
+              "className": "highlight",
+              "description": "main component",
+              "parentId": "treeview-0"
+            },
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "        index.js ## entry point",
+            "source": {
+              "line": 4,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-2",
+              "label": "index.js",
+              "nodeType": "file",
+              "description": "entry point",
+              "parentId": "treeview-0"
+            },
+            "source": {
+              "line": 4,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "    package.json",
+            "source": {
+              "line": 5,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-3",
+              "label": "package.json",
+              "nodeType": "file"
+            },
+            "source": {
+              "line": 5,
+              "unit": "normalized"
+            }
+          }
+        ]
+      },
+      "deeply nested (4 levels)-indent": {
+        "source": "treeView-beta\n    a/\n        b/\n            c/\n                d.txt\n            e.txt\n        f.txt",
+        "model": {
+          "kind": "treeview",
+          "nodes": [
+            {
+              "id": "treeview-0",
+              "label": "a",
+              "nodeType": "directory"
+            },
+            {
+              "id": "treeview-1",
+              "label": "b",
+              "nodeType": "directory",
+              "parentId": "treeview-0"
+            },
+            {
+              "id": "treeview-2",
+              "label": "c",
+              "nodeType": "directory",
+              "parentId": "treeview-1"
+            },
+            {
+              "id": "treeview-3",
+              "label": "d.txt",
+              "nodeType": "file",
+              "parentId": "treeview-2"
+            },
+            {
+              "id": "treeview-4",
+              "label": "e.txt",
+              "nodeType": "file",
+              "parentId": "treeview-1"
+            },
+            {
+              "id": "treeview-5",
+              "label": "f.txt",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            }
+          ]
+        },
+        "events": [
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "    a/",
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-0",
+              "label": "a",
+              "nodeType": "directory"
+            },
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "        b/",
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-1",
+              "label": "b",
+              "nodeType": "directory",
+              "parentId": "treeview-0"
+            },
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "            c/",
+            "source": {
+              "line": 4,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-2",
+              "label": "c",
+              "nodeType": "directory",
+              "parentId": "treeview-1"
+            },
+            "source": {
+              "line": 4,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "                d.txt",
+            "source": {
+              "line": 5,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-3",
+              "label": "d.txt",
+              "nodeType": "file",
+              "parentId": "treeview-2"
+            },
+            "source": {
+              "line": 5,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "            e.txt",
+            "source": {
+              "line": 6,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-4",
+              "label": "e.txt",
+              "nodeType": "file",
+              "parentId": "treeview-1"
+            },
+            "source": {
+              "line": 6,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "        f.txt",
+            "source": {
+              "line": 7,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-5",
+              "label": "f.txt",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            },
+            "source": {
+              "line": 7,
+              "unit": "normalized"
+            }
+          }
+        ]
+      },
+      "deeply nested (4 levels)-box": {
+        "source": "treeView-beta\n\u2514\u2500\u2500 a/\n    \u251c\u2500\u2500 b/\n    \u2502   \u251c\u2500\u2500 c/\n    \u2502   \u2502   \u2514\u2500\u2500 d.txt\n    \u2502   \u2514\u2500\u2500 e.txt\n    \u2514\u2500\u2500 f.txt",
+        "model": {
+          "kind": "treeview",
+          "nodes": [
+            {
+              "id": "treeview-0",
+              "label": "a",
+              "nodeType": "directory"
+            },
+            {
+              "id": "treeview-1",
+              "label": "b",
+              "nodeType": "directory",
+              "parentId": "treeview-0"
+            },
+            {
+              "id": "treeview-2",
+              "label": "c",
+              "nodeType": "directory",
+              "parentId": "treeview-1"
+            },
+            {
+              "id": "treeview-3",
+              "label": "d.txt",
+              "nodeType": "file",
+              "parentId": "treeview-2"
+            },
+            {
+              "id": "treeview-4",
+              "label": "e.txt",
+              "nodeType": "file",
+              "parentId": "treeview-1"
+            },
+            {
+              "id": "treeview-5",
+              "label": "f.txt",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            }
+          ]
+        },
+        "events": [
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "    a/",
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-0",
+              "label": "a",
+              "nodeType": "directory"
+            },
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "        b/",
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-1",
+              "label": "b",
+              "nodeType": "directory",
+              "parentId": "treeview-0"
+            },
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "            c/",
+            "source": {
+              "line": 4,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-2",
+              "label": "c",
+              "nodeType": "directory",
+              "parentId": "treeview-1"
+            },
+            "source": {
+              "line": 4,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "                d.txt",
+            "source": {
+              "line": 5,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-3",
+              "label": "d.txt",
+              "nodeType": "file",
+              "parentId": "treeview-2"
+            },
+            "source": {
+              "line": 5,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "            e.txt",
+            "source": {
+              "line": 6,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-4",
+              "label": "e.txt",
+              "nodeType": "file",
+              "parentId": "treeview-1"
+            },
+            "source": {
+              "line": 6,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "        f.txt",
+            "source": {
+              "line": 7,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-5",
+              "label": "f.txt",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            },
+            "source": {
+              "line": 7,
+              "unit": "normalized"
+            }
+          }
+        ]
+      },
+      "frontmatter": {
+        "source": "---\ntitle: Tree\n---\ntreeView-beta\n  \"Root\"\n      \"Child\"",
+        "model": {
+          "kind": "treeview",
+          "nodes": [
+            {
+              "id": "treeview-0",
+              "label": "Root",
+              "nodeType": "file"
+            },
+            {
+              "id": "treeview-1",
+              "label": "Child",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            }
+          ],
+          "title": "Tree"
+        },
+        "events": [
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "  \"Root\"",
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-0",
+              "label": "Root",
+              "nodeType": "file"
+            },
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "      \"Child\"",
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-1",
+              "label": "Child",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            },
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          }
+        ]
+      },
+      "leadingBlank": {
+        "source": "\n\ntreeView-beta\n  \"Root\"\n      \"Child\"",
+        "model": {
+          "kind": "treeview",
+          "nodes": [
+            {
+              "id": "treeview-0",
+              "label": "Root",
+              "nodeType": "file"
+            },
+            {
+              "id": "treeview-1",
+              "label": "Child",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            }
+          ]
+        },
+        "events": [
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "  \"Root\"",
+            "source": {
+              "line": 4,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-0",
+              "label": "Root",
+              "nodeType": "file"
+            },
+            "source": {
+              "line": 4,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "      \"Child\"",
+            "source": {
+              "line": 5,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-1",
+              "label": "Child",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            },
+            "source": {
+              "line": 5,
+              "unit": "normalized"
+            }
+          }
+        ]
+      },
+      "crlf": {
+        "source": "treeView-beta\r\n  \"Root\"\r\n      \"Child\"",
+        "model": {
+          "kind": "treeview",
+          "nodes": [
+            {
+              "id": "treeview-0",
+              "label": "Root",
+              "nodeType": "file"
+            },
+            {
+              "id": "treeview-1",
+              "label": "Child",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            }
+          ]
+        },
+        "events": [
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "  \"Root\"",
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-0",
+              "label": "Root",
+              "nodeType": "file"
+            },
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "statement",
+            "kind": "node",
+            "text": "      \"Child\"",
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "treeview",
+            "unit": "mutation",
+            "kind": "add-node",
+            "value": {
+              "id": "treeview-1",
+              "label": "Child",
+              "nodeType": "file",
+              "parentId": "treeview-0"
+            },
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

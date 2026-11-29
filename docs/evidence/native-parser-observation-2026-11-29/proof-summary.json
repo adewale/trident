@@ -1,0 +1,64 @@
+{
+  "protocol": "agentic-public-parser-observation-proof-v1",
+  "artifacts": [
+    {
+      "project": "adewale/agentic-mermaid",
+      "version": "0.5.7",
+      "revision": "927b907d79325d8db5b6b892f51fd7b3fd7c94d6",
+      "archiveSha256": "98a0cc422976e479c25010ac3ebfe8b1c08a70ac26470050c6a6f92f8ce984bb"
+    },
+    {
+      "project": "adewale/agentic-mermaid",
+      "version": "0.5.7",
+      "revision": "e78e68a7448b13ff54668578e9b29ca8b59f4b6c",
+      "archiveSha256": "3931cbb2e33af62364028ce06ac6e1e68301f53918e4b4a3952f3059df651d54"
+    }
+  ],
+  "api": "Package root withParserObservation around the root parser from the same bundle. Gantt/State additionally observed through the explicitly marked public renderMermaidASCII parse boundary.",
+  "probesPerArtifact": 99,
+  "completeRepliesMatch": true,
+  "archiveDigestsVerified": true,
+  "retractedConcepts": 9,
+  "exactRetractedReasonStrings": 10,
+  "retractionReview": "../fidelity-model-concept-disproof-2026-11-29-agentic-head.json",
+  "retractionsAreNotPasses": true,
+  "historicalReviewsUnchanged": true,
+  "keyedEntryCorrection": "The initial read-only count of 28 fully recoverable prior callbacks overclaimed three keyed-entry callbacks. Structured native keyed writes omit duplicate keyed occurrences. Only three positional entry callbacks and six option callbacks are safely bound. The old broad written-entry absence reason is still disproved; the narrower duplicate-multiplicity reason remains unconfirmed.",
+  "keyedPair": {
+    "sameNativeBody": true,
+    "sameStructuredMutationValues": true,
+    "ignoredFields": "Opaque statement text, appendPendingCurve scalar syntax and source coordinates differ. They were not decoded into entry data."
+  },
+  "stateLimit": "Ordered native group/node/member/edge events refute the universal separate-list-only claim. They do not by themselves prove every Mermaid document entry; missing or unmatched fields remain unassessed.",
+  "methodLimit": "The other 111 prior confirmed-absence callbacks were not disproved by this observer audit. That is not a new blanket confirmation. No private parser getter or authored-source grammar was used.",
+  "files": [
+    {
+      "path": "frozen927-public-probes.json.gz",
+      "sha256": "077ec21b982b17a43cdf65713a8f66d9eeb493ae0ef547b7b08f0de382b13a7e",
+      "uncompressedSha256": "98fef87acb165231ff1652c02f4134f435c61ba86d459e883e0940a0c14fbf5b",
+      "bytes": 18235,
+      "uncompressedBytes": 578430
+    },
+    {
+      "path": "locale78-public-probes.json.gz",
+      "sha256": "483fd7f5a5e59a5afb630fde73651c8f548696c7b522157847e5f118ce16aa51",
+      "uncompressedSha256": "5917c3b38cf12f5be105ba47291448f916d38c4eae63c426baee5f501e78670c",
+      "bytes": 18236,
+      "uncompressedBytes": 578430
+    },
+    {
+      "path": "frozen927-keyed-duplicate.json.gz",
+      "sha256": "15867a3ca31f96a41b620be5af0657572f57837770263c79d3e3e9dfc3f1c3f1",
+      "uncompressedSha256": "b4030b23f6e5525ef9f4f233b9994701028045ff0679df1e761e9e7511e3f6b8",
+      "bytes": 1134,
+      "uncompressedBytes": 11728
+    },
+    {
+      "path": "locale78-keyed-duplicate.json.gz",
+      "sha256": "91da61b8cf43ddb105f826449fa1389c45194da41037415ede95fd188b52bc3a",
+      "uncompressedSha256": "45d229323098ccbaf486123c3d4b00fc3e3810006d1607bc9ba6bd7093d53d53",
+      "bytes": 1133,
+      "uncompressedBytes": 11728
+    }
+  ]
+}

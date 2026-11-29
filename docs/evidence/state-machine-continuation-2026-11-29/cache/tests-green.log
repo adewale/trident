@@ -1,0 +1,17 @@
+bun test v1.4.5 (a7733435c)
+
+tests/artifact-provenance.test.ts:
+(pass) frozen npm candidates bind optional requested source provenance independently of archive identity [10.04ms]
+(pass) npm candidate declared provenance is valid and agrees with both artifact revision fields [1.24ms]
+(pass) Rust source revisions own build output through copying after concurrent builds complete [135.86ms]
+(pass) legacy shared-target Rust receipts cannot be admitted as frozen artifacts [0.35ms]
+(pass) legacy shared-target Rust receipts require a rebuild [67.11ms]
+
+tests/extra-source-concurrency.test.ts:
+(pass) extra-source acquisition excludes another process sharing its checkout while independent sources proceed [450.42ms]
+(pass) extra-source normal admission errors release ownership and allow a clean retry [384.94ms]
+
+ 7 pass
+ 0 fail
+ 44 expect() calls
+Ran 7 tests across 2 files. [1081.00ms]

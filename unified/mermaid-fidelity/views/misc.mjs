@@ -8,6 +8,7 @@
 // re-split from a display string. Every mapping was checked against the project's parser
 // source where it is cited, and against probe output (scripts/fidelity-probe.ts).
 import { entriesOf, record, styleList, SUBGRAPH_FIELDS, CLASS_ALWAYS, styleStrings, classView, card, headOf, shapeOf, edgeType, strokeOf, c4View, C4_MACRO, C4_BOUNDARY_MACRO, text, WRAP, flowchartView, VERTEX_ABSENT, erView, identifying } from '../view-core.mjs'
+import { agenticClassOrderStyles } from './agentic-class-order.mjs'
 
 // ---------------------------------------------------------------------------------------
 // Class diagrams.
@@ -460,6 +461,13 @@ function agenticClassModel(raw, hooks) {
 // namespace trees, styles and direction. Keep the editing model's declaration
 // flags and labels where the render model has expanded their representation.
 function agenticSourceClassModel(raw, hooks) {
+  let orderedStyles
+  const stylesFor = item => {
+    if (!membersWithDefinition(item)) return styleStrings(item.inlineStyle)
+    orderedStyles ??= agenticClassOrderStyles(raw, hooks)
+    return orderedStyles.get(item.id)
+  }
+  const membersWithDefinition = item => (item.className ?? '').split(/\s+/).some(id => raw.classDefs.has(id))
   const editable = raw.editingModel
   const declarations = new Set((editable?.namespaces ?? []).map(space => space.name))
   const spaces = []
@@ -487,10 +495,9 @@ function agenticSourceClassModel(raw, hooks) {
         annotations: item.annotation ? [item.annotation] : [],
         members: item.attributes.map(item => member(item, false)),
         methods: item.methods.map(item => member(item, true)),
-        // Mermaid copies classDef styles into a node only when that definition
-        // is read after the assignment. Agentic resolves classDefs at render
-        // time and retains no relative declaration order in this model.
-        styles: () => (item.className ?? '').split(/\s+/).some(id => raw.classDefs.has(id)) ? hooks.unsupported('Agentic renders assigned classDefs separately without retaining Mermaid\'s classDef/assignment mutation order') : styleStrings(item.inlineStyle),
+        // Definition/assignment order comes from the same strict public parse,
+        // with snapshots checked against this returned native model.
+        styles: () => stylesFor(item),
         cssClasses: () => cssClasses((item.className ?? '').split(/\s+/), Boolean(item.href), 'agentic-mermaid', hooks),
         link: item.href ?? undefined,
         tooltip: item.tooltip ?? undefined,

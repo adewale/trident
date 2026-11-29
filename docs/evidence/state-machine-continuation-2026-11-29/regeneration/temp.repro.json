@@ -1,0 +1,15 @@
+{
+  "mode": "temp",
+  "root": "/tmp/trident-regeneration-continuation-Mhz45h",
+  "peer": {
+    "error": "Error: Operation already owned or interrupted; inspect the owner before removing /tmp/trident-regeneration-continuation-Mhz45h/.results-snapshot.lock",
+    "completed": false
+  },
+  "events": [
+    {
+      "event": "generationReturned"
+    }
+  ],
+  "document": "Original prose.\n<!-- fact:drawing-correct -->2<!-- /fact -->\n",
+  "recoveredDocument": "Original prose.\n<!-- fact:drawing-correct -->2<!-- /fact -->\n"
+}

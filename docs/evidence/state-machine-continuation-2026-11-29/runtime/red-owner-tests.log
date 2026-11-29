@@ -1,0 +1,116 @@
+bun test v1.4.5 (a7733435c)
+
+tests/fidelity-session-owner.test.ts:
+82 |   const target = tool === 'bridge' ? { tool, bridge: { command: ['node', entry], persistent: true } } : { tool, entry, root, bun: process.execPath, parserEntries: { flowchart: entry } }
+83 |   const job = { upstream: root, reference: runtime, runtime, target: { project: 'lifetime-fixture', version: '0', ...target }, files: [{ path: 'owner.spec.ts', absolute: file, family: 'flowchart', environment: 'node', declarations: [] }], workers: 1, results: join(root, 'vitest.json'), audit: join(root, 'audit.jsonl'), environmentAudit: join(root, 'environments.jsonl') }
+84 |   const jobPath = join(root, 'job.json'); writeFileSync(jobPath, JSON.stringify(job))
+85 |   const command = ['node', join(require.resolve('vitest/package.json'), '..', 'vitest.mjs'), 'run', '--config', resolve(import.meta.dir, '../unified/mermaid-fidelity/config.ts')]
+86 |   const child = spawnSync('python3', ['-c', controller, root, JSON.stringify(command)], { env: { ...process.env, CI: 'true', TRIDENT_FIDELITY_JOB: jobPath }, encoding: 'utf8', timeout: 20000 })
+87 |   expect({ status: child.status, error: child.error, stderr: child.stderr }).toEqual({ status: 0, error: undefined, stderr: '' })
+                                                                                  ^
+error: expect(received).toEqual(expected)
+
+  {
+    "error": undefined,
+-   "status": 0,
+-   "stderr": "",
++   "status": 1,
++   "stderr": 
++ "Traceback (most recent call last):
++   File "<string>", line 28, in <module>
++ RuntimeError: parser survived owner death: R
++ "
++ ,
+  }
+
+- Expected  - 2
++ Received  + 7
+
+      at <anonymous> (/workspace/trident-continuation/runtime/baseline/tests/fidelity-session-owner.test.ts:87:78)
+(fail) foreground cancellation reaps a busy parser through bridge (primed=false) [3979.03ms]
+82 |   const target = tool === 'bridge' ? { tool, bridge: { command: ['node', entry], persistent: true } } : { tool, entry, root, bun: process.execPath, parserEntries: { flowchart: entry } }
+83 |   const job = { upstream: root, reference: runtime, runtime, target: { project: 'lifetime-fixture', version: '0', ...target }, files: [{ path: 'owner.spec.ts', absolute: file, family: 'flowchart', environment: 'node', declarations: [] }], workers: 1, results: join(root, 'vitest.json'), audit: join(root, 'audit.jsonl'), environmentAudit: join(root, 'environments.jsonl') }
+84 |   const jobPath = join(root, 'job.json'); writeFileSync(jobPath, JSON.stringify(job))
+85 |   const command = ['node', join(require.resolve('vitest/package.json'), '..', 'vitest.mjs'), 'run', '--config', resolve(import.meta.dir, '../unified/mermaid-fidelity/config.ts')]
+86 |   const child = spawnSync('python3', ['-c', controller, root, JSON.stringify(command)], { env: { ...process.env, CI: 'true', TRIDENT_FIDELITY_JOB: jobPath }, encoding: 'utf8', timeout: 20000 })
+87 |   expect({ status: child.status, error: child.error, stderr: child.stderr }).toEqual({ status: 0, error: undefined, stderr: '' })
+                                                                                  ^
+error: expect(received).toEqual(expected)
+
+  {
+    "error": undefined,
+-   "status": 0,
+-   "stderr": "",
++   "status": 1,
++   "stderr": 
++ "Traceback (most recent call last):
++   File "<string>", line 28, in <module>
++ RuntimeError: parser survived owner death: R
++ "
++ ,
+  }
+
+- Expected  - 2
++ Received  + 7
+
+      at <anonymous> (/workspace/trident-continuation/runtime/baseline/tests/fidelity-session-owner.test.ts:87:78)
+(fail) foreground cancellation reaps a busy parser through bridge (primed=true) [3956.01ms]
+82 |   const target = tool === 'bridge' ? { tool, bridge: { command: ['node', entry], persistent: true } } : { tool, entry, root, bun: process.execPath, parserEntries: { flowchart: entry } }
+83 |   const job = { upstream: root, reference: runtime, runtime, target: { project: 'lifetime-fixture', version: '0', ...target }, files: [{ path: 'owner.spec.ts', absolute: file, family: 'flowchart', environment: 'node', declarations: [] }], workers: 1, results: join(root, 'vitest.json'), audit: join(root, 'audit.jsonl'), environmentAudit: join(root, 'environments.jsonl') }
+84 |   const jobPath = join(root, 'job.json'); writeFileSync(jobPath, JSON.stringify(job))
+85 |   const command = ['node', join(require.resolve('vitest/package.json'), '..', 'vitest.mjs'), 'run', '--config', resolve(import.meta.dir, '../unified/mermaid-fidelity/config.ts')]
+86 |   const child = spawnSync('python3', ['-c', controller, root, JSON.stringify(command)], { env: { ...process.env, CI: 'true', TRIDENT_FIDELITY_JOB: jobPath }, encoding: 'utf8', timeout: 20000 })
+87 |   expect({ status: child.status, error: child.error, stderr: child.stderr }).toEqual({ status: 0, error: undefined, stderr: '' })
+                                                                                  ^
+error: expect(received).toEqual(expected)
+
+  {
+    "error": undefined,
+-   "status": 0,
+-   "stderr": "",
++   "status": 1,
++   "stderr": 
++ "Traceback (most recent call last):
++   File "<string>", line 28, in <module>
++ RuntimeError: parser survived owner death: R
++ "
++ ,
+  }
+
+- Expected  - 2
++ Received  + 7
+
+      at <anonymous> (/workspace/trident-continuation/runtime/baseline/tests/fidelity-session-owner.test.ts:87:78)
+(fail) foreground cancellation reaps a busy parser through native (primed=false) [3663.44ms]
+82 |   const target = tool === 'bridge' ? { tool, bridge: { command: ['node', entry], persistent: true } } : { tool, entry, root, bun: process.execPath, parserEntries: { flowchart: entry } }
+83 |   const job = { upstream: root, reference: runtime, runtime, target: { project: 'lifetime-fixture', version: '0', ...target }, files: [{ path: 'owner.spec.ts', absolute: file, family: 'flowchart', environment: 'node', declarations: [] }], workers: 1, results: join(root, 'vitest.json'), audit: join(root, 'audit.jsonl'), environmentAudit: join(root, 'environments.jsonl') }
+84 |   const jobPath = join(root, 'job.json'); writeFileSync(jobPath, JSON.stringify(job))
+85 |   const command = ['node', join(require.resolve('vitest/package.json'), '..', 'vitest.mjs'), 'run', '--config', resolve(import.meta.dir, '../unified/mermaid-fidelity/config.ts')]
+86 |   const child = spawnSync('python3', ['-c', controller, root, JSON.stringify(command)], { env: { ...process.env, CI: 'true', TRIDENT_FIDELITY_JOB: jobPath }, encoding: 'utf8', timeout: 20000 })
+87 |   expect({ status: child.status, error: child.error, stderr: child.stderr }).toEqual({ status: 0, error: undefined, stderr: '' })
+                                                                                  ^
+error: expect(received).toEqual(expected)
+
+  {
+    "error": undefined,
+-   "status": 0,
+-   "stderr": "",
++   "status": 1,
++   "stderr": 
++ "Traceback (most recent call last):
++   File "<string>", line 28, in <module>
++ RuntimeError: parser survived owner death: R
++ "
++ ,
+  }
+
+- Expected  - 2
++ Received  + 7
+
+      at <anonymous> (/workspace/trident-continuation/runtime/baseline/tests/fidelity-session-owner.test.ts:87:78)
+(fail) foreground cancellation reaps a busy parser through native (primed=true) [3256.67ms]
+
+ 0 pass
+ 4 fail
+ 4 expect() calls
+Ran 4 tests across 1 file. [14.87s]

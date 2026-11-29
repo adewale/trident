@@ -1,0 +1,227 @@
+{
+  "note": "Index of previously recorded results, not a new checker run. Regeneration original NoLostEdit still fails; narrow mitigation pass does not replace it.",
+  "models": [
+    {
+      "scope": "cache",
+      "model": "PreparationLock.tla",
+      "configuration": "PreparationLock.cfg",
+      "recordedResult": "model-pass.json",
+      "role": "repair",
+      "status": "ok",
+      "distinct": 29,
+      "generated": 43,
+      "depth": 7,
+      "name": null
+    },
+    {
+      "scope": "cache",
+      "model": "PreparationLock.tla",
+      "configuration": "PreparationLockBroken.cfg",
+      "recordedResult": "model-mutation.json",
+      "role": "mutation",
+      "status": "invariant",
+      "distinct": 6,
+      "generated": 8,
+      "depth": 3,
+      "name": "AtMostOnePreparer"
+    },
+    {
+      "scope": "runtime",
+      "model": "SupervisedOwner.tla",
+      "configuration": "SupervisedOwner.cfg",
+      "recordedResult": "SupervisedOwner.json",
+      "role": "repair",
+      "status": "ok",
+      "distinct": 22,
+      "generated": 33,
+      "depth": 9,
+      "name": null
+    },
+    {
+      "scope": "runtime",
+      "model": "SupervisedOwner.tla",
+      "configuration": "SupervisedOwnerNoWatch.cfg",
+      "recordedResult": "SupervisedOwnerNoWatch.json",
+      "role": "mutation",
+      "status": "liveness",
+      "distinct": 22,
+      "generated": 31,
+      "depth": 9,
+      "name": "OwnerEventuallyClean"
+    },
+    {
+      "scope": "runtime",
+      "model": "SupervisedOwner.tla",
+      "configuration": "SupervisedOwnerNoReap.cfg",
+      "recordedResult": "SupervisedOwnerNoReap.json",
+      "role": "mutation",
+      "status": "invariant",
+      "distinct": 16,
+      "generated": 21,
+      "depth": 6,
+      "name": "ReapedBeforeExit"
+    },
+    {
+      "scope": "runtime",
+      "model": "SupervisedOwner.tla",
+      "configuration": "SupervisedOwnerReuse.cfg",
+      "recordedResult": "SupervisedOwnerReuse.json",
+      "role": "mutation",
+      "status": "invariant",
+      "distinct": 21,
+      "generated": 28,
+      "depth": 8,
+      "name": "NoReusedPidSignal"
+    },
+    {
+      "scope": "regeneration",
+      "model": "SnapshotOwner.tla",
+      "configuration": "SnapshotOwner.cfg",
+      "recordedResult": "SnapshotOwner.result.json",
+      "role": "repair",
+      "status": "ok",
+      "distinct": 213,
+      "generated": 289,
+      "depth": 18,
+      "name": null
+    },
+    {
+      "scope": "regeneration",
+      "model": "SnapshotOwner.tla",
+      "configuration": "SnapshotOwnerBroken.cfg",
+      "recordedResult": "SnapshotOwnerBroken.result.json",
+      "role": "mutation",
+      "status": "invariant",
+      "distinct": 492,
+      "generated": 919,
+      "depth": 16,
+      "name": "SuccessfulBoundaryCoherent"
+    },
+    {
+      "scope": "regeneration",
+      "model": "FactGuard.tla",
+      "configuration": "FactGuard.cfg",
+      "recordedResult": "FactGuard.result.json",
+      "role": "mitigation only",
+      "status": "ok",
+      "distinct": 16,
+      "generated": 17,
+      "depth": 6,
+      "name": null
+    },
+    {
+      "scope": "regeneration",
+      "model": "FactGuard.tla",
+      "configuration": "FactGuardBroken.cfg",
+      "recordedResult": "FactGuardBroken.result.json",
+      "role": "mutation",
+      "status": "invariant",
+      "distinct": 14,
+      "generated": 15,
+      "depth": 6,
+      "name": "ObservedEditsPreserved"
+    },
+    {
+      "scope": "regeneration",
+      "model": "FactGuard.tla",
+      "configuration": "FactGuardOriginal.cfg",
+      "recordedResult": "FactGuardOriginal.result.json",
+      "role": "original promise still fails",
+      "status": "invariant",
+      "distinct": 14,
+      "generated": 15,
+      "depth": 6,
+      "name": "NoLostEdit"
+    }
+  ],
+  "conformance": [
+    {
+      "scope": "cache",
+      "recordedResult": "model-conformance.json",
+      "status": "conforms",
+      "observations": 4,
+      "matched": 4,
+      "candidates": 1,
+      "name": null,
+      "line": null,
+      "hiddenStepLimit": 0
+    },
+    {
+      "scope": "runtime",
+      "recordedResult": "owner-conformance.json",
+      "status": "conforms",
+      "observations": 4,
+      "matched": 4,
+      "candidates": 2,
+      "name": null,
+      "line": null,
+      "hiddenStepLimit": 4
+    },
+    {
+      "scope": "regeneration",
+      "recordedResult": "early-edit-FactGuard-conform.json",
+      "status": "conforms",
+      "observations": 5,
+      "matched": 5,
+      "candidates": 1,
+      "name": null,
+      "line": null,
+      "hiddenStepLimit": 0
+    },
+    {
+      "scope": "regeneration",
+      "recordedResult": "early-edit-FactGuardOriginal-conform.json",
+      "status": "conforms",
+      "observations": 5,
+      "matched": 5,
+      "candidates": 1,
+      "name": null,
+      "line": null,
+      "hiddenStepLimit": 0
+    },
+    {
+      "scope": "regeneration",
+      "recordedResult": "late-edit-FactGuard-conform.json",
+      "status": "conforms",
+      "observations": 6,
+      "matched": 6,
+      "candidates": 1,
+      "name": null,
+      "line": null,
+      "hiddenStepLimit": 0
+    },
+    {
+      "scope": "regeneration",
+      "recordedResult": "late-edit-FactGuardOriginal-conform.json",
+      "status": "invariant",
+      "observations": 6,
+      "matched": 6,
+      "candidates": 1,
+      "name": "NoLostEdit",
+      "line": 6,
+      "hiddenStepLimit": 0
+    },
+    {
+      "scope": "regeneration",
+      "recordedResult": "mixed-abort-SnapshotOwner-conform.json",
+      "status": "conforms",
+      "observations": 9,
+      "matched": 9,
+      "candidates": 1,
+      "name": null,
+      "line": null,
+      "hiddenStepLimit": 0
+    },
+    {
+      "scope": "regeneration",
+      "recordedResult": "owned-write-SnapshotOwner-conform.json",
+      "status": "conforms",
+      "observations": 10,
+      "matched": 10,
+      "candidates": 1,
+      "name": null,
+      "line": null,
+      "hiddenStepLimit": 0
+    }
+  ]
+}

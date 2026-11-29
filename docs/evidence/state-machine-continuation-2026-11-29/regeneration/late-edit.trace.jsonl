@@ -1,0 +1,6 @@
+{"action": null, "state": {"pc": "ready", "document": 0, "captured": 0, "edited": false, "checkedEdited": false}}
+{"action": "ReadDocument", "state": {"pc": "read", "document": 0, "captured": 0, "edited": false, "checkedEdited": false}}
+{"action": "PrepareTemporary", "state": {"pc": "prepared", "document": 0, "captured": 0, "edited": false, "checkedEdited": false}}
+{"action": "GuardRead", "state": {"pc": "checked", "document": 0, "captured": 0, "edited": false, "checkedEdited": false}}
+{"action": "EditDocument", "state": {"pc": "checked", "document": 1, "captured": 0, "edited": true, "checkedEdited": false}}
+{"action": "RenameCommit", "state": {"pc": "published", "document": 0, "captured": 0, "edited": true, "checkedEdited": false}}

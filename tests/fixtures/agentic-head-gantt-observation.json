@@ -1,0 +1,342 @@
+{
+  "artifact": {
+    "version": "0.5.7",
+    "revision": "927b907d79325d8db5b6b892f51fd7b3fd7c94d6",
+    "archiveSha256": "98a0cc422976e479c25010ac3ebfe8b1c08a70ac26470050c6a6f92f8ce984bb"
+  },
+  "cases": [
+    {
+      "source": "gantt\ndateFormat YYYY-MM-DD\nweekday monday\nTask :a, 2024-01-01, 1d",
+      "body": {
+        "kind": "gantt",
+        "sections": [
+          {
+            "id": "section-0",
+            "tasks": [
+              {
+                "id": "task-0",
+                "taskId": "a",
+                "label": "Task",
+                "tags": [],
+                "start": "2024-01-01",
+                "end": "1d"
+              }
+            ]
+          }
+        ],
+        "statements": [
+          {
+            "kind": "opaque-block",
+            "lines": [
+              "dateFormat YYYY-MM-DD",
+              "weekday monday"
+            ]
+          },
+          {
+            "kind": "task",
+            "section": 0,
+            "ref": 0
+          }
+        ]
+      },
+      "observation": {
+        "protocol": "agentic-parser-observation-v1",
+        "family": "gantt",
+        "operation": "renderMermaidASCII",
+        "events": [
+          {
+            "family": "gantt",
+            "unit": "statement",
+            "kind": "header",
+            "text": "gantt",
+            "source": {
+              "line": 1,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "gantt",
+            "unit": "mutation",
+            "kind": "initialize",
+            "value": {
+              "dateFormat": "YYYY-MM-DD",
+              "inclusiveEndDates": false,
+              "topAxis": false,
+              "excludes": [],
+              "includes": [],
+              "weekendStart": "saturday",
+              "weekStart": "sunday",
+              "sections": [
+                {
+                  "taskIndexes": []
+                }
+              ],
+              "tasks": [],
+              "clicks": []
+            }
+          },
+          {
+            "family": "gantt",
+            "unit": "statement",
+            "kind": "dateFormat",
+            "text": "dateFormat YYYY-MM-DD",
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "gantt",
+            "unit": "mutation",
+            "kind": "set:dateFormat",
+            "value": "YYYY-MM-DD",
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "gantt",
+            "unit": "statement",
+            "kind": "weekday",
+            "text": "weekday monday",
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "gantt",
+            "unit": "mutation",
+            "kind": "set:weekStart",
+            "value": "monday",
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "gantt",
+            "unit": "statement",
+            "kind": "task",
+            "text": "Task :a, 2024-01-01, 1d",
+            "source": {
+              "line": 4,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "gantt",
+            "unit": "mutation",
+            "kind": "addTask",
+            "value": {
+              "index": 0,
+              "id": "a",
+              "label": "Task",
+              "tags": [],
+              "start": {
+                "kind": "date",
+                "raw": "2024-01-01"
+              },
+              "end": {
+                "kind": "duration",
+                "raw": "1d"
+              },
+              "sectionIndex": 0,
+              "line": 4
+            },
+            "source": {
+              "line": 4,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "gantt",
+            "unit": "mutation",
+            "kind": "attachTask",
+            "value": {
+              "sectionIndex": 0,
+              "taskIndex": 0,
+              "taskId": "a"
+            },
+            "source": {
+              "line": 4,
+              "unit": "normalized"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "source": "gantt\ndateFormat YYYY-MM-DD\nexcludes sunday, MONDAY\nTask :a, 2024-01-01, 1d",
+      "body": {
+        "kind": "gantt",
+        "sections": [
+          {
+            "id": "section-0",
+            "tasks": [
+              {
+                "id": "task-0",
+                "taskId": "a",
+                "label": "Task",
+                "tags": [],
+                "start": "2024-01-01",
+                "end": "1d"
+              }
+            ]
+          }
+        ],
+        "statements": [
+          {
+            "kind": "opaque-block",
+            "lines": [
+              "dateFormat YYYY-MM-DD",
+              "excludes sunday, MONDAY"
+            ]
+          },
+          {
+            "kind": "task",
+            "section": 0,
+            "ref": 0
+          }
+        ]
+      },
+      "observation": {
+        "protocol": "agentic-parser-observation-v1",
+        "family": "gantt",
+        "operation": "renderMermaidASCII",
+        "events": [
+          {
+            "family": "gantt",
+            "unit": "statement",
+            "kind": "header",
+            "text": "gantt",
+            "source": {
+              "line": 1,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "gantt",
+            "unit": "mutation",
+            "kind": "initialize",
+            "value": {
+              "dateFormat": "YYYY-MM-DD",
+              "inclusiveEndDates": false,
+              "topAxis": false,
+              "excludes": [],
+              "includes": [],
+              "weekendStart": "saturday",
+              "weekStart": "sunday",
+              "sections": [
+                {
+                  "taskIndexes": []
+                }
+              ],
+              "tasks": [],
+              "clicks": []
+            }
+          },
+          {
+            "family": "gantt",
+            "unit": "statement",
+            "kind": "dateFormat",
+            "text": "dateFormat YYYY-MM-DD",
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "gantt",
+            "unit": "mutation",
+            "kind": "set:dateFormat",
+            "value": "YYYY-MM-DD",
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "gantt",
+            "unit": "statement",
+            "kind": "excludes",
+            "text": "excludes sunday, MONDAY",
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "gantt",
+            "unit": "mutation",
+            "kind": "appendExcludes",
+            "value": [
+              {
+                "kind": "weekday",
+                "day": "sunday"
+              },
+              {
+                "kind": "weekday",
+                "day": "monday"
+              }
+            ],
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "gantt",
+            "unit": "statement",
+            "kind": "task",
+            "text": "Task :a, 2024-01-01, 1d",
+            "source": {
+              "line": 4,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "gantt",
+            "unit": "mutation",
+            "kind": "addTask",
+            "value": {
+              "index": 0,
+              "id": "a",
+              "label": "Task",
+              "tags": [],
+              "start": {
+                "kind": "date",
+                "raw": "2024-01-01"
+              },
+              "end": {
+                "kind": "duration",
+                "raw": "1d"
+              },
+              "sectionIndex": 0,
+              "line": 4
+            },
+            "source": {
+              "line": 4,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "gantt",
+            "unit": "mutation",
+            "kind": "attachTask",
+            "value": {
+              "sectionIndex": 0,
+              "taskIndex": 0,
+              "taskId": "a"
+            },
+            "source": {
+              "line": 4,
+              "unit": "normalized"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

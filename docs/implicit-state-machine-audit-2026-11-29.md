@@ -1,5 +1,28 @@
 # Implicit state-machine audit — 29 November 2026
 
+## Continuation: three repaired, one mitigated and still open
+
+This continuation addresses the four originally open findings. Against Trident `71fe438882b4c0ff9609486b24ca14117f79f50f`, **cooperative snapshot publication, extra-source preparation and busy-parser owner-death cleanup are repaired within the contracts below. Arbitrary concurrent prose editing is mitigated but remains open.** The initial audit and its failed properties are preserved under [Initial audit](#initial-audit-historical); the new [portable continuation evidence](evidence/state-machine-continuation-2026-11-29/README.md) retains both passing configurations and counterexamples. Documentation packaging ran no new checks or benchmarks.
+
+| Originally open state machine | New transitions and guarantee | Evidence and limits |
+|---|---|---|
+| Whole snapshot generation | Canonical-root ownership → capture inputs/documents → render → validate → publish → final validate → release. Cooperative writers and checkers for that root cannot interleave; observed changed inputs abort. | [Implementation](../unified/results-snapshot.ts), [actual former mixed schedule](evidence/state-machine-continuation-2026-11-29/regeneration/mixed.repro.json). Aliased roots and different TMPDIR share ownership. Failed/crashed generations can leave partial output; no rollback or coherent epoch against arbitrary external writers is claimed. |
+| Extra-source cold-cache acquisition | Source-path ownership → receipt check/checkout/build/protocol admission/seal → release. Shared-checkout aliases fail fast while owned; independent source paths proceed. | [Implementation](../unified/community-extra-source.ts), [actual preparation trace](evidence/state-machine-continuation-2026-11-29/cache/acquisition-real.jsonl). Original evidence proved a Git-init collision, not wrong-byte admission. Shared global toolchain/dependency stores are not all owned by this lock. |
+| Detached busy parser after owner death | Independent supervisor owns parser → owner IPC closes → kill parser group → reap parser → supervisor exits. Cleanup does not depend on the busy parser processing input. | [Client](../unified/mermaid-fidelity/bridge-client.mjs), [supervisor](../unified/mermaid-fidelity/bridge-supervisor.mjs), [actual process observation](evidence/state-machine-continuation-2026-11-29/runtime/observation.json). Eventual cleanup assumes a healthy reaper and fairness; it does not prove historical instantaneous `NoOrphan`. Linux/POSIX only demonstrated. An exited supervisor zombie can remain under a non-reaping PID1; the parser is reaped. |
+| Mixed prose/fact document — **mitigated/open** | Capture bytes → prepare temporary replacement → compare originals → rename. Observed edits/deletions abort and survive retry. | [Storage guard](../unified/result-storage.ts), [caught edit](evidence/state-machine-continuation-2026-11-29/regeneration/edit.repro.json), [caught deletion](evidence/state-machine-continuation-2026-11-29/regeneration/delete.repro.json). **An editor save between the final comparison and rename still gets overwritten in the [actual late-editor reproduction](evidence/state-machine-continuation-2026-11-29/regeneration/late.repro.json), with successful return.** `NoLostEdit` remains failed; the narrower mitigation pass is not a replacement proof. |
+
+Both filesystem ownership markers are fail-closed after SIGKILL and require owner inspection. Snapshot `--check` also reserves a transient root marker, so it requires permission to create/remove that marker while leaving generated/document content unchanged. Byte ABA and final-validation windows remain possible. Ordinary files, atomic open-exclusive and same-filesystem rename are assumed; no power-loss durability is claimed. Supervisor SIGKILL, host death, uninterruptible waits and daemonized descendants are outside the parser contract.
+
+The continuation adds **four finite specifications and eleven configurations: four passes, six invariant violations, one liveness violation**. Deliberately failing mutations challenge every passing claim; the original failed `NoLostEdit` is retained separately. State counts are distinct/generated: source ownership **29/43** (mutation **6/8**); snapshot ownership **213/289** (mutation **492/919**); observed prose guard **16/17** (mutation **14/15**, original `NoLostEdit` also **14/15**, still fails); supervised parser **22/33** (no-watch **22/31**, liveness failure; no-reap **16/21** and reused-PID guard removal **21/28**, safety failures). The snapshot model bounds two workers/two outputs/one source change; prose bounds one document/edit; source preparation bounds two workers/one lock; runtime bounds one owner/supervisor/parser generation. Only the new runtime model claims liveness, under explicit weak fairness. The exact configurations, properties, depths and commands are in the [evidence guide](evidence/state-machine-continuation-2026-11-29/README.md#exact-finite-models-and-mutations).
+
+**Eight retained conformance checks comprise seven exit0 matches and one matched `NoLostEdit` violation (exit12).** Early edit matches **5/5** under both properties; late edit matches **6/6** under both, violating the original property at line6. Owned publication matches **10/10**, changed-input abort **9/9**, source preparation **4/4**. Runtime matches **4/4 partial snapshots**, permitting four hidden steps and leaving two possible internal behaviors. These are selected observations/projections, not extraction of the source or independent runs for each repeated property check. [Exact results](evidence/state-machine-continuation-2026-11-29/results-index.json).
+
+Actual regression evidence is red→green: snapshot concurrency **8 baseline failures**, then **27 passing affected tests/127 assertions**; source preparation **7 passing tests/44 assertions** after the exclusion regression fails on baseline; parser owner death **4 baseline failures**, then **17 passing affected tests/58 assertions**, including four real first/primed bridge/native owner-death scenarios. Typecheck and affected lint passed. A broader optional runtime test still has one teardown expectation failure, reproduced unchanged on 71fe; the bundle retains [both runs](evidence/state-machine-continuation-2026-11-29/README.md#actual-tests-and-reproduction). No full-suite claim follows. This continuation changes execution identity, requiring fresh benchmark evidence from the combined frozen source; it does not establish contamination of the previous sequential campaign.
+
+## Initial audit (historical)
+
+The following section records the original audit disposition before the continuation repairs. Its “four open” count and “no additional runtime fixes” describe that historical state; the current disposition is above. The original evidence bundle and failures remain unchanged.
+
 The audit established **three repaired findings and four open concurrency findings**. It also checked several ownership guards without establishing another defect. The open findings remain reported separately from the requested repairs; no additional runtime fixes were made for them. These findings do not establish contamination of the retained sequential benchmark campaign.
 
 The user requested [EveryState](https://github.com/mattzcarey/everystate) through sub-agents with this exact prompt:
@@ -10,7 +33,7 @@ Three sub-agents reviewed Trident `d0a49c94fdec19cb3ce4850973d9960f1306bfde` and
 
 The [portable evidence bundle](evidence/state-machine-audit-2026-11-29/README.md) retains executable models/configurations, exact checker results, traces and small production-probe records. No new probes or model checks ran while assembling this report. Benchmark collection and timing are separate from this evidence; see the [follow-up measurements](agentic-mermaid-follow-up-2026-11-29.md) and [dated implementation comparison](implementation-evolution-2026-11-29.md).
 
-## Three findings repaired
+### Three findings repaired
 
 | State machine | States, transitions and demonstrated invalid state | Repair and implementation evidence |
 |---|---|---|
@@ -20,7 +43,7 @@ The [portable evidence bundle](evidence/state-machine-audit-2026-11-29/README.md
 
 The provenance/build changes are recorded in commit [`0df06e16`](https://github.com/adewale/trident/commit/0df06e16df467636083d520b04afab90671dc2b5); optional-output cleanup is in [`45f23302`](https://github.com/adewale/trident/commit/45f233025ed3745efa0e224665375e5ac0bb2810). The retained baseline configurations intentionally still fail. Passing guarded/isolated configurations represent the implemented repair, supported by the post-repair production observations; they were not obtained by weakening the property.
 
-## Four findings left open
+### Four findings left open
 
 | State machine | Actual schedule and consequence | Scope, recovery and possible next contract |
 |---|---|---|
@@ -31,7 +54,7 @@ The provenance/build changes are recorded in commit [`0df06e16`](https://github.
 
 The regeneration schedules use deterministic dependency-boundary hooks to let a separate OS process act between real reads/renames; they do not depend on lucky delays. The Cargo schedule used real Cargo and a transparent wrapper that paused A's parent only after compilation completed. These probes validate reachable code schedules; neither the hooks nor abstract traces prove every possible run.
 
-## Exact bounded model and mutation results
+### Exact bounded model and mutation results
 
 The evidence contains **14 models and 26 finite configurations: 11 pass and 15 expose invariant violations**, including the three modeled open findings. Every row reports **distinct/generated states** from the retained JSON. A pass is exhaustive only for that finite configuration. Exit **0** means the checked model passed; exit **12** means an invariant violation was found. Counts on failures stop at a counterexample and are not exhaustive state-space sizes. Each passing configuration has a deliberately failing alternative; open-finding models are not advertised as passing proofs.
 
@@ -54,7 +77,7 @@ The evidence contains **14 models and 26 finite configurations: 11 pass and 15 e
 
 `AtomicFile` protects one file's target from partial replacement bytes, under atomic rename semantics; it makes no whole-generation or power-loss-durability claim. The extra-source acquisition race has actual-code evidence but no separate model-check claim. The [evidence guide](evidence/state-machine-audit-2026-11-29/README.md) maps all configurations to the exact recorded result files.
 
-## Trace conformance and implementation checks
+### Trace conformance and implementation checks
 
 The **17 recorded conformance checks** comprise 12 matches with exit0 and five matched invariant violations with exit12. Conformance asks whether a particular recorded run is allowed by a model. An exit12 below means the run **matched** but violated its safety invariant; it is not a trace mismatch. The two regeneration traces were additionally checked with only TypeOK enabled, then again with their intended safety property. Those repeated checks are not independent runs.
 
@@ -73,7 +96,7 @@ The **17 recorded conformance checks** comprise 12 matches with exit0 and five m
 
 Further actual-code evidence supports the guarded boundaries without adding conformance claims: [four bridge session tests passed](evidence/state-machine-audit-2026-11-29/runtime/bridge-tests.log); [both callback records were emitted exactly once despite before/after-hook failures](evidence/state-machine-audit-2026-11-29/runtime/callback-probe.json); [retained Agentic graphs/source/family custody and option/default isolation assertions passed](evidence/state-machine-audit-2026-11-29/runtime/agentic-probe.json). Callback probe exit1 was intentional. A stale lock after SIGKILL is deliberately fail-closed and requires owner inspection; it is not an automatic recovery/liveness promise.
 
-## Limits and reproduction boundary
+### Limits and reproduction boundary
 
 These are finite safety checks, not a proof of TypeScript, all parser inputs, renderer geometry or whole-program correctness. There is no fairness/global-liveness claim. The models assume atomic open-exclusive and same-filesystem rename, ordinary files, successful normal writes/appends and immutable completed benchmark evidence. They exclude host power loss/fsync durability, hostile filesystem changes, compiler trust, PID-namespace/Windows behavior, concurrent rewriting of evidence during its validation/read window, and operator removal of a live owner's lock. Cancellation's ForceExit is a modeled transition supported by a real subprocess probe, not a fairness theorem.
 

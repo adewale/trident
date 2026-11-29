@@ -1,0 +1,50 @@
+{
+  "finding": "Extra-source cold-cache acquisition lacks ownership exclusion",
+  "scope": "Public source-artifact preparation; no benchmark definition, artifact byte recipe, version gate or native interface changes.",
+  "baselineCommit": "71fe438882b4c0ff9609486b24ca14117f79f50f",
+  "repair": {
+    "file": "unified/community-extra-source.ts",
+    "lock": "source + .preparation.lock",
+    "coverage": "Acquired after creating the parent directory, before reading a cached artifact receipt. Held through receipt admission, Git checkout, build, public protocol admission and receipt publication. Project aliases that resolve to one variant@pin source path share ownership.",
+    "helper": "Existing exclusiveFile, unchanged; fail-fast owner error, normal disposal/exit cleanup, interrupted-owner inspection required."
+  },
+  "regression": {
+    "file": "tests/extra-source-concurrency.test.ts",
+    "red": "Separate processes on a cold cache: while the first public prepare call is blocked in native protocol admission, a second project label resolving to the same checkout incorrectly completes. tests-red.log records the failed exclusion assertion.",
+    "green": [
+      "The second process receives the explicit ownership error for the shared source path.",
+      "Another project at an independent pinned source completes while the first source is held.",
+      "The original owner completes with revision A bytes and Git-blob proof, and subsequent preparation reuses exactly those source proofs.",
+      "An actual native protocol-admission failure removes ownership and a new process can retry successfully.",
+      "Even a fully cached admitted receipt is rejected while another process owns its source lock."
+    ],
+    "status": "7 affected tests passed, 44 assertions; typecheck and lint passed."
+  },
+  "model": {
+    "spec": "PreparationLock.tla",
+    "bounds": "Two workers, one physical source lock, finite acquire/reject/retry/release/crash and explicit confirmed-death recovery states.",
+    "pass": "29 distinct states; exit 0.",
+    "mutation": "EnforceExclusive=FALSE permits two holders; invariant AtMostOnePreparer fails, exit 12.",
+    "conformance": "Four actual public preparation observations match: initially unowned, first child ownership confirmed by lock PID, second child rejected, first child completes and removes lock.",
+    "limits": "The model verifies lock ownership at these bounds, not all adapter behavior. Shared lock helper semantics and atomic filesystem open-exclusive are assumed. No liveness/fairness claim. SIGKILL may leave a lock, intentionally requiring owner inspection; this repair does not add stale timeouts."
+  },
+  "remainingLimits": [
+    "The original audit proved a spurious concurrent Git initialization failure, not wrong-byte admission; this repair does not assert a previously unseen wrong-byte defect.",
+    "This source checkout lock does not claim exclusive ownership of all global toolchain/dependency caches. Existing shared compiler and registry cache behavior remains unchanged.",
+    "No full benchmark or timing workloads were run."
+  ],
+  "evidence": [
+    "tests-red.log",
+    "tests-green.log",
+    "typecheck.log",
+    "lint.log",
+    "model-pass.json",
+    "model-mutation.json",
+    "model-conformance.json",
+    "acquisition-real.jsonl"
+  ],
+  "files": {
+    "unified/community-extra-source.ts": "ec4e86fa191bc36e5a8900eb7f08c976705719779a95a7e83f8cc5fad41ccf8f",
+    "tests/extra-source-concurrency.test.ts": "2f92dd4d1a5120e6fcc155c8bad8db41b1a2701c5cfcee7a1d896d6c5427bb5c"
+  }
+}

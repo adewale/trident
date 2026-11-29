@@ -1,0 +1,20 @@
+{
+  "mode": "delete",
+  "root": "/tmp/trident-regeneration-continuation-KVJlK3",
+  "error": "Error: File changed during results snapshot: /tmp/trident-regeneration-continuation-KVJlK3/README.md (retry after edits or result updates finish)",
+  "editorPhase": "temporary prepared",
+  "events": [
+    {
+      "event": "temporaryPrepared",
+      "document": "Original prose.\n<!-- fact:drawing-correct -->2<!-- /fact -->\n"
+    },
+    {
+      "event": "editorSaved",
+      "phase": "temporary prepared"
+    },
+    {
+      "event": "generationFailed",
+      "error": "Error: File changed during results snapshot: /tmp/trident-regeneration-continuation-KVJlK3/README.md (retry after edits or result updates finish)"
+    }
+  ]
+}

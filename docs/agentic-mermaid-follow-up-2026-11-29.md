@@ -1,5 +1,7 @@
 # Agentic Mermaid and Trident follow-up — 29 November 2026
 
+> Continuation qualification: 39 additional original callbacks pass on both exact HEAD artifacts (78/78), using public parser observations. A fresh full Fidelity collection is in progress. The completed campaign below records commit `71fe438` before these additional bindings; its 174 timed passes and Drawing collection are retained separately. The [audit continuation](implicit-state-machine-audit-2026-11-29.md) repairs three of the four open findings and retains the final prose-edit race as open.
+
 The follow-up repairs Trident's missing native bindings and the ten review findings, adds local Agentic compatibility fixes, and distinguishes native differences from observer mistakes. **172 of the original 180 callbacks are now assessed; eight remain unassessed.** Fidelity, Drawing, documentation completion and all **174 serial timed passes** are complete. A native Treeview source-map check disproved eight claimed absences; the results below use the corrected bindings and a fresh complete collection, rather than the superseded reductions.
 
 The [earlier release-versus-HEAD report](agentic-mermaid-head-2026-11-29.md) and [implementation evolution article](implementation-evolution-2026-11-29.md) retain the frozen baseline. Their 180 unassessed callbacks, including 84 missing bindings, describe the original measurement rather than the outcome of this follow-up.

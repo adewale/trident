@@ -10,10 +10,13 @@ export function reserveResultDirectory(path: string) {
   mkdirSync(path)
 }
 
-export function atomicWrite(path: string, contents: string) {
+/** The optional guard runs after preparing bytes, immediately before rename.
+ * Comparison and rename remain separate filesystem operations. */
+export function atomicWrite(path: string, contents: string, beforeCommit?: () => void) {
   const temporary = path + '.pending-' + randomUUID()
   try {
     writeFileSync(temporary, contents, { flag: 'wx' })
+    beforeCommit?.()
     renameSync(temporary, path)
   } finally { rmSync(temporary, { force: true }) }
 }

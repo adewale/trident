@@ -1,0 +1,590 @@
+{
+  "pin": "2086904e76c692331e34a45d7cc3bc30860d040e",
+  "priorControlIdentity": "6844f90f85c12786b19147c93e3a78b2231467b194ab4245e2d49dde9db5386e",
+  "method": "Prior measured source file plus expanded callback ordinal, not duplicate title joins. This maps retracted reasons to prior rows; it is not a fresh result collection.",
+  "priorConfirmedAbsences": 146,
+  "callbacksUsingEightRetractedCurrentReasons": 35,
+  "cases": [
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000058",
+      "file": "packages/parser/tests/radar.test.ts",
+      "name": "radar should handle curves should handle one curve with one entry",
+      "status": "unsupported",
+      "unsupportedKind": "assessment",
+      "unsupportedVerdicts": [
+        "agentic-mermaid resolves a curve's entries to one value per axis in axis order; the written entries are not kept"
+      ],
+      "calls": 2,
+      "rejections": 0,
+      "reason": "agentic-mermaid resolves a curve's entries to one value per axis in axis order; the written entries are not kept"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000059",
+      "file": "packages/parser/tests/radar.test.ts",
+      "name": "radar should handle curves should handle one curve with one entry",
+      "status": "unsupported",
+      "unsupportedKind": "assessment",
+      "unsupportedVerdicts": [
+        "agentic-mermaid resolves a curve's entries to one value per axis in axis order; the written entries are not kept"
+      ],
+      "calls": 2,
+      "rejections": 0,
+      "reason": "agentic-mermaid resolves a curve's entries to one value per axis in axis order; the written entries are not kept"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000060",
+      "file": "packages/parser/tests/radar.test.ts",
+      "name": "radar should handle curves should handle one curve with one entry",
+      "status": "unsupported",
+      "unsupportedKind": "assessment",
+      "unsupportedVerdicts": [
+        "agentic-mermaid resolves a curve's entries to one value per axis in axis order; the written entries are not kept"
+      ],
+      "calls": 2,
+      "rejections": 0,
+      "reason": "agentic-mermaid resolves a curve's entries to one value per axis in axis order; the written entries are not kept"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000061",
+      "file": "packages/parser/tests/radar.test.ts",
+      "name": "radar should handle curves should handle one curve with one detailed entry",
+      "status": "unsupported",
+      "unsupportedKind": "assessment",
+      "unsupportedVerdicts": [
+        "agentic-mermaid resolves a curve's entries to one value per axis in axis order; the written entries are not kept"
+      ],
+      "calls": 2,
+      "rejections": 0,
+      "reason": "agentic-mermaid resolves a curve's entries to one value per axis in axis order; the written entries are not kept"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000062",
+      "file": "packages/parser/tests/radar.test.ts",
+      "name": "radar should handle curves should handle one curve with one detailed entry",
+      "status": "unsupported",
+      "unsupportedKind": "assessment",
+      "unsupportedVerdicts": [
+        "agentic-mermaid resolves a curve's entries to one value per axis in axis order; the written entries are not kept"
+      ],
+      "calls": 2,
+      "rejections": 0,
+      "reason": "agentic-mermaid resolves a curve's entries to one value per axis in axis order; the written entries are not kept"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000063",
+      "file": "packages/parser/tests/radar.test.ts",
+      "name": "radar should handle curves should handle one curve with one detailed entry",
+      "status": "unsupported",
+      "unsupportedKind": "assessment",
+      "unsupportedVerdicts": [
+        "agentic-mermaid resolves a curve's entries to one value per axis in axis order; the written entries are not kept"
+      ],
+      "calls": 2,
+      "rejections": 0,
+      "reason": "agentic-mermaid resolves a curve's entries to one value per axis in axis order; the written entries are not kept"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000073",
+      "file": "packages/parser/tests/radar.test.ts",
+      "name": "radar should handle options should handle number option ticks 5",
+      "status": "unsupported",
+      "unsupportedKind": "assessment",
+      "unsupportedVerdicts": [
+        "agentic-mermaid merges radar option defaults, so the written options are not kept"
+      ],
+      "calls": 2,
+      "rejections": 0,
+      "reason": "agentic-mermaid merges radar option defaults, so the written options are not kept"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000075",
+      "file": "packages/parser/tests/radar.test.ts",
+      "name": "radar should handle options should handle number option max 50",
+      "status": "unsupported",
+      "unsupportedKind": "assessment",
+      "unsupportedVerdicts": [
+        "agentic-mermaid merges radar option defaults, so the written options are not kept"
+      ],
+      "calls": 2,
+      "rejections": 0,
+      "reason": "agentic-mermaid merges radar option defaults, so the written options are not kept"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000076",
+      "file": "packages/parser/tests/radar.test.ts",
+      "name": "radar should handle options should handle string option graticule circle",
+      "status": "unsupported",
+      "unsupportedKind": "assessment",
+      "unsupportedVerdicts": [
+        "agentic-mermaid merges radar option defaults, so the written options are not kept"
+      ],
+      "calls": 2,
+      "rejections": 0,
+      "reason": "agentic-mermaid merges radar option defaults, so the written options are not kept"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000077",
+      "file": "packages/parser/tests/radar.test.ts",
+      "name": "radar should handle options should handle string option graticule polygon",
+      "status": "unsupported",
+      "unsupportedKind": "assessment",
+      "unsupportedVerdicts": [
+        "agentic-mermaid merges radar option defaults, so the written options are not kept"
+      ],
+      "calls": 2,
+      "rejections": 0,
+      "reason": "agentic-mermaid merges radar option defaults, so the written options are not kept"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000078",
+      "file": "packages/parser/tests/radar.test.ts",
+      "name": "radar should handle options should handle boolean option showLegend true",
+      "status": "unsupported",
+      "unsupportedKind": "assessment",
+      "unsupportedVerdicts": [
+        "agentic-mermaid merges radar option defaults, so the written options are not kept"
+      ],
+      "calls": 2,
+      "rejections": 0,
+      "reason": "agentic-mermaid merges radar option defaults, so the written options are not kept"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000079",
+      "file": "packages/parser/tests/radar.test.ts",
+      "name": "radar should handle options should handle boolean option showLegend false",
+      "status": "unsupported",
+      "unsupportedKind": "assessment",
+      "unsupportedVerdicts": [
+        "agentic-mermaid merges radar option defaults, so the written options are not kept"
+      ],
+      "calls": 2,
+      "rejections": 0,
+      "reason": "agentic-mermaid merges radar option defaults, so the written options are not kept"
+    },
+    {
+      "key": "packages/parser/tests/railroad.test.ts\u00001",
+      "file": "packages/parser/tests/railroad.test.ts",
+      "name": "Railroad parser should parse IR function expressions",
+      "status": "unsupported",
+      "unsupportedKind": "assessment",
+      "unsupportedVerdicts": [
+        "Agentic RailroadBody retains normalized expressions, not whether a singleton sequence or choice was written"
+      ],
+      "calls": 2,
+      "rejections": 0,
+      "reason": "Agentic RailroadBody retains normalized expressions, not whether a singleton sequence or choice was written"
+    },
+    {
+      "key": "packages/parser/tests/railroad.test.ts\u00002",
+      "file": "packages/parser/tests/railroad.test.ts",
+      "name": "Railroad parser should parse choice expressions",
+      "status": "unsupported",
+      "unsupportedKind": "assessment",
+      "unsupportedVerdicts": [
+        "Agentic RailroadBody retains normalized expressions, not whether a singleton sequence or choice was written"
+      ],
+      "calls": 2,
+      "rejections": 0,
+      "reason": "Agentic RailroadBody retains normalized expressions, not whether a singleton sequence or choice was written"
+    },
+    {
+      "key": "packages/parser/tests/railroad.test.ts\u00003",
+      "file": "packages/parser/tests/railroad.test.ts",
+      "name": "Railroad parser should parse optional, oneOrMore, and zeroOrMore",
+      "status": "unsupported",
+      "unsupportedKind": "assessment",
+      "unsupportedVerdicts": [
+        "Agentic RailroadBody retains normalized expressions, not whether a singleton sequence or choice was written"
+      ],
+      "calls": 2,
+      "rejections": 0,
+      "reason": "Agentic RailroadBody retains normalized expressions, not whether a singleton sequence or choice was written"
+    },
+    {
+      "key": "packages/parser/tests/railroad.test.ts\u00004",
+      "file": "packages/parser/tests/railroad.test.ts",
+      "name": "Railroad parser should parse special expressions",
+      "status": "unsupported",
+      "unsupportedKind": "assessment",
+      "unsupportedVerdicts": [
+        "Agentic RailroadBody retains normalized expressions, not whether a singleton sequence or choice was written"
+      ],
+      "calls": 2,
+      "rejections": 0,
+      "reason": "Agentic RailroadBody retains normalized expressions, not whether a singleton sequence or choice was written"
+    },
+    {
+      "key": "packages/parser/tests/treemap.test.ts\u000010",
+      "file": "packages/parser/tests/treemap.test.ts",
+      "name": "Treemap Parser ClassDef and Class Statements should parse a classDef statement",
+      "status": "unsupported",
+      "unsupportedKind": "assessment",
+      "unsupportedVerdicts": [
+        "agentic-mermaid keeps classDef statements in a map, so their position among the treemap rows is not kept"
+      ],
+      "calls": 2,
+      "rejections": 0,
+      "reason": "agentic-mermaid keeps classDef statements in a map, so their position among the treemap rows is not kept"
+    },
+    {
+      "key": "packages/parser/tests/treemap.test.ts\u000011",
+      "file": "packages/parser/tests/treemap.test.ts",
+      "name": "Treemap Parser ClassDef and Class Statements should parse a classDef statement without semicolon",
+      "status": "unsupported",
+      "unsupportedKind": "assessment",
+      "unsupportedVerdicts": [
+        "agentic-mermaid keeps classDef statements in a map, so their position among the treemap rows is not kept"
+      ],
+      "calls": 2,
+      "rejections": 0,
+      "reason": "agentic-mermaid keeps classDef statements in a map, so their position among the treemap rows is not kept"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/class/classDiagram-styles.spec.js\u00008",
+      "file": "packages/mermaid/src/diagrams/class/classDiagram-styles.spec.js",
+      "name": "class diagram,  when parsing data from a classDiagram it should properly assign styles from a class defined inside the diagram",
+      "status": "unsupported",
+      "unsupportedKind": "assessment",
+      "unsupportedVerdicts": [
+        "Agentic renders assigned classDefs separately without retaining Mermaid's classDef/assignment mutation order"
+      ],
+      "calls": 3,
+      "rejections": 0,
+      "reason": "Agentic renders assigned classDefs separately without retaining Mermaid's classDef/assignment mutation order"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/class/classDiagram-styles.spec.js\u00009",
+      "file": "packages/mermaid/src/diagrams/class/classDiagram-styles.spec.js",
+      "name": "class diagram,  when parsing data from a classDiagram it should properly assign multiple classes and styles from classes defined inside the diagram",
+      "status": "unsupported",
+      "unsupportedKind": "assessment",
+      "unsupportedVerdicts": [
+        "Agentic renders assigned classDefs separately without retaining Mermaid's classDef/assignment mutation order"
+      ],
+      "calls": 3,
+      "rejections": 0,
+      "reason": "Agentic renders assigned classDefs separately without retaining Mermaid's classDef/assignment mutation order"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/state/stateDiagram-v2.spec.js\u000028",
+      "file": "packages/mermaid/src/diagrams/state/stateDiagram-v2.spec.js",
+      "name": "state diagram V2,  when parsing an info graph it A composite state should be able to link to itself",
+      "status": "unsupported",
+      "unsupportedKind": "assessment",
+      "unsupportedVerdicts": [
+        "agentic-mermaid keeps a composite's states and transitions as separate lists, not Mermaid's statement document"
+      ],
+      "calls": 3,
+      "rejections": 0,
+      "reason": "agentic-mermaid keeps a composite's states and transitions as separate lists, not Mermaid's statement document"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js\u00004",
+      "file": "packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js",
+      "name": "when parsing a gantt diagram it should concatenate tokens across multiple excludes lines (issue #6270)",
+      "status": "unsupported",
+      "unsupportedKind": "assessment",
+      "unsupportedVerdicts": [
+        "agentic-mermaid's gantt model keeps no excludes tokens as written"
+      ],
+      "calls": 3,
+      "rejections": 0,
+      "reason": "agentic-mermaid's gantt model keeps no excludes tokens as written"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js\u000019",
+      "file": "packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js",
+      "name": "when parsing a gantt diagram it should allow for setting the starting weekday to monday for tick interval",
+      "status": "unsupported",
+      "unsupportedKind": "assessment",
+      "unsupportedVerdicts": [
+        "agentic-mermaid's gantt model keeps no weekday setting"
+      ],
+      "calls": 3,
+      "rejections": 0,
+      "reason": "agentic-mermaid's gantt model keeps no weekday setting"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js\u000020",
+      "file": "packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js",
+      "name": "when parsing a gantt diagram it should allow for setting the starting weekday to tuesday for tick interval",
+      "status": "unsupported",
+      "unsupportedKind": "assessment",
+      "unsupportedVerdicts": [
+        "agentic-mermaid's gantt model keeps no weekday setting"
+      ],
+      "calls": 3,
+      "rejections": 0,
+      "reason": "agentic-mermaid's gantt model keeps no weekday setting"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js\u000021",
+      "file": "packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js",
+      "name": "when parsing a gantt diagram it should allow for setting the starting weekday to wednesday for tick interval",
+      "status": "unsupported",
+      "unsupportedKind": "assessment",
+      "unsupportedVerdicts": [
+        "agentic-mermaid's gantt model keeps no weekday setting"
+      ],
+      "calls": 3,
+      "rejections": 0,
+      "reason": "agentic-mermaid's gantt model keeps no weekday setting"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js\u000022",
+      "file": "packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js",
+      "name": "when parsing a gantt diagram it should allow for setting the starting weekday to thursday for tick interval",
+      "status": "unsupported",
+      "unsupportedKind": "assessment",
+      "unsupportedVerdicts": [
+        "agentic-mermaid's gantt model keeps no weekday setting"
+      ],
+      "calls": 3,
+      "rejections": 0,
+      "reason": "agentic-mermaid's gantt model keeps no weekday setting"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js\u000023",
+      "file": "packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js",
+      "name": "when parsing a gantt diagram it should allow for setting the starting weekday to friday for tick interval",
+      "status": "unsupported",
+      "unsupportedKind": "assessment",
+      "unsupportedVerdicts": [
+        "agentic-mermaid's gantt model keeps no weekday setting"
+      ],
+      "calls": 3,
+      "rejections": 0,
+      "reason": "agentic-mermaid's gantt model keeps no weekday setting"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js\u000024",
+      "file": "packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js",
+      "name": "when parsing a gantt diagram it should allow for setting the starting weekday to saturday for tick interval",
+      "status": "unsupported",
+      "unsupportedKind": "assessment",
+      "unsupportedVerdicts": [
+        "agentic-mermaid's gantt model keeps no weekday setting"
+      ],
+      "calls": 3,
+      "rejections": 0,
+      "reason": "agentic-mermaid's gantt model keeps no weekday setting"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js\u000025",
+      "file": "packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js",
+      "name": "when parsing a gantt diagram it should allow for setting the starting weekday to sunday for tick interval",
+      "status": "unsupported",
+      "unsupportedKind": "assessment",
+      "unsupportedVerdicts": [
+        "agentic-mermaid's gantt model keeps no weekday setting"
+      ],
+      "calls": 3,
+      "rejections": 0,
+      "reason": "agentic-mermaid's gantt model keeps no weekday setting"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/state/parser/state-parser.spec.js\u00008",
+      "file": "packages/mermaid/src/diagrams/state/parser/state-parser.spec.js",
+      "name": "state parser can parse... groups (clusters/containers) state \"Group Name\" as stateIdentifier",
+      "status": "unsupported",
+      "unsupportedKind": "assessment",
+      "unsupportedVerdicts": [
+        "agentic-mermaid keeps a composite's states and transitions as separate lists, not Mermaid's statement document"
+      ],
+      "calls": 3,
+      "rejections": 0,
+      "reason": "agentic-mermaid keeps a composite's states and transitions as separate lists, not Mermaid's statement document"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/state/parser/state-parser.spec.js\u00009",
+      "file": "packages/mermaid/src/diagrams/state/parser/state-parser.spec.js",
+      "name": "state parser can parse... groups (clusters/containers) group has a state with stateID AS \"state name\" and state2ID: \"another state name\"",
+      "status": "unsupported",
+      "unsupportedKind": "assessment",
+      "unsupportedVerdicts": [
+        "agentic-mermaid keeps a composite's states and transitions as separate lists, not Mermaid's statement document"
+      ],
+      "calls": 3,
+      "rejections": 0,
+      "reason": "agentic-mermaid keeps a composite's states and transitions as separate lists, not Mermaid's statement document"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/state/parser/state-style.spec.js\u000011",
+      "file": "packages/mermaid/src/diagrams/state/parser/state-style.spec.js",
+      "name": "ClassDefs and classes when parsing a State diagram class for a state (classDef) applying to states in the diagram ::: syntax inside composite states can be applied to a state inside a composite state",
+      "status": "unsupported",
+      "unsupportedKind": "assessment",
+      "unsupportedVerdicts": [
+        "agentic-mermaid keeps a composite's states and transitions as separate lists, not Mermaid's statement document"
+      ],
+      "calls": 3,
+      "rejections": 0,
+      "reason": "agentic-mermaid keeps a composite's states and transitions as separate lists, not Mermaid's statement document"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/state/parser/state-style.spec.js\u000012",
+      "file": "packages/mermaid/src/diagrams/state/parser/state-style.spec.js",
+      "name": "ClassDefs and classes when parsing a State diagram class for a state (classDef) applying to states in the diagram ::: syntax inside composite states can be applied to a [*] state inside a composite state",
+      "status": "unsupported",
+      "unsupportedKind": "assessment",
+      "unsupportedVerdicts": [
+        "agentic-mermaid keeps a composite's states and transitions as separate lists, not Mermaid's statement document"
+      ],
+      "calls": 3,
+      "rejections": 0,
+      "reason": "agentic-mermaid keeps a composite's states and transitions as separate lists, not Mermaid's statement document"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/state/parser/state-style.spec.js\u000013",
+      "file": "packages/mermaid/src/diagrams/state/parser/state-style.spec.js",
+      "name": "ClassDefs and classes when parsing a State diagram class for a state (classDef) applying to states in the diagram comments parsing working inside states",
+      "status": "unsupported",
+      "unsupportedKind": "assessment",
+      "unsupportedVerdicts": [
+        "agentic-mermaid keeps a composite's states and transitions as separate lists, not Mermaid's statement document"
+      ],
+      "calls": 3,
+      "rejections": 0,
+      "reason": "agentic-mermaid keeps a composite's states and transitions as separate lists, not Mermaid's statement document"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/state/parser/state-style.spec.js\u000015",
+      "file": "packages/mermaid/src/diagrams/state/parser/state-style.spec.js",
+      "name": "ClassDefs and classes when parsing a State diagram class for a state (classDef) applying to states in the diagram comments parsing should handle comments correctly inside states",
+      "status": "unsupported",
+      "unsupportedKind": "assessment",
+      "unsupportedVerdicts": [
+        "agentic-mermaid keeps a composite's states and transitions as separate lists, not Mermaid's statement document"
+      ],
+      "calls": 3,
+      "rejections": 0,
+      "reason": "agentic-mermaid keeps a composite's states and transitions as separate lists, not Mermaid's statement document"
+    }
+  ],
+  "separatePreviouslyRetractedTreeviewCases": [
+    {
+      "key": "packages/parser/tests/treeView.test.ts\u00001",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/treeView.test.ts\u00001",
+      "file": "packages/parser/tests/treeView.test.ts",
+      "ordinal": 1,
+      "name": "TreeView Parser Basic Parsing should parse a treeView with a quoted root node",
+      "before": "unassessed",
+      "after": "passed",
+      "compatibility": "passed",
+      "beforeRaw": "unsupported",
+      "afterRaw": "passed",
+      "beforeKind": "assessment",
+      "beforeReason": "Agentic TreeviewBody keeps parent references, not authored indentation widths"
+    },
+    {
+      "key": "packages/parser/tests/treeView.test.ts\u00002",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/treeView.test.ts\u00002",
+      "file": "packages/parser/tests/treeView.test.ts",
+      "ordinal": 2,
+      "name": "TreeView Parser Basic Parsing should parse a treeView with multiple words within a quoted node",
+      "before": "unassessed",
+      "after": "passed",
+      "compatibility": "passed",
+      "beforeRaw": "unsupported",
+      "afterRaw": "passed",
+      "beforeKind": "assessment",
+      "beforeReason": "Agentic TreeviewBody keeps parent references, not authored indentation widths"
+    },
+    {
+      "key": "packages/parser/tests/treeView.test.ts\u00003",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/treeView.test.ts\u00003",
+      "file": "packages/parser/tests/treeView.test.ts",
+      "ordinal": 3,
+      "name": "TreeView Parser Basic Parsing should parse a treeView with child nodes",
+      "before": "unassessed",
+      "after": "passed",
+      "compatibility": "passed",
+      "beforeRaw": "unsupported",
+      "afterRaw": "passed",
+      "beforeKind": "assessment",
+      "beforeReason": "Agentic TreeviewBody keeps parent references, not authored indentation widths"
+    },
+    {
+      "key": "packages/parser/tests/treeView.test.ts\u00005",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/treeView.test.ts\u00005",
+      "file": "packages/parser/tests/treeView.test.ts",
+      "ordinal": 5,
+      "name": "TreeView Parser Basic Parsing should parse bare labels with directory trailing slash",
+      "before": "unassessed",
+      "after": "passed",
+      "compatibility": "passed",
+      "beforeRaw": "unsupported",
+      "afterRaw": "passed",
+      "beforeKind": "assessment",
+      "beforeReason": "Agentic TreeviewBody keeps parent references, not authored indentation widths"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/treeView/parser.spec.ts\u000029",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/treeView/parser.spec.ts\u000029",
+      "file": "packages/mermaid/src/diagrams/treeView/parser.spec.ts",
+      "ordinal": 29,
+      "name": "box-drawing \u2194 indent equivalence flat list",
+      "before": "unassessed",
+      "after": "unassessed",
+      "compatibility": "unassessed",
+      "beforeRaw": "unsupported",
+      "afterRaw": "unsupported",
+      "beforeKind": "assessment",
+      "afterKind": "assessment",
+      "beforeReason": "Agentic TreeviewBody keeps parent references, not authored indentation widths",
+      "afterReason": "Agentic Treeview source positions retain physical box-prefix columns, not normalized virtual indentation widths",
+      "compatibilityReason": "Agentic Treeview source positions retain physical box-prefix columns, not normalized virtual indentation widths"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/treeView/parser.spec.ts\u000030",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/treeView/parser.spec.ts\u000030",
+      "file": "packages/mermaid/src/diagrams/treeView/parser.spec.ts",
+      "ordinal": 30,
+      "name": "box-drawing \u2194 indent equivalence nested directories",
+      "before": "unassessed",
+      "after": "unassessed",
+      "compatibility": "unassessed",
+      "beforeRaw": "unsupported",
+      "afterRaw": "unsupported",
+      "beforeKind": "assessment",
+      "afterKind": "assessment",
+      "beforeReason": "Agentic TreeviewBody keeps parent references, not authored indentation widths",
+      "afterReason": "Agentic Treeview source positions retain physical box-prefix columns, not normalized virtual indentation widths",
+      "compatibilityReason": "Agentic Treeview source positions retain physical box-prefix columns, not normalized virtual indentation widths"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/treeView/parser.spec.ts\u000031",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/treeView/parser.spec.ts\u000031",
+      "file": "packages/mermaid/src/diagrams/treeView/parser.spec.ts",
+      "ordinal": 31,
+      "name": "box-drawing \u2194 indent equivalence with annotations",
+      "before": "unassessed",
+      "after": "unassessed",
+      "compatibility": "unassessed",
+      "beforeRaw": "unsupported",
+      "afterRaw": "unsupported",
+      "beforeKind": "assessment",
+      "afterKind": "assessment",
+      "beforeReason": "Agentic TreeviewBody keeps parent references, not authored indentation widths",
+      "afterReason": "Agentic Treeview source positions retain physical box-prefix columns, not normalized virtual indentation widths",
+      "compatibilityReason": "Agentic Treeview source positions retain physical box-prefix columns, not normalized virtual indentation widths"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/treeView/parser.spec.ts\u000032",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/treeView/parser.spec.ts\u000032",
+      "file": "packages/mermaid/src/diagrams/treeView/parser.spec.ts",
+      "ordinal": 32,
+      "name": "box-drawing \u2194 indent equivalence deeply nested (4 levels)",
+      "before": "unassessed",
+      "after": "unassessed",
+      "compatibility": "unassessed",
+      "beforeRaw": "unsupported",
+      "afterRaw": "unsupported",
+      "beforeKind": "assessment",
+      "afterKind": "assessment",
+      "beforeReason": "Agentic TreeviewBody keeps parent references, not authored indentation widths",
+      "afterReason": "Agentic Treeview source positions retain physical box-prefix columns, not normalized virtual indentation widths",
+      "compatibilityReason": "Agentic Treeview source positions retain physical box-prefix columns, not normalized virtual indentation widths"
+    }
+  ]
+}

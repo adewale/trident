@@ -3,6 +3,8 @@
 // These are projections of native data, never parsers or replacement renderers.
 import { record, shapeOf, headOf, edgeType, strokeOf, styleStrings, deepUnset } from '../view-core.mjs'
 import { usecaseLookups, usecaseState, wardleyView, cynefinView } from './ports.mjs'
+import { observedTreeviewIndentation } from '../treeview-observation.mjs'
+import { observedRailroadRules } from '../railroad-observation.mjs'
 
 const PROJECT = 'adewale/agentic-mermaid'
 const text = raw => ({ getDiagramTitle: () => raw.title ?? '', getAccTitle: () => raw.accessibilityTitle ?? '', getAccDescription: () => raw.accessibilityDescription ?? '' })
@@ -90,6 +92,8 @@ function railroad(raw, hooks) {
   return { ...text(raw), getTitle: () => raw.title ?? '', getRules: rules, getRule: name => new Map(rules().map(rule => [rule.name, rule])).get(name) }
 }
 function railroadAst(raw, hooks) {
+  const observed = observedRailroadRules(raw, hooks)
+  if (observed) return { $type: 'Railroad', title: raw.title, accTitle: raw.accessibilityTitle, accDescr: raw.accessibilityDescription, rules: observed }
   const lost = 'Agentic RailroadBody retains normalized expressions, not whether a singleton sequence or choice was written'
   return record({ $type: 'Railroad', title: raw.title, accTitle: raw.accessibilityTitle, accDescr: raw.accessibilityDescription,
     rules: raw.rules.map(rule => record({ $type: 'RailroadRule', name: rule.name }, 'RailroadRule', ['name', 'definition'], { definition: lost }, hooks)),
@@ -102,6 +106,8 @@ function railroadAst(raw, hooks) {
 // model value is obtained by parsing or scanning the diagram source.
 const TREE_BOX_INDENT = 'Agentic Treeview source positions retain physical box-prefix columns, not normalized virtual indentation widths'
 function treeviewIndent(raw, node, hooks) {
+  const observed = observedTreeviewIndentation(raw, hooks)
+  if (observed) return observed.get(node.id)
   const evidence = raw.nativeTreeviewSource
   if (!evidence) return hooks.unavailable('Agentic Treeview indentation requires its native source-map carrier')
   if (!evidence.map) return hooks.unsupported('Agentic parseRegisteredMermaid result retains no Treeview source positions')

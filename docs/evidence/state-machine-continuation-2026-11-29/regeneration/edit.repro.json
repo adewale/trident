@@ -1,0 +1,23 @@
+{
+  "mode": "edit",
+  "root": "/tmp/trident-regeneration-continuation-tPJVGO",
+  "error": "Error: File changed during results snapshot: /tmp/trident-regeneration-continuation-tPJVGO/README.md (retry after edits or result updates finish)",
+  "editorPhase": "temporary prepared",
+  "events": [
+    {
+      "event": "temporaryPrepared",
+      "document": "Original prose.\n<!-- fact:drawing-correct -->2<!-- /fact -->\n"
+    },
+    {
+      "event": "editorSaved",
+      "phase": "temporary prepared",
+      "document": "Edited prose.\n<!-- fact:drawing-correct -->2<!-- /fact -->\n"
+    },
+    {
+      "event": "generationFailed",
+      "error": "Error: File changed during results snapshot: /tmp/trident-regeneration-continuation-tPJVGO/README.md (retry after edits or result updates finish)"
+    }
+  ],
+  "document": "Edited prose.\n<!-- fact:drawing-correct -->2<!-- /fact -->\n",
+  "recoveredDocument": "Edited prose.\n<!-- fact:drawing-correct -->2<!-- /fact -->\n"
+}

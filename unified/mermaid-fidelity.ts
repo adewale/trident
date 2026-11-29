@@ -237,7 +237,18 @@ export async function main(args = process.argv.slice(2)) {
         const entry = candidates.find(p => existsSync(p))
         if (entry) parserEntries[family] = entry
       }
-    targets.push({ project, version: artifact.version, tool, root, peer: { ...peer, artifact }, bun: process.execPath, bunSha256, parserEntries, entry: tool === 'agentic' ? join(root, 'dist/agent-core.js') : tool === 'pele' ? join(root, 'dist/pele.js') : artifact.module })
+    // Observation is an explicitly published package-root API. Do not guess a
+    // private implementation file when a package does not expose that entry.
+    let observationEntry: string | undefined
+    if (tool === 'agentic') {
+      const exposed = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).exports?.['.']
+      const entry = typeof exposed === 'string' ? exposed : exposed?.import ?? exposed?.default
+      if (typeof entry === 'string' && entry.startsWith('./')) {
+        const candidate = resolve(root, entry), rel = relative(root, candidate)
+        if (rel && !rel.startsWith('..') && existsSync(candidate)) observationEntry = candidate
+      }
+    }
+    targets.push({ project, version: artifact.version, tool, root, peer: { ...peer, artifact }, bun: process.execPath, bunSha256, parserEntries, ...(observationEntry ? { observationEntry, observationEntrySha256: byteDigest(observationEntry) } : {}), entry: tool === 'agentic' ? join(root, 'dist/agent-core.js') : tool === 'pele' ? join(root, 'dist/pele.js') : artifact.module })
   }
   const require = createRequire(join(runtime, 'package.json')),
     cli = join(dirname(require.resolve('vitest/package.json')), 'vitest.mjs')

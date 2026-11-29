@@ -1,6 +1,7 @@
 // These public APIs parse the source model consumed by Agentic's renderers.
 // Older packages expose only the source-preserving editing API; keep that
 // binding when the reviewed source parser is absent, never after it rejects.
+import { observeAgenticParse, agenticIgnoredStatements } from './agentic-observation.mjs'
 const SOURCE_PARSERS = { class: 'parseClassDiagram', sequence: 'parseSequenceDiagram', er: 'parseErDiagram', usecase: 'parseUsecaseModel', agentflow: 'parseAgentflowModel' }
 
 // Native metadata uses physical positions in the original input, including
@@ -20,10 +21,30 @@ function nativeCommentLines(source, comments) {
   return [...classified.keys()].filter(line => classified.get(line) === counts.get(line))
 }
 
-export function parseAgenticSource(api, family, source) {
+function ignoredOpaqueLines(body, ignored) {
+  if (!Array.isArray(body?.statements)) return []
+  const opaque = new Map(), observed = new Map()
+  const visit = statements => {
+    for (const statement of statements) {
+      if (statement.kind === 'opaque-block') {
+        if (!Array.isArray(statement.lines) || statement.lines.some(line => typeof line !== 'string')) return false
+        for (const line of statement.lines) opaque.set(line, (opaque.get(line) ?? 0) + 1)
+      } else if (statement.kind === 'fragment') {
+        for (const branch of statement.fragment.branches) if (!visit((branch.statements ?? []).map(entry => entry.statement))) return false
+      }
+    }
+    return true
+  }
+  if (!visit(body.statements)) return []
+  for (const line of ignored) observed.set(line, (observed.get(line) ?? 0) + 1)
+  return [...opaque.keys()].filter(line => observed.get(line) === opaque.get(line))
+}
+
+export function parseAgenticSource(api, family, source, observationApi) {
   const operation = SOURCE_PARSERS[family]
   if (!operation || typeof api[operation] !== 'function') return undefined
-  const model = api[operation](source)
+  const observed = observeAgenticParse(api, family, operation, source, observationApi)
+  const model = observed.value
   // Class's render model expands namespaces but does not record which path
   // prefixes were explicitly declared. Its editing model retains that fact.
   const editable = ['class', 'sequence', 'er'].includes(family) && typeof api.parseRegisteredMermaid === 'function' ? api.parseRegisteredMermaid(source) : undefined
@@ -36,5 +57,6 @@ export function parseAgenticSource(api, family, source) {
     return layout
   } : undefined
   const editingComments = family === 'sequence' && editable?.ok && editable.value.body.kind === family ? nativeCommentLines(source, editable.value.meta?.comments) : undefined
-  return { operation, model, editingComments, editingModel: editable?.ok && editable.value.body.kind === family ? editable.value.body : undefined, nativeLayout }
+  const editingModel = editable?.ok && editable.value.body.kind === family ? editable.value.body : undefined
+  return { operation, model, editingComments, editingIgnoredStatements: ignoredOpaqueLines(editingModel, agenticIgnoredStatements(observed.observation)), observation: observed.observation, editingModel, nativeLayout }
 }

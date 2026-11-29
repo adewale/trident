@@ -70,7 +70,7 @@ export function fidelityTargetIdentity(target: any) {
   const owned = target.peer?.artifact ?? {}
   const artifact = Object.fromEntries(['kind', 'sha256', 'integrity', 'files', 'installedClosureSha256', 'root', 'module', 'executable', 'python', 'wasm', 'adapterCompanions', 'candidate', 'sourceFiles', 'dependencyPatches'].filter(key => owned[key] !== undefined).map(key => [key, owned[key]]))
   const helpers = target.tool === 'mermaid' ? [] : target.tool !== 'bridge' ? ['native-call.mjs', 'bridges/common.mjs'] : target.bridge.command.some((argument: string) => /\.[cm]?[jt]s$/.test(argument)) ? ['bridges/common.mjs'] : []
-  return planDigest({ project: target.project, version: target.version, sha256: target.sha256, tool: target.tool, root: target.root, entry: target.entry, parserEntries: target.parserEntries, configInterface: target.configInterface, usesBun: /Bun/.test(owned.runtime ?? ''), bunSha256: target.bunSha256, bridge, artifact, helpers: fidelityHarnessSources(join(import.meta.dirname, 'mermaid-fidelity'), helpers) })
+  return planDigest({ project: target.project, version: target.version, sha256: target.sha256, tool: target.tool, root: target.root, entry: target.entry, observationEntry: target.observationEntry, observationEntrySha256: target.observationEntrySha256, parserEntries: target.parserEntries, configInterface: target.configInterface, usesBun: /Bun/.test(owned.runtime ?? ''), bunSha256: target.bunSha256, bridge, artifact, helpers: fidelityHarnessSources(join(import.meta.dirname, 'mermaid-fidelity'), helpers) })
 }
 
 export function assertReusableControl(directory: string, identity: string) {

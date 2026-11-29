@@ -1,0 +1,4 @@
+{"action":null,"state":{"owner":"none","phase":{"w1":"waiting","w2":"waiting"}}}
+{"action":"Acquire","state":{"owner":"w1","phase":{"w1":"holding","w2":"waiting"}}}
+{"action":"Reject","state":{"owner":"w1","phase":{"w1":"holding","w2":"rejected"}}}
+{"action":"Release","state":{"owner":"none","phase":{"w1":"done","w2":"rejected"}}}

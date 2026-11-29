@@ -1,0 +1,33 @@
+bun test v1.4.5 (a7733435c)
+
+tests/fidelity-agentic-sequence-comments.test.ts:
+(pass) Agentic native comment classification preserves complete ordered messages: should handle loop statements [1.60ms]
+(pass) Agentic native comment classification preserves complete ordered messages: should add a rect around sequence [0.29ms]
+(pass) Agentic native comment classification preserves complete ordered messages: should allow for nested rects [0.22ms]
+(pass) Agentic native comment classification preserves complete ordered messages: should handle opt statements [0.16ms]
+(pass) Agentic native comment classification preserves complete ordered messages: should handle alt statements [0.11ms]
+(pass) Agentic native comment classification preserves complete ordered messages: should handle alt statements with multiple elses [0.17ms]
+(pass) Agentic native physical comment positions retain frontmatter, init wrapper and CRLF coordinates through nested fragments [0.26ms]
+(pass) Agentic native comments never classify unknown opaque statements as comments (unknown) [0.16ms]
+(pass) Agentic native comments never classify unknown opaque statements as comments (mixed) [0.13ms]
+(pass) Agentic invalid comment-position metadata retains the indexed fallback (out of bounds) [0.12ms]
+(pass) Agentic invalid comment-position metadata retains the indexed fallback (not an integer) [0.09ms]
+(pass) Agentic invalid comment-position metadata retains the indexed fallback (zero) [0.05ms]
+(pass) Agentic invalid comment-position metadata retains the indexed fallback (conflicting duplicate) [0.05ms]
+(pass) Agentic invalid comment-position metadata retains the indexed fallback (mismatched text) [0.05ms]
+(pass) Agentic invalid comment-position metadata retains the indexed fallback (wrong physical line) [0.05ms]
+(pass) Agentic repeated opaque text is skippable only when every physical occurrence is natively classified [0.30ms]
+
+tests/fidelity-agentic-sequence-observation.test.ts:
+(pass) native successful ignored statements preserve exact sequence order: original: should handle special characters in loop [0.42ms]
+(pass) native successful ignored statements preserve exact sequence order: original: should handle special characters in opt [0.24ms]
+(pass) native successful ignored statements preserve exact sequence order: original: should handle no-label opt [0.15ms]
+(pass) successful native model equality does not turn opaque controls into ignored statements [0.74ms]
+(pass) native unrecognized-before-throw never publishes a successful ignored classification [0.16ms]
+(pass) native ignored association fails closed for incomplete, ambiguous or mutating traces [1.10ms]
+(pass) a hash entity remains a message; nested comments preserve notes and activation order [0.41ms]
+
+ 23 pass
+ 0 fail
+ 175 expect() calls
+Ran 23 tests across 2 files. [23.00ms]

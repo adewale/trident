@@ -126,6 +126,20 @@ test('a changed bridge invalidates only its own candidate qualification', async 
   expect([...qualifiedNodeFiles(record, 'control', other)]).toEqual(['b'])
 })
 
+test('a public observation entry change revokes its candidate qualification', async () => {
+  const { fidelityTargetIdentity } = await import('../unified/fidelity-control.ts')
+  const { qualifiedNodeFiles } = await import('../unified/mermaid-fidelity.ts')
+  const { currentReferencePin } = await import('../reference/source.ts')
+  const root = temporary.dir(), entry = join(root, 'public.mjs')
+  writeFileSync(entry, 'original public observer')
+  const target = () => ({ project: 'observed', version: '1', tool: 'agentic', entry: join(root, 'core.mjs'), observationEntry: entry, observationEntrySha256: byteDigest(entry) })
+  const record = { protocol: 'dom-free-qualification-v3', commit: currentReferencePin.commit, controlIdentity: 'control', targets: { observed: fidelityTargetIdentity(target()) }, additionalFiles: { observed: ['original.spec.ts'] } }
+  expect([...qualifiedNodeFiles(record, 'control', target())]).toEqual(['original.spec.ts'])
+  writeFileSync(entry, 'changed public observer')
+  expect([...qualifiedNodeFiles(record, 'control', target())]).toEqual([])
+  expect([...qualifiedNodeFiles(record, 'control', { ...target(), observationEntry: undefined, observationEntrySha256: undefined })]).toEqual([])
+})
+
 test('package scope affects execution even though the release label does not', async () => {
   const { dependencyExecutionInputs } = await import('../portable/artifact-dependencies.ts')
   const root = temporary.dir(), manifest = { name: 'tool', version: '1', type: 'module', imports: { '#helper': './first.js' } }

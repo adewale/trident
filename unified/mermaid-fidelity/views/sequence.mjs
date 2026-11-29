@@ -579,11 +579,11 @@ function agenticSource(raw, hooks) {
       return [a.id, messageAt[a[field]]]
     }))
   }
-  // Only exact native-classified comment lines have no list entry. Every other
-  // opaque record, at any nesting depth, needs the indexed render fallback.
-  const comments = new Set(raw.editingComments ?? [])
+  // Native-classified comments and successful strict-parser ignored statements
+  // have no list entry. Other opaque records need the indexed render fallback.
+  const comments = new Set([...(raw.editingComments ?? []), ...(raw.editingIgnoredStatements ?? [])])
   const modeled = statements => statements.every(statement => (statement.kind !== 'opaque-block' || agenticCommentBlock(statement, comments)) && (statement.kind !== 'fragment' || statement.fragment.branches.every(branch => modeled((branch.statements ?? []).map(entry => entry.statement)))))
-  const ordered = raw.editingModel && modeled(raw.editingModel.statements) ? agentic(raw.editingModel, hooks, raw.editingComments) : undefined
+  const ordered = raw.editingModel && modeled(raw.editingModel.statements) ? agentic(raw.editingModel, hooks, [...comments]) : undefined
   return {
     ...messageView(() => layout().list, noWrap, hooks),
     ...(ordered ? { getMessages: ordered.getMessages } : {}),

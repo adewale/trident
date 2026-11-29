@@ -49,7 +49,7 @@ test('Agentic source parser capability selection preserves the full input and ne
 test('Agentic source classes expose native attributes, methods, annotations, styles and nested namespace declarations', () => {
   const view = sourceView('class'), c = view.getClass('C')
   expect([c.label, c.type, c.annotations, c.parent, c.cssClasses]).toEqual(['C', 'T', ['interface'], 'A.B', 'default hot'])
-  expect(() => c.styles).toThrow('unsupported:')
+  expect(() => c.styles).toThrow('gap:')
   expect(sourceView('class', { classDefs: new Map() }).getClass('C').styles).toEqual(['stroke:blue'])
   expect(c.members[0].id).toBe('String name')
   expect(c.members[0].getDisplayDetails()).toEqual({ displayText: '+String name', cssStyle: '' })

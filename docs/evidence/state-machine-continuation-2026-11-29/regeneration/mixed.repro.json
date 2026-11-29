@@ -1,0 +1,17 @@
+{
+  "mode": "mixed",
+  "root": "/tmp/trident-regeneration-continuation-6YAM8z",
+  "error": "Error: File changed during results snapshot: /tmp/trident-regeneration-continuation-6YAM8z/results/release/drawing-correctness.json (retry after edits or result updates finish)",
+  "peer": {
+    "error": "Error: Operation already owned or interrupted; inspect the owner before removing /tmp/trident-regeneration-continuation-6YAM8z/.results-snapshot.lock",
+    "completed": false
+  },
+  "events": [
+    {
+      "event": "generationFailed",
+      "error": "Error: File changed during results snapshot: /tmp/trident-regeneration-continuation-6YAM8z/results/release/drawing-correctness.json (retry after edits or result updates finish)"
+    }
+  ],
+  "document": "Original prose.\n<!-- fact:drawing-correct -->2<!-- /fact -->\n",
+  "recoveredDocument": "Original prose.\n<!-- fact:drawing-correct -->3<!-- /fact -->\n"
+}
