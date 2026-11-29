@@ -1,0 +1,2494 @@
+{
+  "protocol": "trident-agentic-exact-native-schema-review-v1",
+  "date": "2026-11-29",
+  "corpus": {
+    "sha256": "aa50de1e73f619c872e92b4a32716f8cec4ea24fb56d10406f462fd0275cb71a",
+    "entries": 1087,
+    "distinctSources": 1084,
+    "families": [
+      "flowchart",
+      "sequence",
+      "class",
+      "er",
+      "state",
+      "timeline",
+      "journey",
+      "architecture",
+      "xychart",
+      "pie",
+      "quadrant",
+      "gantt",
+      "mindmap",
+      "gitgraph",
+      "radar",
+      "sankey",
+      "c4",
+      "packet",
+      "kanban",
+      "requirement",
+      "treemap",
+      "ishikawa",
+      "block",
+      "venn",
+      "treeview",
+      "wardley",
+      "eventmodeling",
+      "cynefin",
+      "railroad",
+      "swimlane",
+      "agentflow",
+      "usecase",
+      "zenuml"
+    ]
+  },
+  "snapshotControls": 6,
+  "artifacts": [
+    {
+      "artifact": {
+        "label": "frozen927",
+        "version": "0.5.7",
+        "revision": "927b907d79325d8db5b6b892f51fd7b3fd7c94d6",
+        "archiveSha256": "98a0cc422976e479c25010ac3ebfe8b1c08a70ac26470050c6a6f92f8ce984bb",
+        "installedClosureSha256": "3348d79414640f30d4715f3f403782ad38a1cba7d4ad9478930f8bb6142f36a9",
+        "verifiedInstalledClosure": true,
+        "rootEntry": "./dist/index.js",
+        "coreEntry": "./dist/agent-core.js"
+      },
+      "exports": {
+        "parseRegisteredMermaid": {
+          "root": "function",
+          "core": "function"
+        },
+        "parseClassDiagram": {
+          "root": "function",
+          "core": "function"
+        },
+        "parseSequenceDiagram": {
+          "root": "function",
+          "core": "function"
+        },
+        "parseErDiagram": {
+          "root": "function",
+          "core": "function"
+        },
+        "parseUsecaseModel": {
+          "root": "function",
+          "core": "function"
+        },
+        "parseAgentflowModel": {
+          "root": "function",
+          "core": "function"
+        },
+        "parseRailroad": {
+          "root": "undefined",
+          "core": "undefined"
+        },
+        "withParserObservation": {
+          "root": "function",
+          "core": "undefined"
+        },
+        "renderMermaidASCII": {
+          "root": "function",
+          "core": "function"
+        }
+      },
+      "declarations": [
+        {
+          "file": "./dist/index.d.ts",
+          "sha256": "4c0a6294952a14786bc8852304f2f6388ae304c160f8e4bafec0ca1453315fd7"
+        },
+        {
+          "file": "./dist/agent-core.d.ts",
+          "sha256": "a08eb64334f91bf649262fd474e2a2856f7744900da6cc39671daf107724a4ff"
+        }
+      ],
+      "counts": {
+        "parseRegisteredMermaid": {
+          "compared": 1087,
+          "equal": 1087,
+          "mismatches": 0,
+          "rootReturned": 1087,
+          "rootThrew": 0
+        },
+        "parseSequenceDiagram": {
+          "compared": 130,
+          "equal": 130,
+          "mismatches": 0,
+          "rootReturned": 130,
+          "rootThrew": 0
+        },
+        "parseClassDiagram": {
+          "compared": 43,
+          "equal": 43,
+          "mismatches": 0,
+          "rootReturned": 43,
+          "rootThrew": 0
+        },
+        "parseErDiagram": {
+          "compared": 69,
+          "equal": 69,
+          "mismatches": 0,
+          "rootReturned": 69,
+          "rootThrew": 0
+        },
+        "parseAgentflowModel": {
+          "compared": 12,
+          "equal": 12,
+          "mismatches": 0,
+          "rootReturned": 12,
+          "rootThrew": 0
+        },
+        "parseUsecaseModel": {
+          "compared": 24,
+          "equal": 24,
+          "mismatches": 0,
+          "rootReturned": 24,
+          "rootThrew": 0
+        }
+      },
+      "reviewProbes": 53,
+      "strictFixtures": 5,
+      "runtimeCounts": {
+        "sources": 1145,
+        "nativeModels": 1114,
+        "nativeRefusals": 31,
+        "selectedViews": 86,
+        "selectedFamilies": [
+          "flowchart",
+          "sequence",
+          "class",
+          "er",
+          "state",
+          "timeline",
+          "journey",
+          "architecture",
+          "xychart",
+          "pie",
+          "quadrant",
+          "gantt",
+          "mindmap",
+          "gitgraph",
+          "radar",
+          "sankey",
+          "c4",
+          "packet",
+          "kanban",
+          "requirement",
+          "treemap",
+          "ishikawa",
+          "block",
+          "venn",
+          "treeview",
+          "wardley",
+          "eventmodeling",
+          "cynefin",
+          "railroad",
+          "swimlanes",
+          "agentflow",
+          "usecase",
+          "zenuml"
+        ]
+      }
+    },
+    {
+      "artifact": {
+        "label": "base9069",
+        "version": "0.5.7",
+        "revision": "9069a4a54702e2a6e22d24f622bd7fc567eccaf2",
+        "archiveSha256": "69334b2ab5c432658546a161d81e0a5e4017812b7c49439c49cac7b5710a5985",
+        "installedClosureSha256": "cb71897096eac5cafa6b87400f257ad064e5344ea9a5aabf989015df22aa0a60",
+        "verifiedInstalledClosure": true,
+        "rootEntry": "./dist/index.js",
+        "coreEntry": "./dist/agent-core.js"
+      },
+      "exports": {
+        "parseRegisteredMermaid": {
+          "root": "function",
+          "core": "function"
+        },
+        "parseClassDiagram": {
+          "root": "function",
+          "core": "function"
+        },
+        "parseSequenceDiagram": {
+          "root": "function",
+          "core": "function"
+        },
+        "parseErDiagram": {
+          "root": "function",
+          "core": "function"
+        },
+        "parseUsecaseModel": {
+          "root": "function",
+          "core": "function"
+        },
+        "parseAgentflowModel": {
+          "root": "function",
+          "core": "function"
+        },
+        "parseRailroad": {
+          "root": "undefined",
+          "core": "undefined"
+        },
+        "withParserObservation": {
+          "root": "function",
+          "core": "undefined"
+        },
+        "renderMermaidASCII": {
+          "root": "function",
+          "core": "function"
+        }
+      },
+      "declarations": [
+        {
+          "file": "./dist/index.d.ts",
+          "sha256": "c67193638746e9391add069cde7c85c42a369424107d585a0a8c6e50dcabaeb9"
+        },
+        {
+          "file": "./dist/agent-core.d.ts",
+          "sha256": "4e4fdc0437e42553caf6bd8ad32af621907e1c5c0180e1861c7920ca4dae7a7e"
+        }
+      ],
+      "counts": {
+        "parseRegisteredMermaid": {
+          "compared": 1087,
+          "equal": 1087,
+          "mismatches": 0,
+          "rootReturned": 1087,
+          "rootThrew": 0
+        },
+        "parseSequenceDiagram": {
+          "compared": 130,
+          "equal": 130,
+          "mismatches": 0,
+          "rootReturned": 130,
+          "rootThrew": 0
+        },
+        "parseClassDiagram": {
+          "compared": 43,
+          "equal": 43,
+          "mismatches": 0,
+          "rootReturned": 43,
+          "rootThrew": 0
+        },
+        "parseErDiagram": {
+          "compared": 69,
+          "equal": 69,
+          "mismatches": 0,
+          "rootReturned": 69,
+          "rootThrew": 0
+        },
+        "parseAgentflowModel": {
+          "compared": 12,
+          "equal": 12,
+          "mismatches": 0,
+          "rootReturned": 12,
+          "rootThrew": 0
+        },
+        "parseUsecaseModel": {
+          "compared": 24,
+          "equal": 24,
+          "mismatches": 0,
+          "rootReturned": 24,
+          "rootThrew": 0
+        }
+      },
+      "reviewProbes": 53,
+      "strictFixtures": 5,
+      "runtimeCounts": {
+        "sources": 1145,
+        "nativeModels": 1114,
+        "nativeRefusals": 31,
+        "selectedViews": 86,
+        "selectedFamilies": [
+          "flowchart",
+          "sequence",
+          "class",
+          "er",
+          "state",
+          "timeline",
+          "journey",
+          "architecture",
+          "xychart",
+          "pie",
+          "quadrant",
+          "gantt",
+          "mindmap",
+          "gitgraph",
+          "radar",
+          "sankey",
+          "c4",
+          "packet",
+          "kanban",
+          "requirement",
+          "treemap",
+          "ishikawa",
+          "block",
+          "venn",
+          "treeview",
+          "wardley",
+          "eventmodeling",
+          "cynefin",
+          "railroad",
+          "swimlanes",
+          "agentflow",
+          "usecase",
+          "zenuml"
+        ]
+      }
+    },
+    {
+      "artifact": {
+        "label": "candidatea651",
+        "version": "0.5.7",
+        "revision": "a651db1b977fa48e5053cdb392d5f824c0f19eef",
+        "archiveSha256": "efd4e57c8f6f21c87f6597203f07eba5572eff2fd58c4bea0acc2223edb62fbf",
+        "installedClosureSha256": "47702d2ca85f3d2bf4388d899a0c88665b7363446052bfa137754205764780e5",
+        "verifiedInstalledClosure": true,
+        "rootEntry": "./dist/index.js",
+        "coreEntry": "./dist/agent-core.js"
+      },
+      "exports": {
+        "parseRegisteredMermaid": {
+          "root": "function",
+          "core": "function"
+        },
+        "parseClassDiagram": {
+          "root": "function",
+          "core": "function"
+        },
+        "parseSequenceDiagram": {
+          "root": "function",
+          "core": "function"
+        },
+        "parseErDiagram": {
+          "root": "function",
+          "core": "function"
+        },
+        "parseUsecaseModel": {
+          "root": "function",
+          "core": "function"
+        },
+        "parseAgentflowModel": {
+          "root": "function",
+          "core": "function"
+        },
+        "parseRailroad": {
+          "root": "function",
+          "core": "function"
+        },
+        "withParserObservation": {
+          "root": "function",
+          "core": "undefined"
+        },
+        "renderMermaidASCII": {
+          "root": "function",
+          "core": "function"
+        }
+      },
+      "declarations": [
+        {
+          "file": "./dist/index.d.ts",
+          "sha256": "ebd693d1693a7afae4869209558eb0346ecdd175ca15f5dcabc7f7bda8229ffa"
+        },
+        {
+          "file": "./dist/agent-core.d.ts",
+          "sha256": "17f1f485afe255a50a72a518ed69806024e2bdc3b2f9e71b68135015df1293c7"
+        }
+      ],
+      "counts": {
+        "parseRegisteredMermaid": {
+          "compared": 1087,
+          "equal": 1087,
+          "mismatches": 0,
+          "rootReturned": 1087,
+          "rootThrew": 0
+        },
+        "parseSequenceDiagram": {
+          "compared": 130,
+          "equal": 130,
+          "mismatches": 0,
+          "rootReturned": 130,
+          "rootThrew": 0
+        },
+        "parseClassDiagram": {
+          "compared": 43,
+          "equal": 43,
+          "mismatches": 0,
+          "rootReturned": 43,
+          "rootThrew": 0
+        },
+        "parseErDiagram": {
+          "compared": 69,
+          "equal": 69,
+          "mismatches": 0,
+          "rootReturned": 69,
+          "rootThrew": 0
+        },
+        "parseRailroad": {
+          "compared": 14,
+          "equal": 14,
+          "mismatches": 0,
+          "rootReturned": 14,
+          "rootThrew": 0
+        },
+        "parseAgentflowModel": {
+          "compared": 12,
+          "equal": 12,
+          "mismatches": 0,
+          "rootReturned": 12,
+          "rootThrew": 0
+        },
+        "parseUsecaseModel": {
+          "compared": 24,
+          "equal": 24,
+          "mismatches": 0,
+          "rootReturned": 24,
+          "rootThrew": 0
+        }
+      },
+      "reviewProbes": 53,
+      "strictFixtures": 5,
+      "runtimeCounts": {
+        "sources": 1145,
+        "nativeModels": 1114,
+        "nativeRefusals": 31,
+        "selectedViews": 86,
+        "selectedFamilies": [
+          "flowchart",
+          "sequence",
+          "class",
+          "er",
+          "state",
+          "timeline",
+          "journey",
+          "architecture",
+          "xychart",
+          "pie",
+          "quadrant",
+          "gantt",
+          "mindmap",
+          "gitgraph",
+          "radar",
+          "sankey",
+          "c4",
+          "packet",
+          "kanban",
+          "requirement",
+          "treemap",
+          "ishikawa",
+          "block",
+          "venn",
+          "treeview",
+          "wardley",
+          "eventmodeling",
+          "cynefin",
+          "railroad",
+          "swimlanes",
+          "agentflow",
+          "usecase",
+          "zenuml"
+        ]
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "before": "frozen927",
+      "after": "base9069",
+      "commonCalls": 1365,
+      "addedCalls": [],
+      "changed": [],
+      "changedProbes": [],
+      "changedFixtures": [],
+      "runtimeChanged": []
+    },
+    {
+      "before": "base9069",
+      "after": "candidatea651",
+      "commonCalls": 1365,
+      "addedCalls": [
+        {
+          "id": "docs:railroad:0",
+          "family": "railroad",
+          "method": "parseRailroad"
+        },
+        {
+          "id": "docs:railroad:1",
+          "family": "railroad",
+          "method": "parseRailroad"
+        },
+        {
+          "id": "docs:railroad:2",
+          "family": "railroad",
+          "method": "parseRailroad"
+        },
+        {
+          "id": "docs:railroad:3",
+          "family": "railroad",
+          "method": "parseRailroad"
+        },
+        {
+          "id": "docs:railroad:4",
+          "family": "railroad",
+          "method": "parseRailroad"
+        },
+        {
+          "id": "docs:railroad:5",
+          "family": "railroad",
+          "method": "parseRailroad"
+        },
+        {
+          "id": "docs:railroad:6",
+          "family": "railroad",
+          "method": "parseRailroad"
+        },
+        {
+          "id": "docs:railroad:7",
+          "family": "railroad",
+          "method": "parseRailroad"
+        },
+        {
+          "id": "docs:railroad:8",
+          "family": "railroad",
+          "method": "parseRailroad"
+        },
+        {
+          "id": "docs:railroad:9",
+          "family": "railroad",
+          "method": "parseRailroad"
+        },
+        {
+          "id": "docs:railroad:10",
+          "family": "railroad",
+          "method": "parseRailroad"
+        },
+        {
+          "id": "docs:railroad:11",
+          "family": "railroad",
+          "method": "parseRailroad"
+        },
+        {
+          "id": "docs:railroad:12",
+          "family": "railroad",
+          "method": "parseRailroad"
+        },
+        {
+          "id": "docs:railroad:13",
+          "family": "railroad",
+          "method": "parseRailroad"
+        }
+      ],
+      "changed": [],
+      "changedProbes": [],
+      "changedFixtures": [],
+      "runtimeChanged": [
+        {
+          "id": "registry:radar",
+          "family": "radar",
+          "differences": {
+            "raw": {
+              "path": "$.nativeParserObservation.events",
+              "beforeKeys": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10",
+                "11",
+                "12",
+                "13",
+                "14"
+              ],
+              "afterKeys": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10",
+                "11",
+                "12",
+                "13",
+                "14",
+                "15",
+                "16",
+                "17",
+                "18",
+                "19",
+                "20"
+              ]
+            }
+          }
+        },
+        {
+          "id": "editor:radar",
+          "family": "radar",
+          "differences": {
+            "raw": {
+              "path": "$.nativeParserObservation.events",
+              "beforeKeys": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10",
+                "11",
+                "12",
+                "13",
+                "14",
+                "15",
+                "16",
+                "17",
+                "18",
+                "19",
+                "20"
+              ],
+              "afterKeys": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10",
+                "11",
+                "12",
+                "13",
+                "14",
+                "15",
+                "16",
+                "17",
+                "18",
+                "19",
+                "20",
+                "21",
+                "22",
+                "23",
+                "24",
+                "25",
+                "26",
+                "27",
+                "28",
+                "29",
+                "30",
+                "31",
+                "32"
+              ]
+            }
+          }
+        },
+        {
+          "id": "portfolio:radar:60",
+          "family": "radar",
+          "differences": {
+            "raw": {
+              "path": "$.nativeParserObservation.events",
+              "beforeKeys": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10",
+                "11",
+                "12",
+                "13",
+                "14",
+                "15",
+                "16",
+                "17",
+                "18"
+              ],
+              "afterKeys": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10",
+                "11",
+                "12",
+                "13",
+                "14",
+                "15",
+                "16",
+                "17",
+                "18",
+                "19",
+                "20",
+                "21",
+                "22",
+                "23",
+                "24",
+                "25",
+                "26",
+                "27",
+                "28",
+                "29",
+                "30"
+              ]
+            }
+          }
+        },
+        {
+          "id": "portfolio:radar:61",
+          "family": "radar",
+          "differences": {
+            "raw": {
+              "path": "$.nativeParserObservation.events",
+              "beforeKeys": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10",
+                "11"
+              ],
+              "afterKeys": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10",
+                "11",
+                "12",
+                "13",
+                "14"
+              ]
+            }
+          }
+        },
+        {
+          "id": "portfolio:radar:62",
+          "family": "radar",
+          "differences": {
+            "raw": {
+              "path": "$.nativeParserObservation.events",
+              "beforeKeys": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10",
+                "11",
+                "12",
+                "13",
+                "14",
+                "15",
+                "16",
+                "17",
+                "18"
+              ],
+              "afterKeys": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10",
+                "11",
+                "12",
+                "13",
+                "14",
+                "15",
+                "16",
+                "17",
+                "18",
+                "19",
+                "20",
+                "21",
+                "22",
+                "23",
+                "24",
+                "25",
+                "26",
+                "27",
+                "28",
+                "29",
+                "30"
+              ]
+            }
+          }
+        },
+        {
+          "id": "portfolio:radar:63",
+          "family": "radar",
+          "differences": {
+            "raw": {
+              "path": "$.nativeParserObservation.events",
+              "beforeKeys": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10",
+                "11",
+                "12",
+                "13",
+                "14",
+                "15",
+                "16",
+                "17"
+              ],
+              "afterKeys": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10",
+                "11",
+                "12",
+                "13",
+                "14",
+                "15",
+                "16",
+                "17",
+                "18",
+                "19",
+                "20",
+                "21",
+                "22",
+                "23",
+                "24",
+                "25"
+              ]
+            }
+          }
+        },
+        {
+          "id": "scaling:radar:12-series-24-axes",
+          "family": "radar",
+          "differences": {
+            "raw": {
+              "path": "$.nativeParserObservation.events",
+              "beforeKeys": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10",
+                "11",
+                "12",
+                "13",
+                "14",
+                "15",
+                "16",
+                "17",
+                "18",
+                "19",
+                "20",
+                "21",
+                "22",
+                "23",
+                "24",
+                "25",
+                "26",
+                "27",
+                "28",
+                "29",
+                "30",
+                "31",
+                "32",
+                "33",
+                "34",
+                "35",
+                "36",
+                "37",
+                "38",
+                "39",
+                "40",
+                "41",
+                "42",
+                "43",
+                "44",
+                "45",
+                "46",
+                "47",
+                "48",
+                "49",
+                "50",
+                "51",
+                "52",
+                "53",
+                "54",
+                "55",
+                "56",
+                "57",
+                "58",
+                "59",
+                "60",
+                "61",
+                "62",
+                "63",
+                "64",
+                "65",
+                "66",
+                "67",
+                "68",
+                "69",
+                "70",
+                "71",
+                "72",
+                "73",
+                "74",
+                "75",
+                "76",
+                "77",
+                "78",
+                "79",
+                "80",
+                "81",
+                "82",
+                "83",
+                "84",
+                "85",
+                "86",
+                "87",
+                "88"
+              ],
+              "afterKeys": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10",
+                "11",
+                "12",
+                "13",
+                "14",
+                "15",
+                "16",
+                "17",
+                "18",
+                "19",
+                "20",
+                "21",
+                "22",
+                "23",
+                "24",
+                "25",
+                "26",
+                "27",
+                "28",
+                "29",
+                "30",
+                "31",
+                "32",
+                "33",
+                "34",
+                "35",
+                "36",
+                "37",
+                "38",
+                "39",
+                "40",
+                "41",
+                "42",
+                "43",
+                "44",
+                "45",
+                "46",
+                "47",
+                "48",
+                "49",
+                "50",
+                "51",
+                "52",
+                "53",
+                "54",
+                "55",
+                "56",
+                "57",
+                "58",
+                "59",
+                "60",
+                "61",
+                "62",
+                "63",
+                "64",
+                "65",
+                "66",
+                "67",
+                "68",
+                "69",
+                "70",
+                "71",
+                "72",
+                "73",
+                "74",
+                "75",
+                "76",
+                "77",
+                "78",
+                "79",
+                "80",
+                "81",
+                "82",
+                "83",
+                "84",
+                "85",
+                "86",
+                "87",
+                "88",
+                "89",
+                "90",
+                "91",
+                "92",
+                "93",
+                "94",
+                "95",
+                "96",
+                "97",
+                "98",
+                "99",
+                "100",
+                "101",
+                "102",
+                "103",
+                "104",
+                "105",
+                "106",
+                "107",
+                "108",
+                "109",
+                "110",
+                "111",
+                "112",
+                "113",
+                "114",
+                "115",
+                "116",
+                "117",
+                "118",
+                "119",
+                "120",
+                "121",
+                "122",
+                "123",
+                "124",
+                "125",
+                "126",
+                "127",
+                "128",
+                "129",
+                "130",
+                "131",
+                "132",
+                "133",
+                "134",
+                "135",
+                "136",
+                "137",
+                "138",
+                "139",
+                "140",
+                "141",
+                "142",
+                "143",
+                "144",
+                "145",
+                "146",
+                "147",
+                "148",
+                "149",
+                "150",
+                "151",
+                "152",
+                "153",
+                "154",
+                "155",
+                "156",
+                "157",
+                "158",
+                "159",
+                "160",
+                "161",
+                "162",
+                "163",
+                "164",
+                "165",
+                "166",
+                "167",
+                "168",
+                "169",
+                "170",
+                "171",
+                "172",
+                "173",
+                "174",
+                "175",
+                "176",
+                "177",
+                "178",
+                "179",
+                "180",
+                "181",
+                "182",
+                "183",
+                "184",
+                "185",
+                "186",
+                "187",
+                "188",
+                "189",
+                "190",
+                "191",
+                "192",
+                "193",
+                "194",
+                "195",
+                "196",
+                "197",
+                "198",
+                "199",
+                "200",
+                "201",
+                "202",
+                "203",
+                "204",
+                "205",
+                "206",
+                "207",
+                "208",
+                "209",
+                "210",
+                "211",
+                "212",
+                "213",
+                "214",
+                "215",
+                "216",
+                "217",
+                "218",
+                "219",
+                "220",
+                "221",
+                "222",
+                "223",
+                "224",
+                "225",
+                "226",
+                "227",
+                "228",
+                "229",
+                "230",
+                "231",
+                "232",
+                "233",
+                "234",
+                "235",
+                "236",
+                "237",
+                "238",
+                "239",
+                "240",
+                "241",
+                "242",
+                "243",
+                "244",
+                "245",
+                "246",
+                "247",
+                "248",
+                "249",
+                "250",
+                "251",
+                "252",
+                "253",
+                "254",
+                "255",
+                "256",
+                "257",
+                "258",
+                "259",
+                "260",
+                "261",
+                "262",
+                "263",
+                "264",
+                "265",
+                "266",
+                "267",
+                "268",
+                "269",
+                "270",
+                "271",
+                "272",
+                "273",
+                "274",
+                "275",
+                "276",
+                "277",
+                "278",
+                "279",
+                "280",
+                "281",
+                "282",
+                "283",
+                "284",
+                "285",
+                "286",
+                "287",
+                "288",
+                "289",
+                "290",
+                "291",
+                "292",
+                "293",
+                "294",
+                "295",
+                "296",
+                "297",
+                "298",
+                "299",
+                "300",
+                "301",
+                "302",
+                "303",
+                "304",
+                "305",
+                "306",
+                "307",
+                "308",
+                "309",
+                "310",
+                "311",
+                "312",
+                "313",
+                "314",
+                "315",
+                "316",
+                "317",
+                "318",
+                "319",
+                "320",
+                "321",
+                "322",
+                "323",
+                "324",
+                "325",
+                "326",
+                "327",
+                "328",
+                "329",
+                "330",
+                "331",
+                "332",
+                "333",
+                "334",
+                "335",
+                "336",
+                "337",
+                "338",
+                "339",
+                "340",
+                "341",
+                "342",
+                "343",
+                "344",
+                "345",
+                "346",
+                "347",
+                "348",
+                "349",
+                "350",
+                "351",
+                "352",
+                "353",
+                "354",
+                "355",
+                "356",
+                "357",
+                "358",
+                "359",
+                "360",
+                "361",
+                "362",
+                "363",
+                "364",
+                "365",
+                "366",
+                "367",
+                "368",
+                "369",
+                "370",
+                "371",
+                "372",
+                "373",
+                "374",
+                "375",
+                "376"
+              ]
+            }
+          }
+        },
+        {
+          "id": "corpus:mermaid-upstream-suite-bench:radar-upstream-should-draw-a-complex-radar-diagram",
+          "family": "radar",
+          "differences": {
+            "raw": {
+              "path": "$.nativeParserObservation.events",
+              "beforeKeys": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10",
+                "11",
+                "12",
+                "13",
+                "14",
+                "15",
+                "16",
+                "17",
+                "18",
+                "19",
+                "20"
+              ],
+              "afterKeys": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10",
+                "11",
+                "12",
+                "13",
+                "14",
+                "15",
+                "16",
+                "17",
+                "18",
+                "19",
+                "20",
+                "21",
+                "22",
+                "23",
+                "24",
+                "25",
+                "26"
+              ]
+            }
+          }
+        },
+        {
+          "id": "corpus:mermaid-upstream-suite-bench:radar-upstream-should-draw-a-simple-radar-diagram",
+          "family": "radar",
+          "differences": {
+            "raw": {
+              "path": "$.nativeParserObservation.events",
+              "beforeKeys": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7"
+              ],
+              "afterKeys": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ]
+            }
+          }
+        },
+        {
+          "id": "corpus:mermaid-upstream-suite-bench:radar-upstream-should-handle-a-simple-radar-definition",
+          "family": "radar",
+          "differences": {
+            "raw": {
+              "path": "$.nativeParserObservation.events",
+              "beforeKeys": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7"
+              ],
+              "afterKeys": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ]
+            }
+          }
+        },
+        {
+          "id": "corpus:mermaid-upstream-suite-bench:radar-upstream-should-handle-curve-with-detailed-data-in-any-order",
+          "family": "radar",
+          "differences": {
+            "raw": {
+              "path": "$.nativeParserObservation.events",
+              "beforeKeys": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10",
+                "11",
+                "12",
+                "13"
+              ],
+              "afterKeys": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10",
+                "11",
+                "12",
+                "13",
+                "14",
+                "15",
+                "16"
+              ]
+            }
+          }
+        },
+        {
+          "id": "corpus:mermaid-upstream-suite-bench:radar-upstream-should-handle-diagram-with-data-and-title",
+          "family": "radar",
+          "differences": {
+            "raw": {
+              "path": "$.nativeParserObservation.events",
+              "beforeKeys": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9"
+              ],
+              "afterKeys": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10",
+                "11",
+                "12"
+              ]
+            }
+          }
+        },
+        {
+          "id": "corpus:mermaid-upstream-suite-bench:radar-upstream-should-handle-radar-diagram-with-comments",
+          "family": "radar",
+          "differences": {
+            "raw": {
+              "path": "$.nativeParserObservation.events",
+              "beforeKeys": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7"
+              ],
+              "afterKeys": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ]
+            }
+          }
+        },
+        {
+          "id": "corpus:mermaid-upstream-suite-bench:radar-upstream-should-handle-radar-diagram-with-config-override",
+          "family": "radar",
+          "differences": {
+            "raw": {
+              "path": "$.nativeParserObservation.events",
+              "beforeKeys": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7"
+              ],
+              "afterKeys": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ]
+            }
+          }
+        },
+        {
+          "id": "corpus:mermaid-upstream-suite-bench:radar-upstream-should-handle-radar-diagram-with-radar-style-override",
+          "family": "radar",
+          "differences": {
+            "raw": {
+              "path": "$.nativeParserObservation.events",
+              "beforeKeys": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7"
+              ],
+              "afterKeys": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ]
+            }
+          }
+        },
+        {
+          "id": "corpus:mermaid-upstream-suite-bench:radar-upstream-should-parse-radar-diagram-with-theme-override",
+          "family": "radar",
+          "differences": {
+            "raw": {
+              "path": "$.nativeParserObservation.events",
+              "beforeKeys": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7"
+              ],
+              "afterKeys": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ]
+            }
+          }
+        },
+        {
+          "id": "docs:railroad:0",
+          "family": "railroad",
+          "differences": {
+            "raw": {
+              "path": "$",
+              "beforeKeys": [
+                "kind",
+                "notation",
+                "rules",
+                "title",
+                "nativeLayout",
+                "nativeParserObservation",
+                "readNativeParserObservation",
+                "readNativeClassActions"
+              ],
+              "afterKeys": [
+                "kind",
+                "notation",
+                "rules",
+                "title",
+                "nativeParser",
+                "editingModel",
+                "editingComments",
+                "editingIgnoredStatements",
+                "nativeParserObservation",
+                "nativeLayout",
+                "readNativeClassActions"
+              ]
+            }
+          }
+        },
+        {
+          "id": "docs:railroad:1",
+          "family": "railroad",
+          "differences": {
+            "raw": {
+              "path": "$",
+              "beforeKeys": [
+                "kind",
+                "notation",
+                "rules",
+                "nativeLayout",
+                "nativeParserObservation",
+                "readNativeParserObservation",
+                "readNativeClassActions"
+              ],
+              "afterKeys": [
+                "kind",
+                "notation",
+                "rules",
+                "nativeParser",
+                "editingModel",
+                "editingComments",
+                "editingIgnoredStatements",
+                "nativeParserObservation",
+                "nativeLayout",
+                "readNativeClassActions"
+              ]
+            }
+          }
+        },
+        {
+          "id": "docs:railroad:2",
+          "family": "railroad",
+          "differences": {
+            "raw": {
+              "path": "$",
+              "beforeKeys": [
+                "kind",
+                "notation",
+                "rules",
+                "nativeLayout",
+                "nativeParserObservation",
+                "readNativeParserObservation",
+                "readNativeClassActions"
+              ],
+              "afterKeys": [
+                "kind",
+                "notation",
+                "rules",
+                "nativeParser",
+                "editingModel",
+                "editingComments",
+                "editingIgnoredStatements",
+                "nativeParserObservation",
+                "nativeLayout",
+                "readNativeClassActions"
+              ]
+            }
+          }
+        },
+        {
+          "id": "docs:railroad:3",
+          "family": "railroad",
+          "differences": {
+            "raw": {
+              "path": "$",
+              "beforeKeys": [
+                "kind",
+                "notation",
+                "rules",
+                "nativeLayout",
+                "nativeParserObservation",
+                "readNativeParserObservation",
+                "readNativeClassActions"
+              ],
+              "afterKeys": [
+                "kind",
+                "notation",
+                "rules",
+                "nativeParser",
+                "editingModel",
+                "editingComments",
+                "editingIgnoredStatements",
+                "nativeParserObservation",
+                "nativeLayout",
+                "readNativeClassActions"
+              ]
+            }
+          }
+        },
+        {
+          "id": "docs:railroad:4",
+          "family": "railroad",
+          "differences": {
+            "raw": {
+              "path": "$",
+              "beforeKeys": [
+                "kind",
+                "notation",
+                "rules",
+                "title",
+                "nativeLayout",
+                "nativeParserObservation",
+                "readNativeParserObservation",
+                "readNativeClassActions"
+              ],
+              "afterKeys": [
+                "kind",
+                "notation",
+                "rules",
+                "title",
+                "nativeParser",
+                "editingModel",
+                "editingComments",
+                "editingIgnoredStatements",
+                "nativeParserObservation",
+                "nativeLayout",
+                "readNativeClassActions"
+              ]
+            }
+          }
+        },
+        {
+          "id": "docs:railroad:5",
+          "family": "railroad",
+          "differences": {
+            "raw": {
+              "path": "$",
+              "beforeKeys": [
+                "kind",
+                "notation",
+                "rules",
+                "title",
+                "nativeLayout",
+                "nativeParserObservation",
+                "readNativeParserObservation",
+                "readNativeClassActions"
+              ],
+              "afterKeys": [
+                "kind",
+                "notation",
+                "rules",
+                "title",
+                "nativeParser",
+                "editingModel",
+                "editingComments",
+                "editingIgnoredStatements",
+                "nativeParserObservation",
+                "nativeLayout",
+                "readNativeClassActions"
+              ]
+            }
+          }
+        },
+        {
+          "id": "docs:railroad:6",
+          "family": "railroad",
+          "differences": {
+            "raw": {
+              "path": "$",
+              "beforeKeys": [
+                "kind",
+                "notation",
+                "rules",
+                "nativeLayout",
+                "nativeParserObservation",
+                "readNativeParserObservation",
+                "readNativeClassActions"
+              ],
+              "afterKeys": [
+                "kind",
+                "notation",
+                "rules",
+                "nativeParser",
+                "editingModel",
+                "editingComments",
+                "editingIgnoredStatements",
+                "nativeParserObservation",
+                "nativeLayout",
+                "readNativeClassActions"
+              ]
+            }
+          }
+        },
+        {
+          "id": "docs:railroad:7",
+          "family": "railroad",
+          "differences": {
+            "raw": {
+              "path": "$",
+              "beforeKeys": [
+                "kind",
+                "notation",
+                "rules",
+                "title",
+                "nativeLayout",
+                "nativeParserObservation",
+                "readNativeParserObservation",
+                "readNativeClassActions"
+              ],
+              "afterKeys": [
+                "kind",
+                "notation",
+                "rules",
+                "title",
+                "nativeParser",
+                "editingModel",
+                "editingComments",
+                "editingIgnoredStatements",
+                "nativeParserObservation",
+                "nativeLayout",
+                "readNativeClassActions"
+              ]
+            }
+          }
+        },
+        {
+          "id": "docs:railroad:8",
+          "family": "railroad",
+          "differences": {
+            "raw": {
+              "path": "$",
+              "beforeKeys": [
+                "kind",
+                "notation",
+                "rules",
+                "title",
+                "nativeLayout",
+                "nativeParserObservation",
+                "readNativeParserObservation",
+                "readNativeClassActions"
+              ],
+              "afterKeys": [
+                "kind",
+                "notation",
+                "rules",
+                "title",
+                "nativeParser",
+                "editingModel",
+                "editingComments",
+                "editingIgnoredStatements",
+                "nativeParserObservation",
+                "nativeLayout",
+                "readNativeClassActions"
+              ]
+            }
+          }
+        },
+        {
+          "id": "docs:railroad:9",
+          "family": "railroad",
+          "differences": {
+            "raw": {
+              "path": "$",
+              "beforeKeys": [
+                "kind",
+                "notation",
+                "rules",
+                "title",
+                "nativeLayout",
+                "nativeParserObservation",
+                "readNativeParserObservation",
+                "readNativeClassActions"
+              ],
+              "afterKeys": [
+                "kind",
+                "notation",
+                "rules",
+                "title",
+                "nativeParser",
+                "editingModel",
+                "editingComments",
+                "editingIgnoredStatements",
+                "nativeParserObservation",
+                "nativeLayout",
+                "readNativeClassActions"
+              ]
+            }
+          }
+        },
+        {
+          "id": "docs:railroad:10",
+          "family": "railroad",
+          "differences": {
+            "raw": {
+              "path": "$",
+              "beforeKeys": [
+                "kind",
+                "notation",
+                "rules",
+                "title",
+                "nativeLayout",
+                "nativeParserObservation",
+                "readNativeParserObservation",
+                "readNativeClassActions"
+              ],
+              "afterKeys": [
+                "kind",
+                "notation",
+                "rules",
+                "title",
+                "nativeParser",
+                "editingModel",
+                "editingComments",
+                "editingIgnoredStatements",
+                "nativeParserObservation",
+                "nativeLayout",
+                "readNativeClassActions"
+              ]
+            }
+          }
+        },
+        {
+          "id": "docs:railroad:11",
+          "family": "railroad",
+          "differences": {
+            "raw": {
+              "path": "$",
+              "beforeKeys": [
+                "kind",
+                "notation",
+                "rules",
+                "title",
+                "nativeLayout",
+                "nativeParserObservation",
+                "readNativeParserObservation",
+                "readNativeClassActions"
+              ],
+              "afterKeys": [
+                "kind",
+                "notation",
+                "rules",
+                "title",
+                "nativeParser",
+                "editingModel",
+                "editingComments",
+                "editingIgnoredStatements",
+                "nativeParserObservation",
+                "nativeLayout",
+                "readNativeClassActions"
+              ]
+            }
+          }
+        },
+        {
+          "id": "docs:railroad:12",
+          "family": "railroad",
+          "differences": {
+            "raw": {
+              "path": "$",
+              "beforeKeys": [
+                "kind",
+                "notation",
+                "rules",
+                "title",
+                "nativeLayout",
+                "nativeParserObservation",
+                "readNativeParserObservation",
+                "readNativeClassActions"
+              ],
+              "afterKeys": [
+                "kind",
+                "notation",
+                "rules",
+                "title",
+                "nativeParser",
+                "editingModel",
+                "editingComments",
+                "editingIgnoredStatements",
+                "nativeParserObservation",
+                "nativeLayout",
+                "readNativeClassActions"
+              ]
+            }
+          }
+        },
+        {
+          "id": "docs:railroad:13",
+          "family": "railroad",
+          "differences": {
+            "raw": {
+              "path": "$",
+              "beforeKeys": [
+                "kind",
+                "notation",
+                "rules",
+                "title",
+                "nativeLayout",
+                "nativeParserObservation",
+                "readNativeParserObservation",
+                "readNativeClassActions"
+              ],
+              "afterKeys": [
+                "kind",
+                "notation",
+                "rules",
+                "title",
+                "nativeParser",
+                "editingModel",
+                "editingComments",
+                "editingIgnoredStatements",
+                "nativeParserObservation",
+                "nativeLayout",
+                "readNativeClassActions"
+              ]
+            }
+          }
+        },
+        {
+          "id": "review:railroad-bare",
+          "family": "railroad",
+          "differences": {
+            "raw": {
+              "path": "$",
+              "beforeKeys": [
+                "kind",
+                "notation",
+                "rules",
+                "nativeLayout",
+                "nativeParserObservation",
+                "readNativeParserObservation",
+                "readNativeClassActions"
+              ],
+              "afterKeys": [
+                "kind",
+                "notation",
+                "rules",
+                "nativeParser",
+                "editingModel",
+                "editingComments",
+                "editingIgnoredStatements",
+                "nativeParserObservation",
+                "nativeLayout",
+                "readNativeClassActions"
+              ]
+            }
+          }
+        },
+        {
+          "id": "review:railroad-singletonSequence",
+          "family": "railroad",
+          "differences": {
+            "raw": {
+              "path": "$",
+              "beforeKeys": [
+                "kind",
+                "notation",
+                "rules",
+                "nativeLayout",
+                "nativeParserObservation",
+                "readNativeParserObservation",
+                "readNativeClassActions"
+              ],
+              "afterKeys": [
+                "kind",
+                "notation",
+                "rules",
+                "nativeParser",
+                "editingModel",
+                "editingComments",
+                "editingIgnoredStatements",
+                "nativeParserObservation",
+                "nativeLayout",
+                "readNativeClassActions"
+              ]
+            }
+          }
+        },
+        {
+          "id": "review:railroad-singletonChoice",
+          "family": "railroad",
+          "differences": {
+            "raw": {
+              "path": "$",
+              "beforeKeys": [
+                "kind",
+                "notation",
+                "rules",
+                "nativeLayout",
+                "nativeParserObservation",
+                "readNativeParserObservation",
+                "readNativeClassActions"
+              ],
+              "afterKeys": [
+                "kind",
+                "notation",
+                "rules",
+                "nativeParser",
+                "editingModel",
+                "editingComments",
+                "editingIgnoredStatements",
+                "nativeParserObservation",
+                "nativeLayout",
+                "readNativeClassActions"
+              ]
+            }
+          }
+        },
+        {
+          "id": "review:railroad-multipleSequence",
+          "family": "railroad",
+          "differences": {
+            "raw": {
+              "path": "$",
+              "beforeKeys": [
+                "kind",
+                "notation",
+                "rules",
+                "nativeLayout",
+                "nativeParserObservation",
+                "readNativeParserObservation",
+                "readNativeClassActions"
+              ],
+              "afterKeys": [
+                "kind",
+                "notation",
+                "rules",
+                "nativeParser",
+                "editingModel",
+                "editingComments",
+                "editingIgnoredStatements",
+                "nativeParserObservation",
+                "nativeLayout",
+                "readNativeClassActions"
+              ]
+            }
+          }
+        },
+        {
+          "id": "review:railroad-multipleChoice",
+          "family": "railroad",
+          "differences": {
+            "raw": {
+              "path": "$",
+              "beforeKeys": [
+                "kind",
+                "notation",
+                "rules",
+                "nativeLayout",
+                "nativeParserObservation",
+                "readNativeParserObservation",
+                "readNativeClassActions"
+              ],
+              "afterKeys": [
+                "kind",
+                "notation",
+                "rules",
+                "nativeParser",
+                "editingModel",
+                "editingComments",
+                "editingIgnoredStatements",
+                "nativeParserObservation",
+                "nativeLayout",
+                "readNativeClassActions"
+              ]
+            }
+          }
+        },
+        {
+          "id": "review:railroad-optional",
+          "family": "railroad",
+          "differences": {
+            "raw": {
+              "path": "$",
+              "beforeKeys": [
+                "kind",
+                "notation",
+                "rules",
+                "nativeLayout",
+                "nativeParserObservation",
+                "readNativeParserObservation",
+                "readNativeClassActions"
+              ],
+              "afterKeys": [
+                "kind",
+                "notation",
+                "rules",
+                "nativeParser",
+                "editingModel",
+                "editingComments",
+                "editingIgnoredStatements",
+                "nativeParserObservation",
+                "nativeLayout",
+                "readNativeClassActions"
+              ]
+            }
+          }
+        },
+        {
+          "id": "review:railroad-oneOrMore",
+          "family": "railroad",
+          "differences": {
+            "raw": {
+              "path": "$",
+              "beforeKeys": [
+                "kind",
+                "notation",
+                "rules",
+                "nativeLayout",
+                "nativeParserObservation",
+                "readNativeParserObservation",
+                "readNativeClassActions"
+              ],
+              "afterKeys": [
+                "kind",
+                "notation",
+                "rules",
+                "nativeParser",
+                "editingModel",
+                "editingComments",
+                "editingIgnoredStatements",
+                "nativeParserObservation",
+                "nativeLayout",
+                "readNativeClassActions"
+              ]
+            }
+          }
+        },
+        {
+          "id": "review:railroad-zeroOrMore",
+          "family": "railroad",
+          "differences": {
+            "raw": {
+              "path": "$",
+              "beforeKeys": [
+                "kind",
+                "notation",
+                "rules",
+                "nativeLayout",
+                "nativeParserObservation",
+                "readNativeParserObservation",
+                "readNativeClassActions"
+              ],
+              "afterKeys": [
+                "kind",
+                "notation",
+                "rules",
+                "nativeParser",
+                "editingModel",
+                "editingComments",
+                "editingIgnoredStatements",
+                "nativeParserObservation",
+                "nativeLayout",
+                "readNativeClassActions"
+              ]
+            }
+          }
+        },
+        {
+          "id": "review:railroad-special",
+          "family": "railroad",
+          "differences": {
+            "raw": {
+              "path": "$",
+              "beforeKeys": [
+                "kind",
+                "notation",
+                "rules",
+                "nativeLayout",
+                "nativeParserObservation",
+                "readNativeParserObservation",
+                "readNativeClassActions"
+              ],
+              "afterKeys": [
+                "kind",
+                "notation",
+                "rules",
+                "nativeParser",
+                "editingModel",
+                "editingComments",
+                "editingIgnoredStatements",
+                "nativeParserObservation",
+                "nativeLayout",
+                "readNativeClassActions"
+              ]
+            }
+          }
+        },
+        {
+          "id": "review:missing-header-abnf",
+          "family": "railroad",
+          "differences": {
+            "error": {
+              "path": "$.name",
+              "before": "Error",
+              "after": "MermaidSyntaxError"
+            }
+          }
+        },
+        {
+          "id": "review:missing-header-ebnf",
+          "family": "railroad",
+          "differences": {
+            "error": {
+              "path": "$.name",
+              "before": "Error",
+              "after": "MermaidSyntaxError"
+            }
+          }
+        },
+        {
+          "id": "review:missing-header-peg",
+          "family": "railroad",
+          "differences": {
+            "error": {
+              "path": "$.name",
+              "before": "Error",
+              "after": "MermaidSyntaxError"
+            }
+          }
+        },
+        {
+          "id": "review:missing-header-ir",
+          "family": "railroad",
+          "differences": {
+            "error": {
+              "path": "$.name",
+              "before": "Error",
+              "after": "MermaidSyntaxError"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+bun test v1.4.5 (a7733435c)
+
+tests/fidelity-views-version-review.test.ts:
+(pass) zombie-mermaid 5.16's note -> state edge is a note, never a transition, and its side is not inferred [1.85ms]
+(pass) Frankenmermaid 0.5.0 keeps a later concurrency region's start without Mermaid's divider id [1.73ms]
+(pass) zombie-mermaid 5.16 messages translate a recorded wrap; an unrecorded one stays absent [0.65ms]
+(pass) Agentic requirement direction is read as recorded, with no default filled in by the view [0.07ms]
+(pass) zombie-mermaid 5.17 participants translate a recorded wrap: / nowrap:; an unrecorded one stays absent [0.25ms]
+(pass) mermaid_core LabelText is read as native semantic text without flattening ordinary text records [0.87ms]
+(pass) Frankenmermaid 0.7 kanban reads retained card metadata without inventing fields for older IR [0.37ms]
+(pass) Frankenmermaid central connections come only from recorded message metadata [0.60ms]
+(pass) Agentic unreleased model review requires captured archive bytes as well as the declared HEAD revision [0.12ms]
+(pass) candidate bytes cannot inherit a stable registry version review from their package label [0.03ms]
+(pass) two reviewed archives cannot swap their declared revisions [0.05ms]
+(pass) the documentation compatibility build is reviewed only at its verified archive and revision pair [0.01ms]
+(pass) the updated base and parser candidate require their independently reviewed exact archive/revision pairs [0.08ms]
+
+ 13 pass
+ 0 fail
+ 51 expect() calls
+Ran 13 tests across 1 file. [34.00ms]
