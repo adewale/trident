@@ -18,7 +18,7 @@ function snapshot(value:any,seen=new Map<any,string>(),path='$'):any{
  seen.delete(value);return result
 }
 const error=(e:any)=>({name:e?.name,message:e?.message,...Object.fromEntries(Object.getOwnPropertyNames(e??{}).filter(k=>k!=='stack').map(k=>[k,snapshot(e[k])])),stack:e?.stack})
-for(const [label,prepared] of [['frozen927',process.env.TRIDENT_FROZEN_PREPARED??'/workspace/trident-follow-up/frozen-head-community-prepared.json'],['locale78',process.env.TRIDENT_COMPAT_PREPARED??'/workspace/trident-follow-up/compat-artifacts/community-prepared.json']]){
+for(const [label,prepared] of [['frozen927',process.env.TRIDENT_FROZEN_PREPARED??'/workspace/trident-follow-up/frozen-head-community-prepared.json'],['locale78',process.env.TRIDENT_COMPAT_PREPARED??'/workspace/trident-follow-up/compat-artifacts/community-prepared.json']] as const){
  const artifact=JSON.parse(readFileSync(prepared,'utf8')).find((p:any)=>p.node.id==='adewale/agentic-mermaid').artifact
  if(createHash('sha256').update(readFileSync(artifact.candidate.tarball)).digest('hex')!==artifact.candidate.sha256)throw Error('Archive changed')
  const manifest=JSON.parse(readFileSync(resolve(artifact.root,'package.json'),'utf8'))

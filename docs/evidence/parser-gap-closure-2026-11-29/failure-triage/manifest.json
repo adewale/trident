@@ -4,8 +4,8 @@
     "sha256": "138ce356397746d65a9efbc0c8fe13063c23574abbe9b852c8e99d9cdc88d40f"
   },
   "SUMMARY.md": {
-    "bytes": 927,
-    "sha256": "c26f336085ac06cf236bc771d8bdb1e4d2349af94b47df492c3b212c3581876e"
+    "bytes": 938,
+    "sha256": "6a9d6e628fe8d62c9f9cc6141541391b2fbfbd82159f1b0b6ee37d554dee7973"
   },
   "capture-inputs.ts": {
     "bytes": 6636,
@@ -48,20 +48,20 @@
     "sha256": "f56fe554a3c0b391768853b6da17d6c1aed66b3dbba0e16fcfab1040bdb985b4"
   },
   "probe-bounds.ts": {
-    "bytes": 1153,
-    "sha256": "709430d97cd41dfd2d4cf1e7c2dde21c8f239f4f82708b82d0e0faeec8138925"
+    "bytes": 1162,
+    "sha256": "723eeec86f9bf9fbfe956344dd1678cebc616b2506defaba415ae0c359f5ebf3"
   },
   "probe-native.ts": {
-    "bytes": 3483,
-    "sha256": "d2fa7aabde81524ffbd6c4e98a5a51b956b68fc26d14c71cacc75783154bfd40"
+    "bytes": 3492,
+    "sha256": "e3ded44dafa03b43b0a656c327aaba32526a00d5e7c13783cd96a632fdbcf783"
   },
   "probe-reference.ts": {
     "bytes": 1062,
     "sha256": "355d589ad7193c35732a40bc81cbc364e0977a9a78b8a89b2998602e4b49f4f8"
   },
   "probe-surfaces.ts": {
-    "bytes": 2329,
-    "sha256": "0d485b0fcc9974c2036b7a9d505cfe12598a59e542ff1a08174ddb7f38c3b096"
+    "bytes": 2338,
+    "sha256": "a11f95c0d05748ee499bd9d95be29001ef9c2c9174d9864b3267205e6d57a317"
   },
   "radar-bound-proof.json": {
     "bytes": 2765,
