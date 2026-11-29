@@ -1,0 +1,75 @@
+bun test v1.4.5 (a7733435c)
+
+tests/fidelity-agentic-stable-class-observation.test.ts:
+1 | import { expect, test } from 'bun:test'
+2 | import capture from './fixtures/agentic-stable-class-observation-models.json'
+3 | import { nativeSchemaView } from '../unified/mermaid-fidelity/schema-views.mjs'
+4 | 
+5 | const project = 'adewale/agentic-mermaid'
+6 | const hooks = { unavailable: (reason: string): never => { throw Error('gap: ' + reason) }, unsupported: (reason: string): never => { throw Error('unsupported: ' + reason) } }
+                                                                                                                                                                             ^
+error: unsupported: agentic-mermaid keeps a class's style statements, its class and the classDefs apart, not the styles list Mermaid merges from them in statement order
+      at unsupported (/workspace/trident/tests/fidelity-agentic-stable-class-observation.test.ts:6:170)
+      at get (/workspace/trident/unified/mermaid-fidelity/view-core.mjs:41:67)
+      at styles (/workspace/trident/tests/fidelity-agentic-stable-class-observation.test.ts:15:94)
+      at <anonymous> (/workspace/trident/tests/fidelity-agentic-stable-class-observation.test.ts:18:10)
+(fail) released class styles read actual renderer order and preserve replacement membership [1.03ms]
+1 | import { expect, test } from 'bun:test'
+2 | import capture from './fixtures/agentic-stable-class-observation-models.json'
+3 | import { nativeSchemaView } from '../unified/mermaid-fidelity/schema-views.mjs'
+4 | 
+5 | const project = 'adewale/agentic-mermaid'
+6 | const hooks = { unavailable: (reason: string): never => { throw Error('gap: ' + reason) }, unsupported: (reason: string): never => { throw Error('unsupported: ' + reason) } }
+                                                                                                                                                                             ^
+error: unsupported: agentic-mermaid keeps a class's style statements, its class and the classDefs apart, not the styles list Mermaid merges from them in statement order
+      at unsupported (/workspace/trident/tests/fidelity-agentic-stable-class-observation.test.ts:6:170)
+      at get (/workspace/trident/unified/mermaid-fidelity/view-core.mjs:41:67)
+      at <anonymous> (/workspace/trident/tests/fidelity-agentic-stable-class-observation.test.ts:32:34)
+(fail) released class renderer observations stay lazy and are shared across style reads [0.34ms]
+37 |   expect(plain.view.getClass('A').styles).toEqual(['fill:red'])
+38 | })
+39 | 
+40 | test('released class missing or invalid observation carriers remain binding gaps', () => {
+41 |   const missing = fixture('exactOne'); delete missing.body.readNativeParserObservation
+42 |   expect(() => missing.view.getClass('Class01').styles).toThrow('gap:')
+                                                             ^
+error: expect(received).toThrow(expected)
+
+Expected substring: "gap:"
+Received message: "unsupported: agentic-mermaid keeps a class's style statements, its class and the classDefs apart, not the styles list Mermaid merges from them in statement order"
+
+      at <anonymous> (/workspace/trident/tests/fidelity-agentic-stable-class-observation.test.ts:42:57)
+(fail) released class missing or invalid observation carriers remain binding gaps [0.23ms]
+57 |     expect(() => invalid.view.getClasses().values().next().value.styles).toThrow('gap:')
+58 |   }
+59 | })
+60 | 
+61 | test('released class ambiguous assignments and repeated merged inline declarations remain gaps', () => {
+62 |   expect(() => styles('interleavedAssignment')).toThrow('gap:')
+                                                     ^
+error: expect(received).toThrow(expected)
+
+Expected substring: "gap:"
+Received message: "unsupported: agentic-mermaid keeps a class's style statements, its class and the classDefs apart, not the styles list Mermaid merges from them in statement order"
+
+      at <anonymous> (/workspace/trident/tests/fidelity-agentic-stable-class-observation.test.ts:62:49)
+(fail) released class ambiguous assignments and repeated merged inline declarations remain gaps [0.13ms]
+64 | })
+65 | 
+66 | test('released class native renderer failure escapes instead of using partial observations', () => {
+67 |   const sample = fixture('exactOne')
+68 |   sample.body.readNativeParserObservation = () => { throw Error('native renderer fault') }
+69 |   expect(() => sample.view.getClass('Class01').styles).toThrow('native renderer fault')
+                                                            ^
+error: expect(received).toThrow(expected)
+
+Expected substring: "native renderer fault"
+Received message: "unsupported: agentic-mermaid keeps a class's style statements, its class and the classDefs apart, not the styles list Mermaid merges from them in statement order"
+
+      at <anonymous> (/workspace/trident/tests/fidelity-agentic-stable-class-observation.test.ts:69:56)
+(fail) released class native renderer failure escapes instead of using partial observations [0.12ms]
+
+ 0 pass
+ 5 fail
+ 6 expect() calls
+Ran 5 tests across 1 file. [19.00ms]

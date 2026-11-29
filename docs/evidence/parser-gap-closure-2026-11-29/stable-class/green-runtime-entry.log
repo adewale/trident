@@ -1,0 +1,29 @@
+bun test v1.4.5 (a7733435c)
+
+tests/fidelity-agentic-stable-class-observation.test.ts:
+(pass) released class styles read actual renderer order and preserve replacement membership [2.29ms]
+(pass) released class renderer observations stay lazy and are shared across style reads [0.35ms]
+(pass) released class missing or invalid observation carriers remain binding gaps [1.23ms]
+(pass) released class ambiguous assignments and repeated merged inline declarations remain gaps [0.31ms]
+(pass) released class native renderer failure escapes instead of using partial observations [0.15ms]
+
+tests/fidelity-agentic-observation-entry.test.ts:
+(pass) unobserved families retain the public core parse and its layout custody [0.13ms]
+(pass) the treeview editing trace wraps its own public root parse [0.07ms]
+(pass) the railroad editing trace wraps its own public root parse
+(pass) the radar editing trace wraps its own public root parse
+(pass) the treemap editing trace wraps its own public root parse
+(pass) an absent published observer preserves the existing core interface [0.02ms]
+
+tests/fidelity-agentic-class-observation.test.ts:
+(pass) frozen927: actual class observations retain definition/assignment order [1.88ms]
+(pass) frozen927: missing/invalid trace and mismatched native body remain binding gaps [0.87ms]
+(pass) frozen927: an unobserved cssClass assignment between definitions stays a gap [0.09ms]
+(pass) localE78: actual class observations retain definition/assignment order [0.89ms]
+(pass) localE78: missing/invalid trace and mismatched native body remain binding gaps [0.57ms]
+(pass) localE78: an unobserved cssClass assignment between definitions stays a gap [0.15ms]
+
+ 17 pass
+ 0 fail
+ 82 expect() calls
+Ran 17 tests across 3 files. [29.00ms]

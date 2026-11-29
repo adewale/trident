@@ -8,7 +8,7 @@
 // re-split from a display string. Every mapping was checked against the project's parser
 // source where it is cited, and against probe output (scripts/fidelity-probe.ts).
 import { entriesOf, record, styleList, SUBGRAPH_FIELDS, CLASS_ALWAYS, styleStrings, classView, card, headOf, shapeOf, edgeType, strokeOf, c4View, C4_MACRO, C4_BOUNDARY_MACRO, text, WRAP, flowchartView, VERTEX_ABSENT, erView, identifying } from '../view-core.mjs'
-import { agenticClassOrderStyles } from './agentic-class-order.mjs'
+import { agenticClassOrderStyles, agenticEditingClassOrderStyles } from './agentic-class-order.mjs'
 
 // ---------------------------------------------------------------------------------------
 // Class diagrams.
@@ -429,6 +429,12 @@ function graphClassModel(raw, name) {
 function agenticClassModel(raw, hooks) {
   if (raw.nativeParser === 'parseClassDiagram') return agenticSourceClassModel(raw, hooks)
   const rows = 'agentic-mermaid keeps a class body as raw rows, not split into annotations, attributes and methods'
+  let orderedStyles
+  const stylesFor = item => {
+    if (!(item.className ?? '').split(/\s+/).some(name => Object.hasOwn(raw.classDefs ?? {}, name))) return styleStrings(item.style)
+    orderedStyles ??= agenticEditingClassOrderStyles(raw, hooks)
+    return orderedStyles.get(item.id)
+  }
   // ClassNamespaceDecl.name and ClassNode.namespace are qualified paths. The
   // editable body lists authored declarations, while its renderer and writer
   // expand their path prefixes into the namespace hierarchy.
@@ -441,10 +447,9 @@ function agenticClassModel(raw, hooks) {
       link: item.href ?? undefined,
       tooltip: item.tooltip ?? undefined,
       parent: item.namespace ?? undefined,
-      // Mermaid's styles merge the classDef of an assigned class with the class's style
-      // statements in statement order; the model keeps them apart (className, classDefs,
-      // style), so only a class without a defined class has its styles answered.
-      styles: () => (item.className && raw.classDefs?.[item.className] ? hooks.unsupported("agentic-mermaid keeps a class's style statements, its class and the classDefs apart, not the styles list Mermaid merges from them in statement order") : styleStrings(item.style)),
+      // The original editing body supplies ownership; a lazy public renderer
+      // trace supplies native style order without reading its drawn text.
+      styles: () => stylesFor(item),
     }]),
     namespaces,
     getAccTitle: raw.accessibilityTitle ?? '',

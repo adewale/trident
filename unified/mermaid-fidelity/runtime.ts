@@ -508,7 +508,7 @@ function nativeParse(family: string, source: string) {
       throw Error('Native semantic support unavailable')
     }
     let layout: any, renderedObservation: any
-    const readNativeParserObservation = ['gantt', 'state'].includes(family) && typeof observationApi?.withParserObservation === 'function' && typeof observationApi.renderMermaidASCII === 'function' ? () => {
+    const readNativeParserObservation = ['gantt', 'state', 'class'].includes(family) && typeof observationApi?.withParserObservation === 'function' && typeof observationApi.renderMermaidASCII === 'function' ? () => {
       if (renderedObservation !== undefined) return renderedObservation
       // The already admitted source is parsed by the candidate's own public
       // renderer. Consume only its published parser events after success;

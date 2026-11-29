@@ -2,7 +2,7 @@
 // Older packages expose only the source-preserving editing API; keep that
 // binding when the reviewed source parser is absent, never after it rejects.
 import { observeAgenticParse, agenticIgnoredStatements } from './agentic-observation.mjs'
-const SOURCE_PARSERS = { class: 'parseClassDiagram', sequence: 'parseSequenceDiagram', er: 'parseErDiagram', usecase: 'parseUsecaseModel', agentflow: 'parseAgentflowModel' }
+const SOURCE_PARSERS = { class: 'parseClassDiagram', sequence: 'parseSequenceDiagram', er: 'parseErDiagram', usecase: 'parseUsecaseModel', agentflow: 'parseAgentflowModel', railroad: 'parseRailroad' }
 
 // Native metadata uses physical positions in the original input, including
 // wrappers. Project only those exact lines; neither classify comment syntax nor

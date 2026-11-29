@@ -28,7 +28,8 @@ export function observedRadar(raw, hooks) {
   if (raw.axes.length === 0 && raw.curves.length !== 0) return refuse()
   const axes = new Map(raw.axes.map(axis => [axis.id, axis])), curves = new Map(raw.curves.map(curve => [curve.id, curve]))
   if (axes.size !== raw.axes.length || curves.size !== raw.curves.length || [...axes.keys(), ...curves.keys()].some(id => typeof id !== 'string')) return refuse()
-  const options = [], kinds = new Map(), keyed = new Map(), resolvedAxes = new Map()
+  const options = [], kinds = new Map(), keyed = new Map(), resolvedAxes = new Map(), entries = new Map()
+  const hasEntries = events.some(event => event.kind === 'consumeCurveEntry')
   // Native parseRadarChart starts with these defaults and emits only actual
   // authored option writes. Replaying those scalar writes checks final values.
   const finalOptions = { min: 0, max: undefined, ticks: 5, graticule: 'circle', showLegend: true }
@@ -45,25 +46,43 @@ export function observedRadar(raw, hooks) {
     } else if (kind === 'appendPendingCurve') {
       if (typeof value !== 'string') return refuse()
       pendingCount++ // Count only; never decode the opaque curve expression.
+    } else if (kind === 'consumeCurveEntry') {
+      if (!object(value) || !curves.has(value.curve) || kinds.has(value.curve) || !['positional', 'keyed'].includes(value.mode) || typeof value.value !== 'number' || !Number.isFinite(value.value)) return refuse()
+      const consumed = entries.get(value.curve) ?? []
+      if (value.index !== consumed.length || consumed.length && consumed[0].mode !== value.mode || (value.mode === 'keyed' ? typeof value.axis !== 'string' : value.axis !== undefined)) return refuse()
+      consumed.push(value); entries.set(value.curve, consumed)
     } else if (kind === 'setCurveAxisValue' || kind === 'resolveCurveAxisValue') {
-      if (!object(value) || !curves.has(value.curve) || !axes.has(value.axis) || typeof value.value !== 'number' || !Number.isFinite(value.value)) return refuse()
+      if (!object(value) || !curves.has(value.curve) || (!hasEntries && !axes.has(value.axis)) || typeof value.axis !== 'string' || typeof value.value !== 'number' || !Number.isFinite(value.value)) return refuse()
       const curve = curves.get(value.curve), index = raw.axes.findIndex(axis => axis.id === value.axis)
-      if (!Array.isArray(curve.values) || value.value !== curve.values[index] || kinds.has(value.curve)) return refuse()
+      if (!Array.isArray(curve.values) || index >= 0 && value.value !== curve.values[index] || kinds.has(value.curve)) return refuse()
+      if (hasEntries) {
+        const first = entries.get(value.curve)?.find(entry => entry.mode === 'keyed' && entry.axis === value.axis)
+        if (!first || first.value !== value.value) return refuse()
+      }
       const store = kind === 'setCurveAxisValue' ? keyed : resolvedAxes
-      const entries = store.get(value.curve) ?? []
-      if (entries.some(entry => entry.axis === value.axis)) return refuse()
-      if (kind === 'resolveCurveAxisValue' && (!keyed.get(value.curve)?.some(entry => equal(entry, value)) || raw.axes[entries.length]?.id !== value.axis)) return refuse()
-      entries.push(value); store.set(value.curve, entries)
+      const writes = store.get(value.curve) ?? []
+      if (writes.some(entry => entry.axis === value.axis)) return refuse()
+      if (kind === 'resolveCurveAxisValue' && (!keyed.get(value.curve)?.some(entry => equal(entry, value)) || raw.axes[writes.length]?.id !== value.axis)) return refuse()
+      writes.push(value); store.set(value.curve, writes)
     } else if (kind === 'resolveCurve') {
       const curve = raw.curves[curveIndex++]
       if (!equal(value, curve) || !Array.isArray(curve?.values) || curve.values.some(number => typeof number !== 'number' || !Number.isFinite(number)) || curve.values.length !== raw.axes.length || kinds.has(curve.id)) return refuse()
       const isKeyed = keyed.has(curve.id)
-      if (isKeyed && (keyed.get(curve.id).length !== raw.axes.length || resolvedAxes.get(curve.id)?.length !== raw.axes.length)) return refuse()
+      if (isKeyed && ((!hasEntries && keyed.get(curve.id).length !== raw.axes.length) || resolvedAxes.get(curve.id)?.length !== raw.axes.length)) return refuse()
+      if (hasEntries) {
+        const consumed = entries.get(curve.id)
+        if (!consumed?.length || consumed[0].mode !== (isKeyed ? 'keyed' : 'positional')) return refuse()
+        if (isKeyed) {
+          const first = new Map()
+          for (const entry of consumed) if (!first.has(entry.axis)) first.set(entry.axis, entry.value)
+          if (first.size !== keyed.get(curve.id).length || [...first].some(([axis, number]) => !keyed.get(curve.id).some(entry => entry.axis === axis && entry.value === number))) return refuse()
+        } else if (!equal(consumed.map(entry => entry.value), curve.values)) return refuse()
+      }
       kinds.set(curve.id, isKeyed ? 'keyed' : 'positional')
     } else return refuse()
   }
   if (axisIndex !== raw.axes.length || curveIndex !== raw.curves.length || pendingCount !== raw.curves.length || Object.entries(finalOptions).some(([name, value]) => !equal(raw[name], value))) return refuse()
-  return { options, kinds }
+  return { options, kinds, entries }
 }
 
 export function observedTreemap(raw, hooks) {

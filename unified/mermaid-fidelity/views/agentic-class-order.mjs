@@ -15,10 +15,9 @@ const mergeProps = (before, after) => {
 const statementKinds = new Set(['header', 'trivia', 'close', 'source-only', 'namespace', 'class', 'member', 'body-annotation', 'annotation', 'interaction', 'note', 'title', 'direction', 'relationship', 'classDef', 'assignment', 'style'])
 const unrelatedMutations = new Set(['claim-member', 'add-namespace', 'set-namespace-label', 'add-note', 'set-title', 'set-direction', 'add-relationship'])
 
-export function agenticClassOrderStyles(raw, hooks) {
+function classOrderStyles(raw, carrier, operation, hooks, editing = false) {
   const gap = reason => hooks.unavailable('Agentic native class observation: ' + reason)
-  const carrier = raw.nativeParserObservation
-  if (carrier?.protocol !== 'agentic-parser-observation-v1' || carrier.family !== 'class' || carrier.operation !== 'parseClassDiagram' || !Array.isArray(carrier.events)) return gap('strict public parser trace is unavailable or invalid')
+  if (carrier?.protocol !== 'agentic-parser-observation-v1' || carrier.family !== 'class' || carrier.operation !== operation || !Array.isArray(carrier.events)) return gap('public parser trace is unavailable or invalid')
   if (!Array.isArray(raw.classes) || !(raw.classDefs instanceof Map)) return gap('class model shape is invalid')
   const events = carrier.events
   if (!events.length || events.some(event => event.family !== 'class' || !['statement', 'mutation'].includes(event.unit))) return gap('trace family or event unit is invalid')
@@ -90,7 +89,29 @@ export function agenticClassOrderStyles(raw, hooks) {
       if (finalNode.className === undefined) delete projected.className
       else projected.className = finalNode.className
     }
-    if (canonical(projected) !== canonical(finalNode)) return gap('class mutation snapshots disagree with the returned model')
+    if (editing) {
+      // The editing API does not expose renderer member records. Compare only
+      // the native fields this style getter consumes, never parse member rows
+      // or invent a strict renderer model from the observation stream.
+      if (canonical({ generic: projected.generic, className: projected.className, style: projected.inlineStyle }) !== canonical({ generic: finalNode.generic, className: finalNode.className, style: finalNode.style })) return gap('class style ownership disagrees with the editing model')
+    } else if (canonical(projected) !== canonical(finalNode)) return gap('class mutation snapshots disagree with the returned model')
   }
   return lists
+}
+
+
+export function agenticClassOrderStyles(raw, hooks) {
+  return classOrderStyles(raw, raw.nativeParserObservation, 'parseClassDiagram', hooks)
+}
+
+// Older releases expose renderer parser observations rather than a public
+// strict class model. Runtime owns successful lazy rendering and its faults;
+// output text/geometry never supplies a field. IDs, final native membership,
+// inline styles and definitions are paired with the original editing body.
+export function agenticEditingClassOrderStyles(raw, hooks) {
+  const gap = reason => hooks.unavailable('Agentic native class observation: ' + reason)
+  if (raw.kind !== 'class' || !Array.isArray(raw.classes) || (raw.classDefs !== undefined && !ownRecord(raw.classDefs))) return gap('editing class model shape is invalid')
+  if (typeof raw.readNativeParserObservation !== 'function') return gap('released class renderer observation reader is unavailable')
+  const observation = raw.readNativeParserObservation()
+  return classOrderStyles({ ...raw, classDefs: new Map(Object.entries(raw.classDefs ?? {})) }, observation, 'renderMermaidASCII', hooks, true)
 }
