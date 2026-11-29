@@ -1,0 +1,16 @@
+{
+  "revision": "927b907d79325d8db5b6b892f51fd7b3fd7c94d6",
+  "archiveSha256": "98a0cc422976e479c25010ac3ebfe8b1c08a70ac26470050c6a6f92f8ce984bb",
+  "comparisons": {
+    "railroadSequenceCollapses": true,
+    "railroadChoiceCollapses": true,
+    "treeIndentLost": true,
+    "treeEmptyIconCollapses": true,
+    "classOrderRenderModelLost": true,
+    "classOrderEditingModelLost": true,
+    "actorPropertiesLost": true,
+    "flowStepLost": false,
+    "droppedMembershipLost": true
+  },
+  "count": 53
+}

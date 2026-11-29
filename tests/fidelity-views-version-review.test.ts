@@ -122,3 +122,29 @@ test('Agentic unreleased model review requires captured archive bytes as well as
   expect(unreviewedViewGap('adewale/agentic-mermaid', '0.5.7', '0000000000000000000000000000000000000000')).toContain('view not reviewed')
   expect(unreviewedViewGap('adewale/agentic-mermaid', '0.5.7')).toContain('view not reviewed')
 })
+
+test('candidate bytes cannot inherit a stable registry version review from their package label', () => {
+  const project = 'adewale/agentic-mermaid', revision = '927b907d79325d8db5b6b892f51fd7b3fd7c94d6'
+  expect(unreviewedViewGap(project, '0.5.6')).toBeUndefined()
+  expect(unreviewedViewGap(project, '0.5.6', revision, undefined, 'b'.repeat(64))).toContain('archive')
+  const registry = { fixture: { '1': { note: 'source revision only', revisions: { A: 'reviewed source' } } } }
+  expect(unreviewedViewGap('fixture', '1', 'A', registry)).toBeUndefined()
+  expect(unreviewedViewGap('fixture', '1', 'A', registry, 'unreviewed-bytes')).toContain('archive')
+  expect(unreviewedViewGap('generic/project', '1')).toBeUndefined()
+  expect(unreviewedViewGap('generic/project', '1', undefined, undefined, 'unreviewed-bytes')).toContain('archive')
+})
+
+test('two reviewed archives cannot swap their declared revisions', () => {
+  const registry = { fixture: { '1': { note: 'two reviewed builds', revisions: { A: 'first', B: 'second' }, archives: { first: { revision: 'A', note: 'first bytes' }, second: { revision: 'B', note: 'second bytes' } } } } }
+  expect(unreviewedViewGap('fixture', '1', 'A', registry, 'first')).toBeUndefined()
+  expect(unreviewedViewGap('fixture', '1', 'B', registry, 'second')).toBeUndefined()
+  expect(unreviewedViewGap('fixture', '1', 'A', registry, 'second')).toContain('view not reviewed')
+  expect(unreviewedViewGap('fixture', '1', 'B', registry, 'first')).toContain('view not reviewed')
+})
+
+test('the documentation compatibility build is reviewed only at its verified archive and revision pair', () => {
+  const revision = 'e78e68a7448b13ff54668578e9b29ca8b59f4b6c', archive = '3931cbb2e33af62364028ce06ac6e1e68301f53918e4b4a3952f3059df651d54'
+  expect(unreviewedViewGap('adewale/agentic-mermaid', '0.5.7', revision, undefined, archive)).toBeUndefined()
+  expect(unreviewedViewGap('adewale/agentic-mermaid', '0.5.7', revision, undefined, '98a0cc422976e479c25010ac3ebfe8b1c08a70ac26470050c6a6f92f8ce984bb')).toContain('view not reviewed')
+  expect(unreviewedViewGap('adewale/agentic-mermaid', '0.5.7', '927b907d79325d8db5b6b892f51fd7b3fd7c94d6', undefined, archive)).toContain('view not reviewed')
+})

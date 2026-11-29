@@ -1,0 +1,10 @@
+{
+  "verifiedArtifact": true,
+  "gate": null,
+  "wrongOldArchiveRejected": true,
+  "wrongOldRevisionRejected": true,
+  "confirmedOriginal": 40,
+  "confirmedCompat": 40,
+  "confirmedOtherRevision": 0,
+  "confirmedRelease056": 0
+}

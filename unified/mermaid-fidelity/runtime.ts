@@ -192,6 +192,18 @@ function invokeParser(call: () => any) {
     throw error
   }
 }
+// A lazy renderer call happens after parsing has returned. Record its actual
+// failure on the owning callback before rethrowing, so an upstream toThrow()
+// cannot turn a candidate layout crash into a passing parser observation.
+function auditedNativeLayout(read: (() => any) | undefined) {
+  return read ? () => {
+    try { return read() }
+    catch (error) {
+      if (error instanceof AdapterGap) throw error
+      return candidateFault('Native layout: ' + String(error))
+    }
+  } : undefined
+}
 function deferred(reason: string, surface?: Surface): any {
   if (active && !failureReport()) active.gaps.add(reason)
   touch(surface)
@@ -461,7 +473,7 @@ function nativeParse(family: string, source: string) {
         if (parsed.model?.then) return gap('Asynchronous parser cannot supply the original synchronous parse interface')
         // Harness metadata selects the reviewed native model; it is not an
         // authored source field or a projection of Mermaid's parser result.
-        return { ...parsed.model, nativeParser: parsed.operation, editingModel: parsed.editingModel }
+        return { ...parsed.model, nativeParser: parsed.operation, editingModel: parsed.editingModel, nativeLayout: auditedNativeLayout(parsed.nativeLayout) }
       }
     } catch (error: any) {
       if (error instanceof AdapterGap) throw error
@@ -483,7 +495,13 @@ function nativeParse(family: string, source: string) {
       recordUnsupported('Actual native parse returned ' + result.value.body.kind, 'native')
       throw Error('Native semantic support unavailable')
     }
-    return { ...result.value.body, ...(result.value.meta?.title !== undefined ? { title: result.value.meta.title } : {}), ...(result.value.meta?.accessibility?.title !== undefined ? { accessibilityTitle: result.value.meta.accessibility.title } : {}), ...(result.value.meta?.accessibility?.descr !== undefined ? { accessibilityDescription: result.value.meta.accessibility.descr } : {}) }
+    let layout: any
+    const nativeLayout = family === 'eventmodeling' && typeof api.layoutMermaid === 'function' ? () => {
+      if (layout !== undefined) return layout
+      try { layout = api.layoutMermaid(result.value) } catch (error: any) { throw Error('Candidate layout fault: ' + String(error?.message ?? error), { cause: error }) }
+      return layout
+    } : undefined
+    return { ...result.value.body, nativeLayout: auditedNativeLayout(nativeLayout), ...(result.value.meta?.title !== undefined ? { title: result.value.meta.title } : {}), ...(result.value.meta?.accessibility?.title !== undefined ? { accessibilityTitle: result.value.meta.accessibility.title } : {}), ...(result.value.meta?.accessibility?.descr !== undefined ? { accessibilityDescription: result.value.meta.accessibility.descr } : {}) }
   }
   if (job.target.tool === 'beautiful') {
     const names: Record<string, string> = { flowchart: 'parseMermaid', state: 'parseMermaid', sequence: 'parseSequenceDiagram', class: 'parseClassDiagram', er: 'parseErDiagram' }

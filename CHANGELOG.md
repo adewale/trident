@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Bind Agentic Wardley, Cynefin, Venn, Block, Timeline and C4 native data,
+  UseCase AST records, and lazy public Agentflow/Eventmodeling layouts. Retain
+  native layout faults even when an upstream assertion catches the exception.
+- Scope new model-concept confirmations to reviewed artifact versions and
+  source revisions; keep headerless Railroad fragments unverified.
+
 - Correct Agentic sequence ordering/lifecycle/wrap and Frankenmermaid central
   connections from captured native models. Match parser sharing to final measured
   rows, align the Mermaid ASCII release pin, and allow canonical artifact-cache paths.

@@ -125,7 +125,7 @@ export function mergeFidelityRuns(runs: any[], extras: { catalog?: any; blocked?
       if (inScope && kind) {
         outcomeKinds.scored[kind]++
         scored[c.status as keyof typeof scored]++
-        const refusal = verifiedRefusal(c, extras.refusals), absence = confirmedAbsence(row.project, c, extras.reviews)
+        const refusal = verifiedRefusal(c, extras.refusals), absence = confirmedAbsence(row.project, c, extras.reviews, row)
         if (refusal) known.verifiedRefusals++
         if (absence) known.confirmedAbsences++
         const file = scoredPerFile.get(c.file) ?? { passed: 0, nonpass: 0, unassessed: 0 }
@@ -171,7 +171,7 @@ export function mergeFidelityRuns(runs: any[], extras: { catalog?: any; blocked?
   const scored = measuredParserRelationships(results.filter(r => !unbound.includes(r)))
   const candidates = [...byProject.values()].map(value => value.row).filter(row => row.project !== 'mermaid-js/mermaid')
   // Callbacks of the scored population that no candidate's observation assessed.
-  const unassessed = (project: string, c: any) => (c.status === 'unsupported' || c.status === 'trident-blocked') && !verifiedRefusal(c, extras.refusals) && !confirmedAbsence(project, c, extras.reviews)
+  const unassessed = (project: string, c: any) => (c.status === 'unsupported' || c.status === 'trident-blocked') && !verifiedRefusal(c, extras.refusals) && !confirmedAbsence(project, c, extras.reviews, byProject.get(project)?.row)
   const sharedByFile = new Map<string, { path: string; unassessed: number; uncollected: number }>()
   const candidateFiles = candidates.map(row => ({ project: row.project, files: callbacksByFile(row.cases) }))
   for (const [path, callbacks] of callbacksByFile(reference.cases)) for (const [ordinal, callback] of callbacks.entries()) {

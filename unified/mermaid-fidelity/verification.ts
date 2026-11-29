@@ -55,7 +55,8 @@ export function unsupportedVerdicts(row: { reason?: unknown; unsupportedVerdicts
   return [reason]
 }
 
-export interface AssessmentConfirmations { confirmed(project: string, reason: string): boolean; files: number }
+export interface AssessmentArtifact { version: string; revision?: string }
+export interface AssessmentConfirmations { confirmed(project: string, reason: string, artifact?: AssessmentArtifact): boolean; files: number }
 
 /** Confirmations from capability and model-concept review files. Only a verdict that is
  * exactly `confirmed` counts; `disproved`, partial verdicts and unprobed entries do not. */
@@ -66,10 +67,20 @@ const reasonKey = (reason: string) => reason.replace(/\d+/g, 'N')
 
 export function assessmentConfirmations(reviews: readonly any[]): AssessmentConfirmations {
   const byBasis = new Set<string>(), byReason = new Set<string>()
+  const scopedReasons = new Map<string, AssessmentArtifact[]>()
   for (const review of reviews) {
-    if (review?.protocol === 'fidelity-model-concept-review-v1') {
+    if (review?.protocol === 'fidelity-model-concept-review-v1' || review?.protocol === 'fidelity-model-concept-review-v2') {
+      const scoped = review.protocol === 'fidelity-model-concept-review-v2'
+      if (scoped && (!Array.isArray(review.artifacts) || !review.artifacts.length || review.artifacts.some((artifact: any) => typeof artifact.project !== 'string' || typeof artifact.version !== 'string' || !/^[a-f0-9]{40}$/.test(artifact.revision)))) throw Error('A revision-scoped model review requires explicit artifact identities')
       for (const concept of review.concepts ?? [])
-        if (concept.verdict === 'confirmed' && !concept.supersededBy) for (const [project, reasons] of Object.entries(concept.projects ?? {})) for (const reason of Object.keys(reasons as object)) byReason.add(project + '\u0000' + reasonKey(reason))
+        if (concept.verdict === 'confirmed' && !concept.supersededBy) for (const [project, reasons] of Object.entries(concept.projects ?? {})) for (const reason of Object.keys(reasons as object)) {
+          const key = project + '\u0000' + reasonKey(reason)
+          if (scoped) {
+            const artifacts = review.artifacts.filter((artifact: any) => artifact.project === project)
+            if (!artifacts.length) throw Error('Model review has no artifact identity for ' + project)
+            scopedReasons.set(key, [...(scopedReasons.get(key) ?? []), ...artifacts])
+          } else byReason.add(key)
+        }
     } else if (Array.isArray(review?.assessments)) {
       for (const entry of review.assessments)
         if (entry.verdict === 'confirmed' && entry.basis !== 'model-concept' && Array.isArray(entry.projects)) for (const project of entry.projects) byBasis.add(entry.basis + '\u0000' + project)
@@ -77,16 +88,17 @@ export function assessmentConfirmations(reviews: readonly any[]): AssessmentConf
   }
   return {
     files: reviews.length,
-    confirmed(project, reason) {
+    confirmed(project, reason, artifact) {
       const basis = assessmentBasis(reason)
-      return basis === 'model-concept' ? byReason.has(project + '\u0000' + reasonKey(reason)) : byBasis.has(basis + '\u0000' + project)
+      const key = project + '\u0000' + reasonKey(reason)
+      return basis === 'model-concept' ? byReason.has(key) || !!artifact && (scopedReasons.get(key) ?? []).some(reviewed => reviewed.version === artifact.version && reviewed.revision === artifact.revision) : byBasis.has(basis + '\u0000' + project)
     },
   }
 }
 
 /** Whether a case row is a capability assessment whose every reason a review confirmed. */
-export function confirmedAbsence(project: string, row: { status: string; reason?: unknown; unsupportedKind?: any; unsupportedVerdicts?: string[] }, confirmations: AssessmentConfirmations | undefined) {
+export function confirmedAbsence(project: string, row: { status: string; reason?: unknown; unsupportedKind?: any; unsupportedVerdicts?: string[] }, confirmations: AssessmentConfirmations | undefined, artifact?: AssessmentArtifact) {
   if (!confirmations || outcomeKind(row) !== 'capability-assessment') return false
   const verdicts = unsupportedVerdicts(row)
-  return verdicts.length > 0 && verdicts.every(reason => confirmations.confirmed(project, reason))
+  return verdicts.length > 0 && verdicts.every(reason => confirmations.confirmed(project, reason, artifact))
 }

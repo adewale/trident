@@ -1,0 +1,649 @@
+{
+  "source": "eventmodeling\ntf 01 ui UI\ntf 02 cmd Command\ntf 03 evt Event\nrf 04 rmo ReadModel ->> 03\nrf 05 ui OtherUI",
+  "native": {
+    "ok": true,
+    "value": {
+      "kind": "eventmodeling",
+      "meta": {
+        "initDirectives": [],
+        "comments": [],
+        "accessibility": {},
+        "wrapperSource": ""
+      },
+      "body": {
+        "kind": "eventmodeling",
+        "frames": [
+          {
+            "id": "01",
+            "reset": false,
+            "type": "ui",
+            "entity": "UI",
+            "sources": []
+          },
+          {
+            "id": "02",
+            "reset": false,
+            "type": "command",
+            "entity": "Command",
+            "sources": []
+          },
+          {
+            "id": "03",
+            "reset": false,
+            "type": "event",
+            "entity": "Event",
+            "sources": []
+          },
+          {
+            "id": "04",
+            "reset": true,
+            "type": "readmodel",
+            "entity": "ReadModel",
+            "sources": [
+              "03"
+            ]
+          },
+          {
+            "id": "05",
+            "reset": true,
+            "type": "ui",
+            "entity": "OtherUI",
+            "sources": []
+          }
+        ],
+        "entities": [],
+        "data": {},
+        "notes": [],
+        "specifications": []
+      },
+      "source": {
+        "nodes": {
+          "__map": [
+            [
+              "01",
+              {
+                "line": 2,
+                "col": 4
+              }
+            ],
+            [
+              "02",
+              {
+                "line": 3,
+                "col": 4
+              }
+            ],
+            [
+              "03",
+              {
+                "line": 4,
+                "col": 4
+              }
+            ],
+            [
+              "04",
+              {
+                "line": 5,
+                "col": 4
+              }
+            ],
+            [
+              "05",
+              {
+                "line": 6,
+                "col": 4
+              }
+            ]
+          ]
+        },
+        "edges": {
+          "__map": [
+            [
+              "relation:03:04",
+              {
+                "line": 5,
+                "col": 21
+              }
+            ],
+            [
+              "relation:01:02",
+              {
+                "line": 3,
+                "col": 4
+              }
+            ],
+            [
+              "relation:02:03",
+              {
+                "line": 4,
+                "col": 4
+              }
+            ]
+          ]
+        },
+        "groups": {
+          "__map": []
+        },
+        "labels": {
+          "__map": [
+            [
+              "node:01",
+              {
+                "line": 2,
+                "col": 10
+              }
+            ],
+            [
+              "node:02",
+              {
+                "line": 3,
+                "col": 11
+              }
+            ],
+            [
+              "node:03",
+              {
+                "line": 4,
+                "col": 11
+              }
+            ],
+            [
+              "node:04",
+              {
+                "line": 5,
+                "col": 11
+              }
+            ],
+            [
+              "node:05",
+              {
+                "line": 6,
+                "col": 10
+              }
+            ]
+          ]
+        },
+        "spans": {
+          "preserved": {
+            "source": {
+              "start": {
+                "offset": 0,
+                "line": 1,
+                "col": 1
+              },
+              "end": {
+                "offset": 103,
+                "line": 6,
+                "col": 17
+              }
+            },
+            "header": {
+              "start": {
+                "offset": 0,
+                "line": 1,
+                "col": 1
+              },
+              "end": {
+                "offset": 13,
+                "line": 1,
+                "col": 14
+              }
+            },
+            "body": {
+              "start": {
+                "offset": 14,
+                "line": 2,
+                "col": 1
+              },
+              "end": {
+                "offset": 103,
+                "line": 6,
+                "col": 17
+              }
+            }
+          },
+          "nodes": {
+            "__map": [
+              [
+                "01",
+                {
+                  "start": {
+                    "offset": 17,
+                    "line": 2,
+                    "col": 4
+                  },
+                  "end": {
+                    "offset": 25,
+                    "line": 2,
+                    "col": 12
+                  }
+                }
+              ],
+              [
+                "02",
+                {
+                  "start": {
+                    "offset": 29,
+                    "line": 3,
+                    "col": 4
+                  },
+                  "end": {
+                    "offset": 43,
+                    "line": 3,
+                    "col": 18
+                  }
+                }
+              ],
+              [
+                "03",
+                {
+                  "start": {
+                    "offset": 47,
+                    "line": 4,
+                    "col": 4
+                  },
+                  "end": {
+                    "offset": 59,
+                    "line": 4,
+                    "col": 16
+                  }
+                }
+              ],
+              [
+                "04",
+                {
+                  "start": {
+                    "offset": 63,
+                    "line": 5,
+                    "col": 4
+                  },
+                  "end": {
+                    "offset": 86,
+                    "line": 5,
+                    "col": 27
+                  }
+                }
+              ],
+              [
+                "05",
+                {
+                  "start": {
+                    "offset": 90,
+                    "line": 6,
+                    "col": 4
+                  },
+                  "end": {
+                    "offset": 103,
+                    "line": 6,
+                    "col": 17
+                  }
+                }
+              ]
+            ]
+          },
+          "edges": {
+            "__map": [
+              [
+                "relation:03:04",
+                {
+                  "start": {
+                    "offset": 80,
+                    "line": 5,
+                    "col": 21
+                  },
+                  "end": {
+                    "offset": 86,
+                    "line": 5,
+                    "col": 27
+                  }
+                }
+              ],
+              [
+                "relation:01:02",
+                {
+                  "start": {
+                    "offset": 29,
+                    "line": 3,
+                    "col": 4
+                  },
+                  "end": {
+                    "offset": 43,
+                    "line": 3,
+                    "col": 18
+                  }
+                }
+              ],
+              [
+                "relation:02:03",
+                {
+                  "start": {
+                    "offset": 47,
+                    "line": 4,
+                    "col": 4
+                  },
+                  "end": {
+                    "offset": 59,
+                    "line": 4,
+                    "col": 16
+                  }
+                }
+              ]
+            ]
+          },
+          "groups": {
+            "__map": []
+          },
+          "labels": {
+            "__map": [
+              [
+                "node:01",
+                {
+                  "start": {
+                    "offset": 23,
+                    "line": 2,
+                    "col": 10
+                  },
+                  "end": {
+                    "offset": 25,
+                    "line": 2,
+                    "col": 12
+                  }
+                }
+              ],
+              [
+                "node:02",
+                {
+                  "start": {
+                    "offset": 36,
+                    "line": 3,
+                    "col": 11
+                  },
+                  "end": {
+                    "offset": 43,
+                    "line": 3,
+                    "col": 18
+                  }
+                }
+              ],
+              [
+                "node:03",
+                {
+                  "start": {
+                    "offset": 54,
+                    "line": 4,
+                    "col": 11
+                  },
+                  "end": {
+                    "offset": 59,
+                    "line": 4,
+                    "col": 16
+                  }
+                }
+              ],
+              [
+                "node:04",
+                {
+                  "start": {
+                    "offset": 70,
+                    "line": 5,
+                    "col": 11
+                  },
+                  "end": {
+                    "offset": 79,
+                    "line": 5,
+                    "col": 20
+                  }
+                }
+              ],
+              [
+                "node:05",
+                {
+                  "start": {
+                    "offset": 96,
+                    "line": 6,
+                    "col": 10
+                  },
+                  "end": {
+                    "offset": 103,
+                    "line": 6,
+                    "col": 17
+                  }
+                }
+              ]
+            ]
+          }
+        }
+      },
+      "canonicalSource": "eventmodeling\ntf 01 ui UI\ntf 02 cmd Command\ntf 03 evt Event\nrf 04 rmo ReadModel ->> 03\nrf 05 ui OtherUI"
+    }
+  },
+  "layout": {
+    "version": 1,
+    "kind": "eventmodeling",
+    "nodes": [
+      {
+        "id": "01",
+        "x": 184,
+        "y": 68,
+        "w": 120,
+        "h": 64,
+        "shape": "rectangle",
+        "label": "UI",
+        "parentId": "lane:0",
+        "labelBounds": {
+          "x": 218.248,
+          "y": 83.475,
+          "w": 52.494,
+          "h": 33.800000000000004
+        },
+        "labelContainer": {
+          "x": 184.495,
+          "y": 68.375,
+          "w": 120,
+          "h": 64
+        }
+      },
+      {
+        "id": "02",
+        "x": 461,
+        "y": 213,
+        "w": 152,
+        "h": 64,
+        "shape": "rectangle",
+        "label": "Command",
+        "parentId": "lane:1",
+        "labelBounds": {
+          "x": 480.8980000000001,
+          "y": 228.225,
+          "w": 111.15,
+          "h": 33.800000000000004
+        },
+        "labelContainer": {
+          "x": 460.523,
+          "y": 213.125,
+          "w": 151.9,
+          "h": 64
+        }
+      },
+      {
+        "id": "03",
+        "x": 737,
+        "y": 358,
+        "w": 126,
+        "h": 64,
+        "shape": "rectangle",
+        "label": "Event",
+        "parentId": "lane:2",
+        "labelBounds": {
+          "x": 756.926,
+          "y": 372.975,
+          "w": 85.02000000000001,
+          "h": 33.800000000000004
+        },
+        "labelContainer": {
+          "x": 736.551,
+          "y": 357.875,
+          "w": 125.77000000000001,
+          "h": 64
+        }
+      },
+      {
+        "id": "04",
+        "x": 1013,
+        "y": 213,
+        "w": 228,
+        "h": 64,
+        "shape": "rectangle",
+        "label": "ReadModel",
+        "parentId": "lane:1",
+        "labelBounds": {
+          "x": 1032.9540000000002,
+          "y": 228.225,
+          "w": 187.27800000000002,
+          "h": 33.800000000000004
+        },
+        "labelContainer": {
+          "x": 1012.5790000000001,
+          "y": 213.125,
+          "w": 228.02800000000002,
+          "h": 64
+        }
+      },
+      {
+        "id": "05",
+        "x": 1289,
+        "y": 68,
+        "w": 163,
+        "h": 64,
+        "shape": "rectangle",
+        "label": "OtherUI",
+        "parentId": "lane:0",
+        "labelBounds": {
+          "x": 1308.982,
+          "y": 83.475,
+          "w": 121.75800000000001,
+          "h": 33.800000000000004
+        },
+        "labelContainer": {
+          "x": 1288.607,
+          "y": 68.375,
+          "w": 162.508,
+          "h": 64
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "relation:01:02",
+        "from": "01",
+        "to": "02",
+        "path": [
+          [
+            305,
+            100
+          ],
+          [
+            437,
+            100
+          ],
+          [
+            437,
+            245
+          ],
+          [
+            460,
+            245
+          ]
+        ]
+      },
+      {
+        "id": "relation:02:03",
+        "from": "02",
+        "to": "03",
+        "path": [
+          [
+            613,
+            245
+          ],
+          [
+            713,
+            245
+          ],
+          [
+            713,
+            390
+          ],
+          [
+            736,
+            390
+          ]
+        ]
+      },
+      {
+        "id": "relation:03:04",
+        "from": "03",
+        "to": "04",
+        "path": [
+          [
+            863,
+            390
+          ],
+          [
+            989,
+            390
+          ],
+          [
+            989,
+            245
+          ],
+          [
+            1012,
+            245
+          ]
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "id": "lane:0",
+        "label": "UI / Automation",
+        "x": 24,
+        "y": 52,
+        "w": 1518,
+        "h": 97,
+        "members": [
+          "01",
+          "05"
+        ]
+      },
+      {
+        "id": "lane:1",
+        "label": "Command / Read Model",
+        "x": 24,
+        "y": 197,
+        "w": 1518,
+        "h": 97,
+        "members": [
+          "02",
+          "04"
+        ]
+      },
+      {
+        "id": "lane:2",
+        "label": "Events",
+        "x": 24,
+        "y": 342,
+        "w": 1518,
+        "h": 97,
+        "members": [
+          "03"
+        ]
+      }
+    ],
+    "bounds": {
+      "w": 1566,
+      "h": 510
+    },
+    "labels": []
+  }
+}

@@ -502,6 +502,7 @@ const cynefinView = raw => ({
   getDomains: () => new Map((Array.isArray(raw.domains) ? raw.domains.map(domain => [domain.name, domain]) : entriesOf(raw.domains)).map(([name, domain]) => [name, deepUnset(domain)])),
   getTransitions: () => (raw.transitions ?? []).map(item => ({ label: undefined, ...deepUnset(item) })),
 })
+export { wardleyView, cynefinView }
 
 // The Langium Railroad AST (packages/parser railroad.langium) from the database record.
 // Mermaid's railroadParser.ts collapses a one-element sequence(...) or choice(...) into

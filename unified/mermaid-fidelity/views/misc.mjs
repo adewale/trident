@@ -1756,6 +1756,13 @@ function beautifulGraph(graph, name, keeps, hooks) {
   const ambiguous = `${name} records a bare node and a rectangle labelled with its own id as the same 'rectangle'`
   const head = (has, marker) => (has ? headOf(keeps.markers ? marker ?? 'arrow' : 'arrow') : 'none')
   const view = flowchartView({
+    // Agentic's typed flowchart excludes unmodeled edge metadata: a written step
+    // takes its opaque fallback (families-source-hooks / flowchart-unsupported).
+    // Only that typed variant proves an omitted step; render graphs do not.
+    unsetEdgeStep: keeps.typedFlowchart,
+    // Runtime clear reads the candidate's fresh header-only parse. Its known
+    // empty topology has no dropped memberships; nonempty lossy histories stay unknown.
+    droppedSubGraphMembers: keeps.typedFlowchart && graph.nodes instanceof Map && graph.nodes.size === 0 && graph.edges.length === 0 && Array.isArray(graph.subgraphs) && graph.subgraphs.length === 0 ? () => [] : undefined,
     nodes: () => entriesOf(graph.nodes).map(([id, node]) => {
       const shape = GRAPH_SHAPE[node.shape] ?? shapeOf(node.shape)
       // A shape written as @{ shape: X } is Mermaid's vertex type X as written; agentic-mermaid
@@ -1801,7 +1808,7 @@ function beautifulGraph(graph, name, keeps, hooks) {
 }
 flowchartSchema['adewale/agentic-mermaid'] = (raw, hooks) => {
   if (hooks[BASE_ONLY] || !raw.graph) return undefined
-  return { ...beautifulGraph(raw.graph, 'agentic-mermaid', { markers: true, length: true, animate: true }, hooks), getAccTitle: () => raw.accessibilityTitle ?? '', getAccDescription: () => raw.accessibilityDescription ?? '' }
+  return { ...beautifulGraph(raw.graph, 'agentic-mermaid', { markers: true, length: true, animate: true, typedFlowchart: raw.kind === 'flowchart' }, hooks), getAccTitle: () => raw.accessibilityTitle ?? '', getAccDescription: () => raw.accessibilityDescription ?? '' }
 }
 flowchartSchema['crafter-station/mermaid'] = (raw, hooks) => {
   if (hooks[BASE_ONLY]) return undefined

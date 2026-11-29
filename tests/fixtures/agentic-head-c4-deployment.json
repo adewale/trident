@@ -1,0 +1,195 @@
+{
+  "kind": "c4",
+  "variant": "C4Deployment",
+  "elements": [],
+  "boundaries": [
+    {
+      "id": "node",
+      "macro": "Node",
+      "kind": "deployment",
+      "label": "Web server",
+      "type": "Ubuntu",
+      "description": "Production",
+      "tags": [
+        "public"
+      ],
+      "link": "https://example.com",
+      "style": {},
+      "args": [
+        {
+          "value": "node",
+          "raw": "node"
+        },
+        {
+          "value": "Web server",
+          "raw": " \"Web server\""
+        },
+        {
+          "value": "Ubuntu",
+          "raw": " \"Ubuntu\""
+        },
+        {
+          "value": "Production",
+          "raw": " \"Production\""
+        },
+        {
+          "name": "tags",
+          "value": "public",
+          "raw": " $tags=\"public\""
+        },
+        {
+          "name": "link",
+          "value": "https://example.com",
+          "raw": " $link=\"https://example.com\""
+        }
+      ],
+      "statementId": "c4-statement-3"
+    },
+    {
+      "id": "default",
+      "macro": "Node",
+      "kind": "deployment",
+      "label": "Default",
+      "parentId": "node",
+      "tags": [],
+      "style": {},
+      "args": [
+        {
+          "value": "default",
+          "raw": "default"
+        },
+        {
+          "value": "Default",
+          "raw": " \"Default\""
+        }
+      ],
+      "statementId": "c4-statement-5"
+    }
+  ],
+  "relationships": [],
+  "directives": [],
+  "statements": [
+    {
+      "id": "c4-statement-1",
+      "kind": "header",
+      "raw": "C4Deployment",
+      "span": {
+        "start": 0,
+        "end": 12,
+        "line": 1,
+        "column": 1
+      },
+      "signature": "C4Deployment"
+    },
+    {
+      "id": "c4-statement-2",
+      "kind": "trivia",
+      "raw": "\n",
+      "span": {
+        "start": 12,
+        "end": 13,
+        "line": 1,
+        "column": 13
+      }
+    },
+    {
+      "id": "c4-statement-3",
+      "kind": "boundary-open",
+      "raw": "Node(node, \"Web server\", \"Ubuntu\", \"Production\", $tags=\"public\", $link=\"https://example.com\") {",
+      "span": {
+        "start": 13,
+        "end": 108,
+        "line": 2,
+        "column": 1
+      },
+      "entityId": "node",
+      "signature": "{\"id\":\"node\",\"macro\":\"Node\",\"kind\":\"deployment\",\"label\":\"Web server\",\"type\":\"Ubuntu\",\"description\":\"Production\",\"tags\":[\"public\"],\"link\":\"https://example.com\"}"
+    },
+    {
+      "id": "c4-statement-4",
+      "kind": "trivia",
+      "raw": "\n",
+      "span": {
+        "start": 108,
+        "end": 109,
+        "line": 2,
+        "column": 96
+      }
+    },
+    {
+      "id": "c4-statement-5",
+      "kind": "boundary-open",
+      "raw": "Node(default, \"Default\") {",
+      "span": {
+        "start": 109,
+        "end": 135,
+        "line": 3,
+        "column": 1
+      },
+      "entityId": "default",
+      "signature": "{\"id\":\"default\",\"macro\":\"Node\",\"kind\":\"deployment\",\"label\":\"Default\",\"parentId\":\"node\",\"tags\":[]}"
+    },
+    {
+      "id": "c4-statement-6",
+      "kind": "trivia",
+      "raw": " ",
+      "span": {
+        "start": 135,
+        "end": 136,
+        "line": 3,
+        "column": 27
+      }
+    },
+    {
+      "id": "c4-statement-7",
+      "kind": "boundary-close",
+      "raw": "}",
+      "span": {
+        "start": 136,
+        "end": 137,
+        "line": 3,
+        "column": 28
+      },
+      "entityId": "default"
+    },
+    {
+      "id": "c4-statement-8",
+      "kind": "trivia",
+      "raw": "\n",
+      "span": {
+        "start": 137,
+        "end": 138,
+        "line": 3,
+        "column": 29
+      }
+    },
+    {
+      "id": "c4-statement-9",
+      "kind": "boundary-close",
+      "raw": "}",
+      "span": {
+        "start": 138,
+        "end": 139,
+        "line": 4,
+        "column": 1
+      },
+      "entityId": "node"
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "UNSUPPORTED_SYNTAX",
+      "syntax": "c4_empty_boundary",
+      "severity": "warning",
+      "statementId": "c4-statement-5",
+      "message": "An empty boundary is retained; the writer supplies a no-op layout statement because pinned Mermaid requires a statement inside its block"
+    }
+  ],
+  "layout": {
+    "hints": []
+  },
+  "legend": {
+    "visible": false,
+    "entries": []
+  }
+}

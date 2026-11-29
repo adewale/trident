@@ -1,0 +1,19 @@
+{
+  "originalRevision": "927b907d79325d8db5b6b892f51fd7b3fd7c94d6",
+  "revision": "e78e68a7448b13ff54668578e9b29ca8b59f4b6c",
+  "originalArchiveSha256": "98a0cc422976e479c25010ac3ebfe8b1c08a70ac26470050c6a6f92f8ce984bb",
+  "archiveSha256": "3931cbb2e33af62364028ce06ac6e1e68301f53918e4b4a3952f3059df651d54",
+  "probes": 53,
+  "changedProbeIds": [],
+  "comparisons": {
+    "railroadSequenceCollapses": true,
+    "railroadChoiceCollapses": true,
+    "treeIndentLost": true,
+    "treeEmptyIconCollapses": true,
+    "classOrderRenderModelLost": true,
+    "classOrderEditingModelLost": true,
+    "actorPropertiesLost": true,
+    "flowStepLost": false,
+    "droppedMembershipLost": true
+  }
+}

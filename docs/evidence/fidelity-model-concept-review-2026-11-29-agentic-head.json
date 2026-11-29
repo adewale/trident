@@ -1,0 +1,2686 @@
+{
+  "protocol": "fidelity-model-concept-review-v2",
+  "reviewed": "2026-11-29",
+  "subject": "Exact model-concept assessments for frozen Agentic Mermaid HEAD. Eight reasons affect forty callbacks; no other reason or artifact is confirmed by this review.",
+  "artifacts": [
+    {
+      "project": "adewale/agentic-mermaid",
+      "version": "0.5.7",
+      "revision": "927b907d79325d8db5b6b892f51fd7b3fd7c94d6",
+      "archiveSha256": "98a0cc422976e479c25010ac3ebfe8b1c08a70ac26470050c6a6f92f8ce984bb"
+    },
+    {
+      "project": "adewale/agentic-mermaid",
+      "version": "0.5.7",
+      "revision": "e78e68a7448b13ff54668578e9b29ca8b59f4b6c",
+      "archiveSha256": "3931cbb2e33af62364028ce06ac6e1e68301f53918e4b4a3952f3059df651d54"
+    }
+  ],
+  "method": "Source types/parsers inspected at the declared revision; captured public dist/agent.js responses from the verified npm archive. Paired sources establish lost distinctions. Opaque source text was not parsed by the view. Native diagnostics facilities were distinguished from the absent Mermaid-compatible parser diagnostic list.",
+  "baseline": "Frozen 29 November Agentic HEAD scored callbacks, before the binding corrections in this follow-up.",
+  "summary": {
+    "confirmedReasons": 8,
+    "confirmedCallbacks": 40,
+    "bindingOwnedOrReassess": 52,
+    "unverifiedRefusals": 4
+  },
+  "concepts": [
+    {
+      "basis": "model-concept",
+      "concept": "agentic-head-1",
+      "verdict": "confirmed",
+      "projects": {
+        "adewale/agentic-mermaid": {
+          "Agentic AgentflowBody does not retain a diagnostic list": 19
+        }
+      },
+      "baselineCallbacks": {
+        "adewale/agentic-mermaid": 19
+      },
+      "probes": [
+        "agentflow-shape-clean",
+        "agentflow-shape-unsupported",
+        "agentflow-shape-removed"
+      ],
+      "sourceReferences": [
+        "src/agentflow/types.ts:16-24",
+        "src/agentflow/parser.ts:336",
+        "src/agent/agentflow-body.ts:82-97"
+      ],
+      "evidence": "Parser model has no native diagnostic list. Shape metadata is retained, but native verification warnings use UNSUPPORTED_SYNTAX/agentflow_shape_substitution rather than Mermaid diagnostic IDs/severity/lifecycle. Do not manufacture the missing list from metadata.",
+      "action": "Retain the exact native-model capability assessment for this reviewed artifact; do not reconstruct it from source.",
+      "cases": [
+        {
+          "file": "packages/mermaid/src/diagrams/agentflow/agentflow-diagnostics-lifecycle.spec.ts",
+          "name": "agentflow diagnostics lifecycle reports an unsupported shape after getData(), without rendering"
+        },
+        {
+          "file": "packages/mermaid/src/diagrams/agentflow/agentflow-diagnostics-lifecycle.spec.ts",
+          "name": "agentflow diagnostics lifecycle reports a removed shape as an error after getData()"
+        },
+        {
+          "file": "packages/mermaid/src/diagrams/agentflow/agentflow-diagnostics-lifecycle.spec.ts",
+          "name": "agentflow diagnostics lifecycle does not accumulate duplicates when getData() is called more than once"
+        },
+        {
+          "file": "packages/mermaid/src/diagrams/agentflow/agentflow-diagnostics-lifecycle.spec.ts",
+          "name": "agentflow diagnostics lifecycle reports the position of the offending node when one was captured"
+        },
+        {
+          "file": "packages/mermaid/src/diagrams/agentflow/agentflow-semantic-model.spec.ts",
+          "name": "agentflow getSemanticModel() DB surface returns a model with vertices, edges, subGraphs, connectors, diagnostics"
+        },
+        {
+          "file": "packages/mermaid/src/diagrams/agentflow/agentflow-semantic-model.spec.ts",
+          "name": "agentflow getSemanticModel() styled-vs-unstyled equivalence produces identical models for styled and unstyled variants of the same diagram"
+        },
+        {
+          "file": "packages/mermaid/src/diagrams/agentflow/agentflow-shape-catalogue.spec.ts",
+          "name": "agentflow shape catalogue carries icon metadata through without selecting an icon shape"
+        },
+        {
+          "file": "packages/mermaid/src/diagrams/agentflow/agentflow-shape-catalogue.spec.ts",
+          "name": "agentflow shape catalogue carries image metadata through without selecting an image shape"
+        },
+        {
+          "file": "packages/mermaid/src/diagrams/agentflow/agentflow-shape-catalogue.spec.ts",
+          "name": "agentflow shape catalogue still reports an explicitly authored out-of-catalogue shape"
+        },
+        {
+          "file": "packages/mermaid/src/diagrams/agentflow/agentflow-shape-catalogue.spec.ts",
+          "name": "agentflow shape catalogue leaves the six domain shapes working"
+        },
+        {
+          "file": "packages/mermaid/src/diagrams/agentflow/diagnostics.spec.ts",
+          "name": "agentflow diagnostic vocabulary actually emits SHAPE_UNSUPPORTED"
+        },
+        {
+          "file": "packages/mermaid/src/diagrams/agentflow/diagnostics.spec.ts",
+          "name": "agentflow diagnostic vocabulary actually emits SHAPE_REMOVED"
+        },
+        {
+          "file": "packages/mermaid/src/diagrams/agentflow/diagnostics.spec.ts",
+          "name": "agentflow diagnostic vocabulary emits nothing for a clean diagram"
+        },
+        {
+          "file": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts",
+          "name": "issue #64: parser does not validate metadata (semantics owns it) metadata is carried, never validated keeps an unknown metadata key on a vertex without warning"
+        },
+        {
+          "file": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts",
+          "name": "issue #64: parser does not validate metadata (semantics owns it) metadata is carried, never validated carries arbitrary edge metadata, not just instruction"
+        },
+        {
+          "file": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts",
+          "name": "issue #64: parser does not validate metadata (semantics owns it) metadata is carried, never validated carries `prompt` as an ordinary unknown key (no alias, no rename, no warning)"
+        },
+        {
+          "file": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts",
+          "name": "issue #64: parser does not validate metadata (semantics owns it) removed semantic checks no longer fire does not resolve/validate connectorRef"
+        },
+        {
+          "file": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts",
+          "name": "issue #64: parser does not validate metadata (semantics owns it) removed semantic checks no longer fire does not warn on a duplicate id"
+        },
+        {
+          "file": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts",
+          "name": "issue #64: parser does not validate metadata (semantics owns it) removed semantic checks no longer fire does not warn on declaring the reserved `connectors` id"
+        }
+      ]
+    },
+    {
+      "basis": "model-concept",
+      "concept": "agentic-head-2",
+      "verdict": "confirmed",
+      "projects": {
+        "adewale/agentic-mermaid": {
+          "Agentic RailroadBody retains normalized expressions, not whether a singleton sequence or choice was written": 4
+        }
+      },
+      "baselineCallbacks": {
+        "adewale/agentic-mermaid": 4
+      },
+      "probes": [
+        "railroad-bare",
+        "railroad-singletonSequence",
+        "railroad-singletonChoice"
+      ],
+      "sourceReferences": [
+        "src/railroad/common.ts:194-200",
+        "src/railroad/ir.ts:170-186"
+      ],
+      "evidence": "Distinct authored singleton AST wrappers normalize to identical native rule definitions. This ambiguity also applies to any subtree wrapped in a singleton; do not reconstruct exact Langium AST tags from normalized nodes.",
+      "action": "Retain the exact native-model capability assessment for this reviewed artifact; do not reconstruct it from source.",
+      "cases": [
+        {
+          "file": "packages/parser/tests/railroad.test.ts",
+          "name": "Railroad parser should parse IR function expressions"
+        },
+        {
+          "file": "packages/parser/tests/railroad.test.ts",
+          "name": "Railroad parser should parse choice expressions"
+        },
+        {
+          "file": "packages/parser/tests/railroad.test.ts",
+          "name": "Railroad parser should parse optional, oneOrMore, and zeroOrMore"
+        },
+        {
+          "file": "packages/parser/tests/railroad.test.ts",
+          "name": "Railroad parser should parse special expressions"
+        }
+      ]
+    },
+    {
+      "basis": "model-concept",
+      "concept": "agentic-head-3",
+      "verdict": "confirmed",
+      "projects": {
+        "adewale/agentic-mermaid": {
+          "Agentic TreeviewBody keeps parent references, not authored indentation widths": 8
+        }
+      },
+      "baselineCallbacks": {
+        "adewale/agentic-mermaid": 8
+      },
+      "probes": [
+        "tree-indent2",
+        "tree-indent6"
+      ],
+      "sourceReferences": [
+        "src/treeview/types.ts:5-13",
+        "src/treeview/parser.ts:58",
+        "src/treeview/parser.ts:83-88"
+      ],
+      "evidence": "Widths 2 and 6 produce identical TreeviewBody. Width is parser-local stack data, not published node data.",
+      "action": "Retain the exact native-model capability assessment for this reviewed artifact; do not reconstruct it from source.",
+      "cases": [
+        {
+          "file": "packages/parser/tests/treeView.test.ts",
+          "name": "TreeView Parser Basic Parsing should parse a treeView with a quoted root node"
+        },
+        {
+          "file": "packages/parser/tests/treeView.test.ts",
+          "name": "TreeView Parser Basic Parsing should parse a treeView with multiple words within a quoted node"
+        },
+        {
+          "file": "packages/parser/tests/treeView.test.ts",
+          "name": "TreeView Parser Basic Parsing should parse a treeView with child nodes"
+        },
+        {
+          "file": "packages/parser/tests/treeView.test.ts",
+          "name": "TreeView Parser Basic Parsing should parse bare labels with directory trailing slash"
+        },
+        {
+          "file": "packages/mermaid/src/diagrams/treeView/parser.spec.ts",
+          "name": "box-drawing \u2194 indent equivalence flat list"
+        },
+        {
+          "file": "packages/mermaid/src/diagrams/treeView/parser.spec.ts",
+          "name": "box-drawing \u2194 indent equivalence nested directories"
+        },
+        {
+          "file": "packages/mermaid/src/diagrams/treeView/parser.spec.ts",
+          "name": "box-drawing \u2194 indent equivalence with annotations"
+        },
+        {
+          "file": "packages/mermaid/src/diagrams/treeView/parser.spec.ts",
+          "name": "box-drawing \u2194 indent equivalence deeply nested (4 levels)"
+        }
+      ]
+    },
+    {
+      "basis": "model-concept",
+      "concept": "agentic-head-4",
+      "verdict": "confirmed",
+      "projects": {
+        "adewale/agentic-mermaid": {
+          "Agentic normalizes empty icon() and icon(none) to the same value": 2
+        }
+      },
+      "baselineCallbacks": {
+        "adewale/agentic-mermaid": 2
+      },
+      "probes": [
+        "tree-emptyicon",
+        "tree-noneicon"
+      ],
+      "sourceReferences": [
+        "src/treeview/parser.ts:77"
+      ],
+      "evidence": "Both authored icon spellings publish icon=none; exact empty-string annotation is lost.",
+      "action": "Retain the exact native-model capability assessment for this reviewed artifact; do not reconstruct it from source.",
+      "cases": [
+        {
+          "file": "packages/parser/tests/treeView.test.ts",
+          "name": "TreeView Parser Structured terminals should handle empty icon()"
+        },
+        {
+          "file": "packages/parser/tests/treeView.test.ts",
+          "name": "TreeView Parser Structured terminals should handle all annotations in any order"
+        }
+      ]
+    },
+    {
+      "basis": "model-concept",
+      "concept": "agentic-head-5",
+      "verdict": "confirmed",
+      "projects": {
+        "adewale/agentic-mermaid": {
+          "Agentic keeps no actor properties in its render model": 3
+        }
+      },
+      "baselineCallbacks": {
+        "adewale/agentic-mermaid": 3
+      },
+      "probes": [
+        "sequence-properties",
+        "sequence-properties-edit",
+        "sequence-properties-other",
+        "sequence-details",
+        "sequence-details-edit"
+      ],
+      "sourceReferences": [
+        "src/sequence/types.ts:43-63",
+        "src/sequence/parser.ts:624-626",
+        "src/sequence/parser.ts:721-722"
+      ],
+      "evidence": "Typed participant records have no properties. Editing API retains property statements only as opaque-block source lines, which views must not parse.",
+      "action": "Retain the exact native-model capability assessment for this reviewed artifact; do not reconstruct it from source.",
+      "cases": [
+        {
+          "file": "packages/mermaid/src/diagrams/sequence/keywordActors.spec.ts",
+          "name": "actor-menu statements still parse parses a properties statement"
+        },
+        {
+          "file": "packages/mermaid/src/diagrams/sequence/keywordActors.spec.ts",
+          "name": "actor-menu statements still parse parses a details statement"
+        },
+        {
+          "file": "packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js",
+          "name": "when parsing a sequenceDiagram should handle properties EXPERIMENTAL: USE WITH CAUTION"
+        }
+      ]
+    },
+    {
+      "basis": "model-concept",
+      "concept": "agentic-head-6",
+      "verdict": "confirmed",
+      "projects": {
+        "adewale/agentic-mermaid": {
+          "Agentic renders assigned classDefs separately without retaining Mermaid's classDef/assignment mutation order": 2
+        }
+      },
+      "baselineCallbacks": {
+        "adewale/agentic-mermaid": 2
+      },
+      "probes": [
+        "class-order-before",
+        "class-order-after",
+        "class-order-before-edit",
+        "class-order-after-edit"
+      ],
+      "sourceReferences": [
+        "src/class/types.ts:14-32",
+        "src/agent/types.ts:431-447",
+        "src/agent/class-body.ts:299-322"
+      ],
+      "evidence": "Before/after assignment histories produce identical render and editing bodies. Native classDef map and className preserve eventual paint, not the history required for Mermaid mutation-time style copies.",
+      "action": "Retain the exact native-model capability assessment for this reviewed artifact; do not reconstruct it from source.",
+      "cases": [
+        {
+          "file": "packages/mermaid/src/diagrams/class/classDiagram-styles.spec.js",
+          "name": "class diagram,  when parsing data from a classDiagram it should properly assign styles from a class defined inside the diagram"
+        },
+        {
+          "file": "packages/mermaid/src/diagrams/class/classDiagram-styles.spec.js",
+          "name": "class diagram,  when parsing data from a classDiagram it should properly assign multiple classes and styles from classes defined inside the diagram"
+        }
+      ]
+    },
+    {
+      "basis": "model-concept",
+      "concept": "agentic-head-7",
+      "verdict": "confirmed",
+      "projects": {
+        "adewale/agentic-mermaid": {
+          "Agentic's render class model keeps no click callbacks": 1
+        }
+      },
+      "baselineCallbacks": {
+        "adewale/agentic-mermaid": 1
+      },
+      "probes": [
+        "class-callback"
+      ],
+      "sourceReferences": [
+        "src/class/types.ts:35-58",
+        "src/class/parser.ts:454-455"
+      ],
+      "evidence": "Native class parser deliberately treats callbacks as inert source-only actions; published render class has no haveCallback/callback field. Raw source recovery is excluded.",
+      "action": "Retain the exact native-model capability assessment for this reviewed artifact; do not reconstruct it from source.",
+      "cases": [
+        {
+          "file": "packages/mermaid/src/diagrams/class/classDiagram.spec.ts",
+          "name": "given a basic class diagram,  when parsing class definition should bind click event on generic class"
+        }
+      ]
+    },
+    {
+      "basis": "model-concept",
+      "concept": "agentic-head-8",
+      "verdict": "confirmed",
+      "projects": {
+        "adewale/agentic-mermaid": {
+          "a class's domId is Mermaid's renderer identity (with a running counter)": 1
+        }
+      },
+      "baselineCallbacks": {
+        "adewale/agentic-mermaid": 1
+      },
+      "probes": [
+        "class-callback"
+      ],
+      "sourceReferences": [
+        "src/class/types.ts:35-58"
+      ],
+      "evidence": "The exact Mermaid renderer counter identity is absent from native class model; stable native class id is a different concept.",
+      "action": "Retain the exact native-model capability assessment for this reviewed artifact; do not reconstruct it from source.",
+      "cases": [
+        {
+          "file": "packages/mermaid/src/diagrams/class/classDiagram.spec.ts",
+          "name": "given a basic class diagram,  when parsing class definition should parse diagram with direction"
+        }
+      ]
+    }
+  ],
+  "probeResults": {
+    "agentflow-shape-clean": {
+      "source": "agentflow-beta TB\na[\"Alpha\"]\na@{ shape: \"task\" }\nb[\"Beta\"]\na --> b",
+      "operation": "parseAgentflowModel",
+      "native": {
+        "kind": "agentflow",
+        "graph": {
+          "direction": "TB",
+          "nodes": {
+            "$map": [
+              [
+                "a",
+                {
+                  "id": "a",
+                  "label": "Alpha",
+                  "shape": "rectangle"
+                }
+              ],
+              [
+                "b",
+                {
+                  "id": "b",
+                  "label": "Beta",
+                  "shape": "rectangle"
+                }
+              ]
+            ]
+          },
+          "edges": [
+            {
+              "source": "a",
+              "target": "b",
+              "style": "solid",
+              "hasArrowStart": false,
+              "hasArrowEnd": true,
+              "endMarker": "arrow"
+            }
+          ],
+          "subgraphs": [],
+          "classDefs": {
+            "$map": []
+          },
+          "classAssignments": {
+            "$map": []
+          },
+          "nodeStyles": {
+            "$map": []
+          },
+          "linkStyles": {
+            "$map": []
+          }
+        },
+        "metadata": {
+          "$map": [
+            [
+              "a",
+              {
+                "shape": "task"
+              }
+            ]
+          ]
+        },
+        "roles": {
+          "$map": [
+            [
+              "a",
+              "task"
+            ],
+            [
+              "b",
+              "task"
+            ]
+          ]
+        },
+        "connectors": {
+          "$set": []
+        },
+        "globals": {
+          "$set": []
+        },
+        "mappings": [
+          {
+            "id": "a",
+            "type": "vertex",
+            "line": 2,
+            "col": 1,
+            "endLine": 2,
+            "endCol": 11
+          },
+          {
+            "id": "a",
+            "type": "attachment",
+            "line": 3,
+            "col": 1,
+            "endLine": 3,
+            "endCol": 20
+          },
+          {
+            "id": "b",
+            "type": "vertex",
+            "line": 4,
+            "col": 1,
+            "endLine": 4,
+            "endCol": 10
+          },
+          {
+            "id": "a",
+            "type": "vertex",
+            "line": 5,
+            "col": 1,
+            "endLine": 5,
+            "endCol": 2
+          },
+          {
+            "id": "a",
+            "type": "edge",
+            "line": 5,
+            "col": 1,
+            "endLine": 5,
+            "endCol": 8
+          },
+          {
+            "id": "b",
+            "type": "vertex",
+            "line": 5,
+            "col": 7,
+            "endLine": 5,
+            "endCol": 8
+          }
+        ]
+      }
+    },
+    "agentflow-shape-removed": {
+      "source": "agentflow-beta TB\na[\"Alpha\"]\na@{ shape: \"cylinder\" }\nb[\"Beta\"]\na --> b",
+      "operation": "parseAgentflowModel",
+      "native": {
+        "kind": "agentflow",
+        "graph": {
+          "direction": "TB",
+          "nodes": {
+            "$map": [
+              [
+                "a",
+                {
+                  "id": "a",
+                  "label": "Alpha",
+                  "shape": "rectangle"
+                }
+              ],
+              [
+                "b",
+                {
+                  "id": "b",
+                  "label": "Beta",
+                  "shape": "rectangle"
+                }
+              ]
+            ]
+          },
+          "edges": [
+            {
+              "source": "a",
+              "target": "b",
+              "style": "solid",
+              "hasArrowStart": false,
+              "hasArrowEnd": true,
+              "endMarker": "arrow"
+            }
+          ],
+          "subgraphs": [],
+          "classDefs": {
+            "$map": []
+          },
+          "classAssignments": {
+            "$map": []
+          },
+          "nodeStyles": {
+            "$map": []
+          },
+          "linkStyles": {
+            "$map": []
+          }
+        },
+        "metadata": {
+          "$map": [
+            [
+              "a",
+              {
+                "shape": "cylinder"
+              }
+            ]
+          ]
+        },
+        "roles": {
+          "$map": [
+            [
+              "a",
+              "task"
+            ],
+            [
+              "b",
+              "task"
+            ]
+          ]
+        },
+        "connectors": {
+          "$set": []
+        },
+        "globals": {
+          "$set": []
+        },
+        "mappings": [
+          {
+            "id": "a",
+            "type": "vertex",
+            "line": 2,
+            "col": 1,
+            "endLine": 2,
+            "endCol": 11
+          },
+          {
+            "id": "a",
+            "type": "attachment",
+            "line": 3,
+            "col": 1,
+            "endLine": 3,
+            "endCol": 24
+          },
+          {
+            "id": "b",
+            "type": "vertex",
+            "line": 4,
+            "col": 1,
+            "endLine": 4,
+            "endCol": 10
+          },
+          {
+            "id": "a",
+            "type": "vertex",
+            "line": 5,
+            "col": 1,
+            "endLine": 5,
+            "endCol": 2
+          },
+          {
+            "id": "a",
+            "type": "edge",
+            "line": 5,
+            "col": 1,
+            "endLine": 5,
+            "endCol": 8
+          },
+          {
+            "id": "b",
+            "type": "vertex",
+            "line": 5,
+            "col": 7,
+            "endLine": 5,
+            "endCol": 8
+          }
+        ]
+      }
+    },
+    "agentflow-shape-unsupported": {
+      "source": "agentflow-beta TB\na[\"Alpha\"]\na@{ shape: \"triangle\" }\nb[\"Beta\"]\na --> b",
+      "operation": "parseAgentflowModel",
+      "native": {
+        "kind": "agentflow",
+        "graph": {
+          "direction": "TB",
+          "nodes": {
+            "$map": [
+              [
+                "a",
+                {
+                  "id": "a",
+                  "label": "Alpha",
+                  "shape": "rectangle"
+                }
+              ],
+              [
+                "b",
+                {
+                  "id": "b",
+                  "label": "Beta",
+                  "shape": "rectangle"
+                }
+              ]
+            ]
+          },
+          "edges": [
+            {
+              "source": "a",
+              "target": "b",
+              "style": "solid",
+              "hasArrowStart": false,
+              "hasArrowEnd": true,
+              "endMarker": "arrow"
+            }
+          ],
+          "subgraphs": [],
+          "classDefs": {
+            "$map": []
+          },
+          "classAssignments": {
+            "$map": []
+          },
+          "nodeStyles": {
+            "$map": []
+          },
+          "linkStyles": {
+            "$map": []
+          }
+        },
+        "metadata": {
+          "$map": [
+            [
+              "a",
+              {
+                "shape": "triangle"
+              }
+            ]
+          ]
+        },
+        "roles": {
+          "$map": [
+            [
+              "a",
+              "task"
+            ],
+            [
+              "b",
+              "task"
+            ]
+          ]
+        },
+        "connectors": {
+          "$set": []
+        },
+        "globals": {
+          "$set": []
+        },
+        "mappings": [
+          {
+            "id": "a",
+            "type": "vertex",
+            "line": 2,
+            "col": 1,
+            "endLine": 2,
+            "endCol": 11
+          },
+          {
+            "id": "a",
+            "type": "attachment",
+            "line": 3,
+            "col": 1,
+            "endLine": 3,
+            "endCol": 24
+          },
+          {
+            "id": "b",
+            "type": "vertex",
+            "line": 4,
+            "col": 1,
+            "endLine": 4,
+            "endCol": 10
+          },
+          {
+            "id": "a",
+            "type": "vertex",
+            "line": 5,
+            "col": 1,
+            "endLine": 5,
+            "endCol": 2
+          },
+          {
+            "id": "a",
+            "type": "edge",
+            "line": 5,
+            "col": 1,
+            "endLine": 5,
+            "endCol": 8
+          },
+          {
+            "id": "b",
+            "type": "vertex",
+            "line": 5,
+            "col": 7,
+            "endLine": 5,
+            "endCol": 8
+          }
+        ]
+      }
+    },
+    "class-callback": {
+      "source": "classDiagram\nclass A~T~\nclick A call callback()",
+      "operation": "parseClassDiagram",
+      "native": {
+        "classes": [
+          {
+            "id": "A",
+            "label": "A<T>",
+            "generic": "T",
+            "attributes": [],
+            "methods": []
+          }
+        ],
+        "classDefs": {
+          "$map": []
+        },
+        "relationships": [],
+        "notes": [],
+        "namespaces": []
+      }
+    },
+    "class-order-after": {
+      "source": "classDiagram\nclass A:::pink\nclassDef pink fill:#f9f",
+      "operation": "parseClassDiagram",
+      "native": {
+        "classes": [
+          {
+            "id": "A",
+            "label": "A",
+            "attributes": [],
+            "methods": [],
+            "className": "pink"
+          }
+        ],
+        "classDefs": {
+          "$map": [
+            [
+              "pink",
+              {
+                "fill": "#f9f"
+              }
+            ]
+          ]
+        },
+        "relationships": [],
+        "notes": [],
+        "namespaces": []
+      }
+    },
+    "class-order-after-edit": {
+      "source": "classDiagram\nclass A:::pink\nclassDef pink fill:#f9f",
+      "operation": "parseRegisteredMermaid",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "class",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {},
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "class",
+            "classes": [
+              {
+                "id": "A",
+                "members": [],
+                "className": "pink"
+              }
+            ],
+            "relations": [],
+            "notes": [],
+            "classDefs": {
+              "pink": {
+                "fill": "#f9f"
+              }
+            }
+          },
+          "source": {
+            "nodes": {
+              "$map": [
+                [
+                  "A",
+                  {
+                    "line": 2,
+                    "col": 7
+                  }
+                ]
+              ]
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 51,
+                    "line": 3,
+                    "col": 24
+                  }
+                },
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 12,
+                    "line": 1,
+                    "col": 13
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 13,
+                    "line": 2,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 51,
+                    "line": 3,
+                    "col": 24
+                  }
+                }
+              },
+              "nodes": {
+                "$map": [
+                  [
+                    "A",
+                    {
+                      "start": {
+                        "offset": 13,
+                        "line": 2,
+                        "col": 1
+                      },
+                      "end": {
+                        "offset": 27,
+                        "line": 2,
+                        "col": 15
+                      }
+                    }
+                  ]
+                ]
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "classDiagram\nclass A:::pink\nclassDef pink fill:#f9f"
+        }
+      }
+    },
+    "class-order-before": {
+      "source": "classDiagram\nclassDef pink fill:#f9f\nclass A:::pink",
+      "operation": "parseClassDiagram",
+      "native": {
+        "classes": [
+          {
+            "id": "A",
+            "label": "A",
+            "attributes": [],
+            "methods": [],
+            "className": "pink"
+          }
+        ],
+        "classDefs": {
+          "$map": [
+            [
+              "pink",
+              {
+                "fill": "#f9f"
+              }
+            ]
+          ]
+        },
+        "relationships": [],
+        "notes": [],
+        "namespaces": []
+      }
+    },
+    "class-order-before-edit": {
+      "source": "classDiagram\nclassDef pink fill:#f9f\nclass A:::pink",
+      "operation": "parseRegisteredMermaid",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "class",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {},
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "class",
+            "classes": [
+              {
+                "id": "A",
+                "members": [],
+                "className": "pink"
+              }
+            ],
+            "relations": [],
+            "notes": [],
+            "classDefs": {
+              "pink": {
+                "fill": "#f9f"
+              }
+            }
+          },
+          "source": {
+            "nodes": {
+              "$map": [
+                [
+                  "A",
+                  {
+                    "line": 3,
+                    "col": 7
+                  }
+                ]
+              ]
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 51,
+                    "line": 3,
+                    "col": 15
+                  }
+                },
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 12,
+                    "line": 1,
+                    "col": 13
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 13,
+                    "line": 2,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 51,
+                    "line": 3,
+                    "col": 15
+                  }
+                }
+              },
+              "nodes": {
+                "$map": [
+                  [
+                    "A",
+                    {
+                      "start": {
+                        "offset": 37,
+                        "line": 3,
+                        "col": 1
+                      },
+                      "end": {
+                        "offset": 51,
+                        "line": 3,
+                        "col": 15
+                      }
+                    }
+                  ]
+                ]
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "classDiagram\nclassDef pink fill:#f9f\nclass A:::pink"
+        }
+      }
+    },
+    "railroad-bare": {
+      "source": "railroad-beta\nr = terminal(\"a\") ;",
+      "operation": "parseRegisteredMermaid",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "railroad",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {},
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "railroad",
+            "notation": "railroad",
+            "rules": [
+              {
+                "name": "r",
+                "definition": {
+                  "type": "terminal",
+                  "value": "a"
+                }
+              }
+            ]
+          },
+          "source": {
+            "nodes": {
+              "$map": [
+                [
+                  "rule#0:r/expression",
+                  {
+                    "line": 2,
+                    "col": 1
+                  }
+                ]
+              ]
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": [
+                [
+                  "rule#0:r",
+                  {
+                    "line": 2,
+                    "col": 1
+                  }
+                ]
+              ]
+            },
+            "labels": {
+              "$map": [
+                [
+                  "group:rule#0:r",
+                  {
+                    "line": 2,
+                    "col": 1
+                  }
+                ],
+                [
+                  "node:rule#0:r/expression",
+                  {
+                    "line": 2,
+                    "col": 1
+                  }
+                ]
+              ]
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 33,
+                    "line": 2,
+                    "col": 20
+                  }
+                },
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 13,
+                    "line": 1,
+                    "col": 14
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 14,
+                    "line": 2,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 33,
+                    "line": 2,
+                    "col": 20
+                  }
+                }
+              },
+              "nodes": {
+                "$map": [
+                  [
+                    "rule#0:r/expression",
+                    {
+                      "start": {
+                        "offset": 14,
+                        "line": 2,
+                        "col": 1
+                      },
+                      "end": {
+                        "offset": 33,
+                        "line": 2,
+                        "col": 20
+                      }
+                    }
+                  ]
+                ]
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": [
+                  [
+                    "rule#0:r",
+                    {
+                      "start": {
+                        "offset": 14,
+                        "line": 2,
+                        "col": 1
+                      },
+                      "end": {
+                        "offset": 33,
+                        "line": 2,
+                        "col": 20
+                      }
+                    }
+                  ]
+                ]
+              },
+              "labels": {
+                "$map": [
+                  [
+                    "group:rule#0:r",
+                    {
+                      "start": {
+                        "offset": 14,
+                        "line": 2,
+                        "col": 1
+                      },
+                      "end": {
+                        "offset": 33,
+                        "line": 2,
+                        "col": 20
+                      }
+                    }
+                  ],
+                  [
+                    "node:rule#0:r/expression",
+                    {
+                      "start": {
+                        "offset": 14,
+                        "line": 2,
+                        "col": 1
+                      },
+                      "end": {
+                        "offset": 33,
+                        "line": 2,
+                        "col": 20
+                      }
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          "canonicalSource": "railroad-beta\nr = terminal(\"a\") ;"
+        }
+      }
+    },
+    "railroad-singletonChoice": {
+      "source": "railroad-beta\nr = choice(terminal(\"a\")) ;",
+      "operation": "parseRegisteredMermaid",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "railroad",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {},
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "railroad",
+            "notation": "railroad",
+            "rules": [
+              {
+                "name": "r",
+                "definition": {
+                  "type": "terminal",
+                  "value": "a"
+                }
+              }
+            ]
+          },
+          "source": {
+            "nodes": {
+              "$map": [
+                [
+                  "rule#0:r/expression",
+                  {
+                    "line": 2,
+                    "col": 1
+                  }
+                ]
+              ]
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": [
+                [
+                  "rule#0:r",
+                  {
+                    "line": 2,
+                    "col": 1
+                  }
+                ]
+              ]
+            },
+            "labels": {
+              "$map": [
+                [
+                  "group:rule#0:r",
+                  {
+                    "line": 2,
+                    "col": 1
+                  }
+                ],
+                [
+                  "node:rule#0:r/expression",
+                  {
+                    "line": 2,
+                    "col": 1
+                  }
+                ]
+              ]
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 41,
+                    "line": 2,
+                    "col": 28
+                  }
+                },
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 13,
+                    "line": 1,
+                    "col": 14
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 14,
+                    "line": 2,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 41,
+                    "line": 2,
+                    "col": 28
+                  }
+                }
+              },
+              "nodes": {
+                "$map": [
+                  [
+                    "rule#0:r/expression",
+                    {
+                      "start": {
+                        "offset": 14,
+                        "line": 2,
+                        "col": 1
+                      },
+                      "end": {
+                        "offset": 41,
+                        "line": 2,
+                        "col": 28
+                      }
+                    }
+                  ]
+                ]
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": [
+                  [
+                    "rule#0:r",
+                    {
+                      "start": {
+                        "offset": 14,
+                        "line": 2,
+                        "col": 1
+                      },
+                      "end": {
+                        "offset": 41,
+                        "line": 2,
+                        "col": 28
+                      }
+                    }
+                  ]
+                ]
+              },
+              "labels": {
+                "$map": [
+                  [
+                    "group:rule#0:r",
+                    {
+                      "start": {
+                        "offset": 14,
+                        "line": 2,
+                        "col": 1
+                      },
+                      "end": {
+                        "offset": 41,
+                        "line": 2,
+                        "col": 28
+                      }
+                    }
+                  ],
+                  [
+                    "node:rule#0:r/expression",
+                    {
+                      "start": {
+                        "offset": 14,
+                        "line": 2,
+                        "col": 1
+                      },
+                      "end": {
+                        "offset": 41,
+                        "line": 2,
+                        "col": 28
+                      }
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          "canonicalSource": "railroad-beta\nr = choice(terminal(\"a\")) ;"
+        }
+      }
+    },
+    "railroad-singletonSequence": {
+      "source": "railroad-beta\nr = sequence(terminal(\"a\")) ;",
+      "operation": "parseRegisteredMermaid",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "railroad",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {},
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "railroad",
+            "notation": "railroad",
+            "rules": [
+              {
+                "name": "r",
+                "definition": {
+                  "type": "terminal",
+                  "value": "a"
+                }
+              }
+            ]
+          },
+          "source": {
+            "nodes": {
+              "$map": [
+                [
+                  "rule#0:r/expression",
+                  {
+                    "line": 2,
+                    "col": 1
+                  }
+                ]
+              ]
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": [
+                [
+                  "rule#0:r",
+                  {
+                    "line": 2,
+                    "col": 1
+                  }
+                ]
+              ]
+            },
+            "labels": {
+              "$map": [
+                [
+                  "group:rule#0:r",
+                  {
+                    "line": 2,
+                    "col": 1
+                  }
+                ],
+                [
+                  "node:rule#0:r/expression",
+                  {
+                    "line": 2,
+                    "col": 1
+                  }
+                ]
+              ]
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 43,
+                    "line": 2,
+                    "col": 30
+                  }
+                },
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 13,
+                    "line": 1,
+                    "col": 14
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 14,
+                    "line": 2,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 43,
+                    "line": 2,
+                    "col": 30
+                  }
+                }
+              },
+              "nodes": {
+                "$map": [
+                  [
+                    "rule#0:r/expression",
+                    {
+                      "start": {
+                        "offset": 14,
+                        "line": 2,
+                        "col": 1
+                      },
+                      "end": {
+                        "offset": 43,
+                        "line": 2,
+                        "col": 30
+                      }
+                    }
+                  ]
+                ]
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": [
+                  [
+                    "rule#0:r",
+                    {
+                      "start": {
+                        "offset": 14,
+                        "line": 2,
+                        "col": 1
+                      },
+                      "end": {
+                        "offset": 43,
+                        "line": 2,
+                        "col": 30
+                      }
+                    }
+                  ]
+                ]
+              },
+              "labels": {
+                "$map": [
+                  [
+                    "group:rule#0:r",
+                    {
+                      "start": {
+                        "offset": 14,
+                        "line": 2,
+                        "col": 1
+                      },
+                      "end": {
+                        "offset": 43,
+                        "line": 2,
+                        "col": 30
+                      }
+                    }
+                  ],
+                  [
+                    "node:rule#0:r/expression",
+                    {
+                      "start": {
+                        "offset": 14,
+                        "line": 2,
+                        "col": 1
+                      },
+                      "end": {
+                        "offset": 43,
+                        "line": 2,
+                        "col": 30
+                      }
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          "canonicalSource": "railroad-beta\nr = sequence(terminal(\"a\")) ;"
+        }
+      }
+    },
+    "sequence-details": {
+      "source": "sequenceDiagram\nparticipant A\ndetails A: details-1",
+      "operation": "parseSequenceDiagram",
+      "native": {
+        "actors": [
+          {
+            "id": "A",
+            "label": "A",
+            "type": "participant"
+          }
+        ],
+        "messages": [],
+        "blocks": [],
+        "notes": [],
+        "activationEvents": [],
+        "boxes": []
+      }
+    },
+    "sequence-details-edit": {
+      "source": "sequenceDiagram\nparticipant A\ndetails A: details-1",
+      "operation": "parseRegisteredMermaid",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "sequence",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {},
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "sequence",
+            "participants": [
+              {
+                "id": "A",
+                "label": "A",
+                "kind": "participant"
+              }
+            ],
+            "messages": [],
+            "statements": [
+              {
+                "kind": "participant",
+                "ref": 0
+              },
+              {
+                "kind": "opaque-block",
+                "lines": [
+                  "details A: details-1"
+                ]
+              }
+            ]
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 50,
+                    "line": 3,
+                    "col": 21
+                  }
+                },
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 15,
+                    "line": 1,
+                    "col": 16
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 16,
+                    "line": 2,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 50,
+                    "line": 3,
+                    "col": 21
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "sequenceDiagram\nparticipant A\ndetails A: details-1"
+        }
+      }
+    },
+    "sequence-properties": {
+      "source": "sequenceDiagram\nparticipant A\nproperties A: {\"foo\":\"bar\"}",
+      "operation": "parseSequenceDiagram",
+      "native": {
+        "actors": [
+          {
+            "id": "A",
+            "label": "A",
+            "type": "participant"
+          }
+        ],
+        "messages": [],
+        "blocks": [],
+        "notes": [],
+        "activationEvents": [],
+        "boxes": []
+      }
+    },
+    "sequence-properties-edit": {
+      "source": "sequenceDiagram\nparticipant A\nproperties A: {\"foo\":\"bar\"}",
+      "operation": "parseRegisteredMermaid",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "sequence",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {},
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "sequence",
+            "participants": [
+              {
+                "id": "A",
+                "label": "A",
+                "kind": "participant"
+              }
+            ],
+            "messages": [],
+            "statements": [
+              {
+                "kind": "participant",
+                "ref": 0
+              },
+              {
+                "kind": "opaque-block",
+                "lines": [
+                  "properties A: {\"foo\":\"bar\"}"
+                ]
+              }
+            ]
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 57,
+                    "line": 3,
+                    "col": 28
+                  }
+                },
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 15,
+                    "line": 1,
+                    "col": 16
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 16,
+                    "line": 2,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 57,
+                    "line": 3,
+                    "col": 28
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "sequenceDiagram\nparticipant A\nproperties A: {\"foo\":\"bar\"}"
+        }
+      }
+    },
+    "sequence-properties-other": {
+      "source": "sequenceDiagram\nparticipant A\nproperties A: {\"foo\":\"different\"}",
+      "operation": "parseSequenceDiagram",
+      "native": {
+        "actors": [
+          {
+            "id": "A",
+            "label": "A",
+            "type": "participant"
+          }
+        ],
+        "messages": [],
+        "blocks": [],
+        "notes": [],
+        "activationEvents": [],
+        "boxes": []
+      }
+    },
+    "tree-emptyicon": {
+      "source": "treeView-beta\n\"root\" icon()",
+      "operation": "parseRegisteredMermaid",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "treeview",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {},
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "treeview",
+            "nodes": [
+              {
+                "id": "treeview-0",
+                "label": "root",
+                "nodeType": "file",
+                "icon": "none"
+              }
+            ]
+          },
+          "source": {
+            "nodes": {
+              "$map": [
+                [
+                  "treeview-0",
+                  {
+                    "line": 2,
+                    "col": 1
+                  }
+                ]
+              ]
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": [
+                [
+                  "node:treeview-0",
+                  {
+                    "line": 2,
+                    "col": 1
+                  }
+                ]
+              ]
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 27,
+                    "line": 2,
+                    "col": 14
+                  }
+                },
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 13,
+                    "line": 1,
+                    "col": 14
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 14,
+                    "line": 2,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 27,
+                    "line": 2,
+                    "col": 14
+                  }
+                }
+              },
+              "nodes": {
+                "$map": [
+                  [
+                    "treeview-0",
+                    {
+                      "start": {
+                        "offset": 14,
+                        "line": 2,
+                        "col": 1
+                      },
+                      "end": {
+                        "offset": 27,
+                        "line": 2,
+                        "col": 14
+                      }
+                    }
+                  ]
+                ]
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": [
+                  [
+                    "node:treeview-0",
+                    {
+                      "start": {
+                        "offset": 14,
+                        "line": 2,
+                        "col": 1
+                      },
+                      "end": {
+                        "offset": 27,
+                        "line": 2,
+                        "col": 14
+                      }
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          "canonicalSource": "treeView-beta\n\"root\" icon()"
+        }
+      }
+    },
+    "tree-indent2": {
+      "source": "treeView-beta\n\"root/\"\n  \"child\"",
+      "operation": "parseRegisteredMermaid",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "treeview",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {},
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "treeview",
+            "nodes": [
+              {
+                "id": "treeview-0",
+                "label": "root",
+                "nodeType": "directory"
+              },
+              {
+                "id": "treeview-1",
+                "label": "child",
+                "nodeType": "file",
+                "parentId": "treeview-0"
+              }
+            ]
+          },
+          "source": {
+            "nodes": {
+              "$map": [
+                [
+                  "treeview-0",
+                  {
+                    "line": 2,
+                    "col": 1
+                  }
+                ],
+                [
+                  "treeview-1",
+                  {
+                    "line": 3,
+                    "col": 3
+                  }
+                ]
+              ]
+            },
+            "edges": {
+              "$map": [
+                [
+                  "branch:treeview-1",
+                  {
+                    "line": 3,
+                    "col": 3
+                  }
+                ]
+              ]
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": [
+                [
+                  "node:treeview-0",
+                  {
+                    "line": 2,
+                    "col": 1
+                  }
+                ],
+                [
+                  "node:treeview-1",
+                  {
+                    "line": 3,
+                    "col": 3
+                  }
+                ]
+              ]
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 31,
+                    "line": 3,
+                    "col": 10
+                  }
+                },
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 13,
+                    "line": 1,
+                    "col": 14
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 14,
+                    "line": 2,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 31,
+                    "line": 3,
+                    "col": 10
+                  }
+                }
+              },
+              "nodes": {
+                "$map": [
+                  [
+                    "treeview-0",
+                    {
+                      "start": {
+                        "offset": 14,
+                        "line": 2,
+                        "col": 1
+                      },
+                      "end": {
+                        "offset": 21,
+                        "line": 2,
+                        "col": 8
+                      }
+                    }
+                  ],
+                  [
+                    "treeview-1",
+                    {
+                      "start": {
+                        "offset": 24,
+                        "line": 3,
+                        "col": 3
+                      },
+                      "end": {
+                        "offset": 31,
+                        "line": 3,
+                        "col": 10
+                      }
+                    }
+                  ]
+                ]
+              },
+              "edges": {
+                "$map": [
+                  [
+                    "branch:treeview-1",
+                    {
+                      "start": {
+                        "offset": 24,
+                        "line": 3,
+                        "col": 3
+                      },
+                      "end": {
+                        "offset": 31,
+                        "line": 3,
+                        "col": 10
+                      }
+                    }
+                  ]
+                ]
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": [
+                  [
+                    "node:treeview-0",
+                    {
+                      "start": {
+                        "offset": 14,
+                        "line": 2,
+                        "col": 1
+                      },
+                      "end": {
+                        "offset": 21,
+                        "line": 2,
+                        "col": 8
+                      }
+                    }
+                  ],
+                  [
+                    "node:treeview-1",
+                    {
+                      "start": {
+                        "offset": 24,
+                        "line": 3,
+                        "col": 3
+                      },
+                      "end": {
+                        "offset": 31,
+                        "line": 3,
+                        "col": 10
+                      }
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          "canonicalSource": "treeView-beta\n\"root/\"\n  \"child\""
+        }
+      }
+    },
+    "tree-indent6": {
+      "source": "treeView-beta\n\"root/\"\n      \"child\"",
+      "operation": "parseRegisteredMermaid",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "treeview",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {},
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "treeview",
+            "nodes": [
+              {
+                "id": "treeview-0",
+                "label": "root",
+                "nodeType": "directory"
+              },
+              {
+                "id": "treeview-1",
+                "label": "child",
+                "nodeType": "file",
+                "parentId": "treeview-0"
+              }
+            ]
+          },
+          "source": {
+            "nodes": {
+              "$map": [
+                [
+                  "treeview-0",
+                  {
+                    "line": 2,
+                    "col": 1
+                  }
+                ],
+                [
+                  "treeview-1",
+                  {
+                    "line": 3,
+                    "col": 7
+                  }
+                ]
+              ]
+            },
+            "edges": {
+              "$map": [
+                [
+                  "branch:treeview-1",
+                  {
+                    "line": 3,
+                    "col": 7
+                  }
+                ]
+              ]
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": [
+                [
+                  "node:treeview-0",
+                  {
+                    "line": 2,
+                    "col": 1
+                  }
+                ],
+                [
+                  "node:treeview-1",
+                  {
+                    "line": 3,
+                    "col": 7
+                  }
+                ]
+              ]
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 35,
+                    "line": 3,
+                    "col": 14
+                  }
+                },
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 13,
+                    "line": 1,
+                    "col": 14
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 14,
+                    "line": 2,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 35,
+                    "line": 3,
+                    "col": 14
+                  }
+                }
+              },
+              "nodes": {
+                "$map": [
+                  [
+                    "treeview-0",
+                    {
+                      "start": {
+                        "offset": 14,
+                        "line": 2,
+                        "col": 1
+                      },
+                      "end": {
+                        "offset": 21,
+                        "line": 2,
+                        "col": 8
+                      }
+                    }
+                  ],
+                  [
+                    "treeview-1",
+                    {
+                      "start": {
+                        "offset": 28,
+                        "line": 3,
+                        "col": 7
+                      },
+                      "end": {
+                        "offset": 35,
+                        "line": 3,
+                        "col": 14
+                      }
+                    }
+                  ]
+                ]
+              },
+              "edges": {
+                "$map": [
+                  [
+                    "branch:treeview-1",
+                    {
+                      "start": {
+                        "offset": 28,
+                        "line": 3,
+                        "col": 7
+                      },
+                      "end": {
+                        "offset": 35,
+                        "line": 3,
+                        "col": 14
+                      }
+                    }
+                  ]
+                ]
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": [
+                  [
+                    "node:treeview-0",
+                    {
+                      "start": {
+                        "offset": 14,
+                        "line": 2,
+                        "col": 1
+                      },
+                      "end": {
+                        "offset": 21,
+                        "line": 2,
+                        "col": 8
+                      }
+                    }
+                  ],
+                  [
+                    "node:treeview-1",
+                    {
+                      "start": {
+                        "offset": 28,
+                        "line": 3,
+                        "col": 7
+                      },
+                      "end": {
+                        "offset": 35,
+                        "line": 3,
+                        "col": 14
+                      }
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          "canonicalSource": "treeView-beta\n\"root/\"\n      \"child\""
+        }
+      }
+    },
+    "tree-noneicon": {
+      "source": "treeView-beta\n\"root\" icon(none)",
+      "operation": "parseRegisteredMermaid",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "treeview",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {},
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "treeview",
+            "nodes": [
+              {
+                "id": "treeview-0",
+                "label": "root",
+                "nodeType": "file",
+                "icon": "none"
+              }
+            ]
+          },
+          "source": {
+            "nodes": {
+              "$map": [
+                [
+                  "treeview-0",
+                  {
+                    "line": 2,
+                    "col": 1
+                  }
+                ]
+              ]
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": [
+                [
+                  "node:treeview-0",
+                  {
+                    "line": 2,
+                    "col": 1
+                  }
+                ]
+              ]
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 31,
+                    "line": 2,
+                    "col": 18
+                  }
+                },
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 13,
+                    "line": 1,
+                    "col": 14
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 14,
+                    "line": 2,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 31,
+                    "line": 2,
+                    "col": 18
+                  }
+                }
+              },
+              "nodes": {
+                "$map": [
+                  [
+                    "treeview-0",
+                    {
+                      "start": {
+                        "offset": 14,
+                        "line": 2,
+                        "col": 1
+                      },
+                      "end": {
+                        "offset": 31,
+                        "line": 2,
+                        "col": 18
+                      }
+                    }
+                  ]
+                ]
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": [
+                  [
+                    "node:treeview-0",
+                    {
+                      "start": {
+                        "offset": 14,
+                        "line": 2,
+                        "col": 1
+                      },
+                      "end": {
+                        "offset": 31,
+                        "line": 2,
+                        "col": 18
+                      }
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          "canonicalSource": "treeView-beta\n\"root\" icon(none)"
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "railroadSequenceCollapses": true,
+    "railroadChoiceCollapses": true,
+    "treeIndentLost": true,
+    "treeEmptyIconCollapses": true,
+    "classOrderRenderModelLost": true,
+    "classOrderEditingModelLost": true,
+    "actorPropertiesLost": true,
+    "flowStepLost": false,
+    "droppedMembershipLost": true
+  },
+  "compatibilityRecheck": {
+    "revision": "e78e68a7448b13ff54668578e9b29ca8b59f4b6c",
+    "archiveSha256": "3931cbb2e33af62364028ce06ac6e1e68301f53918e4b4a3952f3059df651d54",
+    "nativeProbes": 53,
+    "changedProbes": [],
+    "protectedParserSourceChanges": [],
+    "agentTypesChange": "JourneyTask.score documentation only; reviewed Class/Sequence/other body types unchanged",
+    "scope": "Gantt weekdays admission, finite Journey score admission/scaling and safe inert themeCSS paint; source wrappers and rendering helpers updated accordingly. All eight absent-concept proofs retain identical public model captures."
+  }
+}

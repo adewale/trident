@@ -1,0 +1,131 @@
+{
+  "source": "agentflow-beta TB\n a[\"A\"]\n b[\"B\"]\n a e1@--> b\n e1@{ instruction: \"Pass the distilled question and any relevant context to the next step\" }",
+  "value": {
+    "kind": "agentflow",
+    "graph": {
+      "direction": "TB",
+      "nodes": {
+        "__map": [
+          [
+            "a",
+            {
+              "id": "a",
+              "label": "A",
+              "shape": "rectangle"
+            }
+          ],
+          [
+            "b",
+            {
+              "id": "b",
+              "label": "B",
+              "shape": "rectangle"
+            }
+          ]
+        ]
+      },
+      "edges": [
+        {
+          "source": "a",
+          "target": "b",
+          "id": "e1",
+          "style": "solid",
+          "hasArrowStart": false,
+          "hasArrowEnd": true,
+          "endMarker": "arrow"
+        }
+      ],
+      "subgraphs": [],
+      "classDefs": {
+        "__map": []
+      },
+      "classAssignments": {
+        "__map": []
+      },
+      "nodeStyles": {
+        "__map": []
+      },
+      "linkStyles": {
+        "__map": []
+      }
+    },
+    "metadata": {
+      "__map": [
+        [
+          "e1",
+          {
+            "instruction": "Pass the distilled question and any relevant context to the next step"
+          }
+        ]
+      ]
+    },
+    "roles": {
+      "__map": [
+        [
+          "a",
+          "task"
+        ],
+        [
+          "b",
+          "task"
+        ]
+      ]
+    },
+    "connectors": {
+      "__set": []
+    },
+    "globals": {
+      "__set": []
+    },
+    "mappings": [
+      {
+        "id": "a",
+        "type": "vertex",
+        "line": 2,
+        "col": 2,
+        "endLine": 2,
+        "endCol": 8
+      },
+      {
+        "id": "b",
+        "type": "vertex",
+        "line": 3,
+        "col": 2,
+        "endLine": 3,
+        "endCol": 8
+      },
+      {
+        "id": "a",
+        "type": "vertex",
+        "line": 4,
+        "col": 2,
+        "endLine": 4,
+        "endCol": 3
+      },
+      {
+        "id": "e1",
+        "type": "edge",
+        "line": 4,
+        "col": 2,
+        "endLine": 4,
+        "endCol": 12
+      },
+      {
+        "id": "b",
+        "type": "vertex",
+        "line": 4,
+        "col": 11,
+        "endLine": 4,
+        "endCol": 12
+      },
+      {
+        "id": "e1",
+        "type": "attachment",
+        "line": 5,
+        "col": 2,
+        "endLine": 5,
+        "endCol": 93
+      }
+    ]
+  }
+}

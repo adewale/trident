@@ -81,6 +81,8 @@ const VERTEX_ABSENT = Symbol('absent for this vertex')
  * droppedSubGraphMembers, which getData reports in `other`), where the model records them.
  * A symbol: it is a reading for the layout data, not a Mermaid database getter. */
 const DROPPED_SUBGRAPH_MEMBERS = Symbol('dropped subgraph members')
+/** A reviewed native variant admits a typed graph only when its edge steps are unset. */
+const UNSET_FLOWCHART_STEPS = Symbol('unset flowchart steps')
 /** One flowchart view from a project-specific reading of nodes, edges and groups. */
 function flowchartView(model, hooks) {
   const { nodes, edges, subgraphs, direction, absent } = model
@@ -98,6 +100,7 @@ function flowchartView(model, hooks) {
   else if (absent.getSubGraphs) view.getSubGraphs = () => hooks.unsupported(absent.getSubGraphs)
   if (direction !== undefined) view.getDirection = () => direction
   if (model.droppedSubGraphMembers) view[DROPPED_SUBGRAPH_MEMBERS] = model.droppedSubGraphMembers
+  if (model.unsetEdgeStep) view[UNSET_FLOWCHART_STEPS] = true
   return view
 }
 
@@ -905,7 +908,12 @@ const C4 = {
     return {
       type: raw.variant,
       shapes: () => raw.elements.map(item => { const type = C4_MACRO[item.macro]; if (!type) return hooks.unavailable('agentic-mermaid C4 macro ' + item.macro); return { alias: item.id, label: text(item.label), descr: text(item.description), ...(usesTechn(type) ? { techn: text(item.technology) } : {}), typeC4Shape: { text: type }, parentBoundary: item.parentId ?? 'global', ...optional(['sprite', 'tags', 'link'], { sprite: item.sprite, tags: tags(item.tags ?? []), link: item.link }) } }),
-      boundaries: () => raw.boundaries.map(item => { if (!(item.macro in C4_BOUNDARY_MACRO) && item.macro !== 'Boundary') return hooks.unavailable('agentic-mermaid C4 boundary macro ' + item.macro); return { alias: item.id, label: text(item.label), type: { text: item.type ?? C4_BOUNDARY_MACRO[item.macro] ?? 'system' }, parentBoundary: item.parentId ?? 'global', ...optional(['tags', 'link'], { tags: tags(item.tags ?? []), link: item.link }) } }),
+      boundaries: () => raw.boundaries.map(item => {
+        const nodeType = { Node: 'node', Node_L: 'nodeL', Node_R: 'nodeR', Deployment_Node: 'node' }[item.macro]
+        if (!(item.macro in C4_BOUNDARY_MACRO) && item.macro !== 'Boundary' && !nodeType) return hooks.unavailable('agentic-mermaid C4 boundary macro ' + item.macro)
+        return { alias: item.id, label: text(item.label), type: { text: item.type ?? C4_BOUNDARY_MACRO[item.macro] ?? (nodeType ? 'node' : 'system') },
+          ...(nodeType ? { descr: text(item.description), nodeType } : {}), parentBoundary: item.parentId ?? 'global', ...optional(['tags', 'link'], { tags: tags(item.tags ?? []), link: item.link }) }
+      }),
       rels: () => raw.relationships.map(item => ({ type: C4_REL_MACRO[item.macro] ?? hooks.unavailable('agentic-mermaid C4 relation macro ' + item.macro), from: item.from, to: item.to, label: text(item.label), techn: text(item.technology), descr: text(item.description), ...optional(['sprite', 'tags', 'link'], { sprite: item.sprite, tags: tags(item.tags ?? []), link: item.link }) })),
       absent: { shape: WRAP('agentic-mermaid'), boundary: WRAP('agentic-mermaid'), rel: WRAP('agentic-mermaid') },
     }
@@ -1461,7 +1469,7 @@ export function flowchartLayoutData(view, hooks, project) {
     }
     const keptStep = edge => typeof edge === 'object' && edge !== null && Object.keys(edge).includes('step')
     const stepCount = () => edges.reduce((max, edge) => (keptStep(edge) && isStepEdge(edge) ? Math.max(max, edge.step) : max), 0)
-    const stepModel = FLOWCHART_EDGE_STEP[project]
+    const stepModel = view[UNSET_FLOWCHART_STEPS] ? STEP_OMITTED_WHEN_UNSET : FLOWCHART_EDGE_STEP[project]
     const layoutEdges = edges.map((edge, index) => {
       const stepped = keptStep(edge) && isStepEdge(edge)
       // Mermaid's getData leaves step and stepCount off an edge without a positive-integer

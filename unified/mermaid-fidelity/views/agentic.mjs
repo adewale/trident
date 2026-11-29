@@ -1,12 +1,67 @@
-// Agentic 0.5.7 (e7cb05b): editable family bodies returned by parseRegisteredMermaid.
-// Reviewed against src/{agentflow,railroad,treeview,usecase}/{types,parser}.ts.
+// Agentic 0.5.7 (927b907d): editable family bodies returned by parseRegisteredMermaid.
+// Reviewed against each family's published body types and native parser builders.
 // These are projections of native data, never parsers or replacement renderers.
-import { record, shapeOf, headOf, edgeType, strokeOf, styleStrings } from '../view-core.mjs'
-import { usecaseLookups, usecaseState } from './ports.mjs'
+import { record, shapeOf, headOf, edgeType, strokeOf, styleStrings, deepUnset } from '../view-core.mjs'
+import { usecaseLookups, usecaseState, wardleyView, cynefinView } from './ports.mjs'
 
 const PROJECT = 'adewale/agentic-mermaid'
 const text = raw => ({ getDiagramTitle: () => raw.title ?? '', getAccTitle: () => raw.accessibilityTitle ?? '', getAccDescription: () => raw.accessibilityDescription ?? '' })
 const absent = (keys, why) => Object.fromEntries(keys.map(key => [key, why]))
+
+// Public editing bodies retain the same Wardley/Cynefin records as the grammar
+// builders. In particular, Wardley coordinates are already percentages.
+const wardley = raw => ({ ...text(raw), ...wardleyView(raw) })
+const cynefin = raw => ({ ...text(raw), ...cynefinView(raw) })
+const venn = (raw, hooks) => ({ ...text(raw),
+  getSubsetData: () => raw.subsets.map(item => ({ label: undefined, ...deepUnset(item) })),
+  getTextData: () => raw.textNodes.map(item => ({ label: undefined, ...deepUnset(item) })),
+  getStyleData: () => deepUnset(raw.styles),
+  // VennDb.addSubsetData assigns `current` to this same sets array on every
+  // append; no other production method changes it. The ordered body retains it.
+  getCurrentSets: () => raw.subsets.at(-1)?.sets,
+  getIndentMode: () => hooks.unsupported('Agentic VennBody retains subsets, not the parser indentation mode'),
+})
+function block(raw) {
+  const byId = new Map()
+  const visit = node => { byId.set(node.id, node); for (const child of node.children ?? []) visit(child) }; visit(raw.root)
+  return { ...text(raw), getBlocks: () => deepUnset(raw.root.children ?? []),
+    getBlock: id => { const node = byId.get(id); return node ? deepUnset(node) : undefined },
+    getEdges: () => deepUnset(raw.edges), getClasses: () => new Map(raw.classDefs.map(item => [item.id, deepUnset(item)])),
+    // These are the native composite columns and children, also used by the
+    // candidate scheduler. Mermaid uses -1 for auto/unwritten root columns.
+    getColumns: id => { const node = byId.get(id); return node ? node.columns || (node.children ? node.children.length : -1) : -1 },
+  }
+}
+function timeline(raw, hooks) {
+  const missing = {
+    id: 'Agentic TimelineBody keeps per-parse period identities, not Mermaid database task counters',
+    score: 'Agentic TimelineBody keeps no timeline task score',
+  }
+  const tasks = raw.sections.flatMap(section => section.periods.map(period => record({ section: section.label ?? '', type: section.label ?? '', task: period.label, events: period.events.map(event => event.text) }, 'timeline task', ['id', 'section', 'type', 'task', 'score', 'events'], missing, hooks)))
+  return { ...text(raw), getDirection: () => raw.direction ?? 'LR', getSections: () => raw.sections.filter(section => section.label !== undefined).map(section => section.label), getTasks: () => tasks }
+}
+function eventmodeling(raw, hooks) {
+  return { ...text(raw), getState: () => {
+    if (typeof raw.nativeLayout !== 'function') return hooks.unavailable('Agentic Eventmodeling relations require its public layoutMermaid API')
+    const layout = raw.nativeLayout()
+    if (layout?.then) return hooks.unavailable('Asynchronous Agentic layout cannot supply the synchronous database interface')
+    const missing = 'Agentic public Eventmodeling layout does not retain this Mermaid renderer field'
+    const frames = new Map(raw.frames.map(frame => [frame.id, frame]))
+    const boxes = layout.nodes.map(node => {
+      const frame = frames.get(node.id)
+      if (!frame) return hooks.unavailable('Agentic native Eventmodeling layout node has no authored frame: ' + node.id)
+      return record({ x: node.x, y: node.y, dimension: { width: node.w, height: node.h },
+        frame: record({ name: frame.id, modelEntityType: frame.type, entityIdentifier: frame.entity }, 'Eventmodeling frame', [], absent(['$type', 'sourceFrames', 'dataReference', 'dataInlineValue'], missing), hooks),
+      }, 'Eventmodeling box', [], absent(['r', 'leftSibling', 'swimlane', 'visual', 'text', 'index'], missing), hooks)
+    })
+    const byId = new Map(boxes.map(box => [box.frame.name, box]))
+    return record({ boxes, relations: layout.edges.map(edge => {
+      const sourceBox = byId.get(edge.from), targetBox = byId.get(edge.to)
+      if (!sourceBox || !targetBox) return hooks.unavailable('Agentic native Eventmodeling relation has an absent frame endpoint')
+      return record({ sourceBox, targetBox }, 'Eventmodeling relation', [], absent(['visual', 'source', 'target'], missing), hooks)
+    }) }, 'Eventmodeling state', [], absent(['swimlanes', 'maxR', 'sortedSwimlanesArray', 'previousFrame', 'previousSwimlaneNumber'], missing), hooks)
+  } }
+}
 
 // RailroadBody retains all rule occurrences; common.ts folds singleton sequences
 // and choices. Unbounded max is native null, Mermaid Infinity. Neither keeps a
@@ -75,6 +130,26 @@ function treeviewAst(raw, hooks) {
 
 // UsecaseBody keeps the published records, including JSON property order, but
 // drops the grammar model's source/header/statement spans and normalized AST.
+function usecaseAst(raw, hooks) {
+  const common = item => ({ ...(item.label !== item.id ? { label: item.label } : {}), ...(item.classes.length ? { classes: [...item.classes] } : {}), ...(item.styles.length ? { styles: [...item.styles] } : {}) })
+  const nodes = Object.fromEntries([
+    ...[...raw.actors].map(([id, item]) => [id, { ...common(item), shape: { normal: 'actor', hollow: 'actor-hollow', awesome: 'actor-awesome', icon: 'actor-icon' }[item.type] ?? item.type,
+      attrs: { kind: 'actor', actorType: item.type, business: item.business, labelType: item.labelType, ...(item.icon !== undefined ? { icon: item.icon } : {}), ...(item.stereotype !== undefined ? { stereotype: item.stereotype } : {}), ...(item.parentId !== undefined ? { parentId: item.parentId } : {}) } }]),
+    ...[...raw.useCases].map(([id, item]) => [id, { ...common(item), shape: item.shape,
+      attrs: { kind: 'usecase', useCaseShape: item.shape, business: item.business, labelType: item.labelType, ...(item.stereotype !== undefined ? { stereotype: item.stereotype } : {}), ...(item.parentId !== undefined ? { parentId: item.parentId } : {}) } }]),
+    ...[...raw.notes].map(([id, item]) => [id, { label: item.label, shape: 'note', attrs: { kind: 'note', target: item.target, labelType: item.labelType } }]),
+    ...[...raw.jsonNodes].map(([id, item]) => [id, { ...common(item), label: id, shape: 'json-table', attrs: { kind: 'json', value: item.value, propertyOrder: item.propertyOrder, labelType: 'text' } }]),
+  ])
+  const edges = raw.relationships.map(item => ({ id: item.id, source: item.source, target: item.target, ...(item.label !== undefined ? { label: item.label } : {}), ...(item.classes.length ? { classes: [...item.classes] } : {}), ...(item.styles.length ? { styles: [...item.styles] } : {}),
+    attrs: { relationshipType: item.type, arrowType: item.arrowType, minlen: item.minlen, explicitId: item.explicitId, animate: item.animate, ...(item.animation !== undefined ? { animation: item.animation } : {}), ...(item.labelType !== undefined ? { labelType: item.labelType } : {}) } }))
+  const missing = 'Agentic public UseCase model retains semantic records, not the versioned GraphAST envelope'
+  return record({ source: raw.source, header: record({ span: raw.headerSpan }, 'usecase AST header', ['span', 'keyword', 'direction'], { keyword: missing, direction: 'Agentic public UseCase model retains final direction, not the header-specific direction' }, hooks),
+    accTitle: raw.accTitle || undefined, accDescr: raw.accDescription || undefined, statements: raw.statements,
+    nodes, get edges() { return raw.notes.size ? hooks.unsupported('Agentic UseCase model retains note targets, not normalized AST note-edge identities') : edges },
+    groups: Object.fromEntries([...raw.systemBoundaries].map(([id, item]) => [id, { ...(item.label !== id ? { title: item.label } : {}), nodes: [...item.members], ...(item.classes.length ? { classes: [...item.classes] } : {}), ...(item.styles.length ? { styles: [...item.styles] } : {}), attrs: { kind: 'systemBoundary', boundaryType: item.type, labelType: item.labelType } }])),
+    classDefs: Object.fromEntries([...raw.classDefs].map(([id, item]) => [id, { styles: [...item.styles] }])),
+  }, 'usecase AST', ['source', 'header', 'statements'], { version: missing, diagramType: missing }, hooks, ['version', 'diagramType'])
+}
 function usecase(raw, hooks) {
   // Public parseUsecaseModel retains the same published state and source
   // occurrences as its Pele-derived grammar; the editing body drops the latter.
@@ -83,6 +158,7 @@ function usecase(raw, hooks) {
     getDiagramTitle: () => raw.title ?? '',
     getAccTitle: () => raw.accTitle ?? '',
     getAccDescription: () => raw.accDescr ?? '',
+    getAST: () => raw.source === undefined ? undefined : usecaseAst(raw, hooks),
   }
   const nodes = kind => new Map(raw.nodes.filter(n => n.kind === kind).map(({ kind: _kind, ...n }) => [n.id, n]))
   const keyed = list => new Map(list.map(n => [n.id, n]))
@@ -109,9 +185,10 @@ function agentflow(raw, hooks) {
     ...(metadata(n.id) ? { metadata: metadata(n.id) } : {}), ...(raw.connectors.has(n.id) ? { isConnector: true } : {}),
   }, 'Agentflow vertex', ['labelType', 'props', 'link', 'linkTarget', 'haveCallback', 'domId', 'dir'], no(['labelType', 'props', 'link', 'linkTarget', 'haveCallback', 'domId', 'dir']), hooks)
   const vertices = () => new Map([...graph.nodes].map(([id, n]) => [id, vertex(n)]))
+  const edgeSemantic = e => !e.hasArrowStart && e.style === 'solid' && e.hasArrowEnd && (e.endMarker ?? 'arrow') === 'arrow' ? 'sequence' : !e.hasArrowStart && e.style === 'solid' && e.hasArrowEnd && e.endMarker === 'cross' ? 'failure' : !e.hasArrowStart && !e.hasArrowEnd && e.style === 'dotted' ? 'reference' : hooks.unavailable('No reviewed Agentflow canonical edge semantic for native markers')
   const edges = () => graph.edges.map(e => record({ start: e.source, end: e.target, text: e.label ?? '', type: edgeType(e.hasArrowStart ? headOf(e.startMarker ?? 'arrow') : 'none', e.hasArrowEnd ? headOf(e.endMarker ?? 'arrow') : 'none'),
     stroke: strokeOf(e.style), length: e.length ?? 1, ...(e.id !== undefined ? { id: e.id } : {}),
-    ...(e.id && metadata(e.id) ? { metadata: metadata(e.id) } : {}),
+    metadata: e.id !== undefined ? metadata(e.id) : undefined, get edgeSemantic() { return edgeSemantic(e) },
   }, 'Agentflow edge', ['id', 'isUserDefinedId', 'labelType', 'classes', 'style', 'interpolate', 'edgeSemantic'], no(['id', 'isUserDefinedId', 'labelType', 'classes', 'style', 'interpolate', 'edgeSemantic']), hooks))
   const subGraphs = () => groups.map(g => record({ id: g.id, title: g.label, nodes: [...g.nodeIds, ...g.children.map(child => child.id)], type: 'flow', dir: g.direction,
     classes: (graph.classAssignments.get(g.id) ?? '').split(/\s+/).filter(Boolean), ...(metadata(g.id) ? { metadata: metadata(g.id) } : {}),
@@ -119,16 +196,26 @@ function agentflow(raw, hooks) {
   const mappings = () => raw.mappings.map(m => ({ id: m.id, type: m.type === 'flow' ? 'subgraph' : m.type, position: record({ startLine: m.line, startColumn: m.col - 1, endLine: m.endLine, endColumn: m.endCol - 1 }, 'Agentflow position', ['startIndex', 'endIndex'], absent(['startIndex', 'endIndex'], 'Agentic Agentflow mappings keep line/column positions, not absolute indices'), hooks) }))
   const byId = id => mappings().find(m => m.id === id)
   const data = () => {
-    if (groups.length) return hooks.unsupported('Agentic parsed Agentflow groups are not Mermaid\'s computed group/collapse layout')
+    if (groups.length) {
+      if (typeof raw.nativeLayout !== 'function') return hooks.unavailable('Agentic group layout requires its public layoutMermaid API')
+      const layout = raw.nativeLayout()
+      if (layout?.then) return hooks.unavailable('Asynchronous Agentic layout cannot supply the synchronous database interface')
+      const node = (item, isGroup) => record({ id: item.id, label: item.label, parentId: item.parentId, isGroup, x: item.x, y: item.y, width: item.w, height: item.h,
+        ...(!isGroup ? { shape: item.shape === 'rounded' ? 'roundedRect' : item.shape, metadata: metadata(item.id) } : { metadata: metadata(item.id) }),
+      }, 'Agentflow native layout node', ['shape', 'labelType', 'cssClasses', 'cssStyles'], { ...no(['padding', 'look', 'colorIndex', 'cssCompiledStyles', 'labelType', 'cssClasses', 'cssStyles']), ...(isGroup ? { shape: 'Agentic public layout groups retain bounds and members, not a group shape token' } : {}) }, hooks)
+      return record({ nodes: [...layout.nodes.map(item => node(item, false)), ...layout.groups.map(item => node(item, true))],
+        edges: layout.edges.map(item => record({ id: item.id, start: item.from, end: item.to, label: item.label?.text ?? '', parentId: item.parentId, points: item.path.map(([x, y]) => ({ x, y })) }, 'Agentflow native layout edge', ['id', 'start', 'end', 'label', 'parentId'], no(['type', 'pattern', 'minlen', 'metadata', 'edgeSemantic', 'isUserDefinedId', 'labelType', 'labelpos', 'thickness', 'classes', 'arrowTypeStart', 'arrowTypeEnd', 'style', 'animate', 'animation']), hooks)),
+        connectors: [...raw.connectors].map(id => vertex(graph.nodes.get(id))),
+      }, 'Agentflow layout data', [], no(['other', 'config']), hooks)
+    }
     const parent = new Map(groups.flatMap(g => g.nodeIds.map(id => [id, g.id])))
     const observedEdges = edges()
     const node = fields => record(fields, 'Agentflow layout node', [], no(['padding', 'look', 'colorIndex', 'cssCompiledStyles', 'width', 'height', 'labelType', 'cssClasses', 'cssStyles']), hooks)
     return record({ nodes: [...graph.nodes.values()].map(n => node({ id: n.id, label: n.label, shape: AF_ROLE_SHAPES[raw.roles.get(n.id)] ?? hooks.unavailable('No reviewed Agentflow connector layout shape'), parentId: parent.get(n.id), isGroup: false, metadata: metadata(n.id) })),
-      edges: graph.edges.map((e, index) => record({ start: e.source, end: e.target, label: e.label ?? '', type: observedEdges[index].type, pattern: strokeOf(e.style), minlen: e.length ?? 1 }, 'Agentflow layout edge', ['id', 'isUserDefinedId', 'labelType', 'labelpos', 'thickness', 'classes', 'arrowTypeStart', 'arrowTypeEnd', 'style', 'animate', 'animation', 'metadata'], no(['id', 'isUserDefinedId', 'labelType', 'labelpos', 'thickness', 'classes', 'arrowTypeStart', 'arrowTypeEnd', 'style', 'animate', 'animation', 'metadata']), hooks)), connectors: [...raw.connectors].map(id => vertex(graph.nodes.get(id))),
+      edges: graph.edges.map((e, index) => record({ start: e.source, end: e.target, label: e.label ?? '', type: observedEdges[index].type, pattern: strokeOf(e.style), minlen: e.length ?? 1, ...(e.id !== undefined ? { id: e.id } : {}), metadata: e.id !== undefined ? metadata(e.id) : undefined, get edgeSemantic() { return edgeSemantic(e) } }, 'Agentflow layout edge', ['id', 'isUserDefinedId', 'labelType', 'labelpos', 'thickness', 'classes', 'arrowTypeStart', 'arrowTypeEnd', 'style', 'animate', 'animation', 'metadata'], no(['id', 'isUserDefinedId', 'labelType', 'labelpos', 'thickness', 'classes', 'arrowTypeStart', 'arrowTypeEnd', 'style', 'animate', 'animation', 'metadata']), hooks)), connectors: [...raw.connectors].map(id => vertex(graph.nodes.get(id))),
     }, 'Agentflow layout data', [], no(['other', 'config']), hooks)
   }
   const meta = id => { const value = Object.fromEntries(Object.entries(metadata(id) ?? {}).filter(([key]) => !AF_SKIP.has(key))); return Object.keys(value).length ? { metadata: value } : {} }
-  const edgeSemantic = e => !e.hasArrowStart && e.style === 'solid' && e.hasArrowEnd && (e.endMarker ?? 'arrow') === 'arrow' ? 'sequence' : !e.hasArrowStart && e.style === 'solid' && e.hasArrowEnd && e.endMarker === 'cross' ? 'failure' : !e.hasArrowStart && !e.hasArrowEnd && e.style === 'dotted' ? 'reference' : hooks.unavailable('No reviewed Agentflow canonical edge semantic for native markers')
   const semantic = () => {
     const observedEdges = edges()
     return record({ direction: graph.direction,
@@ -151,6 +238,7 @@ function agentflow(raw, hooks) {
 }
 
 export default {
-  schema: { railroad: { [PROJECT]: railroad }, treeview: { [PROJECT]: treeview }, usecase: { [PROJECT]: usecase }, agentflow: { [PROJECT]: agentflow } },
+  schema: { railroad: { [PROJECT]: railroad }, treeview: { [PROJECT]: treeview }, usecase: { [PROJECT]: usecase }, agentflow: { [PROJECT]: agentflow },
+    wardley: { [PROJECT]: wardley }, cynefin: { [PROJECT]: cynefin }, venn: { [PROJECT]: venn }, block: { [PROJECT]: block }, timeline: { [PROJECT]: timeline }, eventmodeling: { [PROJECT]: eventmodeling } },
   ast: { Railroad: { [PROJECT]: railroadAst }, TreeView: { [PROJECT]: treeviewAst } },
 }

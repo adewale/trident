@@ -107,14 +107,14 @@ test('Agentic public ER model exposes typed attributes, cardinalities and class 
   expect(view.getRelationships()[0]).toMatchObject({ entityA: 'A', entityB: 'B', relSpec: { cardA: 'ZERO_OR_MORE', cardB: 'ONLY_ONE', relType: 'IDENTIFYING' } })
 })
 
-test('Agentic public UseCase model retains declaration order and source spans without claiming absent AST tables', () => {
+test('Agentic public UseCase model retains declaration order, source spans and typed AST tables', () => {
   const view = sourceView('usecase')
   expect(view.getActor('User').label).toBe('User')
   expect(view.getUseCase('Buy').label).toBe('Buy')
   expect(view.getRelationships()[0]).toMatchObject({ source: 'User', target: 'Buy' })
   expect(view.getAST().source).toBe(captured.usecase.source)
   expect(view.getAST().statements[0].span).toEqual([13, 25])
-  expect(() => view.getAST().nodes).toThrow('unsupported:')
+  expect(view.getAST().nodes.User).toMatchObject({ shape: 'actor', attrs: { kind: 'actor', actorType: 'normal' } })
   expect(() => JSON.stringify(view.getAST())).toThrow('unsupported:')
 })
 
