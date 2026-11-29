@@ -53,8 +53,9 @@ Grok's renderer component, MermaidText and Loom's renderer component expose thei
 parsers only through private or unexported code, so the catalog declares their
 Fidelity not applicable (`benchmark.notApplicable.fidelity`, with the reason).
 They are not run, are shown as n/a, and are left out of the Fidelity ranking and
-out of the synthesis's Fidelity component, as Mermaid Flutter is left out of
-Drawing Correctness. The same rule limits a bridge to a project's public parsers:
+out of the synthesis's Fidelity component. Mermaid Flutter's own PNG output is
+assessed by Drawing Correctness under its OCR presence-only profile. The same
+public-interface rule limits a bridge to a project's public parsers:
 Mermaid Dart's bridge calls only the parsers `mermaid_core` exports from its public
 library.
 

@@ -92,5 +92,7 @@ jobs:
           echo "Playwright Chromium: $("$path" --version)"
           if [ -e /usr/bin/chromium ]; then echo "Runner /usr/bin/chromium (not used): $(/usr/bin/chromium --version)"; fi
           TRIDENT_CHROMIUM_EXECUTABLE="$path" bun -e "const { chromium } = await import('playwright'); const t = performance.now(); const b = await chromium.launch({ executablePath: process.env.TRIDENT_CHROMIUM_EXECUTABLE }); await (await b.newPage()).setContent('<p>warm</p>'); await b.close(); console.log('first Chromium launch', Math.round(performance.now() - t), 'ms')"
+      # Browser fixture checks can exceed 15 minutes on hosted macOS even
+      # while progressing normally; keep the complete suite within a bounded step.
       - run: bun run test:ci
-        timeout-minutes: 15
+        timeout-minutes: 25
