@@ -1,0 +1,61 @@
+{
+  "unchangedInputs": {
+    "results/release/report.json": {
+      "matchesBaseline": true,
+      "gitBlob": "3a8b3094b8bea06f2fb21866d8ce6dd68c3ef0b4",
+      "sha256": "1abc18b3ead1c859d6dc90843e39fe5ffcad0a46231d1efeb5a4ceb273769a79"
+    },
+    "results/release/drawing-correctness.json": {
+      "matchesBaseline": true,
+      "gitBlob": "9a6da71cb83906de98a134b9b72edba4697415e5",
+      "sha256": "4929d2c0d2f44952ad88f974e6638eebf64aa15618c7b04696c528d600b9641b"
+    },
+    "results/release/mermaid-fidelity.json": {
+      "matchesBaseline": true,
+      "gitBlob": "279b91839d8f7c5c75a557bb19ada092d32c17b0",
+      "sha256": "06bd86dc3605d04a882b65ace51849c39fd201c8c85ca99394bced1294984090"
+    },
+    "docs/evidence/benchmark-campaign-2026-11-14/catalog.json": {
+      "matchesBaseline": true,
+      "gitBlob": "02988e381c255e15ed4a56ec190e6d4ede64cce2",
+      "sha256": "d90cea8d9732e0818c2703026f18e25ac41091d9550d806b53993b0aaf9511cb"
+    }
+  },
+  "baseline": "d711e6a",
+  "identical": true,
+  "facts": 30,
+  "values": {
+    "davebench-inputs": "1,342",
+    "davebench-collected": "14 November 2026",
+    "drawing-cases": "127",
+    "drawing-rows": "4,445",
+    "drawing-unassessed": "222",
+    "drawing-correct": "3,167",
+    "drawing-collected": "14 November 2026",
+    "mermaid-reference": "12.3.0",
+    "fidelity-expanded": "7,364",
+    "fidelity-population": "3,327",
+    "fidelity-inventory": "4,019",
+    "fidelity-unqualified": "0",
+    "fidelity-skipped": "18",
+    "fidelity-files": "352",
+    "fidelity-candidates": "23",
+    "fidelity-gaps": "514",
+    "fidelity-internals": "1,517",
+    "fidelity-verified-refusals": "10,234",
+    "fidelity-confirmed-absences": "21,866",
+    "fidelity-collected": "15 November 2026",
+    "campaign-collected": "14 November 2026 to 15 November 2026",
+    "projects": "27",
+    "davebench-svg-renderers": "16",
+    "davebench-svg-range": "382 to 1,338",
+    "davebench-svg-leader": "Latias Merman with 1,338",
+    "davebench-png-leader": "Latias Merman with 1,338",
+    "davebench-terminal-leader": "Frankenmermaid with 1,334",
+    "drawing-svg-leader": "Bezel and Pele with 125 each (not yet settled)",
+    "drawing-terminal-leader": "Agentic Mermaid with 124",
+    "fidelity-leader": "Bezel with 3,141 (not yet settled)"
+  },
+  "numericResultFilesChanged": false,
+  "note": "Both functions read the same unchanged retained numeric/catalog inputs with identical display-name overrides. Only publication ownership/format changed."
+}

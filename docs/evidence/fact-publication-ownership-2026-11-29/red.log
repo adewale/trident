@@ -1,0 +1,98 @@
+bun test v1.4.5 (a7733435c)
+
+tests/results-snapshot-concurrency.test.ts:
+29 | }
+30 |
+31 | for (const [mode, phase] of [['before', 'before temporary preparation'], ['edit', 'temporary prepared'], ['late', 'validation finished, before rename']]) test(`snapshot never touches handwritten prose when an editor saves ${phase}`, () => {
+32 |   const root = fixture(), result = run(root, mode!)
+33 |   expect(result.injected).toBe(true)
+34 |   expect(result.error).toBeUndefined()
+                            ^
+error: expect(received).toBeUndefined()
+
+Received: "Error: File changed during results snapshot: /tmp/snapshot-concurrency-dgqa59/README.md (retry after edits or result updates finish)"
+
+      at <anonymous> (/workspace/trident/tests/results-snapshot-concurrency.test.ts:34:24)
+(fail) snapshot never touches handwritten prose when an editor saves before temporary preparation [76.59ms]
+29 | }
+30 |
+31 | for (const [mode, phase] of [['before', 'before temporary preparation'], ['edit', 'temporary prepared'], ['late', 'validation finished, before rename']]) test(`snapshot never touches handwritten prose when an editor saves ${phase}`, () => {
+32 |   const root = fixture(), result = run(root, mode!)
+33 |   expect(result.injected).toBe(true)
+34 |   expect(result.error).toBeUndefined()
+                            ^
+error: expect(received).toBeUndefined()
+
+Received: "Error: File changed during results snapshot: /tmp/snapshot-concurrency-Ul8fQc/README.md (retry after edits or result updates finish)"
+
+      at <anonymous> (/workspace/trident/tests/results-snapshot-concurrency.test.ts:34:24)
+(fail) snapshot never touches handwritten prose when an editor saves temporary prepared [65.17ms]
+31 | for (const [mode, phase] of [['before', 'before temporary preparation'], ['edit', 'temporary prepared'], ['late', 'validation finished, before rename']]) test(`snapshot never touches handwritten prose when an editor saves ${phase}`, () => {
+32 |   const root = fixture(), result = run(root, mode!)
+33 |   expect(result.injected).toBe(true)
+34 |   expect(result.error).toBeUndefined()
+35 |   expect(result.editorPhase).toBe(phase)
+36 |   expect(result.document).toContain('Edited prose.')
+                               ^
+error: expect(received).toContain(expected)
+
+Expected to contain: "Edited prose."
+Received: "Original prose.\n<!-- fact:drawing-correct -->2<!-- /fact -->\n"
+
+      at <anonymous> (/workspace/trident/tests/results-snapshot-concurrency.test.ts:36:27)
+(fail) snapshot never touches handwritten prose when an editor saves validation finished, before rename [53.61ms]
+42 | })
+43 |
+44 | for (const mode of ['delete', 'late-delete']) test(`snapshot preserves a separate editor's deletion at the ${mode} boundary`, () => {
+45 |   const root = fixture(), result = run(root, mode)
+46 |   expect(result.injected).toBe(true)
+47 |   expect(result.error).toBeUndefined()
+                            ^
+error: expect(received).toBeUndefined()
+
+Received: "Error: File changed during results snapshot: /tmp/snapshot-concurrency-JY2c0P/README.md (retry after edits or result updates finish)"
+
+      at <anonymous> (/workspace/trident/tests/results-snapshot-concurrency.test.ts:47:24)
+(fail) snapshot preserves a separate editor's deletion at the delete boundary [56.84ms]
+43 |
+44 | for (const mode of ['delete', 'late-delete']) test(`snapshot preserves a separate editor's deletion at the ${mode} boundary`, () => {
+45 |   const root = fixture(), result = run(root, mode)
+46 |   expect(result.injected).toBe(true)
+47 |   expect(result.error).toBeUndefined()
+48 |   expect(result.document).toBeUndefined()
+                               ^
+error: expect(received).toBeUndefined()
+
+Received: "Original prose.\n<!-- fact:drawing-correct -->2<!-- /fact -->\n"
+
+      at <anonymous> (/workspace/trident/tests/results-snapshot-concurrency.test.ts:48:27)
+(fail) snapshot preserves a separate editor's deletion at the late-delete boundary [59.40ms]
+(pass) snapshot ownership excludes a concurrent write generation before publication [68.72ms]
+(pass) snapshot ownership excludes a concurrent check generation before publication [72.36ms]
+(pass) snapshot ownership excludes a concurrent alias generation before publication [67.06ms]
+(pass) snapshot ownership excludes a concurrent temp generation before publication [81.78ms]
+65 | test('a changed benchmark input aborts generation and a subsequent stable retry recovers', () => {
+66 |   const result = run(fixture(), 'input')
+67 |   expect(result.error).toContain('changed during results snapshot')
+68 |   expect(result.error).toContain('drawing-correctness.json')
+69 |   expect(result.recoveryError).toBeUndefined()
+70 |   expect(result.recoveredFacts).toContain('id="fact-drawing-correct"></a> Drawing correct results | 3 |')
+                                     ^
+error: Received value must be an array type, or both received and expected values must be strings.
+      at <anonymous> (/workspace/trident/tests/results-snapshot-concurrency.test.ts:70:33)
+(fail) a changed benchmark input aborts generation and a subsequent stable retry recovers [63.06ms]
+74 |   const result = run(fixture(), 'mixed')
+75 |   expect(result.peer.completed).toBe(false)
+76 |   expect(result.peer.error).toContain('Operation already owned or interrupted')
+77 |   expect(result.error).toContain('changed during results snapshot')
+78 |   expect(result.recoveryError).toBeUndefined()
+79 |   expect(result.recoveredFacts).toContain('id="fact-drawing-correct"></a> Drawing correct results | 3 |')
+                                     ^
+error: Received value must be an array type, or both received and expected values must be strings.
+      at <anonymous> (/workspace/trident/tests/results-snapshot-concurrency.test.ts:79:33)
+(fail) the reproduced mixed-generation schedule cannot complete either overlapping generation against changed inputs [81.57ms]
+
+ 4 pass
+ 7 fail
+ 49 expect() calls
+Ran 11 tests across 1 file. [831.00ms]

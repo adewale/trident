@@ -14,9 +14,9 @@ remains at its tag.
 
 | Measurement | Numeric evidence | Completed |
 |---|---|---|
-| DaveBench, <!-- fact:davebench-inputs -->1,342<!-- /fact --> documentation occurrences per format | [Images](images.json), [terminal](terminal.json), [native PNG provenance](native-png.json), [report](report.json), [tables](report.md) | <!-- fact:davebench-collected -->14 November 2026<!-- /fact --> |
-| Drawing Correctness, <!-- fact:drawing-cases -->127<!-- /fact --> cases per project/format | [Results](drawing-correctness.json) | <!-- fact:drawing-collected -->14 November 2026<!-- /fact --> |
-| Mermaid Fidelity, <!-- fact:fidelity-files -->352<!-- /fact --> original test files | [Results](mermaid-fidelity.json) | <!-- fact:fidelity-collected -->15 November 2026<!-- /fact --> |
+| DaveBench, [documentation occurrences](../../docs/current-benchmark-facts.md#fact-davebench-inputs) per format | [Images](images.json), [terminal](terminal.json), [native PNG provenance](native-png.json), [report](report.json), [tables](report.md) | [Collection date](../../docs/current-benchmark-facts.md#fact-davebench-collected) |
+| Drawing Correctness, [cases](../../docs/current-benchmark-facts.md#fact-drawing-cases) per project/format | [Results](drawing-correctness.json) | [Collection date](../../docs/current-benchmark-facts.md#fact-drawing-collected) |
+| Mermaid Fidelity, [original test files](../../docs/current-benchmark-facts.md#fact-fidelity-files) | [Results](mermaid-fidelity.json) | [Collection date](../../docs/current-benchmark-facts.md#fact-fidelity-collected) |
 
 Timing collectors ran serially on one Linux x64 host with 4 CPUs, with no other
 benchmark, build or test job running. Drawing Correctness (with the native PNG
@@ -51,16 +51,17 @@ same sources in CI; scores come from the measurement host.
 
 ## Qualification and remaining coverage
 
-Fidelity scores the <!-- fact:fidelity-population -->3,327<!-- /fact --> diagram and
-parser callbacks that the fresh Mermaid <!-- fact:mermaid-reference -->12.3.0<!-- /fact --> control
-qualifies and that exercise a parser's public contract;
-<!-- fact:fidelity-internals -->1,517<!-- /fact --> more test Mermaid internals and are inventory.
+Fidelity scores [diagram and parser callbacks](../../docs/current-benchmark-facts.md#fact-fidelity-population)
+that the [Mermaid reference](../../docs/current-benchmark-facts.md#fact-mermaid-reference) control
+qualifies and that exercise a parser's public contract. Callbacks testing
+[Mermaid internals](../../docs/current-benchmark-facts.md#fact-fidelity-internals) are inventory.
 Native refusals are failures where Mermaid recognises the refused source as a diagram
 (its parse accepts it, or its detector classifies it)
 ([verification](../../docs/evidence/fidelity-refusal-verification-2026-11-15.json)),
 and capability assessments where a recorded review confirmed them; the
-[unassessed list](../../docs/fidelity-unassessed.md) names who can close each remaining one. It leaves <!-- fact:fidelity-unqualified -->0<!-- /fact --> callbacks
-reference-unqualified and <!-- fact:fidelity-skipped -->18<!-- /fact --> skipped.
+[unassessed list](../../docs/fidelity-unassessed.md) names who can close each remaining one. Generated facts also count
+[reference-unqualified](../../docs/current-benchmark-facts.md#fact-fidelity-unqualified) and
+[skipped](../../docs/current-benchmark-facts.md#fact-fidelity-skipped) callbacks.
 The control executes pinned production source with its original compiler plugins
 and locked dependencies. The collector now requires sealed runtime admission,
 including actual Canvas/JSDOM pixel readback, before creating an output directory.
@@ -79,8 +80,8 @@ Node environments and 31 actual JSDOM environments and reproduced all 7,099 of
 its JSDOM callback dispositions, reasons, operation counts, recorded surfaces and refused sources. Changed executing
 source, installed bytes, runtime or candidate artifacts still invalidate reuse.
 
-Drawing leaves <!-- fact:drawing-unassessed -->222<!-- /fact --> of
-<!-- fact:drawing-rows -->4,445<!-- /fact --> observations unassessed. Path/image
+Drawing reports its [unassessed](../../docs/current-benchmark-facts.md#fact-drawing-unassessed)
+and [total](../../docs/current-benchmark-facts.md#fact-drawing-rows) observation counts in generated facts. Path/image
 glyphs, unsupported effects and other representations outside the qualified SVG
 profiles receive no correctness credit. Each remaining case and its reason are
 in the retained raw run. Mermaid Flutter, whose public interface draws only PNG,

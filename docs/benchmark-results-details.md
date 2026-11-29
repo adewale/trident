@@ -8,7 +8,7 @@ use the version freeze of 7 November 2026; changing presentation runs no rendere
 
 | Benchmark | Population | Ordering | Missing results |
 |---|---|---|---|
-| DaveBench | <!-- fact:davebench-inputs -->1,342<!-- /fact --> documentation occurrences of 658 distinct sources, separately for SVG, PNG and terminal text (<!-- fact:davebench-collected -->14 November 2026<!-- /fact --> collection) | More admissible completions first; between rows with the same completion count and boundary kind, lower median total seconds ranks higher unless the three-run time ranges overlap, in which case the rows share a rank | Blocked projects have no completion or timing score |
+| DaveBench | [Documentation occurrences](current-benchmark-facts.md#fact-davebench-inputs), separately for SVG, PNG and terminal text ([collection date](current-benchmark-facts.md#fact-davebench-collected)) | More admissible completions first; between rows with the same completion count and boundary kind, lower median total seconds ranks higher unless the three-run time ranges overlap, in which case the rows share a rank | Blocked projects have no completion or timing score |
 | Drawing Correctness | The same 127 cases, separately for SVG and terminal text | More whole cases with every expected label shown and no raw syntax; equal counts share a rank. **Possible rank** shows the positions still reachable | Unassessed: unsupported visibility evidence or unrun cases |
 | Mermaid Fidelity | The expanded upstream callbacks that pinned Mermaid itself passes, in files under `packages/mermaid/src/diagrams/` or `packages/parser/`; the control's other passing callbacks are inventory, not scored | More passed callbacks; equal counts share a rank. **Possible rank** shows the positions still reachable | Candidate adapter gaps and operations reported as unsupported remain unassessed; projects without a public parse interface are n/a |
 
@@ -83,9 +83,13 @@ stays unassessed when the existing visibility observer cannot resolve it.
 These gaps mostly describe unfinished Trident implementation, rather than demonstrated
 limitations of the projects being benchmarked.
 
-**Fidelity runs every candidate on the whole selected suite.** All <!-- fact:fidelity-candidates -->23<!-- /fact --> candidates
-plus Mermaid attempted all <!-- fact:fidelity-files -->352<!-- /fact --> selected original test files (<!-- fact:fidelity-collected -->15 November 2026<!-- /fact -->) against one
-shared Mermaid <!-- fact:mermaid-reference -->12.3.0<!-- /fact --> source control run. The three projects the catalog now declares not applicable (no
+**Fidelity runs every candidate on the whole selected suite.** Every applicable
+candidate plus Mermaid attempted the selected original test files against one
+shared Mermaid source control run. The generated facts list the
+[candidate count](current-benchmark-facts.md#fact-fidelity-candidates),
+[selected files](current-benchmark-facts.md#fact-fidelity-files),
+[reference version](current-benchmark-facts.md#fact-mermaid-reference) and
+[collection date](current-benchmark-facts.md#fact-fidelity-collected). The three projects the catalog now declares not applicable (no
 public parse interface, below) are not run and are not counted as candidates;
 collections made before that declaration include them. The
 [completion record](evidence/benchmark-completion-2026-11-07/README.md) explains
@@ -102,7 +106,7 @@ for Zombie Mermaid, XMermaid, OpenCode Merman, VitePress Plugin Diagram, DSH Mer
 GB SVG and MermaidTUI), those tests are recorded as unsupported, an operation the
 candidate does not offer; current scoring counts them as known nonpasses only where
 a recorded review confirmed the absence (below). Across all applicable candidates,
-<!-- fact:fidelity-gaps -->514<!-- /fact --> tests remain unassessed. Some candidates are called in-process through
+the current [unassessed callback total](current-benchmark-facts.md#fact-fidelity-gaps) remains explicit. Some candidates are called in-process through
 their JavaScript modules (generic native bindings, native model schema views and
 the Frankenmermaid WASM binding). The others run through parser bridges, one per
 project, registered in `unified/mermaid-fidelity/bridge-registry.ts`: JavaScript
@@ -323,15 +327,15 @@ Unknown schemas and import or transport errors remain explicit per-test gaps;
 `scripts/fidelity-gaps.ts` lists them per project and cause.
 
 **The reference path defines the scored population.** The control executes the
-pinned Mermaid <!-- fact:mermaid-reference -->12.3.0<!-- /fact --> production source without candidate import
+pinned [Mermaid reference](current-benchmark-facts.md#fact-mermaid-reference) production source without candidate import
 substitution. The original Jison and JSON-schema plugins compile the same source
-the tests import. All <!-- fact:fidelity-files -->352<!-- /fact --> selected files load; of the
-<!-- fact:fidelity-expanded -->7,364<!-- /fact --> expanded callbacks,
-<!-- fact:fidelity-unqualified -->0<!-- /fact --> are reference-unqualified,
-<!-- fact:fidelity-skipped -->18<!-- /fact --> are original skips/todos and the control
-passes the rest. Of the callbacks it passes,
-<!-- fact:fidelity-population -->3,327<!-- /fact --> are scored and
-<!-- fact:fidelity-inventory -->4,019<!-- /fact --> are inventory (defined below).
+the tests import. Selected files load against that source. The generated facts list
+[selected files](current-benchmark-facts.md#fact-fidelity-files),
+[expanded callbacks](current-benchmark-facts.md#fact-fidelity-expanded),
+[reference-unqualified callbacks](current-benchmark-facts.md#fact-fidelity-unqualified),
+[original skips/todos](current-benchmark-facts.md#fact-fidelity-skipped), and the passing
+[scored](current-benchmark-facts.md#fact-fidelity-population) and
+[inventory](current-benchmark-facts.md#fact-fidelity-inventory) populations.
 The source, generated inputs, runtime dependencies, runner and harness are bound
 in the control identity. Browser/application tests listed outside this runner
 remain outside the assessment.
@@ -356,8 +360,8 @@ reaches it, whether or not the running candidate binds it (`touch` in
 - renderers and styles;
 - Mermaid's own detection pipeline (`Diagram.fromText` in a shared test).
 
-A callback that reaches any of them for any candidate,
-<!-- fact:fidelity-internals -->1,517<!-- /fact --> in all, is inventory
+A callback that reaches any of them for any candidate is inventory
+([current internal-callback count](current-benchmark-facts.md#fact-fidelity-internals))
 (`fidelityScope`): the same test code reaches the same surface, and a candidate that
 stops earlier only records less. So is a callback in a file no candidate can load
 because it imports a Mermaid internal at setup, and one that exercised no candidate
@@ -429,8 +433,8 @@ two rules carry label policy `drawing-reviewed-labels-v3` and SVG label profile
 `svg-label-paint-v8`. Empty, error, echoed or zero-size
 outputs are nonpasses; the empty-diagram SVG case requires no painted ink.
 Edges, arrow direction, layout quality and authored style matching are not
-scored. The collection leaves <!-- fact:drawing-unassessed -->222<!-- /fact --> of
-<!-- fact:drawing-rows -->4,445<!-- /fact --> results unassessed. A chart naming no
+scored. The generated facts report [unassessed Drawing observations](current-benchmark-facts.md#fact-drawing-unassessed)
+and [total observations](current-benchmark-facts.md#fact-drawing-rows). A chart naming no
 labels is checked for raw-syntax leakage alone.
 
 PNG is assessed only for a project whose own public interface draws PNG and that
@@ -527,6 +531,6 @@ results snapshot remain in Git history.
 The [league tables](../RESULTS.md) list measured projects and setup gaps for each
 format. A scored result can include failures. It does not mean every input passed,
 every output was assessable, or the project has complete benchmark coverage.
-Drawing has <!-- fact:drawing-unassessed -->222<!-- /fact --> unassessed cases.
+Drawing retains [unassessed observations](current-benchmark-facts.md#fact-drawing-unassessed).
 Fidelity's unmapped operations and unqualified reference callbacks remain
 coverage work. The synthesis keeps missing measurements as score ranges.

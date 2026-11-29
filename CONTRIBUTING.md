@@ -57,4 +57,8 @@ input again at the frozen version.
 
 Run `bun commands.ts lint`, `bun commands.ts typecheck` and the tests you
 affected. If you changed a result file, run `bun commands.ts results:snapshot` so
-`RESULTS.md` and every generated number in the docs match it.
+`RESULTS.md`, the other generated reports and
+[`docs/current-benchmark-facts.md`](docs/current-benchmark-facts.md) match it.
+Snapshot generation owns those entire output files. Handwritten documents link
+to their facts and are never read or rewritten by the generator; keep editorial
+changes in those documents rather than in generated reports.

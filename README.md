@@ -11,13 +11,11 @@ Trident is a tool for benchmarking Mermaid implementations. It is for people
 building a Mermaid renderer or parser and for people choosing one.
 
 Mermaid has been reimplemented in Rust, Go, Dart, Python and TypeScript, and the
-implementations are far apart: given Mermaid's own documentation examples, the
-<!-- fact:davebench-svg-renderers -->16<!-- /fact --> SVG renderers complete
-anywhere from <!-- fact:davebench-svg-range -->382 to 1,338<!-- /fact --> of them.
-Trident runs <!-- fact:projects -->27<!-- /fact --> implementations, at frozen
-versions, through three benchmarks and records every case each one passes or
-fails, so a builder can see what to fix and a chooser can see which diagrams will
-fail.
+implementations are far apart. The [current benchmark facts](docs/current-benchmark-facts.md)
+show how many implementations were collected and how widely their completion
+counts differ. Trident runs frozen versions through three benchmarks and records
+every case each one passes or fails, so a builder can see what to fix and a chooser
+can see which diagrams will fail.
 
 ## The three benchmarks
 
@@ -27,8 +25,9 @@ Each benchmark answers a question the previous one leaves open.
 derived from Dave Kiss's posts
 ([first](https://x.com/davekiss/status/2111512440106078554),
 [second](https://x.com/davekiss/status/2111513199119941999)). Trident takes every
-Mermaid example block in Mermaid's documentation at a pinned commit:
-<!-- fact:davebench-inputs -->1,342<!-- /fact --> occurrences of 658 distinct sources.
+Mermaid example block in Mermaid's documentation at a pinned commit; the
+[current corpus size](docs/current-benchmark-facts.md#fact-davebench-inputs) counts
+every occurrence, including repeated sources.
 Documentation generation repeats many examples, and each occurrence counts, so a
 diagram family's weight follows how many examples its documentation shows.
 Trident renders each occurrence three times per format. It counts the renders that produce a
@@ -39,9 +38,8 @@ boundary whose three-run times do not overlap. DaveBench never looks at the
 drawing, so an implementation can complete an example and still draw it wrong.
 
 **[Drawing Correctness](docs/benchmark-portfolio.md#drawing-correctness-real-rendering-failures-across-formats):
-is the drawing right?** There are <!-- fact:drawing-cases -->127<!-- /fact -->
-cases, taken from shared examples and from bugs reported against real
-implementations. Each case lists the labels its diagram must show. Trident checks
+is the drawing right?** Its [cases](docs/current-benchmark-facts.md#fact-drawing-cases)
+come from shared examples and bugs reported against real implementations. Each case lists the labels its diagram must show. Trident checks
 that every label appears in the SVG or terminal output, with no error message or
 raw Mermaid syntax. Edges, arrows and layout are not checked, so a drawing can
 show every label and still connect them wrongly. "Correct" means correct by
@@ -55,7 +53,7 @@ These are expected outcomes, not harness errors.
 does its parser produce Mermaid's model?** Mermaid Fidelity measures parser-model
 fidelity: whether an implementation's parser, given a test's source, produces the
 model that Mermaid's own tests read from Mermaid's parser. Trident runs Mermaid's
-<!-- fact:fidelity-files -->352<!-- /fact --> core test files unchanged against each
+[selected core test files](docs/current-benchmark-facts.md#fact-fidelity-files) unchanged against each
 implementation's parser, translating its model into the shape the tests read
 (`flow-edges.spec.js`, for example, checks the arrow types the flowchart parser
 records). An implementation whose parser the tests cannot import as a JavaScript
@@ -70,13 +68,13 @@ declares their Fidelity not applicable (`benchmark.notApplicable.fidelity`): the
 are not run, the tables show them as n/a, and they are left out of the Fidelity
 ranking and out of the synthesis's Fidelity component.
 Fidelity measures each implementation's public parse contract: source text in,
-parsed model out. Only tests that the pinned Mermaid <!-- fact:mermaid-reference -->12.3.0<!-- /fact --> source control passes,
+parsed model out. Only tests that the pinned [Mermaid reference](docs/current-benchmark-facts.md#fact-mermaid-reference) source control passes,
 whose file is under `packages/mermaid/src/diagrams/` or `packages/parser/`, and that
-exercise that contract are scored: <!-- fact:fidelity-population -->3,327<!-- /fact --> tests.
-The other <!-- fact:fidelity-inventory -->4,019<!-- /fact --> tests the control passes are
-executed and listed as inventory, not scored. They cover rendering utilities,
-Mermaid's website and its top-level modules, plus
-<!-- fact:fidelity-internals -->1,517<!-- /fact --> diagram and parser tests that test Mermaid's
+exercise that contract enter the [scored population](docs/current-benchmark-facts.md#fact-fidelity-population).
+The control's other passing tests are executed and listed as
+[inventory](docs/current-benchmark-facts.md#fact-fidelity-inventory), without a score.
+They cover rendering utilities, Mermaid's website and its top-level modules, plus
+[diagram and parser callbacks](docs/current-benchmark-facts.md#fact-fidelity-internals) that test Mermaid's
 internals rather than its parse contract: they call, spy on or inspect Mermaid's
 database methods directly, rely on its parser → database call protocol, use its
 helper or module exports, set host configuration outside the source, read a
@@ -87,12 +85,14 @@ reaches one for any implementation is inventory for all.
 A refusal by the implementation's own code counts as a failure when Mermaid
 recognises the source it refused as a diagram: the pinned Mermaid oracle accepts it, or
 Mermaid's own detector classifies it before rejecting its content, so the
-implementation did not recognise what Mermaid recognises (<!-- fact:fidelity-verified-refusals -->10,234<!-- /fact -->
-across all applicable implementations), and Trident's judgement that a capability is
-absent counts as one when a recorded review confirmed it
-(<!-- fact:fidelity-confirmed-absences -->21,866<!-- /fact -->). Any other unsupported
-verdict, missing Trident binding or missing model translation stays unassessed
-(<!-- fact:fidelity-gaps -->514<!-- /fact --> tests). Result files scored this way declare
+implementation did not recognise what Mermaid recognises. Trident's judgement
+that a capability is absent also counts as a failure when a recorded review
+confirmed it. Any other unsupported verdict, missing Trident binding or missing
+model translation stays unassessed. Current totals for
+[verified refusals](docs/current-benchmark-facts.md#fact-fidelity-verified-refusals),
+[confirmed absences](docs/current-benchmark-facts.md#fact-fidelity-confirmed-absences)
+and [assessment gaps](docs/current-benchmark-facts.md#fact-fidelity-gaps) are generated from the results.
+Result files scored this way declare
 `scoring.protocol: 'fidelity-scored-population-v3'`; an earlier result file is read
 under the rules it was published with.
 
@@ -101,18 +101,15 @@ and the range of ranks still possible once its unassessed cases are resolved.
 
 ## Current results
 
-Collected <!-- fact:campaign-collected -->14 November 2026 to 15 November 2026<!-- /fact -->. The
-leaders are:
+[Collection dates](docs/current-benchmark-facts.md#fact-campaign-collected) and
+current leaders are generated from the retained results:
 
-- **DaveBench**, examples completed. SVG:
-  <!-- fact:davebench-svg-leader -->Latias Merman with 1,338<!-- /fact -->. PNG:
-  <!-- fact:davebench-png-leader -->Latias Merman with 1,338<!-- /fact -->. Terminal text:
-  <!-- fact:davebench-terminal-leader -->Frankenmermaid with 1,334<!-- /fact -->.
-- **Drawing Correctness**, cases correct. SVG:
-  <!-- fact:drawing-svg-leader -->Bezel and Pele with 125 each (not yet settled)<!-- /fact -->.
-  Terminal text: <!-- fact:drawing-terminal-leader -->Agentic Mermaid with 124<!-- /fact -->.
-- **Mermaid Fidelity**, tests passed:
-  <!-- fact:fidelity-leader -->Bezel with 3,141 (not yet settled)<!-- /fact -->.
+- **DaveBench**, examples completed: [SVG](docs/current-benchmark-facts.md#fact-davebench-svg-leader),
+  [PNG](docs/current-benchmark-facts.md#fact-davebench-png-leader) and
+  [terminal text](docs/current-benchmark-facts.md#fact-davebench-terminal-leader).
+- **Drawing Correctness**, cases correct: [SVG](docs/current-benchmark-facts.md#fact-drawing-svg-leader)
+  and [terminal text](docs/current-benchmark-facts.md#fact-drawing-terminal-leader).
+- **Mermaid Fidelity**, [candidate tests passed](docs/current-benchmark-facts.md#fact-fidelity-leader).
 
 Mermaid is ranked alongside the other implementations in DaveBench and Drawing
 Correctness. In Mermaid Fidelity it is the reference, so it passes every counted
@@ -194,7 +191,7 @@ A full campaign needs more than the quick start:
   Drawing Correctness.
 - The toolchains that compiled projects declare in the catalog.
 - A Mermaid checkout at `../mermaid`, checked out at the tag of the pinned Mermaid
-  reference (Mermaid <!-- fact:mermaid-reference -->12.3.0<!-- /fact -->).
+  reference (see the [current reference version](docs/current-benchmark-facts.md#fact-mermaid-reference)).
   DaveBench reads its pinned docs commit from the history, and Mermaid Fidelity
   runs the tag's tests.
 
@@ -375,9 +372,10 @@ rejects tracked files over 2 MB unless `tests/large-files.json` lists them with 
 reason. Browser tests and benchmarks use `TRIDENT_CHROMIUM_EXECUTABLE` when it is
 set, then `/usr/bin/chromium`, then Playwright's Chromium; CI sets it to Playwright's.
 
-Numbers quoted in the docs are generated: `bun commands.ts results:snapshot`
-fills each `<!-- fact:NAME -->` marker from the result files, and CI fails when
-one drifts. [CONTRIBUTING.md](CONTRIBUTING.md) describes how benchmark work is run and
+Current numbers live in [generated benchmark facts](docs/current-benchmark-facts.md).
+`bun commands.ts results:snapshot` rewrites that whole page and the other generated
+reports from the result files; CI fails when they drift. Handwritten documents
+link to those facts and are never read or rewritten by snapshot generation. [CONTRIBUTING.md](CONTRIBUTING.md) describes how benchmark work is run and
 recorded; [SCOPE.md](SCOPE.md) sets the development scope, and the
 [release notes](CHANGELOG.md) list changes by version.
 

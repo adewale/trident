@@ -93,6 +93,17 @@ Product-specific editing and serializer contracts belong to their owning project
 Shared API binding checks remain unscored harness controls. The exact Mermaid
 API compatibility diagnostic is optional; its callbacks are not renderer quality.
 
+## Publication ownership
+
+`results:snapshot` owns the complete generated reports and
+[`docs/current-benchmark-facts.md`](docs/current-benchmark-facts.md). Handwritten
+documents link to that page's stable fact anchors; generation never reads,
+rewrites or deletes their prose. Generated files are replaced as whole files, so
+keep handwritten explanations in their linked documents. Cooperative generations
+and checks reserve the canonical output root; observed result-input changes
+abort and require a fresh stable generation. This is not multi-file rollback or
+protection against arbitrary concurrent writers of numeric inputs.
+
 ## Optional maintenance
 
 GitHub Pages and registry version alerts are backlog improvements. The repository

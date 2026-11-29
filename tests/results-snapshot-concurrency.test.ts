@@ -28,22 +28,25 @@ function run(root: string, mode: string, peerRoot = root) {
   return JSON.parse(result.stdout)
 }
 
-test('snapshot replacement detects a separate editor save immediately before committing a fact document', () => {
-  const root = fixture(), result = run(root, 'edit')
-  expect(result.error).toContain('changed during results snapshot')
-  expect(result.error).toContain('README.md')
-  expect(result.editorPhase).toBe('temporary prepared')
+for (const [mode, phase] of [['before', 'before temporary preparation'], ['edit', 'temporary prepared'], ['late', 'validation finished, before rename']]) test(`snapshot never touches handwritten prose when an editor saves ${phase}`, () => {
+  const root = fixture(), result = run(root, mode!)
+  expect(result.injected).toBe(true)
+  expect(result.error).toBeUndefined()
+  expect(result.editorPhase).toBe(phase)
   expect(result.document).toContain('Edited prose.')
+  expect(result.humanAccesses).toEqual([])
+  expect(result.publicationTargets).not.toContain(join(root, 'README.md'))
   expect(result.recoveryError).toBeUndefined()
-  expect(result.recoveredDocument).toContain('Edited prose.')
+  expect(result.recoveredDocument).toBe(result.document)
   expect(readdirSync(root).filter(file => file.includes('.pending-'))).toEqual([])
 })
 
-test('snapshot conflict detection preserves a separately deleted fact document', () => {
-  const root = fixture(), result = run(root, 'delete')
-  expect(result.error).toContain('changed during results snapshot')
-  expect(result.editorPhase).toBe('temporary prepared')
+for (const mode of ['delete', 'late-delete']) test(`snapshot preserves a separate editor's deletion at the ${mode} boundary`, () => {
+  const root = fixture(), result = run(root, mode)
+  expect(result.injected).toBe(true)
+  expect(result.error).toBeUndefined()
   expect(result.document).toBeUndefined()
+  expect(result.humanAccesses).toEqual([])
   expect(result.recoveryError).toBeUndefined()
   expect(existsSync(join(root, 'README.md'))).toBe(false)
 })
@@ -64,7 +67,7 @@ test('a changed benchmark input aborts generation and a subsequent stable retry 
   expect(result.error).toContain('changed during results snapshot')
   expect(result.error).toContain('drawing-correctness.json')
   expect(result.recoveryError).toBeUndefined()
-  expect(result.recoveredDocument).toContain('<!-- fact:drawing-correct -->3<!-- /fact -->')
+  expect(result.recoveredFacts).toContain('id="fact-drawing-correct"></a> Drawing correct results | 3 |')
 })
 
 test('the reproduced mixed-generation schedule cannot complete either overlapping generation against changed inputs', () => {
@@ -73,5 +76,5 @@ test('the reproduced mixed-generation schedule cannot complete either overlappin
   expect(result.peer.error).toContain('Operation already owned or interrupted')
   expect(result.error).toContain('changed during results snapshot')
   expect(result.recoveryError).toBeUndefined()
-  expect(result.recoveredDocument).toContain('<!-- fact:drawing-correct -->3<!-- /fact -->')
+  expect(result.recoveredFacts).toContain('id="fact-drawing-correct"></a> Drawing correct results | 3 |')
 })

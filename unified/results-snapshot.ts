@@ -3,7 +3,7 @@ import { existsSync, readFileSync, realpathSync, rmSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { currentBenchmarkResultFiles, projectVersion, readCurrentBenchmarkResults, renderBenchmarkLeagues, renderDavebenchFamilies } from './three-benchmark-report.ts'
 import { renderDavebenchAcceptedCompletion } from './davebench-report.ts'
-import { factDocuments, factOutputs, publishedFacts } from './published-facts.ts'
+import { PUBLISHED_FACTS_PAGE, publishedFacts, renderPublishedFacts } from './published-facts.ts'
 import { FIDELITY_UNASSESSED_PAGE, renderFidelityUnassessed } from './fidelity-unassessed.ts'
 
 /** League-table display names that differ from the catalog's comparison branding. */
@@ -17,9 +17,9 @@ export const projectNames: Record<string, string> = {
   'Yassimba/loom': 'Loom renderer',
 }
 
-/** Regenerates RESULTS.md and every generated number quoted in the docs from the
+/** Regenerates owned reports and the standalone current facts page from the
  * current result files; with check, verifies the tracked copies instead of writing.
- * Cooperative generations exclude each other; observed input/prose changes abort.
+ * Cooperative generations exclude each other; observed result-input changes abort.
  * This is optimistic conflict detection, not a transaction against arbitrary writers. */
 export function writeSnapshot(root: string, check = false, names = projectNames) {
   root = realpathSync(root)
@@ -27,9 +27,9 @@ export function writeSnapshot(root: string, check = false, names = projectNames)
   const read = (path: string) => {
     try { return readFileSync(path) } catch (error: any) { if (error.code === 'ENOENT') return undefined; throw error }
   }
-  // Mixed documents are inputs too. Recheck after preparing each replacement;
-  // our own fact writes advance the expected bytes; observed conflicts abort.
-  const watched = new Map([...currentBenchmarkResultFiles, ...factDocuments].map(file => { const path = join(root, file); return [path, read(path)] as const }))
+  // Only numeric/catalog inputs are read. Handwritten docs are outside this
+  // generator's ownership: no read, comparison, replacement or cleanup of prose.
+  const watched = new Map(currentBenchmarkResultFiles.map(file => { const path = join(root, file); return [path, read(path)] as const }))
   const assertUnchanged = () => {
     for (const [path, expected] of watched) {
       const actual = read(path)
@@ -46,13 +46,13 @@ export function writeSnapshot(root: string, check = false, names = projectNames)
   // Written only when the published Fidelity result records who can close each unassessed callback.
   const unassessed = renderFidelityUnassessed(fidelity, (project, version) => projectVersion(project, version, display), catalog)
   // These optional pages are owned by this generator even when the current model
-  // no longer supplies their content. Fact documents retain their handwritten text.
+  // no longer supplies their content. Handwritten docs only link to generated facts.
   const outputs: [string, string | undefined][] = [
     [join(root, 'RESULTS.md'), leagues],
     [join(root, 'docs/davebench-families.md'), families],
     [join(root, 'docs/davebench-completion.md'), completion],
     [join(root, FIDELITY_UNASSESSED_PAGE), unassessed],
-    ...factOutputs(root, () => publishedFacts(davebench, drawing, fidelity, display)),
+    [join(root, PUBLISHED_FACTS_PAGE), renderPublishedFacts(publishedFacts(davebench, drawing, fidelity, display))],
   ]
   assertUnchanged()
   for (const [path, expected] of outputs) {
@@ -63,14 +63,13 @@ export function writeSnapshot(root: string, check = false, names = projectNames)
     } else if (check) { if (!existsSync(path) || readFileSync(path, 'utf8') !== expected) throw Error('Results snapshot is stale: ' + path + ' (run bun commands.ts results:snapshot)') }
     else {
       atomicWrite(path, expected, assertUnchanged)
-      if (watched.has(path)) watched.set(path, Buffer.from(expected))
     }
   }
   assertUnchanged()
 }
 
 export function main(argv = process.argv.slice(2)) {
-  if (argv.includes('--help')) { console.log('bun commands.ts results:snapshot [--out REPOSITORY_ROOT] [--check]\nRegenerates RESULTS.md and the generated numbers in the docs from the current result files, without running benchmarks. --check verifies tracked output without modifying it; both modes reserve the output root while running.'); return }
+  if (argv.includes('--help')) { console.log('bun commands.ts results:snapshot [--out REPOSITORY_ROOT] [--check]\nRegenerates owned reports and docs/current-benchmark-facts.md from the current result files, without running benchmarks or rewriting handwritten docs. --check verifies tracked output without modifying it; both modes reserve the output root while running.'); return }
   let out = resolve(import.meta.dir, '..'), check = false
   for (let index = 0; index < argv.length; index++) {
     const flag = argv[index]!

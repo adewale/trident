@@ -1,6 +1,40 @@
 # Implicit state-machine audit — 29 November 2026
 
-## Continuation: three repaired, one mitigated and still open
+## Generated-only publication closes the remaining prose race
+
+The user subsequently authorized an ownership change for the last open prose
+finding. `results:snapshot` now writes facts only to the fully generated
+[current benchmark facts](current-benchmark-facts.md) page. Handwritten documents
+link to its stable anchors; the generator never reads, compares, replaces or
+deletes their prose. The original four open findings therefore now have repairs
+within their stated scopes. Generated files are owned in their entirety, so
+editorial explanations belong in the linked human documents. The earlier
+three-repaired/one-mitigated disposition below is historical.
+
+The [portable ownership evidence](evidence/fact-publication-ownership-2026-11-29/README.md)
+retains the unchanged original failed `NoLostEdit` model/configuration/result and
+a real d711 late-editor counterexample. The new model keeps the identical
+`NoLostEdit` predicate and permits an edit at every boundary; rename now targets
+a different, wholly generated file. It passes at **10 distinct/14 generated
+states**, depth6. Restoring mixed-document replacement fails at **14/15**,
+depth6. Actual paired six-observation traces both match: the baseline violates
+`NoLostEdit` at line6, while generated-only publication preserves the late edit.
+The new code also preserves separate-process saves before/after temporary
+preparation and deletions after preparation or after the final guard. All these
+runs record zero generator accesses to README under the new design.
+
+Affected tests are **31 pass, 239 assertions**, after the ownership regressions
+recorded **4 pass/7 fail** against the prior implementation; typecheck, lint and
+snapshot drift checks pass. All **30 computed fact names and values** are
+unchanged from d711 on the same numeric inputs. The migration changes publication
+ownership and presentation, without changing benchmark definitions, data or
+scores, or running a benchmark. Model bounds are one generator/editor/document/
+save and one fact publication, with separate reads/guard/rename steps and no
+liveness claim. The existing root-lock, stale-marker, input-validation-window,
+partial-output/crash and parser-reaper limits remain as described below; no
+transaction or protection for manual edits to generated files is claimed.
+
+## First continuation (historical): three repaired, one mitigated and still open
 
 This continuation addresses the four originally open findings. Against Trident `71fe438882b4c0ff9609486b24ca14117f79f50f`, **cooperative snapshot publication, extra-source preparation and busy-parser owner-death cleanup are repaired within the contracts below. Arbitrary concurrent prose editing is mitigated but remains open.** The initial audit and its failed properties are preserved under [Initial audit](#initial-audit-historical); the new [portable continuation evidence](evidence/state-machine-continuation-2026-11-29/README.md) retains both passing configurations and counterexamples. Documentation packaging ran no new checks or benchmarks.
 

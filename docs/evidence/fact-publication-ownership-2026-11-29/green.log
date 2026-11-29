@@ -1,0 +1,43 @@
+bun test v1.4.5 (a7733435c)
+
+tests/published-facts.test.ts:
+(pass) every published fact has a stable anchor and unknown facts are errors [67.73ms]
+(pass) results:snapshot checks generated fact drift and never replaces or checks handwritten documents [786.58ms]
+(pass) handwritten documents link to generated facts instead of embedding managed fact values [0.28ms]
+(pass) a leader fact names ties and is marked while an unassessed case could still overtake it [13.56ms]
+(pass) the README's install commands check out the pinned Mermaid reference's tag [5.07ms]
+
+tests/results-snapshot-concurrency.test.ts:
+(pass) snapshot never touches handwritten prose when an editor saves before temporary preparation [53.42ms]
+(pass) snapshot never touches handwritten prose when an editor saves temporary prepared [49.12ms]
+(pass) snapshot never touches handwritten prose when an editor saves validation finished, before rename [54.17ms]
+(pass) snapshot preserves a separate editor's deletion at the delete boundary [60.19ms]
+(pass) snapshot preserves a separate editor's deletion at the late-delete boundary [47.51ms]
+(pass) snapshot ownership excludes a concurrent write generation before publication [62.44ms]
+(pass) snapshot ownership excludes a concurrent check generation before publication [63.97ms]
+(pass) snapshot ownership excludes a concurrent alias generation before publication [66.09ms]
+(pass) snapshot ownership excludes a concurrent temp generation before publication [62.51ms]
+(pass) a changed benchmark input aborts generation and a subsequent stable retry recovers [47.54ms]
+(pass) the reproduced mixed-generation schedule cannot complete either overlapping generation against changed inputs [73.08ms]
+
+tests/three-benchmark-report.test.ts:
+(pass) report measured formats directly without requiring another catalog or synthesizing missing benchmark scores [2.38ms]
+(pass) incomplete or mismatched workloads cannot be published [0.14ms]
+(pass) the landing page names timing boundaries, label scope and uncertainty alongside its leagues [0.66ms]
+(pass) observed zero and wholly unassessed drawing outputs remain different [0.31ms]
+(pass) snapshot regeneration reads all three current results [3.00ms]
+(pass) snapshot regeneration removes obsolete managed output docs/davebench-families.md [4.72ms]
+(pass) snapshot regeneration removes obsolete managed output docs/davebench-completion.md [3.32ms]
+(pass) snapshot regeneration removes obsolete managed output docs/fidelity-unassessed.md [4.58ms]
+(pass) Fidelity scores the reference-qualified population; callbacks the control cannot pass are not everyone's unknowns [0.30ms]
+(pass) shared Fidelity gaps remain distinct from additional gaps and unsupported operations [0.42ms]
+(pass) with no shared Fidelity gap the unassessed column is one number, and the owner page is linked when recorded [0.33ms]
+(pass) a v3 Fidelity result with an owner breakdown links the unassessed page and keeps the split only for shared gaps [0.94ms]
+(pass) current result files carry no hand-chosen collection date in their names [0.13ms]
+(pass) a labelled functional subset cannot silently become the current league [0.21ms]
+(pass) a collection that recorded reference rejections ranks completion over accepted inputs only [1.78ms]
+
+ 31 pass
+ 0 fail
+ 239 expect() calls
+Ran 31 tests across 3 files. [1.57s]
