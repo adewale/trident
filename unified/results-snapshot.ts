@@ -1,5 +1,5 @@
 import { atomicWrite } from './result-storage.ts'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync, rmSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { projectVersion, readCurrentBenchmarkResults, renderBenchmarkLeagues, renderDavebenchFamilies } from './three-benchmark-report.ts'
 import { renderDavebenchAcceptedCompletion } from './davebench-report.ts'
@@ -29,9 +29,20 @@ export function writeSnapshot(root: string, check = false, names = projectNames)
   const completion = davebench.credit ? renderDavebenchAcceptedCompletion(davebench, (project, version) => projectVersion(project, version, display)) + '\n' : undefined
   // Written only when the published Fidelity result records who can close each unassessed callback.
   const unassessed = renderFidelityUnassessed(fidelity, (project, version) => projectVersion(project, version, display), catalog)
-  const outputs: [string, string][] = [[join(root, 'RESULTS.md'), leagues], ...(families ? [[join(root, 'docs/davebench-families.md'), families] as [string, string]] : []), ...(completion ? [[join(root, 'docs/davebench-completion.md'), completion] as [string, string]] : []), ...(unassessed ? [[join(root, FIDELITY_UNASSESSED_PAGE), unassessed] as [string, string]] : []), ...factOutputs(root, () => publishedFacts(davebench, drawing, fidelity, display))]
+  // These optional pages are owned by this generator even when the current model
+  // no longer supplies their content. Fact documents retain their handwritten text.
+  const outputs: [string, string | undefined][] = [
+    [join(root, 'RESULTS.md'), leagues],
+    [join(root, 'docs/davebench-families.md'), families],
+    [join(root, 'docs/davebench-completion.md'), completion],
+    [join(root, FIDELITY_UNASSESSED_PAGE), unassessed],
+    ...factOutputs(root, () => publishedFacts(davebench, drawing, fidelity, display)),
+  ]
   for (const [path, expected] of outputs)
-    if (check) { if (!existsSync(path) || readFileSync(path, 'utf8') !== expected) throw Error('Results snapshot is stale: ' + path + ' (run bun commands.ts results:snapshot)') }
+    if (expected === undefined) {
+      if (check) { if (existsSync(path)) throw Error('Results snapshot is stale: obsolete output ' + path + ' (run bun commands.ts results:snapshot)') }
+      else rmSync(path, { force: true })
+    } else if (check) { if (!existsSync(path) || readFileSync(path, 'utf8') !== expected) throw Error('Results snapshot is stale: ' + path + ' (run bun commands.ts results:snapshot)') }
     else atomicWrite(path, expected)
 }
 

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Remove obsolete managed pages during results regeneration, and make
+  `results:snapshot --check` reject them while preserving independently maintained docs.
+
 - Review native parser models for Bezel 0.2.32, Frankenmermaid 0.7.0,
   Latias Merman 0.11.0, Mermaid ASCII 1.6.2, Mermaid Dart 0.5.0,
   OpenCode Merman 2.4.1, Termaid 0.14.1 and Zombie Mermaid 5.18.0. Update

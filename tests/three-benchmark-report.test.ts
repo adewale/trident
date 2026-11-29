@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { writeSnapshot } from '../unified/results-snapshot.ts'
@@ -82,6 +82,29 @@ test('snapshot regeneration reads all three current results', () => {
     expect(() => writeSnapshot(root, true)).toThrow('stale')
     rmSync(join(root, files[2]!))
     expect(() => writeSnapshot(root)).toThrow('all three')
+  } finally { rmSync(root, { recursive: true, force: true }) }
+})
+
+for (const managed of ['docs/davebench-families.md', 'docs/davebench-completion.md', 'docs/fidelity-unassessed.md']) test(`snapshot regeneration removes obsolete managed output ${managed}`, () => {
+  const { davebench, drawing, fidelity, catalog } = leaguesFixture()
+  const root = mkdtempSync(join(tmpdir(), 'trident-obsolete-snapshot-'))
+  try {
+    const data = [davebench, drawing, fidelity, catalog]
+    currentBenchmarkResultFiles.forEach((file, index) => {
+      const path = join(root, file); mkdirSync(join(path, '..'), { recursive: true }); writeFileSync(path, JSON.stringify(data[index]))
+    })
+    writeSnapshot(root)
+    const path = join(root, managed), notes = join(root, 'docs/notes.md')
+    writeFileSync(path, 'A generated page from the preceding result generation.\n')
+    writeFileSync(notes, 'Keep this independently maintained document.\n')
+    const results = readFileSync(join(root, 'RESULTS.md'), 'utf8')
+    expect(() => writeSnapshot(root, true)).toThrow('obsolete output ' + path)
+    expect(readFileSync(path, 'utf8')).toBe('A generated page from the preceding result generation.\n')
+    expect(readFileSync(join(root, 'RESULTS.md'), 'utf8')).toBe(results)
+    writeSnapshot(root)
+    expect(existsSync(path)).toBe(false)
+    expect(readFileSync(notes, 'utf8')).toBe('Keep this independently maintained document.\n')
+    writeSnapshot(root, true)
   } finally { rmSync(root, { recursive: true, force: true }) }
 })
 
