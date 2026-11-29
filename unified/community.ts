@@ -108,6 +108,7 @@ async function npmArtifact(node: CommunityNode, cache: string, pinned = false, c
     const pkg = candidatePackage(candidate.tarball)
     if (pkg.name !== name) throw new Error(`Candidate tarball holds ${pkg.name}; ${node.id} benchmarks ${name}`)
     version = pkg.version
+    if (candidate.sourceRevision && !/^[a-f0-9]{40}$/.test(candidate.sourceRevision)) throw Error('Candidate source revision must be a full Git commit')
   } else if (!config.version && config.versionPolicy !== 'recorded' && !pinned && process.env.AM_COMMUNITY_VERSION_POLICY !== 'recorded') {
     const response = await fetch(`https://registry.npmjs.org/${encodeURIComponent(name)}/latest`)
     if (!response.ok) throw new Error(`${name} registry HTTP ${response.status}`)
@@ -200,11 +201,12 @@ async function npmArtifact(node: CommunityNode, cache: string, pinned = false, c
       adapterCompanions.push({ root: dependencyRoot, name: pkg.name, version: pkg.version, integrity, closureSha256: createHash('sha256').update(JSON.stringify(adapterCompanionIdentity(dependencyRoot))).digest('hex') })
     }
   }
-  const prepared: CommunityArtifact = { kind: 'node', root, module, version, integrity, installedClosureSha256: evidenceDigest(adapterCompanionIdentity(root)), runtime, sha256: moduleSha256, files: wasmFiles, ...(plan.wasmRelativePath ? { wasm: join(root, plan.wasmRelativePath) } : {}), apiBoundary: plan.boundary, ...(adapterCompanions.length ? { adapterCompanions } : {}), ...(plan.overrides ? { dependencyOverrides: plan.overrides } : {}), ...(candidate ? { candidate: { sha256: candidate.sha256, tarball: copy, ...(retainedDependencies.length ? { dependencies: retainedDependencies.map(({ tarball, sha256 }) => ({ tarball, sha256 })) } : {}) } } : {}) }
+  const prepared: CommunityArtifact = { kind: 'node', root, module, version, integrity, installedClosureSha256: evidenceDigest(adapterCompanionIdentity(root)), runtime, sha256: moduleSha256, files: wasmFiles, ...(plan.wasmRelativePath ? { wasm: join(root, plan.wasmRelativePath) } : {}), apiBoundary: plan.boundary, ...(adapterCompanions.length ? { adapterCompanions } : {}), ...(plan.overrides ? { dependencyOverrides: plan.overrides } : {}), ...(candidate ? { ...(candidate.sourceRevision ? { revision: candidate.sourceRevision, sourceRevision: candidate.sourceRevision } : {}), candidate: { sha256: candidate.sha256, tarball: copy, ...(candidate.sourceRevision ? { sourceRevision: candidate.sourceRevision } : {}), ...(retainedDependencies.length ? { dependencies: retainedDependencies.map(({ tarball, sha256 }) => ({ tarball, sha256 })) } : {}) } } : {}) }
   return extra.prepareExtraPublishedArtifact(prepared, { installedIntegrity: (nativeRoot: string, packageName: string, packageVersion: string) => installedNpmIntegrity(prefix, nativeRoot, packageName, packageVersion) })
 }
 
 export function verifyProvidedCommunityArtifact(artifact: CommunityArtifact): void {
+  if (artifact.candidate && 'tarball' in artifact.candidate && artifact.candidate.sourceRevision && (!/^[a-f0-9]{40}$/.test(artifact.candidate.sourceRevision) || artifact.revision !== artifact.candidate.sourceRevision)) throw Error('Candidate source revision differs from its recorded provenance')
   if (artifact.candidate && 'tarball' in artifact.candidate) for (const archive of [artifact.candidate, ...(artifact.candidate.dependencies ?? [])]) verifyCandidateArchive(archive)
   for (const variant of artifact.additionalCli ?? []) if (variant.artifact) verifyProvidedCommunityArtifact(variant.artifact)
   const entry = artifact.kind === 'cli' || artifact.kind === 'jsonl-worker' ? artifact.executable : artifact.kind === 'python' ? (artifact.python ?? artifact.executable) : (artifact.module ?? artifact.executable)

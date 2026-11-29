@@ -14,7 +14,7 @@ export default {
   resolve: { alias: { vitest: resolve(dirname(require.resolve('vitest/package.json')), 'dist/index.js') } },
   // Keep Vite's cache in the runner kit, never in the pinned upstream checkout.
   cacheDir: resolve(job.runtime, 'node_modules/.vite'),
-  server: { fs: { allow: [job.upstream, job.reference, job.runtime, resolve(import.meta.dirname, '../..')] } },
+  server: { fs: { allow: [job.upstream, job.reference, job.runtime, resolve(import.meta.dirname, '../..'), ...(job.target.root ? [job.target.root] : [])] } },
   plugins: [
     ...await sourcePlugins(job.upstream, job.runtime),
     {

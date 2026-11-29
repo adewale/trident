@@ -495,6 +495,11 @@ function agentic(raw, hooks) {
     raw.statements.flatMap(statement => {
       if (statement.kind === 'participant' || statement.kind === 'actor-links') return []
       if (statement.kind === 'message') return message(raw.messages[statement.ref])
+      if (statement.kind === 'note') {
+        const [from, to] = noteEnds(statement.actorIds)
+        return [withAbsent({ from, to, message: statement.text, type: LINETYPE.NOTE, placement: placementOf(statement.position) }, noWrap)]
+      }
+      if (statement.kind === 'activation') return [withAbsent(marker(statement.activate ? views.SEQ.ACTIVE_START : views.SEQ.ACTIVE_END, '', statement.actorId), noWrap)]
       if (statement.kind === 'opaque-block') return hooks.unsupported(`${name} keeps these statements only as unparsed source lines: ${statement.lines.map(line => JSON.stringify(line)).join(', ').slice(0, 160)}`)
       if (statement.kind === 'fragment') {
         const fragment = statement.fragment
@@ -665,7 +670,8 @@ function beautifulFamily(project) {
 // written there; destroy is a DestroyEvent; a `create` prefix is accepted and discarded.
 // Participants keep their kind (participant, actor, database, queue, boundary, control,
 // entity, collections). Title, accTitle, accDescr, box, link, links and properties lines
-// are unrecognized and dropped with a warning; autonumber is one flag.
+// are unrecognized and dropped with a warning; autonumber is global state (newer
+// versions also retain start/step), without its position in the event stream.
 const TERMAID_ARROW = { solid: { arrow: 'SOLID', open: 'SOLID_OPEN', cross: 'SOLID_CROSS', async: 'SOLID_POINT', bidirectional: 'BIDIRECTIONAL_SOLID' }, dotted: { arrow: 'DOTTED', open: 'DOTTED_OPEN', cross: 'DOTTED_CROSS', async: 'DOTTED_POINT', bidirectional: 'BIDIRECTIONAL_DOTTED' } }
 function termaid(raw, hooks) {
   const name = 'termaid'
@@ -697,7 +703,7 @@ function termaid(raw, hooks) {
     return out
   }
   const walk = () => {
-    if (raw.autonumber) return hooks.unsupported('termaid keeps autonumber as one flag, not where it was written or its start and step')
+    if (raw.autonumber) return hooks.unsupported('termaid does not record the position of autonumber directives')
     const destroyed = new Map()
     return { list: flatten(raw.events, [], destroyed), destroyed }
   }

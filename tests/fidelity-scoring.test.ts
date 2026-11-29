@@ -9,6 +9,7 @@ import { fidelityPopulation, synthesiseBenchmarks } from '../unified/overall-sco
 import { renderBenchmarkLeagues, threeBenchmarkReport } from '../unified/three-benchmark-report.ts'
 import { fidelityScoring, isScoredFidelityFile } from '../unified/mermaid-fidelity/scoring.ts'
 import { REVIEWED_VIEW_VERSIONS, unreviewedViewGap } from '../unified/mermaid-fidelity/views/reviewed-versions.mjs'
+import { measuredParserRelationship } from '../unified/mermaid-fidelity/bridges.ts'
 import { flutterLock, lockedVersions } from '../unified/mermaid-fidelity/bridges/dart/lock.ts'
 
 const DIAGRAM = 'packages/mermaid/src/diagrams/flowchart/parser/flow.spec.js'
@@ -163,3 +164,13 @@ test('a merged row keeps the source revision its view review was checked against
   const merged = mergeFidelityRuns([run([reference, { ...candidate('a', ['passed', 'failed', 'failed', 'failed', 'failed', 'failed']), revision: 'abc123' }])])
   expect(merged.results.find(row => row.project === 'a')!.revision).toBe('abc123')
 })
+
+ test('different frozen Mermaid Dart and Flutter parser versions remain independent measurements', () => {
+  const dart = candidate('orestesgaolin/mermaid', ['passed', 'passed', 'failed', 'failed', 'failed', 'failed'], '0.5.0')
+  const relation = measuredParserRelationship({ command: [], version: '0.3.2', description: 'public parser', sharedParserWith: dart.project, parserVersion: '0.3.2' }, [dart])
+  const flutter = { ...candidate('pub:mermaid_flutter', ['passed', 'passed', 'failed', 'failed', 'failed', 'failed'], '0.3.2'), ...relation }
+  const merged = mergeFidelityRuns([run([reference, dart, flutter])])
+  expect(merged.results.find(row => row.project === flutter.project)).toMatchObject({ parserProject: dart.project, parserVersion: '0.3.2' })
+  expect(merged.results.find(row => row.project === flutter.project)).not.toHaveProperty('sharedParserWith')
+  expect(measuredParserRelationship({ command: [], version: '0.5.0', description: 'public parser', sharedParserWith: dart.project, parserVersion: '0.5.0' }, [dart]).sharedParserWith).toBe(dart.project)
+ })

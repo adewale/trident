@@ -247,6 +247,29 @@ the merged `images.json` beside the DaveBench rankings, which it builds from
 existing numbers without launching a renderer. Every command takes
 `--help`.
 
+To compare an unreleased Agentic Mermaid build, check out a full source revision
+in its own directory, run its normal `bun install --frozen-lockfile` and
+`bun run build`, then run `npm pack --ignore-scripts --pack-destination PACK_DIR`.
+Prepare that archive through the same package interface used for releases:
+
+```sh
+bun commands.ts prepare --catalog FRESH_VERSIONS/catalog.json --projects adewale/agentic-mermaid --candidate-tarball PACK_DIR/agentic-mermaid-0.5.7.tgz --candidate-source-revision 927b907d79325d8db5b6b892f51fd7b3fd7c94d6 --out HEAD_ARTIFACTS
+```
+
+The source revision and archive digest travel with the prepared artifact. The
+candidate flag selects exactly one project; a different package version is
+permitted only for this explicitly supplied archive. Run each collector with
+that prepared list and `--projects adewale/agentic-mermaid`; retain a separate
+released-version run against the same pinned inputs and Fidelity control.
+Fidelity's reviewed-version gate also checks the source revision for this HEAD
+build. A later commit needs its own schema review even if it still calls itself
+0.5.7. The [29 November review](docs/evidence/parser-version-review-2026-11-29/review.json)
+records the native model comparisons behind the new release bindings.
+
+The [29 November Agentic release/HEAD comparison](docs/agentic-mermaid-head-2026-11-29.md)
+records the fresh benchmark results, per-family gains and remaining gaps for
+this frozen build.
+
 The [equal-weight overall synthesis](docs/overall-scoring.md) shows each
 project's score range and possible rank. Exact overall scores wait for complete
 coverage, because missing work is never counted as zero.

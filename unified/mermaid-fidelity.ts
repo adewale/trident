@@ -10,7 +10,7 @@ import { createRequire } from 'node:module'
 import { verifyBenchmarkArtifact, latestBenchmarkRenderingArtifact } from './benchmark-versions.ts'
 import { inventoryOriginalDeclarations } from './upstream-fidelity-census.ts'
 import { assertBenchmarkExecutionAllowed } from '../ci-policy.ts'
-import { parserBridge, parserBridgeDirectory, bindParserBridge } from './mermaid-fidelity/bridges.ts'
+import { parserBridge, parserBridgeDirectory, bindParserBridge, measuredParserRelationship } from './mermaid-fidelity/bridges.ts'
 import './mermaid-fidelity/bridge-registry.ts'
 import { currentReferencePin } from '../reference/source.ts'
 import { environmentSummary } from './mermaid-fidelity/environments.ts'
@@ -279,7 +279,7 @@ export async function main(args = process.argv.slice(2)) {
     const byFile = new Map<string, any>((candidate.native?.testResults ?? []).map((row: any) => [row.name, row]))
     const missingFiles = files.filter(file => !byFile.get(file.absolute)?.assertionResults.length).map(file => ({ path: file.path, declaredTests: file.declarations.length, reason: byFile.get(file.absolute)?.message ?? 'No expanded test callbacks collected' }))
     const cases = rows.map((row: any) => ({ ...row, file: relative(upstream, row.file) }))
-    const shared = candidate.target.bridge?.sharedParserWith ? { sharedParserWith: candidate.target.bridge.sharedParserWith, parserVersion: candidate.target.bridge.parserVersion } : {}
+    const shared = measuredParserRelationship(candidate.target.bridge, prepared.map((peer: any) => ({ project: peer.node.id, version: peer.artifact?.version })))
     results.push({ project: candidate.target.project, version: candidate.target.version, ...(revision ? { revision } : {}), ...shared, counts, scored: scoredFidelityCounts(cases), environments: candidate.environments, missingFiles, cases })
   }
   const timeout = 60_000 * Number(opts.get('--timeout-minutes') ?? 60)

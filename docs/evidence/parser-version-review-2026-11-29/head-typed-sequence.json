@@ -1,0 +1,135 @@
+{
+  "source": "sequenceDiagram\nparticipant A\nparticipant B\nNote over A,B: ready\nA->>B: request\nactivate B\nB-->>A: done\ndeactivate B",
+  "operation": "parseSequenceDiagram",
+  "model": {
+    "actors": [
+      {
+        "id": "A",
+        "label": "A",
+        "type": "participant"
+      },
+      {
+        "id": "B",
+        "label": "B",
+        "type": "participant"
+      }
+    ],
+    "messages": [
+      {
+        "from": "A",
+        "to": "B",
+        "label": "request",
+        "lineStyle": "solid",
+        "startHead": "none",
+        "endHead": "filled",
+        "centralStart": false,
+        "centralEnd": false
+      },
+      {
+        "from": "B",
+        "to": "A",
+        "label": "done",
+        "lineStyle": "dashed",
+        "startHead": "none",
+        "endHead": "filled",
+        "centralStart": false,
+        "centralEnd": false
+      }
+    ],
+    "blocks": [],
+    "notes": [
+      {
+        "actorIds": [
+          "A",
+          "B"
+        ],
+        "text": "ready",
+        "position": "over",
+        "afterIndex": -1
+      }
+    ],
+    "activationEvents": [
+      {
+        "actorId": "B",
+        "kind": "activate",
+        "messageIndex": 1
+      },
+      {
+        "actorId": "B",
+        "kind": "deactivate",
+        "messageIndex": 2
+      }
+    ],
+    "boxes": []
+  },
+  "editingModel": {
+    "kind": "sequence",
+    "participants": [
+      {
+        "id": "A",
+        "label": "A",
+        "kind": "participant"
+      },
+      {
+        "id": "B",
+        "label": "B",
+        "kind": "participant"
+      }
+    ],
+    "messages": [
+      {
+        "from": "A",
+        "to": "B",
+        "text": "request",
+        "style": "sync",
+        "arrow": "->>"
+      },
+      {
+        "from": "B",
+        "to": "A",
+        "text": "done",
+        "style": "reply",
+        "arrow": "-->>"
+      }
+    ],
+    "statements": [
+      {
+        "kind": "participant",
+        "ref": 0
+      },
+      {
+        "kind": "participant",
+        "ref": 1
+      },
+      {
+        "kind": "note",
+        "position": "over",
+        "actorIds": [
+          "A",
+          "B"
+        ],
+        "text": "ready"
+      },
+      {
+        "kind": "message",
+        "ref": 0
+      },
+      {
+        "kind": "activation",
+        "actorId": "B",
+        "activate": true,
+        "rawLine": "activate B"
+      },
+      {
+        "kind": "message",
+        "ref": 1
+      },
+      {
+        "kind": "activation",
+        "actorId": "B",
+        "activate": false,
+        "rawLine": "deactivate B"
+      }
+    ]
+  }
+}

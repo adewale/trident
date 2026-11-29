@@ -1,5 +1,33 @@
 # Changelog
 
+## Unreleased
+
+- Review native parser models for Bezel 0.2.32, Frankenmermaid 0.7.0,
+  Latias Merman 0.11.0, Mermaid ASCII 1.6.2, Mermaid Dart 0.5.0,
+  OpenCode Merman 2.4.1, Termaid 0.14.1 and Zombie Mermaid 5.18.0. Update
+  package/source bindings and verified native release archive hashes. Retain
+  old/current native captures and consumed-field review evidence.
+- Read Dart 0.5.0 native LabelText values, Frankenmermaid kanban card metadata
+  and central sequence connections. Keep earlier model encodings supported.
+  Correct Termaid autonumber absence wording: start and step are now retained,
+  but the directive position is still absent. Benchmark definitions are unchanged.
+- Allow Vitest to load the selected public package root from an external artifact
+  cache. A native-package integration test reproduces the previously masked
+  loader gap; native inputs and projection rules are unchanged.
+- Support a prepared candidate archive with its SHA-256 and full source revision.
+  Review Agentic Mermaid 0.5.7 only at 927b907d79325d8db5b6b892f51fd7b3fd7c94d6;
+  bind its native typed sequence notes and activations without parsing raw lines.
+- Update the sealed native Mermaid Flutter/core runner to 0.5.0, rebuild both
+  targets at the enforced package lock and report the version from its receipt.
+- Recollect all three benchmarks for 27 implementations and a separate Agentic
+  0.5.6 baseline. Retain the [dated Agentic comparison](docs/agentic-mermaid-head-2026-11-29.md)
+  and frozen version evidence, with per-input gains/losses and remaining gaps.
+- Report Flutter parser ancestry independently from shared-parser grouping:
+  different core versions are independent measurements; matching versions share
+  a parser group.
+  Recollect against one fresh Fidelity control when comparing Agentic release
+  and HEAD with these updated adapters. Historical release results are retained.
+
 ## 0.4.0 — 14 November 2026
 
 This release recollects all three benchmarks against a 14 November product

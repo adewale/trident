@@ -123,3 +123,15 @@ test('Agentic public AgentFlow model uses its existing reviewed graph and metada
   expect(view.getVertices().get('A')).toMatchObject({ id: 'A', text: 'Do', type: 'roundedRect' })
   expect(view.getEdges()[0]).toMatchObject({ start: 'A', end: 'B', type: 'arrow_point' })
 })
+
+test('Agentic HEAD typed notes and activation statements retain their source order without reading raw lines', () => {
+  const capture = require('./fixtures/agentic-head-typed-sequence.json')
+  const raw = { ...capture.model, nativeParser: capture.operation, editingModel: capture.editingModel }
+  const view = nativeSchemaView('adewale/agentic-mermaid', 'sequence', raw, hooks)
+  expect(view.getMessages().map((m: any) => [m.from, m.to, m.message, m.type])).toEqual([
+    ['A', 'B', 'ready', 2], ['A', 'B', 'request', 0], ['B', undefined, '', 17], ['B', 'A', 'done', 1], ['B', undefined, '', 18],
+  ])
+  const altered = structuredClone(raw)
+  altered.editingModel.statements.filter((s: any) => s.kind === 'activation').forEach((s: any) => s.rawLine = 'unrelated source text')
+  expect(nativeSchemaView('adewale/agentic-mermaid', 'sequence', altered, hooks).getMessages().map((m: any) => m.type)).toEqual([2, 0, 17, 1, 18])
+})

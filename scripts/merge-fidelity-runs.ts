@@ -158,7 +158,7 @@ export function mergeFidelityRuns(runs: any[], extras: { catalog?: any; blocked?
       }
     }
     if (Object.values(scored).reduce((sum, n) => sum + n, 0) !== scoredPopulation) throw Error(row.project + ' does not account for the scored population')
-    const shared = row.sharedParserWith ? { sharedParserWith: row.sharedParserWith, parserVersion: row.parserVersion } : {}
+    const shared = { ...(row.parserProject ? { parserProject: row.parserProject } : {}), ...(row.parserVersion ? { parserVersion: row.parserVersion } : {}), ...(row.sharedParserWith ? { sharedParserWith: row.sharedParserWith } : {}) }
     // Outcome kinds over the scored population and all qualified callbacks: what the
     // candidate's own code decided against what Trident assessed or could not bind.
     return { project: row.project, version: row.version, ...(row.revision ? { revision: row.revision } : {}), ...shared, counts, scored, known, outcomeKinds, environments: row.environments, missingFiles: row.missingFiles, perFile: [...perFile].map(([path, counts]) => ({ path, counts, ...(scoredPerFile.has(path) ? { scored: scoredPerFile.get(path) } : {}) })), gapReasons, unsupportedReasons, nativeUnsupportedReasons, assessmentReasons, assessmentBases, unassessed: unassessedReasons }

@@ -139,3 +139,20 @@ test('a distribution whose default branch carries an untagged version follows th
   expect(result.report.complete).toBe(true)
   expect(result.catalog.nodes[0]!.distribution).toMatchObject({ version: '0.4.0', revision: tagged })
 })
+
+test('a packed candidate is admitted at its own version while measured bytes and source identity remain checked', async () => {
+  const { preparationCandidate } = await import('../unified/prepare-artifacts.ts')
+  const root = temp.dir(), tarball = join(root, 'candidate.tgz'), module = join(root, 'index.js')
+  writeFileSync(tarball, 'candidate archive bytes'); writeFileSync(module, 'export const value = 1')
+  const revision = 'a'.repeat(40)
+  const candidate = preparationCandidate(new Map([['--candidate-tarball', tarball], ['--candidate-source-revision', revision]]), ['fixture/peer'])!
+  const selected = node('fixture/peer', { adapter: 'declared', package: 'fixture', version: '1.0.0' })
+  const peer: any = { node: selected, artifact: { kind: 'node', module, version: '2.0.0', revision, sha256: createHash('sha256').update('export const value = 1').digest('hex'), candidate } }
+  expect(() => verifyBenchmarkArtifact(peer, selected)).not.toThrow()
+  peer.artifact.revision = 'b'.repeat(40)
+  expect(() => verifyBenchmarkArtifact(peer, selected)).toThrow('provenance')
+  peer.artifact.revision = revision; writeFileSync(tarball, 'changed bytes')
+  expect(() => verifyBenchmarkArtifact(peer, selected)).toThrow('SHA-256')
+  expect(() => preparationCandidate(new Map([['--candidate-tarball', tarball]]), ['one', 'two'])).toThrow('exactly one')
+  expect(() => preparationCandidate(new Map([['--candidate-source-revision', revision]]), ['one'])).toThrow('requires')
+})

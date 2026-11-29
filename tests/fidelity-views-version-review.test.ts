@@ -1,3 +1,4 @@
+import { unreviewedViewGap } from '../unified/mermaid-fidelity/views/reviewed-versions.mjs'
 import { expect, test } from 'bun:test'
 import { nativeSchemaView } from '../unified/mermaid-fidelity/schema-views.mjs'
 
@@ -77,4 +78,42 @@ test('zombie-mermaid 5.17 participants translate a recorded wrap: / nowrap:; an 
   const actors = nativeSchemaView('dfadler/zombie-mermaid', 'sequence', raw, hooks).getActors()
   expect([actors.get('A').wrap, actors.get('B').wrap]).toEqual([true, false])
   expect(() => actors.get('C').wrap).toThrow('unsupported')
+})
+
+test('mermaid_core LabelText is read as native semantic text without flattening ordinary text records', () => {
+  const { hooks } = verdicts()
+  const raw = { classes: new Map([['A', { id: 'A', label: { $class: 'LabelText', text: 'A <literal>\nsecond' }, annotations: [], attributes: [], methods: [], cssClasses: [], styles: new Map() }]]), relations: [], namespaces: [], notes: [{ class: 'A', text: { $class: 'LabelText', text: 'Note text' } }], direction: 'lr' }
+  const view = nativeSchemaView('orestesgaolin/mermaid', 'class', raw, hooks)
+  expect(view.getClass('A').label).toBe('A <literal>\nsecond')
+  expect(view.getNotes().get('note0')).toMatchObject({ class: 'A', text: 'Note text' })
+  expect((raw.classes.get('A')!.label as any).$class).toBe('LabelText')
+  const old = { ...raw, classes: new Map([['A', { ...raw.classes.get('A'), label: 'Old label' }]]) }
+  expect(nativeSchemaView('pub:mermaid_flutter', 'class', old, hooks).getClass('A').label).toBe('Old label')
+  const invalid = { ...raw, classes: new Map([['A', { ...raw.classes.get('A'), label: { $class: 'LabelText', text: 12 } }]]) }
+  expect(() => nativeSchemaView('orestesgaolin/mermaid', 'class', invalid, hooks)).toThrow('gap')
+})
+
+test('Frankenmermaid 0.7 kanban reads retained card metadata without inventing fields for older IR', () => {
+  const { hooks } = verdicts()
+  const raw = { diagram_type: 'Kanban', nodes: [{ id: 'kanban-card-task', label: 1 }], labels: [{ text: 'To do' }, { text: 'Task' }], graph: { subgraphs: [{ key: 'kanban-col-todo', title: 0, members: [0] }] }, kanban_meta: { cards: [{ node: 0, ticket: 'AM-409', priority: 'High', assigned: 'Alex' }] } }
+  const card = nativeSchemaView('Dicklesworthstone/frankenmermaid', 'kanban', raw, hooks).getData().nodes[1]
+  expect([card.ticket, card.priority, card.assigned]).toEqual(['AM-409', 'High', 'Alex'])
+  const old = { ...raw, kanban_meta: undefined }
+  expect(() => nativeSchemaView('Dicklesworthstone/frankenmermaid', 'kanban', old, hooks).getData().nodes[1].ticket).toThrow('unsupported')
+})
+
+test('Frankenmermaid central connections come only from recorded message metadata', () => {
+  const { hooks } = verdicts()
+  const ir = { diagram_type: 'Sequence', nodes: [{ id: 'A', classes: [] }, { id: 'B', classes: [] }], labels: [{ text: 'hello' }], edges: [{ from: { Node: 0 }, to: { Node: 1 }, arrow: 'DoubleArrow', label: 0, extras: { sequence_central_connection: 'both' } }], sequence_meta: {} }
+  const message = nativeSchemaView('Dicklesworthstone/frankenmermaid', 'sequence', ir, hooks).getMessages()[0]
+  expect(message.centralConnection).toBe(61)
+  const old = { ...ir, edges: [{ ...ir.edges[0], extras: {} }] }
+  expect(() => nativeSchemaView('Dicklesworthstone/frankenmermaid', 'sequence', old, hooks).getMessages()[0].centralConnection).toThrow('unsupported')
+})
+
+
+test('Agentic unreleased model review admits only the captured HEAD revision', () => {
+  expect(unreviewedViewGap('adewale/agentic-mermaid', '0.5.7', '927b907d79325d8db5b6b892f51fd7b3fd7c94d6')).toBeUndefined()
+  expect(unreviewedViewGap('adewale/agentic-mermaid', '0.5.7', '0000000000000000000000000000000000000000')).toContain('view not reviewed')
+  expect(unreviewedViewGap('adewale/agentic-mermaid', '0.5.7')).toContain('view not reviewed')
 })

@@ -98,7 +98,10 @@ function sequence(ir, hooks) {
         const type = LINE[SEQUENCE_ARROW[item.arrow]]
         if (type === undefined) return hooks.unavailable(`${NAME} sequence arrow ${item.arrow}`)
         edgeEntry[edge++] = entries.length
-        entries.push({ from: endpoint(ir, item.from, hooks), to: endpoint(ir, item.to, hooks), message: labelOf(ir, item.label) ?? '', type, activate: false })
+        const central = item.extras?.sequence_central_connection
+        const centralCode = { to: 59, from: 60, both: 61 }[central]
+        if (central !== undefined && centralCode === undefined) return hooks.unavailable(`${NAME} unknown central connection ${central}`)
+        entries.push({ from: endpoint(ir, item.from, hooks), to: endpoint(ir, item.to, hooks), message: labelOf(ir, item.label) ?? '', type, activate: false, ...(centralCode !== undefined ? { centralConnection: centralCode } : {}) })
       } else if (kind === 'Note') {
         const item = notes[note++]
         if (!(item.position in NOTE_PLACEMENT)) return hooks.unavailable(`${NAME} sequence note position ${item.position}`)
@@ -469,7 +472,9 @@ function kanban(ir, hooks) {
   const section = column => ({ id: unprefix(column.key, 'kanban-col-'), label: labelOf(ir, column.title) ?? '', isGroup: false })
   const card = (index, parent) => {
     const node = ir.nodes[index]
-    return { id: unprefix(node.id, 'kanban-card-'), parentId: parent, label: labelOf(ir, node.label) ?? node.id, isGroup: false }
+    const metadata = ir.kanban_meta?.cards?.find(card => card.node === index)
+    if (ir.kanban_meta && !metadata) return hooks.unavailable(`${NAME} kanban metadata has no card for node ${index}`)
+    return { id: unprefix(node.id, 'kanban-card-'), parentId: parent, label: labelOf(ir, node.label) ?? node.id, isGroup: false, ...(metadata ? { ticket: metadata.ticket, priority: metadata.priority, assigned: metadata.assigned } : {}) }
   }
   const FIELDS = ['id', 'label', 'labelType', 'isGroup', 'shape', 'level', 'look', 'parentId', 'ticket', 'priority', 'assigned', 'icon', 'cssClasses']
   return {

@@ -22,7 +22,7 @@ write(root/MANIFEST,{'protocol':'native-flutter-release-v1','sdk':sdk,'sources':
 write(root/SMOKE,{'protocol':'native-flutter-smoke-v1','bundleSha256':identity(entries),'result':'completed','admissionChecks':ADMISSION_CHECKS,'ready':{'mode':'release','package':expected['package'],'version':expected['packageVersion'],'runtime':{'dart':expected['dart'],'platform':'linux'}}})
 `, join(import.meta.dirname, '../native-flutter'), root])
     const manifest = verifiedNativeBundle(root)
-    expect(manifest.packageVersion).toBe('0.3.2')
+    expect(manifest.packageVersion).toBe(JSON.parse(readFileSync(join(import.meta.dirname, '../native-flutter/toolchain.json'), 'utf8')).packageVersion)
     const asset = join(root, 'data/icudtl.dat'), original = readFileSync(asset)
     writeFileSync(asset, 'changed')
     expect(() => verifiedNativeBundle(root)).toThrow()

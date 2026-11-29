@@ -35,6 +35,13 @@ const resolvers: Record<string, Resolver> = {}
 export function registerBridge(project: string, resolve: Resolver) { resolvers[project] = resolve }
 export const bridgedProjects = () => Object.keys(resolvers)
 
+/** Common ancestry is a shared measurement only at the same measured parser version. */
+export function measuredParserRelationship(bridge: ParserBridge | undefined, versions: readonly { project: string; version?: string }[]): { parserProject?: string; parserVersion?: string; sharedParserWith?: string } {
+  if (!bridge?.sharedParserWith) return {}
+  const shared = versions.some(row => row.project === bridge.sharedParserWith && row.version === bridge.parserVersion)
+  return { parserProject: bridge.sharedParserWith, parserVersion: bridge.parserVersion, ...(shared ? { sharedParserWith: bridge.sharedParserWith } : {}) }
+}
+
 /** Bridges run under the Node used by the Vitest runner, not Bun. */
 export const nodeExecutable = () => process.env.NODE_BIN ?? execFileSync('which', ['node'], { encoding: 'utf8' }).trim()
 export const parserBridgeDirectory = (project: string, outRoot: string) => join(outRoot, project.replace(/[^A-Za-z0-9._-]+/g, '-'))

@@ -1,0 +1,17 @@
+{
+  "source": "https://github.com/adewale/agentic-mermaid",
+  "revision": "927b907d79325d8db5b6b892f51fd7b3fd7c94d6",
+  "trackedDiff": "",
+  "packageVersion": "0.5.7",
+  "lockSha256": "1b4ce6ab4a83a2444a7be4258f8efbf8f255cdac851be535ea0787a0c7d100a8",
+  "commands": [
+    "bun install --frozen-lockfile",
+    "bun run build",
+    "npm pack --ignore-scripts --pack-destination /workspace/trident-update"
+  ],
+  "candidate": {
+    "sha256": "98a0cc422976e479c25010ac3ebfe8b1c08a70ac26470050c6a6f92f8ce984bb",
+    "tarball": "/workspace/benchmark-run/artifact-cache/candidates/agentic-mermaid/98a0cc422976e479c25010ac3ebfe8b1c08a70ac26470050c6a6f92f8ce984bb/candidate.tgz",
+    "sourceRevision": "927b907d79325d8db5b6b892f51fd7b3fd7c94d6"
+  }
+}
