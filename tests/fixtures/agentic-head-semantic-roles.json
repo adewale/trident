@@ -1,0 +1,938 @@
+{
+  "input": {
+    "source": "agentflow-beta TB\nflow f[\"F\"]\n  a[/Slanted/]\n  m[\"Meta\"]@{ shape: input }\n  a --> m\nend",
+    "model": {
+      "kind": "agentflow",
+      "graph": {
+        "direction": "TB",
+        "nodes": {
+          "__map": [
+            [
+              "a",
+              {
+                "id": "a",
+                "label": "Slanted",
+                "shape": "lean-r"
+              }
+            ],
+            [
+              "m",
+              {
+                "id": "m",
+                "label": "Meta",
+                "shape": "rectangle"
+              }
+            ]
+          ]
+        },
+        "edges": [
+          {
+            "source": "a",
+            "target": "m",
+            "style": "solid",
+            "hasArrowStart": false,
+            "hasArrowEnd": true,
+            "endMarker": "arrow"
+          }
+        ],
+        "subgraphs": [
+          {
+            "id": "f",
+            "label": "F",
+            "nodeIds": [
+              "a",
+              "m"
+            ],
+            "children": []
+          }
+        ],
+        "classDefs": {
+          "__map": []
+        },
+        "classAssignments": {
+          "__map": []
+        },
+        "nodeStyles": {
+          "__map": []
+        },
+        "linkStyles": {
+          "__map": []
+        }
+      },
+      "metadata": {
+        "__map": [
+          [
+            "m",
+            {
+              "shape": "input"
+            }
+          ]
+        ]
+      },
+      "roles": {
+        "__map": [
+          [
+            "a",
+            "input"
+          ],
+          [
+            "m",
+            "input"
+          ]
+        ]
+      },
+      "connectors": {
+        "__set": []
+      },
+      "globals": {
+        "__set": []
+      },
+      "mappings": [
+        {
+          "id": "f",
+          "type": "flow",
+          "line": 2,
+          "col": 1,
+          "endLine": 6,
+          "endCol": 4
+        },
+        {
+          "id": "a",
+          "type": "vertex",
+          "line": 3,
+          "col": 3,
+          "endLine": 3,
+          "endCol": 15
+        },
+        {
+          "id": "m",
+          "type": "vertex",
+          "line": 4,
+          "col": 3,
+          "endLine": 4,
+          "endCol": 29
+        },
+        {
+          "id": "a",
+          "type": "vertex",
+          "line": 5,
+          "col": 3,
+          "endLine": 5,
+          "endCol": 4
+        },
+        {
+          "id": "a",
+          "type": "edge",
+          "line": 5,
+          "col": 3,
+          "endLine": 5,
+          "endCol": 10
+        },
+        {
+          "id": "m",
+          "type": "vertex",
+          "line": 5,
+          "col": 9,
+          "endLine": 5,
+          "endCol": 10
+        }
+      ]
+    },
+    "layout": {
+      "version": 1,
+      "kind": "agentflow",
+      "nodes": [
+        {
+          "id": "a",
+          "x": 56,
+          "y": 84,
+          "w": 106.41,
+          "h": 36.900000000000006,
+          "shape": "lean-r",
+          "label": "Slanted",
+          "labelBounds": {
+            "x": 86,
+            "y": 94,
+            "w": 46.41,
+            "h": 16.900000000000002
+          },
+          "labelContainer": {
+            "x": 56,
+            "y": 84,
+            "w": 106.41,
+            "h": 36.900000000000006
+          },
+          "parentId": "f"
+        },
+        {
+          "id": "m",
+          "x": 63.7805,
+          "y": 168.9,
+          "w": 90.84899999999999,
+          "h": 36.900000000000006,
+          "shape": "lean-r",
+          "label": "Meta",
+          "labelBounds": {
+            "x": 93.7805,
+            "y": 178.90000000000003,
+            "w": 30.848999999999993,
+            "h": 16.900000000000002
+          },
+          "labelContainer": {
+            "x": 63.7805,
+            "y": 168.9,
+            "w": 90.84899999999999,
+            "h": 36.900000000000006
+          },
+          "parentId": "f"
+        }
+      ],
+      "edges": [
+        {
+          "id": "a->m",
+          "from": "a",
+          "to": "m",
+          "path": [
+            [
+              109.205,
+              120.9
+            ],
+            [
+              109.205,
+              168.9
+            ]
+          ]
+        }
+      ],
+      "groups": [
+        {
+          "id": "f",
+          "x": 40,
+          "y": 40,
+          "w": 138.41,
+          "h": 181.8,
+          "members": [
+            "a",
+            "m"
+          ],
+          "label": "F",
+          "headerHeight": 28
+        }
+      ],
+      "bounds": {
+        "w": 218.41,
+        "h": 261.8
+      }
+    }
+  },
+  "empty": {
+    "source": "usecase-beta",
+    "model": {
+      "type": "usecase",
+      "actors": {
+        "__map": []
+      },
+      "useCases": {
+        "__map": []
+      },
+      "systemBoundaries": {
+        "__map": []
+      },
+      "relationships": [],
+      "notes": {
+        "__map": []
+      },
+      "jsonNodes": {
+        "__map": []
+      },
+      "classDefs": {
+        "__map": []
+      },
+      "direction": "LR",
+      "accTitle": "",
+      "accDescr": "",
+      "accDescription": "",
+      "source": "usecase-beta",
+      "headerSpan": [
+        0,
+        12
+      ],
+      "statements": []
+    }
+  },
+  "complete": {
+    "source": "usecase-beta\n\n%% representative\nsystemBoundary Auth\nactor User@{ type: hollow } <<Human>>\nLogin[Sign in]\nend\nAuth@{ type: package }\njson Payload@{\"ok\": true}\nLogin includeEdge@..> : include Login\nincludeEdge@{ animation: fast }\nnote for Login \"Remember\"",
+    "model": {
+      "type": "usecase",
+      "actors": {
+        "__map": [
+          [
+            "User",
+            {
+              "id": "User",
+              "label": "User",
+              "labelType": "text",
+              "business": false,
+              "classes": [],
+              "type": "hollow",
+              "styles": [],
+              "stereotype": "Human",
+              "parentId": "Auth"
+            }
+          ]
+        ]
+      },
+      "useCases": {
+        "__map": [
+          [
+            "Login",
+            {
+              "id": "Login",
+              "label": "Sign in",
+              "labelType": "text",
+              "business": false,
+              "classes": [],
+              "shape": "rect",
+              "styles": [],
+              "parentId": "Auth"
+            }
+          ]
+        ]
+      },
+      "systemBoundaries": {
+        "__map": [
+          [
+            "Auth",
+            {
+              "id": "Auth",
+              "label": "Auth",
+              "labelType": "text",
+              "type": "package",
+              "members": [
+                "User",
+                "Login"
+              ],
+              "classes": [],
+              "styles": []
+            }
+          ]
+        ]
+      },
+      "relationships": [
+        {
+          "id": "includeEdge",
+          "explicitId": true,
+          "source": "Login",
+          "target": "Login",
+          "type": "include",
+          "arrowType": 0,
+          "minlen": 1,
+          "classes": [],
+          "styles": [],
+          "animate": true,
+          "label": "include",
+          "labelType": "text",
+          "animation": "fast"
+        }
+      ],
+      "notes": {
+        "__map": [
+          [
+            "note-0",
+            {
+              "id": "note-0",
+              "target": "Login",
+              "label": "Remember",
+              "labelType": "text"
+            }
+          ]
+        ]
+      },
+      "jsonNodes": {
+        "__map": [
+          [
+            "Payload",
+            {
+              "id": "Payload",
+              "value": {
+                "ok": true
+              },
+              "propertyOrder": {
+                "__map": [
+                  [
+                    "",
+                    [
+                      "ok"
+                    ]
+                  ]
+                ]
+              },
+              "classes": [],
+              "styles": []
+            }
+          ]
+        ]
+      },
+      "classDefs": {
+        "__map": []
+      },
+      "direction": "LR",
+      "accTitle": "",
+      "accDescr": "",
+      "accDescription": "",
+      "source": "usecase-beta\n\n%% representative\nsystemBoundary Auth\nactor User@{ type: hollow } <<Human>>\nLogin[Sign in]\nend\nAuth@{ type: package }\njson Payload@{\"ok\": true}\nLogin includeEdge@..> : include Login\nincludeEdge@{ animation: fast }\nnote for Login \"Remember\"",
+      "headerSpan": [
+        0,
+        12
+      ],
+      "statements": [
+        {
+          "kind": "blank",
+          "span": [
+            13,
+            14
+          ]
+        },
+        {
+          "kind": "comment",
+          "span": [
+            14,
+            31
+          ]
+        },
+        {
+          "kind": "group",
+          "span": [
+            32,
+            108
+          ],
+          "group": "Auth",
+          "idSpan": [
+            47,
+            51
+          ],
+          "titleSpan": [
+            47,
+            51
+          ],
+          "endSpan": [
+            105,
+            108
+          ],
+          "classSpans": [],
+          "children": [
+            {
+              "kind": "node",
+              "span": [
+                52,
+                89
+              ],
+              "nodes": [
+                {
+                  "id": "User",
+                  "span": [
+                    58,
+                    89
+                  ],
+                  "idSpan": [
+                    58,
+                    62
+                  ],
+                  "labelSpan": [
+                    58,
+                    62
+                  ],
+                  "defines": true,
+                  "stereotypeSpan": [
+                    82,
+                    87
+                  ],
+                  "metadata": [
+                    {
+                      "key": "type",
+                      "span": [
+                        65,
+                        77
+                      ],
+                      "keySpan": [
+                        65,
+                        69
+                      ],
+                      "valueSpan": [
+                        71,
+                        77
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "node",
+              "span": [
+                90,
+                104
+              ],
+              "nodes": [
+                {
+                  "id": "Login",
+                  "span": [
+                    90,
+                    104
+                  ],
+                  "idSpan": [
+                    90,
+                    95
+                  ],
+                  "labelSpan": [
+                    96,
+                    103
+                  ],
+                  "defines": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "metadata",
+          "span": [
+            109,
+            131
+          ],
+          "nodes": [
+            {
+              "id": "Auth",
+              "span": [
+                109,
+                113
+              ],
+              "idSpan": [
+                109,
+                113
+              ]
+            }
+          ],
+          "metadata": [
+            {
+              "key": "type",
+              "span": [
+                116,
+                129
+              ],
+              "keySpan": [
+                116,
+                120
+              ],
+              "valueSpan": [
+                122,
+                129
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "json",
+          "span": [
+            132,
+            157
+          ],
+          "nodes": [
+            {
+              "id": "Payload",
+              "span": [
+                137,
+                144
+              ],
+              "idSpan": [
+                137,
+                144
+              ],
+              "defines": true,
+              "classSpans": []
+            }
+          ],
+          "classSpans": []
+        },
+        {
+          "kind": "edge",
+          "span": [
+            158,
+            195
+          ],
+          "nodes": [
+            {
+              "id": "Login",
+              "span": [
+                158,
+                163
+              ],
+              "idSpan": [
+                158,
+                163
+              ],
+              "labelSpan": [
+                158,
+                163
+              ]
+            },
+            {
+              "id": "Login",
+              "span": [
+                190,
+                195
+              ],
+              "idSpan": [
+                190,
+                195
+              ],
+              "labelSpan": [
+                190,
+                195
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "id": "includeEdge",
+              "span": [
+                158,
+                195
+              ],
+              "idSpan": [
+                164,
+                175
+              ],
+              "labelSpan": [
+                182,
+                189
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "edgeMetadata",
+          "span": [
+            196,
+            227
+          ],
+          "metadata": [
+            {
+              "key": "animation",
+              "span": [
+                210,
+                225
+              ],
+              "keySpan": [
+                210,
+                219
+              ],
+              "valueSpan": [
+                221,
+                225
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "id": "includeEdge",
+              "span": [
+                196,
+                227
+              ],
+              "idSpan": [
+                196,
+                207
+              ],
+              "metadata": [
+                {
+                  "key": "animation",
+                  "span": [
+                    210,
+                    225
+                  ],
+                  "keySpan": [
+                    210,
+                    219
+                  ],
+                  "valueSpan": [
+                    221,
+                    225
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "span": [
+            228,
+            253
+          ],
+          "ref": "note-0",
+          "refSpan": [
+            244,
+            252
+          ],
+          "nodes": [
+            {
+              "id": "Login",
+              "span": [
+                237,
+                242
+              ],
+              "idSpan": [
+                237,
+                242
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "layout": {
+      "version": 1,
+      "kind": "usecase",
+      "nodes": [
+        {
+          "id": "User",
+          "x": 48,
+          "y": 157.8,
+          "w": 111.604,
+          "h": 113.80000000000001,
+          "shape": "rectangle",
+          "label": "<<Human>>\nUser",
+          "labelBounds": {
+            "x": 68,
+            "y": 229.8,
+            "w": 71.604,
+            "h": 33.800000000000004
+          },
+          "labelContainer": {
+            "x": 48,
+            "y": 157.8,
+            "w": 111.604,
+            "h": 113.80000000000001
+          },
+          "parentId": "Auth"
+        },
+        {
+          "id": "Login",
+          "x": 187.60399999999998,
+          "y": 190.10000000000002,
+          "w": 81.22299999999998,
+          "h": 36.900000000000006,
+          "shape": "rectangle",
+          "label": "Sign in",
+          "labelBounds": {
+            "x": 207.60399999999996,
+            "y": 200.10000000000002,
+            "w": 41.22299999999999,
+            "h": 16.900000000000002
+          },
+          "labelContainer": {
+            "x": 187.60399999999998,
+            "y": 190.10000000000002,
+            "w": 81.22299999999998,
+            "h": 36.900000000000006
+          },
+          "parentId": "Auth"
+        },
+        {
+          "id": "Payload",
+          "x": 48,
+          "y": 40,
+          "w": 90.856,
+          "h": 53.800000000000004,
+          "shape": "rectangle",
+          "label": "Payload\nok: true",
+          "labelBounds": {
+            "x": 68,
+            "y": 50,
+            "w": 50.855999999999995,
+            "h": 33.800000000000004
+          },
+          "labelContainer": {
+            "x": 48,
+            "y": 40,
+            "w": 90.856,
+            "h": 53.800000000000004
+          }
+        },
+        {
+          "id": "note-0",
+          "x": 332.827,
+          "y": 190.10000000000002,
+          "w": 104.194,
+          "h": 36.900000000000006,
+          "shape": "state-note",
+          "label": "Remember",
+          "labelBounds": {
+            "x": 352.827,
+            "y": 200.10000000000002,
+            "w": 64.194,
+            "h": 16.900000000000002
+          },
+          "labelContainer": {
+            "x": 332.827,
+            "y": 190.10000000000002,
+            "w": 104.194,
+            "h": 36.900000000000006
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "note-0:link",
+          "from": "Login",
+          "to": "note-0",
+          "path": [
+            [
+              268.827,
+              208.55
+            ],
+            [
+              332.827,
+              208.55
+            ]
+          ]
+        },
+        {
+          "id": "includeEdge",
+          "from": "Login",
+          "to": "Login",
+          "path": [
+            [
+              218.21549999999996,
+              227.00000000000003
+            ],
+            [
+              218.21549999999996,
+              251.00000000000003
+            ],
+            [
+              238.21549999999996,
+              251.00000000000003
+            ],
+            [
+              238.21549999999996,
+              227.00000000000003
+            ]
+          ],
+          "label": {
+            "x": 228.21549999999996,
+            "y": 270.15000000000003,
+            "text": "<<include>>",
+            "bounds": {
+              "x": 198.28449999999995,
+              "y": 263.00000000000006,
+              "w": 59.86200000000001,
+              "h": 14.3
+            }
+          }
+        }
+      ],
+      "groups": [
+        {
+          "id": "Auth",
+          "x": 40,
+          "y": 113.80000000000001,
+          "w": 244.82699999999997,
+          "h": 173.8,
+          "members": [
+            "User",
+            "Login"
+          ],
+          "label": "Auth",
+          "headerHeight": 28
+        }
+      ],
+      "bounds": {
+        "w": 477.021,
+        "h": 330.15000000000003
+      }
+    }
+  },
+  "direction": {
+    "source": "usecase-beta\ndirection TB\nactor User",
+    "model": {
+      "type": "usecase",
+      "actors": {
+        "__map": [
+          [
+            "User",
+            {
+              "id": "User",
+              "label": "User",
+              "labelType": "text",
+              "business": false,
+              "classes": [],
+              "type": "normal",
+              "styles": []
+            }
+          ]
+        ]
+      },
+      "useCases": {
+        "__map": []
+      },
+      "systemBoundaries": {
+        "__map": []
+      },
+      "relationships": [],
+      "notes": {
+        "__map": []
+      },
+      "jsonNodes": {
+        "__map": []
+      },
+      "classDefs": {
+        "__map": []
+      },
+      "direction": "TB",
+      "accTitle": "",
+      "accDescr": "",
+      "accDescription": "",
+      "source": "usecase-beta\ndirection TB\nactor User",
+      "headerSpan": [
+        0,
+        12
+      ],
+      "statements": [
+        {
+          "kind": "direction",
+          "span": [
+            13,
+            25
+          ]
+        },
+        {
+          "kind": "node",
+          "span": [
+            26,
+            36
+          ],
+          "nodes": [
+            {
+              "id": "User",
+              "span": [
+                32,
+                36
+              ],
+              "idSpan": [
+                32,
+                36
+              ],
+              "labelSpan": [
+                32,
+                36
+              ],
+              "defines": true
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

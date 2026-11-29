@@ -138,17 +138,28 @@ function usecaseAst(raw, hooks) {
     ...[...raw.useCases].map(([id, item]) => [id, { ...common(item), shape: item.shape,
       attrs: { kind: 'usecase', useCaseShape: item.shape, business: item.business, labelType: item.labelType, ...(item.stereotype !== undefined ? { stereotype: item.stereotype } : {}), ...(item.parentId !== undefined ? { parentId: item.parentId } : {}) } }]),
     ...[...raw.notes].map(([id, item]) => [id, { label: item.label, shape: 'note', attrs: { kind: 'note', target: item.target, labelType: item.labelType } }]),
-    ...[...raw.jsonNodes].map(([id, item]) => [id, { ...common(item), label: id, shape: 'json-table', attrs: { kind: 'json', value: item.value, propertyOrder: item.propertyOrder, labelType: 'text' } }]),
+    ...[...raw.jsonNodes].map(([id, item]) => [id, { ...common(item), label: id, shape: 'json-table', attrs: { kind: 'json', value: item.value, propertyOrder: Object.fromEntries(item.propertyOrder), labelType: 'text' } }]),
   ])
   const edges = raw.relationships.map(item => ({ id: item.id, source: item.source, target: item.target, ...(item.label !== undefined ? { label: item.label } : {}), ...(item.classes.length ? { classes: [...item.classes] } : {}), ...(item.styles.length ? { styles: [...item.styles] } : {}),
     attrs: { relationshipType: item.type, arrowType: item.arrowType, minlen: item.minlen, explicitId: item.explicitId, animate: item.animate, ...(item.animation !== undefined ? { animation: item.animation } : {}), ...(item.labelType !== undefined ? { labelType: item.labelType } : {}) } }))
-  const missing = 'Agentic public UseCase model retains semantic records, not the versioned GraphAST envelope'
-  return record({ source: raw.source, header: record({ span: raw.headerSpan }, 'usecase AST header', ['span', 'keyword', 'direction'], { keyword: missing, direction: 'Agentic public UseCase model retains final direction, not the header-specific direction' }, hooks),
+  // This is Trident's normalized AST protocol tag, as with the $type tags in
+  // other AST adapters. Family/direction come from the native typed model.
+  // Mermaid's own builder also publishes the final model direction in header.
+  return record({ version: 1, diagramType: raw.type, source: raw.source, header: { keyword: raw.type, direction: raw.direction === 'TD' ? 'TB' : raw.direction, span: raw.headerSpan },
     accTitle: raw.accTitle || undefined, accDescr: raw.accDescription || undefined, statements: raw.statements,
-    nodes, get edges() { return raw.notes.size ? hooks.unsupported('Agentic UseCase model retains note targets, not normalized AST note-edge identities') : edges },
+    nodes, edges: [...edges, ...[...raw.notes.values()].map(note => ({
+      get id() {
+        if (typeof raw.nativeLayout !== 'function') return hooks.unavailable('Agentic UseCase note edge identity requires its public layoutMermaid API')
+        const layout = raw.nativeLayout()
+        if (layout?.then) return hooks.unavailable('Asynchronous Agentic layout cannot supply the synchronous database interface')
+        const matches = layout.edges.filter(edge => edge.from === note.id && edge.to === note.target || edge.to === note.id && edge.from === note.target)
+        if (matches.length !== 1) return hooks.unavailable('Agentic native UseCase note attachment has no unique public layout edge')
+        return matches[0].id
+      }, source: note.id, target: note.target,
+      attrs: { relationshipType: 'note', arrowType: 2, pattern: 'dotted', minlen: 1, explicitId: false, animate: false, internal: true } }))],
     groups: Object.fromEntries([...raw.systemBoundaries].map(([id, item]) => [id, { ...(item.label !== id ? { title: item.label } : {}), nodes: [...item.members], ...(item.classes.length ? { classes: [...item.classes] } : {}), ...(item.styles.length ? { styles: [...item.styles] } : {}), attrs: { kind: 'systemBoundary', boundaryType: item.type, labelType: item.labelType } }])),
     classDefs: Object.fromEntries([...raw.classDefs].map(([id, item]) => [id, { styles: [...item.styles] }])),
-  }, 'usecase AST', ['source', 'header', 'statements'], { version: missing, diagramType: missing }, hooks, ['version', 'diagramType'])
+  }, 'usecase AST', ['source', 'header', 'statements'], {}, hooks)
 }
 function usecase(raw, hooks) {
   // Public parseUsecaseModel retains the same published state and source
@@ -179,7 +190,7 @@ function agentflow(raw, hooks) {
   const walk = items => { for (const group of items) { groups.push(group); walk(group.children) } }; walk(graph.subgraphs)
   const metadata = id => raw.metadata.get(id)
   const no = keys => absent(keys, AF_RENDERER)
-  const vertexType = n => AF_ROLE_SHAPES[metadata(n.id)?.shape] ?? metadata(n.id)?.shape ?? n.authoredShape ?? shapeOf(n.shape) ?? n.shape
+  const vertexType = n => AF_ROLE_SHAPES[metadata(n.id)?.shape] ?? metadata(n.id)?.shape ?? AF_ROLE_SHAPES[raw.roles.get(n.id)] ?? n.authoredShape ?? shapeOf(n.shape) ?? n.shape
   const vertex = n => record({ id: n.id, text: n.label, type: vertexType(n), ...(n.markdownLabel ? { labelType: 'markdown' } : {}), ...(n.href ? { link: n.href } : {}),
     styles: styleStrings(graph.nodeStyles.get(n.id)), classes: (graph.classAssignments.get(n.id) ?? '').split(/\s+/).filter(Boolean),
     ...(metadata(n.id) ? { metadata: metadata(n.id) } : {}), ...(raw.connectors.has(n.id) ? { isConnector: true } : {}),
@@ -200,9 +211,16 @@ function agentflow(raw, hooks) {
       if (typeof raw.nativeLayout !== 'function') return hooks.unavailable('Agentic group layout requires its public layoutMermaid API')
       const layout = raw.nativeLayout()
       if (layout?.then) return hooks.unavailable('Asynchronous Agentic layout cannot supply the synchronous database interface')
-      const node = (item, isGroup) => record({ id: item.id, label: item.label, parentId: item.parentId, isGroup, x: item.x, y: item.y, width: item.w, height: item.h,
-        ...(!isGroup ? { shape: item.shape === 'rounded' ? 'roundedRect' : item.shape, metadata: metadata(item.id) } : { metadata: metadata(item.id) }),
-      }, 'Agentflow native layout node', ['shape', 'labelType', 'cssClasses', 'cssStyles'], { ...no(['padding', 'look', 'colorIndex', 'cssCompiledStyles', 'labelType', 'cssClasses', 'cssStyles']), ...(isGroup ? { shape: 'Agentic public layout groups retain bounds and members, not a group shape token' } : {}) }, hooks)
+      const node = (item, isGroup) => {
+        const flow = groups.find(group => group.id === item.id)
+        if (isGroup && !flow) return hooks.unavailable('Agentic native layout group has no parsed flow identity: ' + item.id)
+        // Native roles remain semantic through layout: a collapsed flow paints
+        // with a subroutine glyph, but is still a collapsed container, not a tool.
+        const shape = isGroup ? 'flowGroup' : flow && metadata(item.id)?.view === 'collapsed' ? 'collapsedGroup'
+          : AF_ROLE_SHAPES[raw.roles.get(item.id)] ?? ({ rounded: 'roundedRect', 'lean-r': 'lean-right' })[item.shape] ?? item.shape
+        return record({ id: item.id, label: item.label, parentId: item.parentId, isGroup, shape, metadata: metadata(item.id), x: item.x, y: item.y, width: item.w, height: item.h,
+        }, 'Agentflow native layout node', ['shape', 'labelType', 'cssClasses', 'cssStyles'], no(['padding', 'look', 'colorIndex', 'cssCompiledStyles', 'labelType', 'cssClasses', 'cssStyles']), hooks)
+      }
       return record({ nodes: [...layout.nodes.map(item => node(item, false)), ...layout.groups.map(item => node(item, true))],
         edges: layout.edges.map(item => record({ id: item.id, start: item.from, end: item.to, label: item.label?.text ?? '', parentId: item.parentId, points: item.path.map(([x, y]) => ({ x, y })) }, 'Agentflow native layout edge', ['id', 'start', 'end', 'label', 'parentId'], no(['type', 'pattern', 'minlen', 'metadata', 'edgeSemantic', 'isUserDefinedId', 'labelType', 'labelpos', 'thickness', 'classes', 'arrowTypeStart', 'arrowTypeEnd', 'style', 'animate', 'animation']), hooks)),
         connectors: [...raw.connectors].map(id => vertex(graph.nodes.get(id))),

@@ -473,7 +473,7 @@ function nativeParse(family: string, source: string) {
         if (parsed.model?.then) return gap('Asynchronous parser cannot supply the original synchronous parse interface')
         // Harness metadata selects the reviewed native model; it is not an
         // authored source field or a projection of Mermaid's parser result.
-        return { ...parsed.model, nativeParser: parsed.operation, editingModel: parsed.editingModel, nativeLayout: auditedNativeLayout(parsed.nativeLayout) }
+        return { ...parsed.model, nativeParser: parsed.operation, editingModel: parsed.editingModel, editingComments: parsed.editingComments, nativeLayout: auditedNativeLayout(parsed.nativeLayout) }
       }
     } catch (error: any) {
       if (error instanceof AdapterGap) throw error

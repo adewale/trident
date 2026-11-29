@@ -115,7 +115,7 @@ test('Agentic public UseCase model retains declaration order, source spans and t
   expect(view.getAST().source).toBe(captured.usecase.source)
   expect(view.getAST().statements[0].span).toEqual([13, 25])
   expect(view.getAST().nodes.User).toMatchObject({ shape: 'actor', attrs: { kind: 'actor', actorType: 'normal' } })
-  expect(() => JSON.stringify(view.getAST())).toThrow('unsupported:')
+  expect(JSON.parse(JSON.stringify(view.getAST())).diagramType).toBe('usecase')
 })
 
 test('Agentic public AgentFlow model uses its existing reviewed graph and metadata view', () => {

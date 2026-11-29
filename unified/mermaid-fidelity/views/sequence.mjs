@@ -473,8 +473,10 @@ const AGENTIC_ARROW = {
   '-|\\': 'SOLID_TOP', '-|/': 'SOLID_BOTTOM', '-\\\\': 'STICK_TOP', '-//': 'STICK_BOTTOM', '/|-': 'SOLID_ARROW_TOP_REVERSE', '\\|-': 'SOLID_ARROW_BOTTOM_REVERSE', '//-': 'STICK_ARROW_TOP_REVERSE', '\\\\-': 'STICK_ARROW_BOTTOM_REVERSE',
   '--|\\': 'SOLID_TOP_DOTTED', '--|/': 'SOLID_BOTTOM_DOTTED', '--\\\\': 'STICK_TOP_DOTTED', '--//': 'STICK_BOTTOM_DOTTED', '/|--': 'SOLID_ARROW_TOP_REVERSE_DOTTED', '\\|--': 'SOLID_ARROW_BOTTOM_REVERSE_DOTTED', '//--': 'STICK_ARROW_TOP_REVERSE_DOTTED', '\\\\--': 'STICK_ARROW_BOTTOM_REVERSE_DOTTED',
 }
-function agentic(raw, hooks) {
+const agenticCommentBlock = (statement, comments) => statement.kind === 'opaque-block' && statement.lines.length > 0 && statement.lines.every(line => comments.has(line))
+function agentic(raw, hooks, editingComments = []) {
   if (raw.nativeParser === 'parseSequenceDiagram') return agenticSource(raw, hooks)
+  const comments = new Set(editingComments)
   const name = 'agentic-mermaid', LINETYPE = views.MERMAID_CONSTANTS.sequence.LINETYPE
   const noWrap = { wrap: `${name} keeps no authored wrapping on this statement; Mermaid reads its configuration here` }
   const message = m => {
@@ -504,7 +506,10 @@ function agentic(raw, hooks) {
       return [typeof statement.wrap === 'boolean' ? entry : withAbsent(entry, noWrap)]
     }
     if (statement.kind === 'activation') return [withAbsent(marker(statement.activate ? views.SEQ.ACTIVE_START : views.SEQ.ACTIVE_END, '', statement.actorId), noWrap)]
-    if (statement.kind === 'opaque-block') return hooks.unsupported(`${name} keeps these statements only as unparsed source lines: ${statement.lines.map(line => JSON.stringify(line)).join(', ').slice(0, 160)}`)
+    if (statement.kind === 'opaque-block') {
+      if (agenticCommentBlock(statement, comments)) return []
+      return hooks.unsupported(`${name} keeps these statements only as unparsed source lines: ${statement.lines.map(line => JSON.stringify(line)).join(', ').slice(0, 160)}`)
+    }
     if (statement.kind === 'fragment') {
       const fragment = statement.fragment
       const block = blockTypes(fragment.fragmentKind, fragment.branches.length > 1, hooks, name)
@@ -574,9 +579,11 @@ function agenticSource(raw, hooks) {
       return [a.id, messageAt[a[field]]]
     }))
   }
-  // Nested opaque records need the indexed render fallback just like top-level ones.
-  const modeled = statements => statements.every(statement => statement.kind !== 'opaque-block' && (statement.kind !== 'fragment' || statement.fragment.branches.every(branch => modeled((branch.statements ?? []).map(entry => entry.statement)))))
-  const ordered = raw.editingModel && modeled(raw.editingModel.statements) ? agentic(raw.editingModel, hooks) : undefined
+  // Only exact native-classified comment lines have no list entry. Every other
+  // opaque record, at any nesting depth, needs the indexed render fallback.
+  const comments = new Set(raw.editingComments ?? [])
+  const modeled = statements => statements.every(statement => (statement.kind !== 'opaque-block' || agenticCommentBlock(statement, comments)) && (statement.kind !== 'fragment' || statement.fragment.branches.every(branch => modeled((branch.statements ?? []).map(entry => entry.statement)))))
+  const ordered = raw.editingModel && modeled(raw.editingModel.statements) ? agentic(raw.editingModel, hooks, raw.editingComments) : undefined
   return {
     ...messageView(() => layout().list, noWrap, hooks),
     ...(ordered ? { getMessages: ordered.getMessages } : {}),

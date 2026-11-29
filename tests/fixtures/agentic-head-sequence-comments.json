@@ -1,0 +1,2387 @@
+{
+  "revision": "927b907d79325d8db5b6b892f51fd7b3fd7c94d6",
+  "archiveSha256": "98a0cc422976e479c25010ac3ebfe8b1c08a70ac26470050c6a6f92f8ce984bb",
+  "cases": [
+    {
+      "name": "should handle loop statements",
+      "source": "\nsequenceDiagram\nAlice->Bob: Hello Bob, how are you?\n\n%% Comment\nNote right of Bob: Bob thinks\nloop Multiple happy responses\n\nBob-->Alice: I am good thanks!\nend",
+      "model": {
+        "actors": [
+          {
+            "id": "Alice",
+            "label": "Alice",
+            "type": "participant"
+          },
+          {
+            "id": "Bob",
+            "label": "Bob",
+            "type": "participant"
+          }
+        ],
+        "messages": [
+          {
+            "from": "Alice",
+            "to": "Bob",
+            "label": "Hello Bob, how are you?",
+            "lineStyle": "solid",
+            "startHead": "none",
+            "endHead": "none",
+            "centralStart": false,
+            "centralEnd": false
+          },
+          {
+            "from": "Bob",
+            "to": "Alice",
+            "label": "I am good thanks!",
+            "lineStyle": "dashed",
+            "startHead": "none",
+            "endHead": "none",
+            "centralStart": false,
+            "centralEnd": false
+          }
+        ],
+        "blocks": [
+          {
+            "type": "loop",
+            "label": "Multiple happy responses",
+            "startIndex": 1,
+            "endIndex": 1,
+            "dividers": []
+          }
+        ],
+        "notes": [
+          {
+            "actorIds": [
+              "Bob"
+            ],
+            "text": "Bob thinks",
+            "position": "right",
+            "afterIndex": 0
+          }
+        ],
+        "activationEvents": [],
+        "boxes": []
+      },
+      "editable": {
+        "ok": true,
+        "value": {
+          "kind": "sequence",
+          "meta": {
+            "initDirectives": [],
+            "comments": [
+              {
+                "text": "Comment",
+                "line": 5
+              }
+            ],
+            "accessibility": {},
+            "wrapperSource": "\n"
+          },
+          "body": {
+            "kind": "sequence",
+            "participants": [
+              {
+                "id": "Alice",
+                "label": "Alice",
+                "kind": "participant"
+              },
+              {
+                "id": "Bob",
+                "label": "Bob",
+                "kind": "participant"
+              }
+            ],
+            "messages": [
+              {
+                "from": "Alice",
+                "to": "Bob",
+                "text": "Hello Bob, how are you?",
+                "style": "line",
+                "arrow": "->"
+              }
+            ],
+            "statements": [
+              {
+                "kind": "message",
+                "ref": 0
+              },
+              {
+                "kind": "opaque-block",
+                "lines": [
+                  "%% Comment"
+                ]
+              },
+              {
+                "kind": "note",
+                "position": "right",
+                "actorIds": [
+                  "Bob"
+                ],
+                "text": "Bob thinks"
+              },
+              {
+                "kind": "fragment",
+                "fragment": {
+                  "fragmentKind": "loop",
+                  "label": "Multiple happy responses",
+                  "branches": [
+                    {
+                      "messages": [
+                        {
+                          "from": "Bob",
+                          "to": "Alice",
+                          "text": "I am good thanks!",
+                          "style": "line-dashed",
+                          "arrow": "-->"
+                        }
+                      ]
+                    }
+                  ],
+                  "rawLines": [
+                    "loop Multiple happy responses",
+                    "",
+                    "Bob-->Alice: I am good thanks!",
+                    "end"
+                  ]
+                }
+              }
+            ]
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 160,
+                    "line": 10,
+                    "col": 4
+                  }
+                },
+                "wrapper": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 1,
+                    "line": 2,
+                    "col": 1
+                  }
+                },
+                "header": {
+                  "start": {
+                    "offset": 1,
+                    "line": 2,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 16,
+                    "line": 2,
+                    "col": 16
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 17,
+                    "line": 3,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 160,
+                    "line": 10,
+                    "col": 4
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "sequenceDiagram\nAlice->Bob: Hello Bob, how are you?\nNote right of Bob: Bob thinks\nloop Multiple happy responses\nBob-->Alice: I am good thanks!\nend"
+        }
+      }
+    },
+    {
+      "name": "should add a rect around sequence",
+      "source": "\n      sequenceDiagram\n        Alice->Bob: Hello Bob, how are you?\n        %% Comment\n        rect rgb(200, 255, 200)\n        Note right of Bob: Bob thinks\n        Bob-->Alice: I am good thanks\n        end\n    ",
+      "model": {
+        "actors": [
+          {
+            "id": "Alice",
+            "label": "Alice",
+            "type": "participant"
+          },
+          {
+            "id": "Bob",
+            "label": "Bob",
+            "type": "participant"
+          }
+        ],
+        "messages": [
+          {
+            "from": "Alice",
+            "to": "Bob",
+            "label": "Hello Bob, how are you?",
+            "lineStyle": "solid",
+            "startHead": "none",
+            "endHead": "none",
+            "centralStart": false,
+            "centralEnd": false
+          },
+          {
+            "from": "Bob",
+            "to": "Alice",
+            "label": "I am good thanks",
+            "lineStyle": "dashed",
+            "startHead": "none",
+            "endHead": "none",
+            "centralStart": false,
+            "centralEnd": false
+          }
+        ],
+        "blocks": [
+          {
+            "type": "rect",
+            "label": "",
+            "color": "rgb(200, 255, 200)",
+            "startIndex": 1,
+            "endIndex": 1,
+            "dividers": []
+          }
+        ],
+        "notes": [
+          {
+            "actorIds": [
+              "Bob"
+            ],
+            "text": "Bob thinks",
+            "position": "right",
+            "afterIndex": 0
+          }
+        ],
+        "activationEvents": [],
+        "boxes": []
+      },
+      "editable": {
+        "ok": true,
+        "value": {
+          "kind": "sequence",
+          "meta": {
+            "initDirectives": [],
+            "comments": [
+              {
+                "text": "Comment",
+                "line": 4
+              }
+            ],
+            "accessibility": {},
+            "wrapperSource": "\n"
+          },
+          "body": {
+            "kind": "sequence",
+            "participants": [
+              {
+                "id": "Alice",
+                "label": "Alice",
+                "kind": "participant"
+              },
+              {
+                "id": "Bob",
+                "label": "Bob",
+                "kind": "participant"
+              }
+            ],
+            "messages": [
+              {
+                "from": "Alice",
+                "to": "Bob",
+                "text": "Hello Bob, how are you?",
+                "style": "line",
+                "arrow": "->"
+              }
+            ],
+            "statements": [
+              {
+                "kind": "message",
+                "ref": 0
+              },
+              {
+                "kind": "opaque-block",
+                "lines": [
+                  "        %% Comment"
+                ]
+              },
+              {
+                "kind": "fragment",
+                "fragment": {
+                  "fragmentKind": "rect",
+                  "label": "rgb(200, 255, 200)",
+                  "branches": [
+                    {
+                      "messages": [
+                        {
+                          "from": "Bob",
+                          "to": "Alice",
+                          "text": "I am good thanks",
+                          "style": "line-dashed",
+                          "arrow": "-->"
+                        }
+                      ],
+                      "statements": [
+                        {
+                          "before": 0,
+                          "statement": {
+                            "kind": "note",
+                            "position": "right",
+                            "actorIds": [
+                              "Bob"
+                            ],
+                            "text": "Bob thinks"
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "rawLines": [
+                    "        rect rgb(200, 255, 200)",
+                    "        Note right of Bob: Bob thinks",
+                    "        Bob-->Alice: I am good thanks",
+                    "        end"
+                  ]
+                }
+              }
+            ]
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 210,
+                    "line": 9,
+                    "col": 5
+                  }
+                },
+                "wrapper": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 1,
+                    "line": 2,
+                    "col": 1
+                  }
+                },
+                "header": {
+                  "start": {
+                    "offset": 7,
+                    "line": 2,
+                    "col": 7
+                  },
+                  "end": {
+                    "offset": 22,
+                    "line": 2,
+                    "col": 22
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 23,
+                    "line": 3,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 210,
+                    "line": 9,
+                    "col": 5
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "sequenceDiagram\nAlice->Bob: Hello Bob, how are you?\nrect rgb(200, 255, 200)\nNote right of Bob: Bob thinks\nBob-->Alice: I am good thanks\nend"
+        }
+      }
+    },
+    {
+      "name": "should allow for nested rects",
+      "source": "\n      sequenceDiagram\n        Alice->Bob: Hello Bob, how are you?\n        %% Comment\n        rect rgb(200, 255, 200)\n        rect rgb(0, 0, 0)\n        Note right of Bob: Bob thinks\n        end\n        Bob-->Alice: I am good thanks\n        end\n    ",
+      "model": {
+        "actors": [
+          {
+            "id": "Alice",
+            "label": "Alice",
+            "type": "participant"
+          },
+          {
+            "id": "Bob",
+            "label": "Bob",
+            "type": "participant"
+          }
+        ],
+        "messages": [
+          {
+            "from": "Alice",
+            "to": "Bob",
+            "label": "Hello Bob, how are you?",
+            "lineStyle": "solid",
+            "startHead": "none",
+            "endHead": "none",
+            "centralStart": false,
+            "centralEnd": false
+          },
+          {
+            "from": "Bob",
+            "to": "Alice",
+            "label": "I am good thanks",
+            "lineStyle": "dashed",
+            "startHead": "none",
+            "endHead": "none",
+            "centralStart": false,
+            "centralEnd": false
+          }
+        ],
+        "blocks": [
+          {
+            "type": "rect",
+            "label": "",
+            "color": "rgb(0, 0, 0)",
+            "startIndex": 1,
+            "endIndex": 1,
+            "dividers": []
+          },
+          {
+            "type": "rect",
+            "label": "",
+            "color": "rgb(200, 255, 200)",
+            "startIndex": 1,
+            "endIndex": 1,
+            "dividers": []
+          }
+        ],
+        "notes": [
+          {
+            "actorIds": [
+              "Bob"
+            ],
+            "text": "Bob thinks",
+            "position": "right",
+            "afterIndex": 0
+          }
+        ],
+        "activationEvents": [],
+        "boxes": []
+      },
+      "editable": {
+        "ok": true,
+        "value": {
+          "kind": "sequence",
+          "meta": {
+            "initDirectives": [],
+            "comments": [
+              {
+                "text": "Comment",
+                "line": 4
+              }
+            ],
+            "accessibility": {},
+            "wrapperSource": "\n"
+          },
+          "body": {
+            "kind": "sequence",
+            "participants": [
+              {
+                "id": "Alice",
+                "label": "Alice",
+                "kind": "participant"
+              },
+              {
+                "id": "Bob",
+                "label": "Bob",
+                "kind": "participant"
+              }
+            ],
+            "messages": [
+              {
+                "from": "Alice",
+                "to": "Bob",
+                "text": "Hello Bob, how are you?",
+                "style": "line",
+                "arrow": "->"
+              }
+            ],
+            "statements": [
+              {
+                "kind": "message",
+                "ref": 0
+              },
+              {
+                "kind": "opaque-block",
+                "lines": [
+                  "        %% Comment"
+                ]
+              },
+              {
+                "kind": "fragment",
+                "fragment": {
+                  "fragmentKind": "rect",
+                  "label": "rgb(200, 255, 200)",
+                  "branches": [
+                    {
+                      "messages": [
+                        {
+                          "from": "Bob",
+                          "to": "Alice",
+                          "text": "I am good thanks",
+                          "style": "line-dashed",
+                          "arrow": "-->"
+                        }
+                      ],
+                      "statements": [
+                        {
+                          "before": 0,
+                          "statement": {
+                            "kind": "fragment",
+                            "fragment": {
+                              "fragmentKind": "rect",
+                              "label": "rgb(0, 0, 0)",
+                              "branches": [
+                                {
+                                  "messages": [],
+                                  "statements": [
+                                    {
+                                      "before": 0,
+                                      "statement": {
+                                        "kind": "note",
+                                        "position": "right",
+                                        "actorIds": [
+                                          "Bob"
+                                        ],
+                                        "text": "Bob thinks"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ],
+                              "rawLines": [
+                                "        rect rgb(0, 0, 0)",
+                                "        Note right of Bob: Bob thinks",
+                                "        end"
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "rawLines": [
+                    "        rect rgb(200, 255, 200)",
+                    "        rect rgb(0, 0, 0)",
+                    "        Note right of Bob: Bob thinks",
+                    "        end",
+                    "        Bob-->Alice: I am good thanks",
+                    "        end"
+                  ]
+                }
+              }
+            ]
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 248,
+                    "line": 11,
+                    "col": 5
+                  }
+                },
+                "wrapper": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 1,
+                    "line": 2,
+                    "col": 1
+                  }
+                },
+                "header": {
+                  "start": {
+                    "offset": 7,
+                    "line": 2,
+                    "col": 7
+                  },
+                  "end": {
+                    "offset": 22,
+                    "line": 2,
+                    "col": 22
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 23,
+                    "line": 3,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 248,
+                    "line": 11,
+                    "col": 5
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "sequenceDiagram\nAlice->Bob: Hello Bob, how are you?\nrect rgb(200, 255, 200)\nrect rgb(0, 0, 0)\nNote right of Bob: Bob thinks\nend\nBob-->Alice: I am good thanks\nend"
+        }
+      }
+    },
+    {
+      "name": "should handle opt statements",
+      "source": "\nsequenceDiagram\nAlice->Bob: Hello Bob, how are you?\n\n%% Comment\nNote right of Bob: Bob thinks\nopt Perhaps a happy response\n\nBob-->Alice: I am good thanks!\nend",
+      "model": {
+        "actors": [
+          {
+            "id": "Alice",
+            "label": "Alice",
+            "type": "participant"
+          },
+          {
+            "id": "Bob",
+            "label": "Bob",
+            "type": "participant"
+          }
+        ],
+        "messages": [
+          {
+            "from": "Alice",
+            "to": "Bob",
+            "label": "Hello Bob, how are you?",
+            "lineStyle": "solid",
+            "startHead": "none",
+            "endHead": "none",
+            "centralStart": false,
+            "centralEnd": false
+          },
+          {
+            "from": "Bob",
+            "to": "Alice",
+            "label": "I am good thanks!",
+            "lineStyle": "dashed",
+            "startHead": "none",
+            "endHead": "none",
+            "centralStart": false,
+            "centralEnd": false
+          }
+        ],
+        "blocks": [
+          {
+            "type": "opt",
+            "label": "Perhaps a happy response",
+            "startIndex": 1,
+            "endIndex": 1,
+            "dividers": []
+          }
+        ],
+        "notes": [
+          {
+            "actorIds": [
+              "Bob"
+            ],
+            "text": "Bob thinks",
+            "position": "right",
+            "afterIndex": 0
+          }
+        ],
+        "activationEvents": [],
+        "boxes": []
+      },
+      "editable": {
+        "ok": true,
+        "value": {
+          "kind": "sequence",
+          "meta": {
+            "initDirectives": [],
+            "comments": [
+              {
+                "text": "Comment",
+                "line": 5
+              }
+            ],
+            "accessibility": {},
+            "wrapperSource": "\n"
+          },
+          "body": {
+            "kind": "sequence",
+            "participants": [
+              {
+                "id": "Alice",
+                "label": "Alice",
+                "kind": "participant"
+              },
+              {
+                "id": "Bob",
+                "label": "Bob",
+                "kind": "participant"
+              }
+            ],
+            "messages": [
+              {
+                "from": "Alice",
+                "to": "Bob",
+                "text": "Hello Bob, how are you?",
+                "style": "line",
+                "arrow": "->"
+              }
+            ],
+            "statements": [
+              {
+                "kind": "message",
+                "ref": 0
+              },
+              {
+                "kind": "opaque-block",
+                "lines": [
+                  "%% Comment"
+                ]
+              },
+              {
+                "kind": "note",
+                "position": "right",
+                "actorIds": [
+                  "Bob"
+                ],
+                "text": "Bob thinks"
+              },
+              {
+                "kind": "fragment",
+                "fragment": {
+                  "fragmentKind": "opt",
+                  "label": "Perhaps a happy response",
+                  "branches": [
+                    {
+                      "messages": [
+                        {
+                          "from": "Bob",
+                          "to": "Alice",
+                          "text": "I am good thanks!",
+                          "style": "line-dashed",
+                          "arrow": "-->"
+                        }
+                      ]
+                    }
+                  ],
+                  "rawLines": [
+                    "opt Perhaps a happy response",
+                    "",
+                    "Bob-->Alice: I am good thanks!",
+                    "end"
+                  ]
+                }
+              }
+            ]
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 159,
+                    "line": 10,
+                    "col": 4
+                  }
+                },
+                "wrapper": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 1,
+                    "line": 2,
+                    "col": 1
+                  }
+                },
+                "header": {
+                  "start": {
+                    "offset": 1,
+                    "line": 2,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 16,
+                    "line": 2,
+                    "col": 16
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 17,
+                    "line": 3,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 159,
+                    "line": 10,
+                    "col": 4
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "sequenceDiagram\nAlice->Bob: Hello Bob, how are you?\nNote right of Bob: Bob thinks\nopt Perhaps a happy response\nBob-->Alice: I am good thanks!\nend"
+        }
+      }
+    },
+    {
+      "name": "should handle alt statements",
+      "source": "\nsequenceDiagram\nAlice->Bob: Hello Bob, how are you?\n\n%% Comment\nNote right of Bob: Bob thinks\nalt isWell\n\nBob-->Alice: I am good thanks!\nelse isSick\nBob-->Alice: Feel sick...\nend",
+      "model": {
+        "actors": [
+          {
+            "id": "Alice",
+            "label": "Alice",
+            "type": "participant"
+          },
+          {
+            "id": "Bob",
+            "label": "Bob",
+            "type": "participant"
+          }
+        ],
+        "messages": [
+          {
+            "from": "Alice",
+            "to": "Bob",
+            "label": "Hello Bob, how are you?",
+            "lineStyle": "solid",
+            "startHead": "none",
+            "endHead": "none",
+            "centralStart": false,
+            "centralEnd": false
+          },
+          {
+            "from": "Bob",
+            "to": "Alice",
+            "label": "I am good thanks!",
+            "lineStyle": "dashed",
+            "startHead": "none",
+            "endHead": "none",
+            "centralStart": false,
+            "centralEnd": false
+          },
+          {
+            "from": "Bob",
+            "to": "Alice",
+            "label": "Feel sick...",
+            "lineStyle": "dashed",
+            "startHead": "none",
+            "endHead": "none",
+            "centralStart": false,
+            "centralEnd": false
+          }
+        ],
+        "blocks": [
+          {
+            "type": "alt",
+            "label": "isWell",
+            "startIndex": 1,
+            "endIndex": 2,
+            "dividers": [
+              {
+                "index": 2,
+                "label": "isSick"
+              }
+            ]
+          }
+        ],
+        "notes": [
+          {
+            "actorIds": [
+              "Bob"
+            ],
+            "text": "Bob thinks",
+            "position": "right",
+            "afterIndex": 0
+          }
+        ],
+        "activationEvents": [],
+        "boxes": []
+      },
+      "editable": {
+        "ok": true,
+        "value": {
+          "kind": "sequence",
+          "meta": {
+            "initDirectives": [],
+            "comments": [
+              {
+                "text": "Comment",
+                "line": 5
+              }
+            ],
+            "accessibility": {},
+            "wrapperSource": "\n"
+          },
+          "body": {
+            "kind": "sequence",
+            "participants": [
+              {
+                "id": "Alice",
+                "label": "Alice",
+                "kind": "participant"
+              },
+              {
+                "id": "Bob",
+                "label": "Bob",
+                "kind": "participant"
+              }
+            ],
+            "messages": [
+              {
+                "from": "Alice",
+                "to": "Bob",
+                "text": "Hello Bob, how are you?",
+                "style": "line",
+                "arrow": "->"
+              }
+            ],
+            "statements": [
+              {
+                "kind": "message",
+                "ref": 0
+              },
+              {
+                "kind": "opaque-block",
+                "lines": [
+                  "%% Comment"
+                ]
+              },
+              {
+                "kind": "note",
+                "position": "right",
+                "actorIds": [
+                  "Bob"
+                ],
+                "text": "Bob thinks"
+              },
+              {
+                "kind": "fragment",
+                "fragment": {
+                  "fragmentKind": "alt",
+                  "label": "isWell",
+                  "branches": [
+                    {
+                      "messages": [
+                        {
+                          "from": "Bob",
+                          "to": "Alice",
+                          "text": "I am good thanks!",
+                          "style": "line-dashed",
+                          "arrow": "-->"
+                        }
+                      ]
+                    },
+                    {
+                      "label": "isSick",
+                      "messages": [
+                        {
+                          "from": "Bob",
+                          "to": "Alice",
+                          "text": "Feel sick...",
+                          "style": "line-dashed",
+                          "arrow": "-->"
+                        }
+                      ]
+                    }
+                  ],
+                  "rawLines": [
+                    "alt isWell",
+                    "",
+                    "Bob-->Alice: I am good thanks!",
+                    "else isSick",
+                    "Bob-->Alice: Feel sick...",
+                    "end"
+                  ]
+                }
+              }
+            ]
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 179,
+                    "line": 12,
+                    "col": 4
+                  }
+                },
+                "wrapper": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 1,
+                    "line": 2,
+                    "col": 1
+                  }
+                },
+                "header": {
+                  "start": {
+                    "offset": 1,
+                    "line": 2,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 16,
+                    "line": 2,
+                    "col": 16
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 17,
+                    "line": 3,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 179,
+                    "line": 12,
+                    "col": 4
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "sequenceDiagram\nAlice->Bob: Hello Bob, how are you?\nNote right of Bob: Bob thinks\nalt isWell\nBob-->Alice: I am good thanks!\nelse isSick\nBob-->Alice: Feel sick...\nend"
+        }
+      }
+    },
+    {
+      "name": "should handle alt statements with multiple elses",
+      "source": "\nsequenceDiagram\nAlice->Bob: Hello Bob, how are you?\n\n%% Comment\nNote right of Bob: Bob thinks\nalt isWell\n\nBob-->Alice: I am good thanks!\nelse isSick\nBob-->Alice: Feel sick...\nelse default\nBob-->Alice: :-)\nend",
+      "model": {
+        "actors": [
+          {
+            "id": "Alice",
+            "label": "Alice",
+            "type": "participant"
+          },
+          {
+            "id": "Bob",
+            "label": "Bob",
+            "type": "participant"
+          }
+        ],
+        "messages": [
+          {
+            "from": "Alice",
+            "to": "Bob",
+            "label": "Hello Bob, how are you?",
+            "lineStyle": "solid",
+            "startHead": "none",
+            "endHead": "none",
+            "centralStart": false,
+            "centralEnd": false
+          },
+          {
+            "from": "Bob",
+            "to": "Alice",
+            "label": "I am good thanks!",
+            "lineStyle": "dashed",
+            "startHead": "none",
+            "endHead": "none",
+            "centralStart": false,
+            "centralEnd": false
+          },
+          {
+            "from": "Bob",
+            "to": "Alice",
+            "label": "Feel sick...",
+            "lineStyle": "dashed",
+            "startHead": "none",
+            "endHead": "none",
+            "centralStart": false,
+            "centralEnd": false
+          },
+          {
+            "from": "Bob",
+            "to": "Alice",
+            "label": ":-)",
+            "lineStyle": "dashed",
+            "startHead": "none",
+            "endHead": "none",
+            "centralStart": false,
+            "centralEnd": false
+          }
+        ],
+        "blocks": [
+          {
+            "type": "alt",
+            "label": "isWell",
+            "startIndex": 1,
+            "endIndex": 3,
+            "dividers": [
+              {
+                "index": 2,
+                "label": "isSick"
+              },
+              {
+                "index": 3,
+                "label": "default"
+              }
+            ]
+          }
+        ],
+        "notes": [
+          {
+            "actorIds": [
+              "Bob"
+            ],
+            "text": "Bob thinks",
+            "position": "right",
+            "afterIndex": 0
+          }
+        ],
+        "activationEvents": [],
+        "boxes": []
+      },
+      "editable": {
+        "ok": true,
+        "value": {
+          "kind": "sequence",
+          "meta": {
+            "initDirectives": [],
+            "comments": [
+              {
+                "text": "Comment",
+                "line": 5
+              }
+            ],
+            "accessibility": {},
+            "wrapperSource": "\n"
+          },
+          "body": {
+            "kind": "sequence",
+            "participants": [
+              {
+                "id": "Alice",
+                "label": "Alice",
+                "kind": "participant"
+              },
+              {
+                "id": "Bob",
+                "label": "Bob",
+                "kind": "participant"
+              }
+            ],
+            "messages": [
+              {
+                "from": "Alice",
+                "to": "Bob",
+                "text": "Hello Bob, how are you?",
+                "style": "line",
+                "arrow": "->"
+              }
+            ],
+            "statements": [
+              {
+                "kind": "message",
+                "ref": 0
+              },
+              {
+                "kind": "opaque-block",
+                "lines": [
+                  "%% Comment"
+                ]
+              },
+              {
+                "kind": "note",
+                "position": "right",
+                "actorIds": [
+                  "Bob"
+                ],
+                "text": "Bob thinks"
+              },
+              {
+                "kind": "fragment",
+                "fragment": {
+                  "fragmentKind": "alt",
+                  "label": "isWell",
+                  "branches": [
+                    {
+                      "messages": [
+                        {
+                          "from": "Bob",
+                          "to": "Alice",
+                          "text": "I am good thanks!",
+                          "style": "line-dashed",
+                          "arrow": "-->"
+                        }
+                      ]
+                    },
+                    {
+                      "label": "isSick",
+                      "messages": [
+                        {
+                          "from": "Bob",
+                          "to": "Alice",
+                          "text": "Feel sick...",
+                          "style": "line-dashed",
+                          "arrow": "-->"
+                        }
+                      ]
+                    },
+                    {
+                      "label": "default",
+                      "messages": [
+                        {
+                          "from": "Bob",
+                          "to": "Alice",
+                          "text": ":-)",
+                          "style": "line-dashed",
+                          "arrow": "-->"
+                        }
+                      ]
+                    }
+                  ],
+                  "rawLines": [
+                    "alt isWell",
+                    "",
+                    "Bob-->Alice: I am good thanks!",
+                    "else isSick",
+                    "Bob-->Alice: Feel sick...",
+                    "else default",
+                    "Bob-->Alice: :-)",
+                    "end"
+                  ]
+                }
+              }
+            ]
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 209,
+                    "line": 14,
+                    "col": 4
+                  }
+                },
+                "wrapper": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 1,
+                    "line": 2,
+                    "col": 1
+                  }
+                },
+                "header": {
+                  "start": {
+                    "offset": 1,
+                    "line": 2,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 16,
+                    "line": 2,
+                    "col": 16
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 17,
+                    "line": 3,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 209,
+                    "line": 14,
+                    "col": 4
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "sequenceDiagram\nAlice->Bob: Hello Bob, how are you?\nNote right of Bob: Bob thinks\nalt isWell\nBob-->Alice: I am good thanks!\nelse isSick\nBob-->Alice: Feel sick...\nelse default\nBob-->Alice: :-)\nend"
+        }
+      }
+    },
+    {
+      "name": "wrapper",
+      "source": "---\r\ntitle: Wrapped plan\r\n---\r\n%%{init: {\"theme\":\"default\"}}%%\r\nsequenceDiagram\r\n  %% Before\r\n  loop Work\r\n    %% Inside\r\n    A->>B: request\r\n    alt Choice\r\n      %% Nested\r\n      Note right of B: note\r\n      B-->>A: reply\r\n    end\r\n  end",
+      "model": {
+        "actors": [
+          {
+            "id": "A",
+            "label": "A",
+            "type": "participant"
+          },
+          {
+            "id": "B",
+            "label": "B",
+            "type": "participant"
+          }
+        ],
+        "messages": [
+          {
+            "from": "A",
+            "to": "B",
+            "label": "request",
+            "lineStyle": "solid",
+            "startHead": "none",
+            "endHead": "filled",
+            "centralStart": false,
+            "centralEnd": false
+          },
+          {
+            "from": "B",
+            "to": "A",
+            "label": "reply",
+            "lineStyle": "dashed",
+            "startHead": "none",
+            "endHead": "filled",
+            "centralStart": false,
+            "centralEnd": false
+          }
+        ],
+        "blocks": [
+          {
+            "type": "alt",
+            "label": "Choice",
+            "startIndex": 1,
+            "endIndex": 1,
+            "dividers": []
+          },
+          {
+            "type": "loop",
+            "label": "Work",
+            "startIndex": 0,
+            "endIndex": 1,
+            "dividers": []
+          }
+        ],
+        "notes": [
+          {
+            "actorIds": [
+              "B"
+            ],
+            "text": "note",
+            "position": "right",
+            "afterIndex": 0
+          }
+        ],
+        "activationEvents": [],
+        "boxes": [],
+        "title": "Wrapped plan"
+      },
+      "editable": {
+        "ok": true,
+        "value": {
+          "kind": "sequence",
+          "meta": {
+            "initDirectives": [
+              {
+                "raw": "%%{init: {\"theme\":\"default\"}}%%\r\n",
+                "parsed": {
+                  "theme": "default"
+                }
+              }
+            ],
+            "comments": [
+              {
+                "text": "Before",
+                "line": 6
+              },
+              {
+                "text": "Inside",
+                "line": 8
+              },
+              {
+                "text": "Nested",
+                "line": 11
+              }
+            ],
+            "accessibility": {},
+            "wrapperSource": "---\r\ntitle: Wrapped plan\r\n---\r\n%%{init: {\"theme\":\"default\"}}%%\r\n",
+            "frontmatter": {
+              "title": "Wrapped plan",
+              "theme": "default"
+            }
+          },
+          "body": {
+            "kind": "sequence",
+            "participants": [
+              {
+                "id": "A",
+                "label": "A",
+                "kind": "participant"
+              },
+              {
+                "id": "B",
+                "label": "B",
+                "kind": "participant"
+              }
+            ],
+            "messages": [],
+            "statements": [
+              {
+                "kind": "opaque-block",
+                "lines": [
+                  "  %% Before"
+                ]
+              },
+              {
+                "kind": "fragment",
+                "fragment": {
+                  "fragmentKind": "loop",
+                  "label": "Work",
+                  "branches": [
+                    {
+                      "messages": [
+                        {
+                          "from": "A",
+                          "to": "B",
+                          "text": "request",
+                          "style": "sync",
+                          "arrow": "->>"
+                        }
+                      ],
+                      "statements": [
+                        {
+                          "before": 0,
+                          "statement": {
+                            "kind": "opaque-block",
+                            "lines": [
+                              "    %% Inside"
+                            ]
+                          }
+                        },
+                        {
+                          "before": 1,
+                          "statement": {
+                            "kind": "fragment",
+                            "fragment": {
+                              "fragmentKind": "alt",
+                              "label": "Choice",
+                              "branches": [
+                                {
+                                  "messages": [
+                                    {
+                                      "from": "B",
+                                      "to": "A",
+                                      "text": "reply",
+                                      "style": "reply",
+                                      "arrow": "-->>"
+                                    }
+                                  ],
+                                  "statements": [
+                                    {
+                                      "before": 0,
+                                      "statement": {
+                                        "kind": "opaque-block",
+                                        "lines": [
+                                          "      %% Nested"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "before": 0,
+                                      "statement": {
+                                        "kind": "note",
+                                        "position": "right",
+                                        "actorIds": [
+                                          "B"
+                                        ],
+                                        "text": "note"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ],
+                              "rawLines": [
+                                "    alt Choice",
+                                "      %% Nested",
+                                "      Note right of B: note",
+                                "      B-->>A: reply",
+                                "    end"
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "rawLines": [
+                    "  loop Work",
+                    "    %% Inside",
+                    "    A->>B: request",
+                    "    alt Choice",
+                    "      %% Nested",
+                    "      Note right of B: note",
+                    "      B-->>A: reply",
+                    "    end",
+                    "  end"
+                  ]
+                }
+              }
+            ]
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 239,
+                    "line": 15,
+                    "col": 6
+                  }
+                },
+                "wrapper": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 64,
+                    "line": 5,
+                    "col": 1
+                  }
+                },
+                "frontmatter": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 31,
+                    "line": 4,
+                    "col": 1
+                  }
+                },
+                "initDirectives": [
+                  {
+                    "start": {
+                      "offset": 31,
+                      "line": 4,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 64,
+                      "line": 5,
+                      "col": 1
+                    }
+                  }
+                ],
+                "header": {
+                  "start": {
+                    "offset": 64,
+                    "line": 5,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 79,
+                    "line": 5,
+                    "col": 16
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 81,
+                    "line": 6,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 239,
+                    "line": 15,
+                    "col": 6
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "sequenceDiagram\nloop Work\nA->>B: request\nalt Choice\nNote right of B: note\nB-->>A: reply\nend\nend"
+        }
+      }
+    },
+    {
+      "name": "unknown",
+      "source": "sequenceDiagram\n%% Comment\nloop Work\nautonumber\nA->>B: request\nend",
+      "model": {
+        "actors": [
+          {
+            "id": "A",
+            "label": "A",
+            "type": "participant"
+          },
+          {
+            "id": "B",
+            "label": "B",
+            "type": "participant"
+          }
+        ],
+        "messages": [
+          {
+            "from": "A",
+            "to": "B",
+            "label": "request",
+            "lineStyle": "solid",
+            "startHead": "none",
+            "endHead": "filled",
+            "centralStart": false,
+            "centralEnd": false,
+            "number": 1
+          }
+        ],
+        "blocks": [
+          {
+            "type": "loop",
+            "label": "Work",
+            "startIndex": 0,
+            "endIndex": 0,
+            "dividers": []
+          }
+        ],
+        "notes": [],
+        "activationEvents": [],
+        "boxes": []
+      },
+      "editable": {
+        "ok": true,
+        "value": {
+          "kind": "sequence",
+          "meta": {
+            "initDirectives": [],
+            "comments": [
+              {
+                "text": "Comment",
+                "line": 2
+              }
+            ],
+            "accessibility": {},
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "sequence",
+            "participants": [
+              {
+                "id": "A",
+                "label": "A",
+                "kind": "participant"
+              },
+              {
+                "id": "B",
+                "label": "B",
+                "kind": "participant"
+              }
+            ],
+            "messages": [],
+            "statements": [
+              {
+                "kind": "opaque-block",
+                "lines": [
+                  "%% Comment"
+                ]
+              },
+              {
+                "kind": "fragment",
+                "fragment": {
+                  "fragmentKind": "loop",
+                  "label": "Work",
+                  "branches": [
+                    {
+                      "messages": [
+                        {
+                          "from": "A",
+                          "to": "B",
+                          "text": "request",
+                          "style": "sync",
+                          "arrow": "->>"
+                        }
+                      ],
+                      "statements": [
+                        {
+                          "before": 0,
+                          "statement": {
+                            "kind": "opaque-block",
+                            "lines": [
+                              "autonumber"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "rawLines": [
+                    "loop Work",
+                    "autonumber",
+                    "A->>B: request",
+                    "end"
+                  ]
+                }
+              }
+            ]
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 66,
+                    "line": 6,
+                    "col": 4
+                  }
+                },
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 15,
+                    "line": 1,
+                    "col": 16
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 16,
+                    "line": 2,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 66,
+                    "line": 6,
+                    "col": 4
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "sequenceDiagram\nloop Work\nautonumber\nA->>B: request\nend"
+        }
+      }
+    },
+    {
+      "name": "mixed",
+      "source": "sequenceDiagram\n%% Comment\n%% Another\nautonumber\nloop Work\nA->>B: request\nend",
+      "model": {
+        "actors": [
+          {
+            "id": "A",
+            "label": "A",
+            "type": "participant"
+          },
+          {
+            "id": "B",
+            "label": "B",
+            "type": "participant"
+          }
+        ],
+        "messages": [
+          {
+            "from": "A",
+            "to": "B",
+            "label": "request",
+            "lineStyle": "solid",
+            "startHead": "none",
+            "endHead": "filled",
+            "centralStart": false,
+            "centralEnd": false,
+            "number": 1
+          }
+        ],
+        "blocks": [
+          {
+            "type": "loop",
+            "label": "Work",
+            "startIndex": 0,
+            "endIndex": 0,
+            "dividers": []
+          }
+        ],
+        "notes": [],
+        "activationEvents": [],
+        "boxes": []
+      },
+      "editable": {
+        "ok": true,
+        "value": {
+          "kind": "sequence",
+          "meta": {
+            "initDirectives": [],
+            "comments": [
+              {
+                "text": "Comment",
+                "line": 2
+              },
+              {
+                "text": "Another",
+                "line": 3
+              }
+            ],
+            "accessibility": {},
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "sequence",
+            "participants": [
+              {
+                "id": "A",
+                "label": "A",
+                "kind": "participant"
+              },
+              {
+                "id": "B",
+                "label": "B",
+                "kind": "participant"
+              }
+            ],
+            "messages": [],
+            "statements": [
+              {
+                "kind": "opaque-block",
+                "lines": [
+                  "%% Comment",
+                  "%% Another",
+                  "autonumber"
+                ]
+              },
+              {
+                "kind": "fragment",
+                "fragment": {
+                  "fragmentKind": "loop",
+                  "label": "Work",
+                  "branches": [
+                    {
+                      "messages": [
+                        {
+                          "from": "A",
+                          "to": "B",
+                          "text": "request",
+                          "style": "sync",
+                          "arrow": "->>"
+                        }
+                      ]
+                    }
+                  ],
+                  "rawLines": [
+                    "loop Work",
+                    "A->>B: request",
+                    "end"
+                  ]
+                }
+              }
+            ]
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 77,
+                    "line": 7,
+                    "col": 4
+                  }
+                },
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 15,
+                    "line": 1,
+                    "col": 16
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 16,
+                    "line": 2,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 77,
+                    "line": 7,
+                    "col": 4
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "sequenceDiagram\nautonumber\nloop Work\nA->>B: request\nend"
+        }
+      }
+    },
+    {
+      "name": "repeated",
+      "source": "sequenceDiagram\n%% Comment\nloop Work\n%% Comment\nA->>B: request\nend",
+      "model": {
+        "actors": [
+          {
+            "id": "A",
+            "label": "A",
+            "type": "participant"
+          },
+          {
+            "id": "B",
+            "label": "B",
+            "type": "participant"
+          }
+        ],
+        "messages": [
+          {
+            "from": "A",
+            "to": "B",
+            "label": "request",
+            "lineStyle": "solid",
+            "startHead": "none",
+            "endHead": "filled",
+            "centralStart": false,
+            "centralEnd": false
+          }
+        ],
+        "blocks": [
+          {
+            "type": "loop",
+            "label": "Work",
+            "startIndex": 0,
+            "endIndex": 0,
+            "dividers": []
+          }
+        ],
+        "notes": [],
+        "activationEvents": [],
+        "boxes": []
+      },
+      "editable": {
+        "ok": true,
+        "value": {
+          "kind": "sequence",
+          "meta": {
+            "initDirectives": [],
+            "comments": [
+              {
+                "text": "Comment",
+                "line": 2
+              },
+              {
+                "text": "Comment",
+                "line": 4
+              }
+            ],
+            "accessibility": {},
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "sequence",
+            "participants": [
+              {
+                "id": "A",
+                "label": "A",
+                "kind": "participant"
+              },
+              {
+                "id": "B",
+                "label": "B",
+                "kind": "participant"
+              }
+            ],
+            "messages": [],
+            "statements": [
+              {
+                "kind": "opaque-block",
+                "lines": [
+                  "%% Comment"
+                ]
+              },
+              {
+                "kind": "fragment",
+                "fragment": {
+                  "fragmentKind": "loop",
+                  "label": "Work",
+                  "branches": [
+                    {
+                      "messages": [
+                        {
+                          "from": "A",
+                          "to": "B",
+                          "text": "request",
+                          "style": "sync",
+                          "arrow": "->>"
+                        }
+                      ],
+                      "statements": [
+                        {
+                          "before": 0,
+                          "statement": {
+                            "kind": "opaque-block",
+                            "lines": [
+                              "%% Comment"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "rawLines": [
+                    "loop Work",
+                    "%% Comment",
+                    "A->>B: request",
+                    "end"
+                  ]
+                }
+              }
+            ]
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 66,
+                    "line": 6,
+                    "col": 4
+                  }
+                },
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 15,
+                    "line": 1,
+                    "col": 16
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 16,
+                    "line": 2,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 66,
+                    "line": 6,
+                    "col": 4
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "sequenceDiagram\nloop Work\nA->>B: request\nend"
+        }
+      }
+    }
+  ]
+}

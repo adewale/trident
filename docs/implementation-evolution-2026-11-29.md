@@ -1,0 +1,65 @@
+# How the Mermaid implementations evolved — 14 to 29 November 2026
+
+Agentic HEAD and Zombie Mermaid show the largest gains in documentation coverage. Latias Merman expands its terminal renderer substantially, with some Gantt losses. Termaid improves label correctness on the drawing corpus while returning empty output for hundreds of documentation examples it previously completed. Several other release updates preserve the parser behavior measured here.
+
+**Dated baseline:** this article compares the published 14 November campaign with the frozen 29 November campaign, including Agentic `927b907d79325d8db5b6b892f51fd7b3fd7c94d6` (package 0.5.7). Follow-up binding corrections and compatibility fixes are separate; the fresh benchmark run after those corrections is pending at the time of writing. In particular, the 180 unassessed callbacks below describe this frozen baseline; they are not a report on completion of the follow-up work.
+
+Documentation completion counts use the same **1,338 reference-accepted occurrences**, including repeated examples. Drawing counts are correct cases out of **127 per output format**. Fidelity counts passing callbacks out of **3,327 scored callbacks**. Completion means an output passed mechanical admission; Drawing primarily checks labels; neither certifies every edge, route or geometric property.
+
+## Releases that advanced
+
+| Implementation | Measured transition | What changed in the benchmarks |
+|---|---|---|
+| **Agentic Mermaid** | 0.5.6 → frozen HEAD 0.5.7 | SVG/PNG completions **1,066 → 1,332**; terminal **1,068 → 1,332**; no previous completions lost. Drawing SVG **122 → 126**, terminal **124 → 126**. A fresh release-versus-HEAD comparison under the same updated harness confirms these gains and **2,272 → 2,791 Fidelity passes**, with every previous pass retained. |
+| **Zombie Mermaid** | 5.17.0 → 5.18.0 | SVG, PNG and terminal completions **906 → 1,118**, with no losses. The 212 newly completed occurrences cover usecase (46), block (64), Wardley (46), eventmodeling (30), treemap (20) and Ishikawa (6). Drawing SVG **116 → 120**, terminal **115 → 120**. |
+| **Latias Merman** | 0.10.0 → 0.11.0 | SVG/PNG stay at **1,338**. Terminal **730 → 988**, combining **288 gains and 30 losses**. Gains include block, usecase, flowchart, requirement, architecture and agentflow. The lost Gantt outputs now fail fallback-render admission. Drawing terminal **101 → 121**, with renderer failures **21 → 2**. Fidelity passes **2,992 → 3,018**. |
+| **Frankenmermaid** | 0.5.0 → 0.7.0 | SVG **1,177 → 1,179**. PNG **1,177 → 1,175**: two class gains and four Gantt failures in **Trident's PNG conversion**. Terminal stays **1,334**, hiding two class gains and two Gitgraph losses to empty output. Drawing terminal **107 → 110**. Fidelity passes **1,344 → 1,771**, with attribution limited by new bindings and the external-package loader fix. |
+| **Termaid** | 0.12.0 → 0.14.1 | Terminal **1,240 → 904**: all **336 lost completions** now fail admission as empty output; no new completions. Drawing improves **108 → 117** correct and **19 → 6** incorrect, alongside **0 → 4** invalid outputs. Fidelity passes **1,074 → 1,304**, but 746 callbacks newly encounter a Trident parser-dispatch gap, so this score cannot establish overall compatibility progress. |
+| **Mermaid Dart / Flutter** | mermaid_core and mermaid_flutter 0.3.2 → 0.5.0 | Dart SVG/PNG and Flutter native PNG completion stay **1,114**. Dart Drawing SVG **116 → 117**. Flutter OCR-presence passes **55 → 59**, unknowns **68 → 64**; unknown-to-pass shifts are weaker evidence than a verified visual repair. Both retain **1,970 Fidelity passes** after Trident adapts to native `LabelText` objects. Flutter's final run uses rebuilt 0.5.0 native bundles and the same core parser as Dart. |
+| **Alexander's Mermaid ASCII** | 1.6.1 → 1.6.2 | Terminal completion stays **399**; Drawing **77 → 78** correct, **7 → 6** incorrect. Fidelity stays **717 passes**. Of 253 successful native corpus models, 252 are identical and one flowchart value changes; field shapes stay stable. |
+| **OpenCode Merman** | 2.3.0 → 2.4.1 | Terminal **252 → 254**, gaining two flowchart examples without losses. Drawing stays **81** correct and Fidelity **127** passes. All 203 successful native corpus models are identical. Reviewed source changes affect edge recognition and text/layout without changing the consumed model encodings. |
+| **Bezel** | 0.2.26 → 0.2.32 | SVG/PNG stay **1,306** completed, Drawing **125** correct and Fidelity **3,141** passes. All 1,074 successful native corpus models are identical, with the same ten refusals. This newer release provides no measured gain or loss on these tests. |
+| **Loom** | 0.10.0 → 0.10.1 | Terminal stays **743** completed and Drawing **103** correct. Fidelity remains inapplicable because the component exposes no public parser interface. The release number alone establishes no capability change. |
+
+## What changed most in Agentic
+
+The strongest controlled comparison is Agentic's separately remeasured release versus frozen HEAD, using the same updated Trident harness and fresh Fidelity control. HEAD adds rendering coverage for usecase, agentflow, Venn, treeview, Wardley, Cynefin, railroad and swimlane, plus smaller flowchart/Gantt fixes. Successful native corpus parses rise **937 → 1,058**. Typed sequence notes and activations retain ordered data that Trident can bind directly.
+
+All **2,272** previous Fidelity passes remain passes. HEAD fixes **45** old assertion failures, while **71** previously unsupported callbacks newly exercise assertions and fail. Consequently, assertion failures rise **107 → 133** without losing any previous pass. The frozen HEAD still leaves **180 unassessed callbacks**: **84** binding gaps, **92** unconfirmed capability assessments and **4** unverified refusals.
+
+Its six remaining accepted documentation failures are repeated instances of three differences: Gantt `excludes weekdays`, Journey scores 6/7 and the default refusal of raw `themeCSS`. Drawing gains include a missing mindmap label and Hebrew state/Japanese ER identifiers. Editor settings, palettes and export workflows are outside this benchmark. See the [dated release-versus-HEAD report](agentic-mermaid-head-2026-11-29.md) and [per-case comparison](evidence/parser-version-review-2026-11-29/benchmark-comparison.json).
+
+## The other sixteen implementations
+
+Their measured versions or source revisions did not advance, and their documentation completions and applicable Fidelity aggregates remain unchanged. This describes the frozen selections, not every change in their repositories.
+
+| Implementation | Frozen selection | Documentation completed: SVG / PNG / terminal |
+|---|---|---|
+| Mermaid reference | 12.3.0 | 1,338 / 1,338 / — |
+| Mermaid RS Renderer | 0.3.1 | 1,304 / 1,306 / — |
+| Ondine | 0.0.3 | 1,306 / 1,306 / 1,306 |
+| Obsidian Pele | 1.13.0 | 1,306 / 1,306 / — |
+| Merslim | 0.2.3 | 698 / 698 / 538 |
+| XMermaid | 0.4.2 | 680 / 680 / — |
+| Beautiful Mermaid | 1.1.3 | 511 / 511 / 507 |
+| Crafter Station Mermaid | 0.0.3 | 508 / 508 / 534 |
+| VitePress Diagram | 0.3.2 | 396 / 396 / — |
+| DSH Mermaid GB SVG | 0.1.5 | 382 / 382 / — |
+| Kais Radwan ASCII Mermaid | 0.1.0 | — / — / 555 |
+| Grok Build | `2bdd1d6a6369` | — / — / 473 |
+| Mermaidtext | `a6b0c7657b94` | — / — / 473 |
+| Figurehead RS | v0.4.3 | — / — / 406 |
+| Kit Langton Merman | 0.2.1 | — / — / 181 |
+| MermaidTUI | 0.0.6 | — / — / 23 |
+
+Drawing counts also stay unchanged for these selections except Merslim SVG: four incorrect observations become unknown, with correct cases still 76. That is less conclusive evidence, not a product gain. The frozen version receipt records Mermaid **12.4.0** as latest published, but Trident's comparison reference intentionally stays pinned to **12.3.0**; the 12.4.0 implementation delta is unmeasured here.
+
+## Separating product evolution from measurement changes
+
+Trident reviewed eight previously gated public parser releases and adapted to native representations: Dart's concrete `LabelText.text`, Franken's new metadata and Agentic's typed sequence data. It also repaired Fidelity loading of packages in an external cache. A recorded Franken pie job changes from **14 loader-blocked callbacks** to **11 passes and 3 ordinary failures** after that repair. Clearing a version gate or exposing retained native data improves assessment coverage; it does not establish a new product capability.
+
+The native-model comparison adds useful boundaries: Latias's 1,076 successful **CLI** models are identical despite substantial terminal gains; Zombie's successful native models stay at 795 despite broader documentation rendering; Dart changes 358 of 689 successful models, partly through its new label representation. Termaid retains autonumber start/step but still loses directive position. Schema compatibility, render coverage and correctness are distinct observations. [Native review and archived captures](evidence/parser-version-review-2026-11-29/README.md) record these boundaries and their limits.
+
+Historical Fidelity campaigns retain the same reference commit, callback and ordinal digests, and scored population, but use different control identities and adapter sources. Their score deltas cannot be attributed solely to implementation changes. Historical Drawing font inventories also differ; modest SVG or OCR shifts require care. This article presents no speed ratios across campaigns, whose environments, boundaries and amount of completed work differ.
+
+The [14 November catalog](evidence/benchmark-campaign-2026-11-14/catalog.json), [29 November catalog](evidence/benchmark-campaign-2026-11-29/catalog.json), [frozen version receipt](evidence/benchmark-campaign-2026-11-29/versions.json), [native model comparison](evidence/parser-version-review-2026-11-29/model-comparison.json) and [field review](evidence/parser-version-review-2026-11-29/review.json) retain portable selection and parser evidence. Full 29 November collections, exact documentation/Drawing case deltas and a reproduction script remain retained as workspace artifacts; this article does not replace the historical published release results.

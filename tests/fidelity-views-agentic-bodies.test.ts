@@ -110,7 +110,7 @@ test('Agentic Agentflow layout reads expose native visible groups and collapsed 
       ...capture.layout.groups.map(({ id, parentId }: any) => ({ id, parentId, isGroup: true })),
     ])
     expect(data.edges.map(({ start, end }: any) => [start, end])).toEqual(capture.layout.edges.map(({ from, to }: any) => [from, to]))
-    if (id === 'agentflow-collapsed-layout') expect(data.nodes[0].shape).toBe('subroutine')
+    if (id === 'agentflow-collapsed-layout') expect(data.nodes[0].shape).toBe('collapsedGroup')
     else expect(data.nodes[0].shape).toBe('roundedRect')
   }
 })
