@@ -1,0 +1,33 @@
+import { readFileSync,writeFileSync } from 'node:fs'
+import { strict as assert } from 'node:assert'
+import { assessmentConfirmations } from '/workspace/trident/unified/mermaid-fidelity/verification.ts'
+const root='/workspace/trident/docs/evidence/',file='fidelity-model-concept-review-2026-11-29-agentic-parser-api.json'
+const old=['fidelity-capability-review-2026-11-14.json','fidelity-model-concept-review-2026-11-14.json','fidelity-model-concept-review-2026-11-15.json','fidelity-model-concept-review-2026-11-29.json','fidelity-model-concept-review-2026-11-29-agentic-head.json','fidelity-model-concept-disproof-2026-11-29-agentic-head.json','fidelity-model-concept-disproof-2026-11-29-agentic-stable.json'].map(f=>JSON.parse(readFileSync(root+f,'utf8')))
+const review=JSON.parse(readFileSync(root+file,'utf8'));const c=assessmentConfirmations([...old,review]),reverse=assessmentConfirmations([review,...old.slice().reverse()]),before=assessmentConfirmations(old)
+let verdictChecks=0,historyChecks=0
+for(const x of review.concepts)for(const [project,reasons] of Object.entries(x.projects))for(const reason of Object.keys(reasons)){
+ for(const a of review.artifacts){assert.equal(c.confirmed(project,reason,a),x.verdict==='confirmed');assert.equal(reverse.confirmed(project,reason,a),x.verdict==='confirmed');verdictChecks+=2}
+ for(const a of [{version:'0.5.6'},{version:'0.5.7',revision:'927b907d79325d8db5b6b892f51fd7b3fd7c94d6'},{version:'0.5.7',revision:'e78e68a7448b13ff54668578e9b29ca8b59f4b6c'}]){assert.equal(c.confirmed(project,reason,a),before.confirmed(project,reason,a));historyChecks++}
+}
+let nativeChecks=0
+for(const label of ['base9069','candidatea651']){
+ const p=JSON.parse(readFileSync('/workspace/trident-next/parser-api-review/'+label+'.json','utf8')),r=p.results,a=p.additional
+ const values=x=>x.events.filter(e=>e.value!==undefined).map(e=>({unit:e.unit,kind:e.kind,value:e.value}));const body=x=>x.native.value.body
+ assert.deepEqual(r['sequence-properties-public-parser'].native,r['sequence-properties-other-public-parser'].native);nativeChecks++
+ assert.deepEqual(values(r['sequence-properties-public-parser']),values(r['sequence-properties-other-public-parser']));nativeChecks++
+ assert.deepEqual(body(r['git-implicit-normal']),body(r['git-explicit-normal']));nativeChecks++
+ assert.deepEqual(values(r['git-implicit-normal']),values(r['git-explicit-normal']));nativeChecks++
+ const sp=JSON.parse(readFileSync('/workspace/trident-next/parser-api-review/'+label+'-supplement.json','utf8')).results
+ assert.deepEqual(sp['git-direct-implicit'].native,sp['git-direct-explicit'].native);nativeChecks++
+ assert.deepEqual(body(r['tree-emptyicon']),body(r['tree-noneicon']));nativeChecks++
+ assert.deepEqual(values(r['tree-emptyicon']),values(r['tree-noneicon']));nativeChecks++
+ assert.deepEqual(a['flow-md-plain-looking-layout'].native,a['flow-plain-same-label-layout'].native);nativeChecks++
+ assert.deepEqual(a['class-callback-absent-actions'].native,[]);nativeChecks++
+ assert.equal(a['class-callback-exact-actions'].native[0].target,'C1');assert.equal(a['class-callback-exact-actions'].native[0].action,'call');assert.equal(a['class-callback-exact-actions'].native[0].executable,false);nativeChecks+=3
+ assert.equal(r['sequence-wrap-config-false'].native.messages[0].wrap,false);assert.equal(r['sequence-wrap-config-true'].native.messages[0].wrap,true);nativeChecks+=2
+ const warns=id=>a[id].native.warnings
+ assert.equal(warns('agentflow-shape-clean-verify').length,0);nativeChecks++
+ for(const id of ['agentflow-shape-unsupported-verify','agentflow-shape-removed-verify']) {const w=warns(id).find(w=>w.syntax==='agentflow_shape_substitution');assert.equal(w.code,'UNSUPPORTED_SYNTAX');assert.equal(w.severity,undefined);nativeChecks+=2}
+}
+writeFileSync('/workspace/trident/docs/evidence/parser-gap-closure-2026-11-29/reviews/check-results.json',JSON.stringify({passed:true,verdictChecks,historyChecks,nativeChecks,note:'Targeted proof assertions and review-consumer checks only; no benchmark score or fresh Fidelity collection.'},null,2)+'\n')
+console.log({verdictChecks,historyChecks,nativeChecks})

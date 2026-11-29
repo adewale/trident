@@ -426,8 +426,40 @@ function graphClassModel(raw, name) {
 // '#f9f' }); namespaces keep name and label. The accessibility title and description are
 // the body's meta.accessibility fields (accessibilityTitle / accessibilityDescription in
 // the runtime's model; model-concept review 2026-11-14).
+// The public analysis API records callback declarations without executable
+// payloads. Read only their family, target and action kind; never a function.
+function agenticClassCallbackReader(raw, hooks) {
+  if (typeof raw.readNativeClassActions !== 'function') return undefined
+  let callbacks
+  return id => {
+    if (!callbacks) {
+      const refuse = () => hooks.unavailable('Agentic class actions do not uniquely associate native callback targets with the returned classes')
+      const ids = Array.isArray(raw.classes) ? raw.classes.map(item => item?.id) : undefined
+      if (!Array.isArray(ids) || ids.some(id => typeof id !== 'string') || new Set(ids).size !== ids.length) return refuse()
+      const known = new Set(ids)
+      if (raw.editingModel) {
+        const declarations = Array.isArray(raw.editingModel.classes) ? raw.editingModel.classes.map(item => item?.id) : undefined
+        if (!Array.isArray(declarations) || declarations.length !== ids.length || new Set(declarations).size !== ids.length || declarations.some(id => !known.has(id))) return refuse()
+      }
+      const actions = raw.readNativeClassActions()
+      if (!Array.isArray(actions)) return refuse()
+      const found = new Set()
+      for (const action of actions) {
+        if (action?.family !== 'class' || !known.has(action.target) || !['href', 'call', 'callback'].includes(action.action) || action.executable !== false) return refuse()
+        if (action.action === 'call' || action.action === 'callback') {
+          if (action.security !== 'source-only') return refuse()
+          found.add(action.target)
+        }
+      }
+      callbacks = found
+    }
+    return callbacks.has(id) ? true : undefined
+  }
+}
+
 function agenticClassModel(raw, hooks) {
   if (raw.nativeParser === 'parseClassDiagram') return agenticSourceClassModel(raw, hooks)
+  const callbackFor = agenticClassCallbackReader(raw, hooks)
   const rows = 'agentic-mermaid keeps a class body as raw rows, not split into annotations, attributes and methods'
   let orderedStyles
   const stylesFor = item => {
@@ -442,6 +474,7 @@ function agenticClassModel(raw, hooks) {
   return {
     classes: () => raw.classes.map(item => [item.id, {
       label: item.label ?? item.id,
+      ...(callbackFor ? { haveCallback: () => callbackFor(item.id) } : {}),
       ...(item.generic ? { type: item.generic } : { type: '' }),
       cssClasses: () => cssClasses(item.className ? [item.className] : [], Boolean(item.href), 'agentic-mermaid', hooks),
       link: item.href ?? undefined,
@@ -466,6 +499,7 @@ function agenticClassModel(raw, hooks) {
 // namespace trees, styles and direction. Keep the editing model's declaration
 // flags and labels where the render model has expanded their representation.
 function agenticSourceClassModel(raw, hooks) {
+  const callbackFor = agenticClassCallbackReader(raw, hooks)
   let orderedStyles
   const stylesFor = item => {
     if (!membersWithDefinition(item)) return styleStrings(item.inlineStyle)
@@ -497,6 +531,7 @@ function agenticSourceClassModel(raw, hooks) {
       return [item.id, {
         label: declaration ? declaration.label ?? item.id : item.generic ? () => hooks.unsupported('Agentic folds the generic type into its render label; the editing declaration is unavailable') : item.label,
         type: item.generic ?? '',
+        ...(callbackFor ? { haveCallback: () => callbackFor(item.id) } : {}),
         annotations: item.annotation ? [item.annotation] : [],
         members: item.attributes.map(item => member(item, false)),
         methods: item.methods.map(item => member(item, true)),

@@ -1,0 +1,13 @@
+import { readFileSync,writeFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { verifyProvidedCommunityArtifact } from '/workspace/trident/unified/community.ts'
+for (const [label,prepared] of [['base9069','/workspace/trident-next/base-prepared/community-prepared.json'],['candidatea651','/workspace/trident-next/candidate-prepared/community-prepared.json']]) {
+ const a=JSON.parse(readFileSync(prepared,'utf8')).find(p=>p.node.id==='adewale/agentic-mermaid').artifact; verifyProvidedCommunityArtifact(a)
+ const pkg=JSON.parse(readFileSync(resolve(a.root,'package.json'),'utf8')); const api=await import(pathToFileURL(resolve(a.root,pkg.exports['.'].import)).href)
+ const results={}
+ for (const [id,source,operation,family] of [['git-direct-implicit','gitGraph\ncommit id:"A"','parseGitGraph','gitgraph'],['git-direct-explicit','gitGraph\ncommit id:"A" type: NORMAL','parseGitGraph','gitgraph']]) {
+  const events=[]; try{results[id]={source,operation,native:api.withParserObservation(family,e=>events.push(e),()=>api[operation](source)),events}}catch(e){results[id]={source,error:String(e),events}}
+ }
+ writeFileSync('/workspace/trident-next/parser-api-review/'+label+'-supplement.json',JSON.stringify({artifact:{version:a.version,revision:a.revision,archiveSha256:a.candidate.sha256},results},(k,v)=>v instanceof Map?{$map:[...v]}:v instanceof Set?{$set:[...v]}:v,2)+'\n')
+}

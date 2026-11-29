@@ -484,7 +484,7 @@ function nativeParse(family: string, source: string) {
         if (parsed.model?.then) return gap('Asynchronous parser cannot supply the original synchronous parse interface')
         // Harness metadata selects the reviewed native model; it is not an
         // authored source field or a projection of Mermaid's parser result.
-        return { ...parsed.model, nativeParser: parsed.operation, editingModel: parsed.editingModel, editingComments: parsed.editingComments, editingIgnoredStatements: parsed.editingIgnoredStatements, nativeParserObservation: parsed.observation, nativeLayout: auditedNativeLayout(parsed.nativeLayout) }
+        return { ...parsed.model, nativeParser: parsed.operation, editingModel: parsed.editingModel, editingComments: parsed.editingComments, editingIgnoredStatements: parsed.editingIgnoredStatements, nativeParserObservation: parsed.observation, nativeLayout: auditedNativeLayout(parsed.nativeLayout), readNativeClassActions: auditedNativeObservation(parsed.readNativeClassActions) }
       }
     } catch (error: any) {
       if (error instanceof AdapterGap) throw error
@@ -507,7 +507,11 @@ function nativeParse(family: string, source: string) {
       recordUnsupported('Actual native parse returned ' + result.value.body.kind, 'native')
       throw Error('Native semantic support unavailable')
     }
-    let layout: any, renderedObservation: any
+    let layout: any, renderedObservation: any, classActions: any
+    const readNativeClassActions = family === 'class' && typeof api.collectActionRecords === 'function' ? () => {
+      if (classActions === undefined) classActions = api.collectActionRecords(result.value)
+      return classActions
+    } : undefined
     const readNativeParserObservation = ['gantt', 'state', 'class'].includes(family) && typeof observationApi?.withParserObservation === 'function' && typeof observationApi.renderMermaidASCII === 'function' ? () => {
       if (renderedObservation !== undefined) return renderedObservation
       // The already admitted source is parsed by the candidate's own public
@@ -522,7 +526,7 @@ function nativeParse(family: string, source: string) {
       try { layout = parserApi.layoutMermaid(result.value) } catch (error: any) { throw Error('Candidate layout fault: ' + String(error?.message ?? error), { cause: error }) }
       return layout
     } : undefined
-    return { ...result.value.body, nativeLayout: auditedNativeLayout(nativeLayout), nativeParserObservation: observed.observation, readNativeParserObservation: auditedNativeObservation(readNativeParserObservation), ...(family === 'treeview' ? { nativeTreeviewSource: { map: result.value.source, text: source }, ...(observed.observation ? { nativeTreeviewObservation: { protocol: 'agentic-treeview-observation-v1', events: observed.observation.events } } : {}) } : {}), ...(result.value.meta?.title !== undefined ? { title: result.value.meta.title } : {}), ...(result.value.meta?.accessibility?.title !== undefined ? { accessibilityTitle: result.value.meta.accessibility.title } : {}), ...(result.value.meta?.accessibility?.descr !== undefined ? { accessibilityDescription: result.value.meta.accessibility.descr } : {}) }
+    return { ...result.value.body, nativeLayout: auditedNativeLayout(nativeLayout), nativeParserObservation: observed.observation, readNativeParserObservation: auditedNativeObservation(readNativeParserObservation), readNativeClassActions: auditedNativeObservation(readNativeClassActions), ...(family === 'treeview' ? { nativeTreeviewSource: { map: result.value.source, text: source }, ...(observed.observation ? { nativeTreeviewObservation: { protocol: 'agentic-treeview-observation-v1', events: observed.observation.events } } : {}) } : {}), ...(result.value.meta?.title !== undefined ? { title: result.value.meta.title } : {}), ...(result.value.meta?.accessibility?.title !== undefined ? { accessibilityTitle: result.value.meta.accessibility.title } : {}), ...(result.value.meta?.accessibility?.descr !== undefined ? { accessibilityDescription: result.value.meta.accessibility.descr } : {}) }
   }
   if (job.target.tool === 'beautiful') {
     const names: Record<string, string> = { flowchart: 'parseMermaid', state: 'parseMermaid', sequence: 'parseSequenceDiagram', class: 'parseClassDiagram', er: 'parseErDiagram' }

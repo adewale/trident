@@ -1,0 +1,43 @@
+{
+  "protocol": "sdk-public-api-consumer-check-v1",
+  "candidateRevision": "a651db1b977fa48e5053cdb392d5f824c0f19eef",
+  "candidateArchiveSha256": "efd4e57c8f6f21c87f6597203f07eba5572eff2fd58c4bea0acc2223edb62fbf",
+  "typescriptVersion": "5.9.3",
+  "typedConsumer": {
+    "source": "typed-consumer.ts.txt",
+    "exitCode": 0,
+    "mode": "Bare installed-package resolution through a consumer node_modules link. Root/core strict-parser and model/notation/observation types; two negative type controls. No package source imports.",
+    "compilerArguments": [
+      "--noEmit",
+      "--module",
+      "NodeNext",
+      "--moduleResolution",
+      "NodeNext",
+      "--target",
+      "ES2022",
+      "--lib",
+      "ES2022,DOM",
+      "--types",
+      "node"
+    ]
+  },
+  "sourceReview": {
+    "candidateCommit": "a651db1b977fa48e5053cdb392d5f824c0f19eef",
+    "findingsResolved": [
+      "Trident keyed Radar consumer temporal-dead-zone",
+      "SDK automatic Railroad header selection inside hidden YAML"
+    ],
+    "independentFinalControls": "Four notation/YAML/comment native source controls and shared tokenizer default-versus-explicit-undefined/EOF prefix check passed. Installed public root/core equivalents are retained in installed-public-api.json.",
+    "affectedNativeFixtureTests": {
+      "passed": 39,
+      "failed": 0,
+      "assertions": 501,
+      "scope": "Trident Radar/Treemap, strict source transport and Railroad observations; final SDK source state."
+    }
+  },
+  "limits": [
+    "No full test-suite/CI readiness claim from these consumer checks.",
+    "No PNG/raster, Trident Drawing or speed measurement.",
+    "Six identical native refusals per documentation format remain refusals, not successful output."
+  ]
+}

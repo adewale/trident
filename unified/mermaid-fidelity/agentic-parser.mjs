@@ -58,5 +58,10 @@ export function parseAgenticSource(api, family, source, observationApi) {
   } : undefined
   const editingComments = family === 'sequence' && editable?.ok && editable.value.body.kind === family ? nativeCommentLines(source, editable.value.meta?.comments) : undefined
   const editingModel = editable?.ok && editable.value.body.kind === family ? editable.value.body : undefined
-  return { operation, model, editingComments, editingIgnoredStatements: ignoredOpaqueLines(editingModel, agenticIgnoredStatements(observed.observation)), observation: observed.observation, editingModel, nativeLayout }
+  let classActions
+  const readNativeClassActions = family === 'class' && editingModel && typeof api.collectActionRecords === 'function' ? () => {
+    if (classActions === undefined) classActions = api.collectActionRecords(editable.value)
+    return classActions
+  } : undefined
+  return { operation, model, editingComments, editingIgnoredStatements: ignoredOpaqueLines(editingModel, agenticIgnoredStatements(observed.observation)), observation: observed.observation, editingModel, nativeLayout, readNativeClassActions }
 }

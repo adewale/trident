@@ -1,0 +1,738 @@
+{
+  "protocol": "agentic-sdk-public-api-installed-proof-v1",
+  "artifact": {
+    "version": "0.5.7",
+    "revision": "a651db1b977fa48e5053cdb392d5f824c0f19eef",
+    "archiveSha256": "efd4e57c8f6f21c87f6597203f07eba5572eff2fd58c4bea0acc2223edb62fbf",
+    "installedClosureSha256": "47702d2ca85f3d2bf4388d899a0c88665b7363446052bfa137754205764780e5",
+    "verifiedInstalledClosure": true
+  },
+  "surfaces": {
+    "rootEntry": "./dist/index.js",
+    "coreEntry": "./dist/agent-core.js",
+    "rootStrictParser": "function",
+    "coreStrictParser": "function",
+    "rootObserver": "function",
+    "coreObserver": "undefined",
+    "note": "Core exposes the strict parser but no observer. Root observations wrap only root parsers; no cross-bundle observation inference."
+  },
+  "counts": {
+    "coreStrictCases": 24,
+    "coreSuccesses": 12,
+    "coreNativeRefusals": 12,
+    "rootRadarCases": 3,
+    "rootCoreMisleadingHeaderCases": 4
+  },
+  "coreStrictCases": [
+    {
+      "notation": "railroad",
+      "label": "default-fragment",
+      "arguments": [
+        "\n        rule = terminal(\"a\") ;\n      "
+      ],
+      "error": {
+        "name": "MermaidSyntaxError",
+        "message": "Expected a railroad-beta, railroad-ebnf-beta, railroad-abnf-beta or railroad-peg-beta header",
+        "code": "MERMAID_SYNTAX_ERROR",
+        "diagramType": "railroad"
+      },
+      "equalsActualRootCapture": true
+    },
+    {
+      "notation": "railroad",
+      "label": "explicit-fragment",
+      "arguments": [
+        "\n        rule = terminal(\"a\") ;\n      ",
+        "railroad"
+      ],
+      "value": {
+        "kind": "railroad",
+        "notation": "railroad",
+        "rules": [
+          {
+            "name": "rule",
+            "definition": {
+              "type": "terminal",
+              "value": "a"
+            }
+          }
+        ]
+      },
+      "equalsActualRootCapture": true
+    },
+    {
+      "notation": "railroad",
+      "label": "default-headed",
+      "arguments": [
+        "railroad-beta\n\n        rule = terminal(\"a\") ;\n      "
+      ],
+      "value": {
+        "kind": "railroad",
+        "notation": "railroad",
+        "rules": [
+          {
+            "name": "rule",
+            "definition": {
+              "type": "terminal",
+              "value": "a"
+            }
+          }
+        ]
+      },
+      "equalsActualRootCapture": true
+    },
+    {
+      "notation": "railroad",
+      "label": "explicit-headed",
+      "arguments": [
+        "railroad-beta\n\n        rule = terminal(\"a\") ;\n      ",
+        "railroad"
+      ],
+      "value": {
+        "kind": "railroad",
+        "notation": "railroad",
+        "rules": [
+          {
+            "name": "rule",
+            "definition": {
+              "type": "terminal",
+              "value": "a"
+            }
+          }
+        ]
+      },
+      "equalsActualRootCapture": true
+    },
+    {
+      "notation": "railroad",
+      "label": "explicit-invalid-fragment",
+      "arguments": [
+        "\nrule = terminal(\"a\" ;\n",
+        "railroad"
+      ],
+      "error": {
+        "name": "MermaidSyntaxError",
+        "message": "railroad syntax error at 2:21: Expecting token of type ')' but found `;`.",
+        "code": "syntax",
+        "context": {
+          "type": "railroad",
+          "line": 2,
+          "column": 21,
+          "snippet": "rule = terminal(\"a\" ;"
+        }
+      },
+      "equalsActualRootCapture": true
+    },
+    {
+      "notation": "railroad",
+      "label": "default-invalid-headed",
+      "arguments": [
+        "railroad-beta\nrule = terminal(\"a\" ;"
+      ],
+      "error": {
+        "name": "MermaidSyntaxError",
+        "message": "railroad syntax error at 2:21: Expecting token of type ')' but found `;`.",
+        "code": "syntax",
+        "context": {
+          "type": "railroad",
+          "line": 2,
+          "column": 21,
+          "snippet": "rule = terminal(\"a\" ;"
+        }
+      },
+      "equalsActualRootCapture": true
+    },
+    {
+      "notation": "ebnf",
+      "label": "default-fragment",
+      "arguments": [
+        "rule = \"a\" ;"
+      ],
+      "error": {
+        "name": "MermaidSyntaxError",
+        "message": "Expected a railroad-beta, railroad-ebnf-beta, railroad-abnf-beta or railroad-peg-beta header",
+        "code": "MERMAID_SYNTAX_ERROR",
+        "diagramType": "railroad"
+      },
+      "equalsActualRootCapture": true
+    },
+    {
+      "notation": "ebnf",
+      "label": "explicit-fragment",
+      "arguments": [
+        "rule = \"a\" ;",
+        "ebnf"
+      ],
+      "value": {
+        "kind": "railroad",
+        "notation": "ebnf",
+        "rules": [
+          {
+            "name": "rule",
+            "definition": {
+              "type": "terminal",
+              "value": "a"
+            }
+          }
+        ]
+      },
+      "equalsActualRootCapture": true
+    },
+    {
+      "notation": "ebnf",
+      "label": "default-headed",
+      "arguments": [
+        "railroad-ebnf-beta\nrule = \"a\" ;"
+      ],
+      "value": {
+        "kind": "railroad",
+        "notation": "ebnf",
+        "rules": [
+          {
+            "name": "rule",
+            "definition": {
+              "type": "terminal",
+              "value": "a"
+            }
+          }
+        ]
+      },
+      "equalsActualRootCapture": true
+    },
+    {
+      "notation": "ebnf",
+      "label": "explicit-headed",
+      "arguments": [
+        "railroad-ebnf-beta\nrule = \"a\" ;",
+        "ebnf"
+      ],
+      "value": {
+        "kind": "railroad",
+        "notation": "ebnf",
+        "rules": [
+          {
+            "name": "rule",
+            "definition": {
+              "type": "terminal",
+              "value": "a"
+            }
+          }
+        ]
+      },
+      "equalsActualRootCapture": true
+    },
+    {
+      "notation": "ebnf",
+      "label": "explicit-invalid-fragment",
+      "arguments": [
+        "\nrule = [\"a\" ;\n",
+        "ebnf"
+      ],
+      "error": {
+        "name": "MermaidSyntaxError",
+        "message": "railroad syntax error at 2:13: Expecting token of type ']' but found `;`.",
+        "code": "syntax",
+        "context": {
+          "type": "railroad",
+          "line": 2,
+          "column": 13,
+          "snippet": "rule = [\"a\" ;"
+        }
+      },
+      "equalsActualRootCapture": true
+    },
+    {
+      "notation": "ebnf",
+      "label": "default-invalid-headed",
+      "arguments": [
+        "railroad-ebnf-beta\nrule = [\"a\" ;"
+      ],
+      "error": {
+        "name": "MermaidSyntaxError",
+        "message": "railroad syntax error at 2:13: Expecting token of type ']' but found `;`.",
+        "code": "syntax",
+        "context": {
+          "type": "railroad",
+          "line": 2,
+          "column": 13,
+          "snippet": "rule = [\"a\" ;"
+        }
+      },
+      "equalsActualRootCapture": true
+    },
+    {
+      "notation": "abnf",
+      "label": "default-fragment",
+      "arguments": [
+        "rule = \"a\" ;"
+      ],
+      "error": {
+        "name": "MermaidSyntaxError",
+        "message": "Expected a railroad-beta, railroad-ebnf-beta, railroad-abnf-beta or railroad-peg-beta header",
+        "code": "MERMAID_SYNTAX_ERROR",
+        "diagramType": "railroad"
+      },
+      "equalsActualRootCapture": true
+    },
+    {
+      "notation": "abnf",
+      "label": "explicit-fragment",
+      "arguments": [
+        "rule = \"a\" ;",
+        "abnf"
+      ],
+      "value": {
+        "kind": "railroad",
+        "notation": "abnf",
+        "rules": [
+          {
+            "name": "rule",
+            "definition": {
+              "type": "terminal",
+              "value": "a"
+            }
+          }
+        ]
+      },
+      "equalsActualRootCapture": true
+    },
+    {
+      "notation": "abnf",
+      "label": "default-headed",
+      "arguments": [
+        "railroad-abnf-beta\nrule = \"a\" ;"
+      ],
+      "value": {
+        "kind": "railroad",
+        "notation": "abnf",
+        "rules": [
+          {
+            "name": "rule",
+            "definition": {
+              "type": "terminal",
+              "value": "a"
+            }
+          }
+        ]
+      },
+      "equalsActualRootCapture": true
+    },
+    {
+      "notation": "abnf",
+      "label": "explicit-headed",
+      "arguments": [
+        "railroad-abnf-beta\nrule = \"a\" ;",
+        "abnf"
+      ],
+      "value": {
+        "kind": "railroad",
+        "notation": "abnf",
+        "rules": [
+          {
+            "name": "rule",
+            "definition": {
+              "type": "terminal",
+              "value": "a"
+            }
+          }
+        ]
+      },
+      "equalsActualRootCapture": true
+    },
+    {
+      "notation": "abnf",
+      "label": "explicit-invalid-fragment",
+      "arguments": [
+        "\nrule = (\"a\" ;\n",
+        "abnf"
+      ],
+      "error": {
+        "name": "MermaidSyntaxError",
+        "message": "railroad syntax error at 2:13: Expecting token of type ')' but found `;`.",
+        "code": "syntax",
+        "context": {
+          "type": "railroad",
+          "line": 2,
+          "column": 13,
+          "snippet": "rule = (\"a\" ;"
+        }
+      },
+      "equalsActualRootCapture": true
+    },
+    {
+      "notation": "abnf",
+      "label": "default-invalid-headed",
+      "arguments": [
+        "railroad-abnf-beta\nrule = (\"a\" ;"
+      ],
+      "error": {
+        "name": "MermaidSyntaxError",
+        "message": "railroad syntax error at 2:13: Expecting token of type ')' but found `;`.",
+        "code": "syntax",
+        "context": {
+          "type": "railroad",
+          "line": 2,
+          "column": 13,
+          "snippet": "rule = (\"a\" ;"
+        }
+      },
+      "equalsActualRootCapture": true
+    },
+    {
+      "notation": "peg",
+      "label": "default-fragment",
+      "arguments": [
+        "rule <- \"a\" ;"
+      ],
+      "error": {
+        "name": "MermaidSyntaxError",
+        "message": "Expected a railroad-beta, railroad-ebnf-beta, railroad-abnf-beta or railroad-peg-beta header",
+        "code": "MERMAID_SYNTAX_ERROR",
+        "diagramType": "railroad"
+      },
+      "equalsActualRootCapture": true
+    },
+    {
+      "notation": "peg",
+      "label": "explicit-fragment",
+      "arguments": [
+        "rule <- \"a\" ;",
+        "peg"
+      ],
+      "value": {
+        "kind": "railroad",
+        "notation": "peg",
+        "rules": [
+          {
+            "name": "rule",
+            "definition": {
+              "type": "terminal",
+              "value": "a"
+            }
+          }
+        ]
+      },
+      "equalsActualRootCapture": true
+    },
+    {
+      "notation": "peg",
+      "label": "default-headed",
+      "arguments": [
+        "railroad-peg-beta\nrule <- \"a\" ;"
+      ],
+      "value": {
+        "kind": "railroad",
+        "notation": "peg",
+        "rules": [
+          {
+            "name": "rule",
+            "definition": {
+              "type": "terminal",
+              "value": "a"
+            }
+          }
+        ]
+      },
+      "equalsActualRootCapture": true
+    },
+    {
+      "notation": "peg",
+      "label": "explicit-headed",
+      "arguments": [
+        "railroad-peg-beta\nrule <- \"a\" ;",
+        "peg"
+      ],
+      "value": {
+        "kind": "railroad",
+        "notation": "peg",
+        "rules": [
+          {
+            "name": "rule",
+            "definition": {
+              "type": "terminal",
+              "value": "a"
+            }
+          }
+        ]
+      },
+      "equalsActualRootCapture": true
+    },
+    {
+      "notation": "peg",
+      "label": "explicit-invalid-fragment",
+      "arguments": [
+        "\nrule <- (\"a\" ;\n",
+        "peg"
+      ],
+      "error": {
+        "name": "MermaidSyntaxError",
+        "message": "railroad syntax error at 2:14: Expecting token of type ')' but found `;`.",
+        "code": "syntax",
+        "context": {
+          "type": "railroad",
+          "line": 2,
+          "column": 14,
+          "snippet": "rule <- (\"a\" ;"
+        }
+      },
+      "equalsActualRootCapture": true
+    },
+    {
+      "notation": "peg",
+      "label": "default-invalid-headed",
+      "arguments": [
+        "railroad-peg-beta\nrule <- (\"a\" ;"
+      ],
+      "error": {
+        "name": "MermaidSyntaxError",
+        "message": "railroad syntax error at 2:14: Expecting token of type ')' but found `;`.",
+        "code": "syntax",
+        "context": {
+          "type": "railroad",
+          "line": 2,
+          "column": 14,
+          "snippet": "rule <- (\"a\" ;"
+        }
+      },
+      "equalsActualRootCapture": true
+    }
+  ],
+  "rootRadarCases": [
+    {
+      "name": "duplicate",
+      "source": "radar-beta\naxis A,B\ncurve m{B:2,A:1,B:9}",
+      "body": {
+        "kind": "radar",
+        "axes": [
+          {
+            "id": "A",
+            "label": "A"
+          },
+          {
+            "id": "B",
+            "label": "B"
+          }
+        ],
+        "curves": [
+          {
+            "id": "m",
+            "label": "m",
+            "values": [
+              1,
+              2
+            ]
+          }
+        ],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true
+      },
+      "consumed": [
+        {
+          "curve": "m",
+          "index": 0,
+          "mode": "keyed",
+          "axis": "B",
+          "value": 2
+        },
+        {
+          "curve": "m",
+          "index": 1,
+          "mode": "keyed",
+          "axis": "A",
+          "value": 1
+        },
+        {
+          "curve": "m",
+          "index": 2,
+          "mode": "keyed",
+          "axis": "B",
+          "value": 9
+        }
+      ],
+      "rootCoreBodiesEqual": true,
+      "observationEntry": ".",
+      "parseEntry": "."
+    },
+    {
+      "name": "permuted",
+      "source": "radar-beta\naxis A,B\ncurve m{A 1,B 2,A 8}",
+      "body": {
+        "kind": "radar",
+        "axes": [
+          {
+            "id": "A",
+            "label": "A"
+          },
+          {
+            "id": "B",
+            "label": "B"
+          }
+        ],
+        "curves": [
+          {
+            "id": "m",
+            "label": "m",
+            "values": [
+              1,
+              2
+            ]
+          }
+        ],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true
+      },
+      "consumed": [
+        {
+          "curve": "m",
+          "index": 0,
+          "mode": "keyed",
+          "axis": "A",
+          "value": 1
+        },
+        {
+          "curve": "m",
+          "index": 1,
+          "mode": "keyed",
+          "axis": "B",
+          "value": 2
+        },
+        {
+          "curve": "m",
+          "index": 2,
+          "mode": "keyed",
+          "axis": "A",
+          "value": 8
+        }
+      ],
+      "rootCoreBodiesEqual": true,
+      "observationEntry": ".",
+      "parseEntry": "."
+    },
+    {
+      "name": "positional",
+      "source": "radar-beta\naxis A,B\ncurve p{2.5,0.0}",
+      "body": {
+        "kind": "radar",
+        "axes": [
+          {
+            "id": "A",
+            "label": "A"
+          },
+          {
+            "id": "B",
+            "label": "B"
+          }
+        ],
+        "curves": [
+          {
+            "id": "p",
+            "label": "p",
+            "values": [
+              2.5,
+              0
+            ]
+          }
+        ],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true
+      },
+      "consumed": [
+        {
+          "curve": "p",
+          "index": 0,
+          "mode": "positional",
+          "value": 2.5
+        },
+        {
+          "curve": "p",
+          "index": 1,
+          "mode": "positional",
+          "value": 0
+        }
+      ],
+      "rootCoreBodiesEqual": true,
+      "observationEntry": ".",
+      "parseEntry": "."
+    }
+  ],
+  "rootCoreMisleadingHeaderCases": [
+    {
+      "notation": "railroad",
+      "source": "---\ncaption: |\n  railroad-peg-beta\n---\n%% railroad-peg-beta\nrailroad-beta\nr = terminal(\"a\");",
+      "body": {
+        "kind": "railroad",
+        "notation": "railroad",
+        "rules": [
+          {
+            "name": "r",
+            "definition": {
+              "type": "terminal",
+              "value": "a"
+            }
+          }
+        ]
+      },
+      "rootCoreBodiesEqual": true
+    },
+    {
+      "notation": "ebnf",
+      "source": "---\ncaption: |\n  railroad-peg-beta\n---\n%% railroad-peg-beta\nrailroad-ebnf-beta\nr = \"a\";",
+      "body": {
+        "kind": "railroad",
+        "notation": "ebnf",
+        "rules": [
+          {
+            "name": "r",
+            "definition": {
+              "type": "terminal",
+              "value": "a"
+            }
+          }
+        ]
+      },
+      "rootCoreBodiesEqual": true
+    },
+    {
+      "notation": "abnf",
+      "source": "---\ncaption: |\n  railroad-peg-beta\n---\n%% railroad-peg-beta\nrailroad-abnf-beta\nr = \"a\";",
+      "body": {
+        "kind": "railroad",
+        "notation": "abnf",
+        "rules": [
+          {
+            "name": "r",
+            "definition": {
+              "type": "terminal",
+              "value": "a"
+            }
+          }
+        ]
+      },
+      "rootCoreBodiesEqual": true
+    },
+    {
+      "notation": "peg",
+      "source": "---\ncaption: |\n  railroad-beta\n---\n%% railroad-beta\nrailroad-peg-beta\nr <- \"a\";",
+      "body": {
+        "kind": "railroad",
+        "notation": "peg",
+        "rules": [
+          {
+            "name": "r",
+            "definition": {
+              "type": "terminal",
+              "value": "a"
+            }
+          }
+        ]
+      },
+      "rootCoreBodiesEqual": true
+    }
+  ]
+}
