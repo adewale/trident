@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { existsSync, mkdirSync, readdirSync, symlinkSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, realpathSync, symlinkSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { currentBenchmarkResultFiles, threeBenchmarkReport } from '../unified/three-benchmark-report.ts'
@@ -28,21 +28,28 @@ function run(root: string, mode: string, peerRoot = root) {
   return JSON.parse(result.stdout)
 }
 
-for (const [mode, phase] of [['before', 'before temporary preparation'], ['edit', 'temporary prepared'], ['late', 'validation finished, before rename']]) test(`snapshot never touches handwritten prose when an editor saves ${phase}`, () => {
-  const root = fixture(), result = run(root, mode!)
+function inputRoot(root: string, alias: boolean) {
+  if (!alias) return root
+  const path = join(temporary.dir(), 'input-alias')
+  symlinkSync(root, path, 'dir')
+  return path
+}
+
+for (const alias of [false, true]) for (const [mode, phase] of [['before', 'before temporary preparation'], ['edit', 'temporary prepared'], ['late', 'validation finished, before rename']]) test(`snapshot never touches handwritten prose when an editor saves ${phase}${alias ? ' through an aliased input root' : ''}`, () => {
+  const root = fixture(), result = run(inputRoot(root, alias), mode!)
   expect(result.injected).toBe(true)
   expect(result.error).toBeUndefined()
   expect(result.editorPhase).toBe(phase)
   expect(result.document).toContain('Edited prose.')
   expect(result.humanAccesses).toEqual([])
-  expect(result.publicationTargets).not.toContain(join(root, 'README.md'))
+  expect(result.publicationTargets).not.toContain(join(realpathSync(root), 'README.md'))
   expect(result.recoveryError).toBeUndefined()
   expect(result.recoveredDocument).toBe(result.document)
   expect(readdirSync(root).filter(file => file.includes('.pending-'))).toEqual([])
 })
 
-for (const mode of ['delete', 'late-delete']) test(`snapshot preserves a separate editor's deletion at the ${mode} boundary`, () => {
-  const root = fixture(), result = run(root, mode)
+for (const alias of [false, true]) for (const mode of ['delete', 'late-delete']) test(`snapshot preserves a separate editor's deletion at the ${mode} boundary${alias ? ' through an aliased input root' : ''}`, () => {
+  const root = fixture(), result = run(inputRoot(root, alias), mode)
   expect(result.injected).toBe(true)
   expect(result.error).toBeUndefined()
   expect(result.document).toBeUndefined()
@@ -70,8 +77,9 @@ test('a changed benchmark input aborts generation and a subsequent stable retry 
   expect(result.recoveredFacts).toContain('id="fact-drawing-correct"></a> Drawing correct results | 3 |')
 })
 
-test('the reproduced mixed-generation schedule cannot complete either overlapping generation against changed inputs', () => {
-  const result = run(fixture(), 'mixed')
+for (const alias of [false, true]) test(`the reproduced mixed-generation schedule cannot complete either overlapping generation against changed inputs${alias ? ' through an aliased input root' : ''}`, () => {
+  const root = fixture(), result = run(inputRoot(root, alias), 'mixed')
+  expect(result.injected).toBe(true)
   expect(result.peer.completed).toBe(false)
   expect(result.peer.error).toContain('Operation already owned or interrupted')
   expect(result.error).toContain('changed during results snapshot')
