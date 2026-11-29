@@ -1,6 +1,6 @@
 # Treeview and Railroad public observation contracts
 
-The existing public package-root `withParserObservation` supplies data that the editing bodies alone discard. Both reviewed Agentic0.5.7 archives were probed on unchanged inputs. The [targeted pinned-runner verification](../targeted-callbacks/verification.json) passes all four Treeview box/indent callbacks and all four Railroad IR AST callbacks on both artifacts.
+The existing public package-root `withParserObservation` supplies data that the editing bodies alone discard. Both reviewed Agentic 0.5.7 archives were probed on unchanged inputs. The [targeted pinned-runner verification](../targeted-callbacks/extended-verification.json) passes all four Treeview box/indent callbacks and all four Railroad IR AST callbacks on both artifacts.
 
 | Artifact | Source revision | Archive SHA256 |
 | --- | --- | --- |
@@ -11,7 +11,7 @@ The existing public package-root `withParserObservation` supplies data that the 
 
 Treeview emits a classified `statement/node` **after its own box-prefix preprocessing**, followed by an `add-node` snapshot. The emitted text is exactly the native `raw` value whose consumed indentation is `raw.length - raw.trimStart().length`. The binding decodes that scalar, after checking normalized units/lines, statement/mutation pairing, exact native node snapshots and complete ordered identity coverage. It does not parse authored source, recognize box glyph grammar or infer whitespace from depth. Malformed or incomplete streams remain gaps; missing observation support preserves the earlier guarded source-position fallback.
 
-Producer: [Treeview parser at927b907d](https://github.com/adewale/agentic-mermaid/blob/927b907d79325d8db5b6b892f51fd7b3fd7c94d6/src/treeview/parser.ts). Public observation contract: [parser-observation.ts](https://github.com/adewale/agentic-mermaid/blob/927b907d79325d8db5b6b892f51fd7b3fd7c94d6/src/shared/parser-observation.ts), exported by the package root. Node statement text retains normalized widths even though source maps retain physical box-prefix columns.
+Producer: [Treeview parser at 927b907d](https://github.com/adewale/agentic-mermaid/blob/927b907d79325d8db5b6b892f51fd7b3fd7c94d6/src/treeview/parser.ts). Public observation contract: [parser-observation.ts](https://github.com/adewale/agentic-mermaid/blob/927b907d79325d8db5b6b892f51fd7b3fd7c94d6/src/shared/parser-observation.ts), exported by the package root. Node statement text retains normalized widths even though source maps retain physical box-prefix columns.
 
 Railroad emits exact native grammar AST values through `append-rule`, before `toRules` collapses singleton sequences/choices into the common body. The binding matches classified statement ranges and append records, then checks ordered `add-rule` indices and exact correspondence to the returned native rules. It returns the native grammar snapshots directly, preserving singleton wrappers, quantifier types and special expressions. No grammar is reconstructed from normalized expressions. This projection is scoped to the reviewed IR AST; other notation ASTs are not silently interpreted as IR.
 

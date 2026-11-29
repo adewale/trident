@@ -1,0 +1,92 @@
+{
+  "protocol": "fidelity-continuation-evidence-v1",
+  "workerCommit": "ca2942b4ac987af0042f0b2de283e6751b595c17",
+  "controlIdentity": "b744748826487f2063fa68163c9d61e4c6d3ef3ea5e51f2f8c7d0ae676dd793f",
+  "pin": "2086904e76c692331e34a45d7cc3bc30860d040e",
+  "population": 3327,
+  "applicableProjectsIncludingReference": 24,
+  "notApplicableProjects": 3,
+  "vectorRows": 26,
+  "independentReclassification": "Passed for every vector position using the portable Python implementation, current oracle verdicts and seven verified review files.",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 5523,
+      "sha256": "65a76a69d160b32cc97b75778a597d3c7e4430eb6978ab18d87f389c45ad9d9f"
+    },
+    {
+      "path": "fidelity-analysis.json.gz",
+      "bytes": 141821,
+      "sha256": "bd3616e3f13c94972eead55dbf17b517feb8b9b5d23fddb9d43ef08d7e4c583b",
+      "uncompressedBytes": 3449981,
+      "uncompressedSha256": "6b9316fed6db2ae4be2f1d580ee9ca816c325c450bac21ee2781406f5e2cf373",
+      "gzipMtime": 0
+    },
+    {
+      "path": "offline-reducer.ts.gz",
+      "bytes": 9576,
+      "sha256": "4f4635da9be9feef5ca06c9a13edd61a4affeb8824608083c64a8ea508833739",
+      "uncompressedBytes": 36280,
+      "uncompressedSha256": "1c71af19ee7da1c6cc57b4fdfdd88874f2eecf6fdfff6723deec6f82ed9d31ba",
+      "gzipMtime": 0
+    },
+    {
+      "path": "original-180.json.gz",
+      "bytes": 30579,
+      "sha256": "2da457486a37d06f650e26c86e300866f0cada6d1897a812a1c2a0f0b66a5c2d",
+      "uncompressedBytes": 752133,
+      "uncompressedSha256": "c103023dda79874621de61573f7e02cf3355947529b7db6b894ed32a9d238200",
+      "gzipMtime": 0
+    },
+    {
+      "path": "recount-result.json",
+      "bytes": 9484,
+      "sha256": "67d25f48bdbfbb41b9099df7048765dec1a5239ad2ca99188a4eec712eaa0c16"
+    },
+    {
+      "path": "recount.py",
+      "bytes": 7104,
+      "sha256": "a5795d73cc2da3313fb78ecef5b459970d9329e87db8b8b5d33aa7ffa28b6a72"
+    },
+    {
+      "path": "refusal-verification.json.gz",
+      "bytes": 219944,
+      "sha256": "746ee8c6af72473336f032debe48751cd358689928f7b52a791cff172b0009b3",
+      "uncompressedBytes": 995817,
+      "uncompressedSha256": "c511be248ac488bad5e5ac04817e44ecb946f30ba14cbeaf104f998f685e879a",
+      "gzipMtime": 0
+    },
+    {
+      "path": "remaining-unassessed.json.gz",
+      "bytes": 958,
+      "sha256": "0856d8adab4c933b353c14ceab20993ee703ed976fad977f6c50a728fbaec259",
+      "uncompressedBytes": 17666,
+      "uncompressedSha256": "7478ac0e16c3c64f19da8d9d25ca11cd4f375ec37c219ffc8ec66fcb9e47bb90",
+      "gzipMtime": 0
+    },
+    {
+      "path": "retained-rendering-boundaries.json",
+      "bytes": 3054,
+      "sha256": "dca47c72fab0f4b503042149983c9b711a16e318249124236037caf252ea6df4"
+    },
+    {
+      "path": "scored-callback-vectors-manifest.json",
+      "bytes": 568,
+      "sha256": "1e3f90a41c1daa64d64c30dc1ee93d99660ad95dc9eae887a5c18a6367e03e7f"
+    },
+    {
+      "path": "scored-callback-vectors.json.gz",
+      "bytes": 902201,
+      "sha256": "5303d27c4cc0e7951eff5141913e67e4a2e57be6ed5e1ca1eca6f67b2df3adf9",
+      "uncompressedBytes": 13798943,
+      "uncompressedSha256": "06ef3718fe6fdcaa0396eae5f7ea71da730cd98d5e3d4aa83d59681173a03f64",
+      "gzipMtime": 0
+    },
+    {
+      "path": "summary.json",
+      "bytes": 11499,
+      "sha256": "21f012b6173589ebe958b43677e0d86d2e7b2cdaea74bf4903476e7b04bcab59"
+    }
+  ],
+  "independentlyReclassifiedPositions": 86502
+}

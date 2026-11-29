@@ -8,14 +8,29 @@
   1,338 accepted documentation occurrences in every format, up from frozen
   HEAD's 1,332. Within this comparison its SVG/PNG ranks move from 3 to 2,
   and terminal from 2 to 1. Historical published release results are retained.
-- Read plain Treeview indentation from Agentic's native source positions.
-  Retract eight broad absence confirmations based on body-only comparisons;
-  box-prefix virtual widths remain unassessed when native positions are insufficient.
-- On the fixed 3,327-callback population, correct frozen Agentic HEAD from 2,791
-  to 2,917 passes: 129 gained observations and three former passes now unassessed.
-  Of its original 180 unknowns, 128 pass, five fail native assertions, 39 have
-  confirmed missing native data and eight remain unassessed. All 84 original
-  operation-binding gaps are bound (80 pass, four fail native assertions).
+- Extend Agentic bindings to its existing public parser observations: native
+  Treeview virtual indentation, pre-normalization Railroad ASTs, class/Treemap
+  order, Radar options/positional values, Gantt calendar fields, sequence ignored
+  statements and guarded State documents. Preserve public-entry layout ownership
+  and independent reads of valid empty Radar drafts.
+- Recollect all 352 Fidelity files for 24 applicable implementations (reference
+  plus 23 candidates) and both Agentic comparisons under a fresh shared control.
+  Frozen HEAD and the unchanged local candidate each pass 2,956/3,327, up 39 with
+  zero former passes lost; published 0.5.6 passes 2,335, up 26 with none lost.
+  The controlled release-to-HEAD comparison gains 621 passes with none lost.
+  Retract disproved absence claims without granting replacement confirmations.
+  Of the original 180 unassessed callbacks, 138 pass, five fail native assertions,
+  33 have confirmed absences and four headerless Railroad fragments remain
+  unassessed. All original 84 operation-binding cases are assessed: 80 pass and
+  four fail native assertions. Three additional keyed Radar cases remain
+  unassessed after the broader absence claim is retracted.
+- Repair cooperative snapshot-generation ownership, extra-source preparation
+  ownership and busy-parser cleanup after foreground owner death. Detect
+  observed prose edits before replacement; retain the actual final
+  comparison-to-rename lost-edit race as an open, mitigated finding. Preserve
+  the original failed property and counterexample rather than weakening it.
+  Rendering/timing measurements remain from the 174-pass/4,445-observation
+  campaign above; this continuation freshly collects Fidelity only.
 
 - Correct terminal fallback admission: a source header must occupy a whole
   visible line or framed cell. Family names inside renderer metadata no longer

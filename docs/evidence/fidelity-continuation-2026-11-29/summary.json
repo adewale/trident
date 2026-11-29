@@ -1,0 +1,359 @@
+{
+  "protocol": "fidelity-continuation-summary-v1",
+  "workerCommit": "ca2942b4ac987af0042f0b2de283e6751b595c17",
+  "controlIdentity": "b744748826487f2063fa68163c9d61e4c6d3ef3ea5e51f2f8c7d0ae676dd793f",
+  "pin": "2086904e76c692331e34a45d7cc3bc30860d040e",
+  "population": {
+    "fixedPrior": 3327,
+    "fixedPriorKeySha256": "74aa5d6f1373635c053228b184245004444c55b5193fd6a5b8317deca28b0f8d",
+    "previousCommon": 3327,
+    "freshCommon": 3327,
+    "freshCommonKeySha256": "74aa5d6f1373635c053228b184245004444c55b5193fd6a5b8317deca28b0f8d",
+    "intersection": 3327,
+    "addedToFreshCommon": [],
+    "removedFromFreshCommon": [],
+    "official": {
+      "compatibility": {
+        "population": 3327,
+        "keySha256": "74aa5d6f1373635c053228b184245004444c55b5193fd6a5b8317deca28b0f8d",
+        "exactlyCommon": true
+      },
+      "frozen-head": {
+        "population": 3327,
+        "keySha256": "74aa5d6f1373635c053228b184245004444c55b5193fd6a5b8317deca28b0f8d",
+        "exactlyCommon": true
+      },
+      "stable": {
+        "population": 3327,
+        "keySha256": "74aa5d6f1373635c053228b184245004444c55b5193fd6a5b8317deca28b0f8d",
+        "exactlyCommon": true
+      }
+    }
+  },
+  "applicableProjectsIncludingReference": 24,
+  "notApplicableProjects": 3,
+  "vectorRowsIncludingTwoAdditionalAgenticArtifacts": 26,
+  "agentic": {
+    "compatibility": {
+      "project": "adewale/agentic-mermaid",
+      "version": "0.5.7",
+      "revision": "e78e68a7448b13ff54668578e9b29ca8b59f4b6c",
+      "passed": 2956,
+      "nonpasses": 364,
+      "unassessed": 7,
+      "failed": 137,
+      "unsupported": 234,
+      "tridentBlocked": 0,
+      "verifiedRefusals": 116,
+      "confirmedAbsences": 111
+    },
+    "frozen-head": {
+      "project": "adewale/agentic-mermaid",
+      "version": "0.5.7",
+      "revision": "927b907d79325d8db5b6b892f51fd7b3fd7c94d6",
+      "passed": 2956,
+      "nonpasses": 364,
+      "unassessed": 7,
+      "failed": 137,
+      "unsupported": 234,
+      "tridentBlocked": 0,
+      "verifiedRefusals": 116,
+      "confirmedAbsences": 111
+    },
+    "stable": {
+      "project": "adewale/agentic-mermaid",
+      "version": "0.5.6",
+      "passed": 2335,
+      "nonpasses": 983,
+      "unassessed": 9,
+      "failed": 109,
+      "unsupported": 883,
+      "tridentBlocked": 0,
+      "verifiedRefusals": 708,
+      "confirmedAbsences": 166
+    }
+  },
+  "since71": {
+    "compatibility": {
+      "before": {
+        "confirmed-absence": 146,
+        "passed": 2917,
+        "failed": 137,
+        "verified-refusal": 116,
+        "unassessed": 11
+      },
+      "after": {
+        "confirmed-absence": 111,
+        "passed": 2956,
+        "failed": 137,
+        "verified-refusal": 116,
+        "unassessed": 7
+      },
+      "passGains": 39,
+      "passLosses": 0,
+      "netPassChange": 39
+    },
+    "frozen-head": {
+      "before": {
+        "confirmed-absence": 146,
+        "passed": 2917,
+        "failed": 137,
+        "verified-refusal": 116,
+        "unassessed": 11
+      },
+      "after": {
+        "confirmed-absence": 111,
+        "passed": 2956,
+        "failed": 137,
+        "verified-refusal": 116,
+        "unassessed": 7
+      },
+      "passGains": 39,
+      "passLosses": 0,
+      "netPassChange": 39
+    },
+    "stable": {
+      "before": {
+        "verified-refusal": 708,
+        "passed": 2309,
+        "confirmed-absence": 197,
+        "failed": 109,
+        "unassessed": 4
+      },
+      "after": {
+        "verified-refusal": 708,
+        "passed": 2335,
+        "confirmed-absence": 166,
+        "unassessed": 9,
+        "failed": 109
+      },
+      "passGains": 26,
+      "passLosses": 0,
+      "netPassChange": 26
+    }
+  },
+  "original180": {
+    "compatibility": {
+      "counts": {
+        "confirmed-absence": 33,
+        "passed": 138,
+        "failed": 5,
+        "unassessed": 4
+      },
+      "binding84": {
+        "total": 84,
+        "counts": {
+          "passed": 80,
+          "failed": 4
+        }
+      }
+    },
+    "frozen-head": {
+      "counts": {
+        "confirmed-absence": 33,
+        "passed": 138,
+        "failed": 5,
+        "unassessed": 4
+      },
+      "binding84": {
+        "total": 84,
+        "counts": {
+          "passed": 80,
+          "failed": 4
+        }
+      }
+    },
+    "stable": {
+      "counts": {
+        "verified-refusal": 125,
+        "passed": 37,
+        "unassessed": 6,
+        "confirmed-absence": 10,
+        "failed": 2
+      },
+      "binding84": {
+        "total": 84,
+        "counts": {
+          "passed": 35,
+          "verified-refusal": 47,
+          "failed": 2
+        }
+      }
+    }
+  },
+  "currentStableToHead": {
+    "before": {
+      "verified-refusal": 708,
+      "passed": 2335,
+      "confirmed-absence": 166,
+      "unassessed": 9,
+      "failed": 109
+    },
+    "after": {
+      "confirmed-absence": 111,
+      "passed": 2956,
+      "failed": 137,
+      "verified-refusal": 116,
+      "unassessed": 7
+    },
+    "passGains": 621,
+    "passLosses": 0,
+    "netPassChange": 621
+  },
+  "compatibilityClassificationDifferences": {},
+  "retainedMeasurements": {
+    "sourceCommit": "71fe438882b4c0ff9609486b24ca14117f79f50f",
+    "collectedInThisContinuation": false,
+    "documentation": {
+      "acceptedInputs": 1338,
+      "timedPasses": {
+        "cohort": 153,
+        "agenticCounterfactuals": 18,
+        "oldLatias": 3,
+        "total": 174
+      }
+    },
+    "drawing": {
+      "cases": 127,
+      "lanes": 35,
+      "totals": {
+        "correct": 3220,
+        "incorrect": 326,
+        "renderer-failure": 584,
+        "invalid-format": 92,
+        "unknown": 223,
+        "unrun": 0
+      }
+    }
+  },
+  "analysisProvenance": [
+    {
+      "path": "/workspace/trident-continuation/fidelity-final/results.json",
+      "sha256": "252d5c358c90caf4f00f466013ed1ca7f08a6de812aef731c09b7c6a9d07f0e7"
+    },
+    {
+      "path": "/workspace/trident-continuation/fidelity-frozen-final/results.json",
+      "sha256": "1f252dc25f318006906ac326f9ed0a121d1fbe661eb8febc0f93c329616eb0ad"
+    },
+    {
+      "path": "/workspace/trident-continuation/fidelity-stable-final/results.json",
+      "sha256": "04318524cd13b899b4ba0209150a3989ad4e0702f5cc972d3348611036c2a3df"
+    },
+    {
+      "path": "/workspace/trident-continuation/fidelity-final-compatibility.json",
+      "sha256": "c6ccb3e29c0ac4f31e59b76b0540c7bc68328dfc28dbf928b68ed14752e08c77"
+    },
+    {
+      "path": "/workspace/trident-continuation/fidelity-final-frozen-head.json",
+      "sha256": "e27bb70e57ff2a6f84a68115343a2e95a7761f0694e6c67793ffcea59086ca79"
+    },
+    {
+      "path": "/workspace/trident-continuation/fidelity-final-stable.json",
+      "sha256": "a025149fbb2273500ee0be57f13acbc3db1ce0d304df8bd6315bf425c849fee4"
+    },
+    {
+      "path": "/workspace/trident-continuation/refusal-verification-final.json",
+      "sha256": "c511be248ac488bad5e5ac04817e44ecb946f30ba14cbeaf104f998f685e879a"
+    },
+    {
+      "path": "/workspace/trident-continuation/final-community-prepared.json",
+      "sha256": "51e4850b0fd020a6be95c95f576ccc6f56fdabd29292864c9647606651908c46"
+    },
+    {
+      "path": "/workspace/trident-continuation/fidelity-final/adewale%2Fagentic-mermaid/job.json",
+      "sha256": "60b94bab642fdb4263d4f7c062c8ea2c4ca9512d3f9482f2d3a482171dde227f"
+    },
+    {
+      "path": "/workspace/trident-continuation/fidelity-frozen-final/adewale%2Fagentic-mermaid/job.json",
+      "sha256": "591b872b46d68f40b92ff42e8e2b185cc5f050691bdf6419e270b563d206a468"
+    },
+    {
+      "path": "/workspace/trident-continuation/fidelity-stable-final/adewale%2Fagentic-mermaid/job.json",
+      "sha256": "75db1f5cddd3420d794ff8a1933164d60a8960d1ec6c14d1c639b3574b5665c5"
+    },
+    {
+      "path": "/workspace/trident-follow-up/fidelity-treeview/results.json",
+      "sha256": "158b64b2ae707936ec163064156bc63d5d111e301d08eb08424ac6677d56da05"
+    },
+    {
+      "path": "/workspace/trident-follow-up/fidelity-frozen-treeview/results.json",
+      "sha256": "3635945a98e052d356720ca9aa905d5eab378af997bd7c953c37ae446c9c9d7c"
+    },
+    {
+      "path": "/workspace/trident-follow-up/fidelity-stable-treeview/results.json",
+      "sha256": "d3f9fb49c7faf447217f8021c3fde39b8fcb5d19ed16aeba104cb8dd90826bb3"
+    },
+    {
+      "path": "/workspace/trident-follow-up/fidelity-treeview-compatibility.json",
+      "sha256": "6e49a1401fa9e9034545cba423431b642e7283a27e193fe09475deba533ec331"
+    },
+    {
+      "path": "/workspace/trident-follow-up/fidelity-treeview-frozen-head.json",
+      "sha256": "7318c0e542a456600450f35d95bc21846468b1240f1a120c5be3ca72cec1597f"
+    },
+    {
+      "path": "/workspace/trident-follow-up/fidelity-treeview-stable.json",
+      "sha256": "bd2bf4a7f437b39282a294804ab721a6d2b07534e6775158f90e1bb235050933"
+    },
+    {
+      "path": "/workspace/trident-follow-up/refusal-verification-treeview.json",
+      "sha256": "927ec7d41111de31a77ab06ce8be3e655cedcb3a8b3a5f53decefdbc3d18eb45"
+    },
+    {
+      "path": "/workspace/trident-follow-up/final-measurements.json",
+      "sha256": "0f530ace67bd3bf1caa7f05b357604d901a2cbdb78c8524cad0b0e98db73f479"
+    },
+    {
+      "path": "/workspace/trident-update/campaign/fidelity/results.json",
+      "sha256": "15220f4f190d0342ba3be8f9566301c768343c60909962333a7c9a5912fdbbeb"
+    },
+    {
+      "path": "/workspace/trident-update/campaign/refusal-verification.json",
+      "sha256": "86b112de40e0d4b0e67430324affbbbe1f0cda031b08260071f9cc456ed26c4d"
+    },
+    {
+      "path": "/workspace/trident-update/campaign/catalog.json",
+      "sha256": "a8dd903dd97e9d4da9cb880d98914b950e07bff85bc5556638a5989ddb219fc0"
+    },
+    {
+      "path": "/workspace/trident-follow-up/community-prepared.json",
+      "sha256": "49167a7cd8c4e29514c62384578b700e58b69602da1c9a6f6b08d722798076b9"
+    },
+    {
+      "path": "/workspace/trident-follow-up/frozen-head-community-prepared.json",
+      "sha256": "bb6b513d7e6ffa63e78de3b1439d8a8d828fc45efd8c795627668e076a6f8675"
+    },
+    {
+      "path": "/workspace/trident-follow-up/stable-community-prepared.json",
+      "sha256": "02fde02bd964694943a15c9531ae8dc8c914bfd99f2ac91b896f43da649540e3"
+    },
+    {
+      "path": "/workspace/trident/docs/evidence/fidelity-capability-review-2026-11-14.json",
+      "sha256": "8e881b3fe6ef9acf919cb0806fcaec98dadc62e3aab89cf80957b0d3dcd83386"
+    },
+    {
+      "path": "/workspace/trident/docs/evidence/fidelity-model-concept-review-2026-11-14.json",
+      "sha256": "881c3002cf5ae14481cebb2f5bdb9d6f5738467d900fb47899f066c6570aba99"
+    },
+    {
+      "path": "/workspace/trident/docs/evidence/fidelity-model-concept-review-2026-11-15.json",
+      "sha256": "79fa33235adfbbb64704217d9541ffbc7453331801f66a10a0d9b7ddee0c9077"
+    },
+    {
+      "path": "/workspace/trident/docs/evidence/fidelity-model-concept-review-2026-11-29.json",
+      "sha256": "2f6cc725e580f8dd952c3f42a63acb99540a0c1d9a6ad2b625c2e97e0f0c02c3"
+    },
+    {
+      "path": "/workspace/trident/docs/evidence/fidelity-model-concept-review-2026-11-29-agentic-head.json",
+      "sha256": "49d9a4e6f0d9b107b96fed74830d322dc2db9170b2d528c95a9a26d302b6f3d5"
+    },
+    {
+      "path": "/workspace/trident/docs/evidence/fidelity-model-concept-disproof-2026-11-29-agentic-head.json",
+      "sha256": "25eeec3a22a88560b12aa4d5258e744a81c5d25b9e49cdc239ee99b07ad9a27b"
+    },
+    {
+      "path": "/workspace/trident/docs/evidence/fidelity-model-concept-disproof-2026-11-29-agentic-stable.json",
+      "sha256": "74655dc4e4a6a0100d0325d3170c72f1db08eee4f391de822dc8195e249c47fe"
+    }
+  ]
+}

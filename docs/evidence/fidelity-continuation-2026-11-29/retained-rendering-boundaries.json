@@ -1,0 +1,80 @@
+{
+  "retainedCampaign": "71fe438882b4c0ff9609486b24ca14117f79f50f",
+  "continuationWorker": "ca2942b4ac987af0042f0b2de283e6751b595c17",
+  "method": "Byte comparison of the rendering invocation, post-clock admission and Drawing assessment sources. These are retained historical measurements, not freshly collected at the continuation head.",
+  "unchanged": [
+    {
+      "path": "unified/public-svg-browser.ts",
+      "sha256": "18942a3c55449950968f01fc82b830a712108f7da36440da6b8f5b7fb48e9991",
+      "sameBytesAsRetainedCampaign": true
+    },
+    {
+      "path": "unified/davebench.ts",
+      "sha256": "f9ae545bd85a1933d03339cfe6ed6b79ea19a73c9c59960bb76da911561dafdf",
+      "sameBytesAsRetainedCampaign": true
+    },
+    {
+      "path": "unified/davebench-terminal.ts",
+      "sha256": "2c0bea9c124eeb338f89c9d3b24521f286e3412fb57deb1fb5ad9033aa61d796",
+      "sameBytesAsRetainedCampaign": true
+    },
+    {
+      "path": "unified/davebench-terminal-worker.mjs",
+      "sha256": "82b6f4083eaaf708b4d99ce0532710aced786bef566efd4321b34e1ef0eb3c8e",
+      "sameBytesAsRetainedCampaign": true
+    },
+    {
+      "path": "unified/davebench-terminal-worker.py",
+      "sha256": "365be3148c40ae1c4345bb7eaebbb97e72460552289395b7e7bd730e2f4e7a04",
+      "sameBytesAsRetainedCampaign": true
+    },
+    {
+      "path": "unified/davebench-native-png.ts",
+      "sha256": "5bc426d89a4e5e69f2f0346b999116860eb73f357c5f9a3721dfcb153f51db06",
+      "sameBytesAsRetainedCampaign": true
+    },
+    {
+      "path": "unified/davebench-validity.ts",
+      "sha256": "e7efcaa6f47b767c487c2e71c0592a89175e2a24d74d5d1ff9496fdaff49aa67",
+      "sameBytesAsRetainedCampaign": true
+    },
+    {
+      "path": "unified/davebench-inputs.ts",
+      "sha256": "63bdd864285213fc97a46d69f2d11cef6b5962c4af78aa4bdc96670224e3cdf0",
+      "sameBytesAsRetainedCampaign": true
+    },
+    {
+      "path": "unified/drawing-correctness.ts",
+      "sha256": "28d6ce89cf51d897e9da34347d3e8f70791eee9cf54e76b6ab231d418e03f8d2",
+      "sameBytesAsRetainedCampaign": true
+    },
+    {
+      "path": "unified/drawing-native-png.ts",
+      "sha256": "e1dc10cc4c46b4dfcb8c05a16b3f8e06cf1647d814f99e32635863a255136cc1",
+      "sameBytesAsRetainedCampaign": true
+    },
+    {
+      "path": "unified/drawing-structure.ts",
+      "sha256": "3d9a97fe401a35626de03b5838bc7807c4d30bf071c7c383afb2e282b0209cfd",
+      "sameBytesAsRetainedCampaign": true
+    },
+    {
+      "path": "unified/process-memory.ts",
+      "sha256": "e97152d94a9053adcb46e48caa7ffc4c65d0066cdcff5c70c53a925ee58d30b4",
+      "sameBytesAsRetainedCampaign": true
+    }
+  ],
+  "otherProducerChanges": [
+    {
+      "path": "unified/community-extra-source.ts",
+      "scope": "Preparation ownership before artifacts are admitted; SDK bytes unchanged."
+    },
+    {
+      "path": "unified/result-storage.ts",
+      "scope": "Optional publication guard; existing callers omit it and publication is outside timed native invocations."
+    }
+  ],
+  "sdkArtifactsChanged": false,
+  "freshTimingPasses": 0,
+  "freshDrawingObservations": 0
+}

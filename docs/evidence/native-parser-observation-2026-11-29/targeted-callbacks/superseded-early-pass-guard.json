@@ -1,0 +1,276 @@
+{
+  "method": "Early regression guard over the completed local-compatibility run using prior fixed scored keys. Not an official new full-cohort score; variants and fresh scope remain pending.",
+  "losses": [
+    {
+      "key": "packages/parser/tests/radar.test.ts\u00000",
+      "name": "radar should handle regular radar",
+      "status": "trident-blocked",
+      "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u00001",
+      "name": "radar should handle regular radar",
+      "status": "trident-blocked",
+      "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u00002",
+      "name": "radar should handle regular radar",
+      "status": "trident-blocked",
+      "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u00003",
+      "name": "radar should handle regular radar",
+      "status": "trident-blocked",
+      "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u00004",
+      "name": "radar should handle regular radar",
+      "status": "trident-blocked",
+      "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u00005",
+      "name": "radar should handle regular radar",
+      "status": "trident-blocked",
+      "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u00006",
+      "name": "radar should handle regular radar",
+      "status": "trident-blocked",
+      "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u00007",
+      "name": "radar should handle regular radar",
+      "status": "trident-blocked",
+      "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u00008",
+      "name": "radar should handle regular radar",
+      "status": "trident-blocked",
+      "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u00009",
+      "name": "radar should handle regular radar",
+      "status": "trident-blocked",
+      "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000010",
+      "name": "radar should handle regular radar",
+      "status": "trident-blocked",
+      "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000011",
+      "name": "radar should handle regular radar",
+      "status": "trident-blocked",
+      "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000012",
+      "name": "radar should handle title, accDescr, and accTitle should handle title",
+      "status": "trident-blocked",
+      "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000013",
+      "name": "radar should handle title, accDescr, and accTitle should handle title",
+      "status": "trident-blocked",
+      "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000014",
+      "name": "radar should handle title, accDescr, and accTitle should handle title",
+      "status": "trident-blocked",
+      "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000015",
+      "name": "radar should handle title, accDescr, and accTitle should handle title",
+      "status": "trident-blocked",
+      "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000016",
+      "name": "radar should handle title, accDescr, and accTitle should handle title",
+      "status": "trident-blocked",
+      "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000017",
+      "name": "radar should handle title, accDescr, and accTitle should handle title",
+      "status": "trident-blocked",
+      "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000018",
+      "name": "radar should handle title, accDescr, and accTitle should handle title",
+      "status": "trident-blocked",
+      "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000019",
+      "name": "radar should handle title, accDescr, and accTitle should handle title",
+      "status": "trident-blocked",
+      "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000020",
+      "name": "radar should handle title, accDescr, and accTitle should handle accDescr",
+      "status": "trident-blocked",
+      "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000021",
+      "name": "radar should handle title, accDescr, and accTitle should handle accDescr",
+      "status": "trident-blocked",
+      "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000022",
+      "name": "radar should handle title, accDescr, and accTitle should handle accDescr",
+      "status": "trident-blocked",
+      "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000023",
+      "name": "radar should handle title, accDescr, and accTitle should handle accDescr",
+      "status": "trident-blocked",
+      "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000024",
+      "name": "radar should handle title, accDescr, and accTitle should handle accDescr",
+      "status": "trident-blocked",
+      "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000025",
+      "name": "radar should handle title, accDescr, and accTitle should handle accDescr",
+      "status": "trident-blocked",
+      "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000026",
+      "name": "radar should handle title, accDescr, and accTitle should handle accDescr",
+      "status": "trident-blocked",
+      "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000027",
+      "name": "radar should handle title, accDescr, and accTitle should handle accDescr",
+      "status": "trident-blocked",
+      "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000028",
+      "name": "radar should handle title, accDescr, and accTitle should handle accTitle",
+      "status": "trident-blocked",
+      "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000029",
+      "name": "radar should handle title, accDescr, and accTitle should handle accTitle",
+      "status": "trident-blocked",
+      "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000030",
+      "name": "radar should handle title, accDescr, and accTitle should handle accTitle",
+      "status": "trident-blocked",
+      "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000031",
+      "name": "radar should handle title, accDescr, and accTitle should handle accTitle",
+      "status": "trident-blocked",
+      "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000032",
+      "name": "radar should handle title, accDescr, and accTitle should handle accTitle",
+      "status": "trident-blocked",
+      "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000033",
+      "name": "radar should handle title, accDescr, and accTitle should handle accTitle",
+      "status": "trident-blocked",
+      "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000034",
+      "name": "radar should handle title, accDescr, and accTitle should handle accTitle",
+      "status": "trident-blocked",
+      "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000035",
+      "name": "radar should handle title, accDescr, and accTitle should handle accTitle",
+      "status": "trident-blocked",
+      "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000036",
+      "name": "radar should handle title, accDescr, and accTitle should handle title + accDescr + accTitle",
+      "status": "trident-blocked",
+      "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000037",
+      "name": "radar should handle title, accDescr, and accTitle should handle title + accDescr + accTitle",
+      "status": "trident-blocked",
+      "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000038",
+      "name": "radar should handle title, accDescr, and accTitle should handle title + accDescr + accTitle",
+      "status": "trident-blocked",
+      "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000039",
+      "name": "radar should handle title, accDescr, and accTitle should handle title + accDescr + accTitle",
+      "status": "trident-blocked",
+      "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000040",
+      "name": "radar should handle title, accDescr, and accTitle should handle title + accDescr + accTitle",
+      "status": "trident-blocked",
+      "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000041",
+      "name": "radar should handle title, accDescr, and accTitle should handle title + accDescr + accTitle",
+      "status": "trident-blocked",
+      "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000042",
+      "name": "radar should handle title, accDescr, and accTitle should handle title + accDescr + accTitle",
+      "status": "trident-blocked",
+      "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000043",
+      "name": "radar should handle title, accDescr, and accTitle should handle title + accDescr + accTitle",
+      "status": "trident-blocked",
+      "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/eventmodeling/eventmodeling.spec.ts\u00008",
+      "name": "eventmodeling diagrams should keep explicit sources on a reset frame without inferring the previous frame",
+      "status": "trident-blocked",
+      "reason": "Agentic Eventmodeling relations require its public layoutMermaid API"
+    }
+  ],
+  "context": "Stopped source0db full run diagnostic. These45 regressions motivated the extended84 target set; all are repaired in extended-verification.json. No final full-cohort metric is claimed from this early run."
+}

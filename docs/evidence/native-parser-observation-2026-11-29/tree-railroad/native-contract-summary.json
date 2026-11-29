@@ -255,5 +255,6 @@
     "tests/fixtures/agentic-head-railroad-observation.json"
   ],
   "targetedVerification": "../targeted-callbacks/verification.json",
-  "knownRemainingLimit": "All four original headerless Railroad inputs return preserved/unknown and emit zero Railroad observation events on both artifacts. No public strict family-specific parser is exposed; no exception was fabricated."
+  "knownRemainingLimit": "All four original headerless Railroad inputs return preserved/unknown and emit zero Railroad observation events on both artifacts. No public strict family-specific parser is exposed; no exception was fabricated.",
+  "extendedRegressionGuard": "../targeted-callbacks/extended-verification.json"
 }
