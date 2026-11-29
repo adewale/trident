@@ -501,7 +501,7 @@ function nativeParse(family: string, source: string) {
       try { layout = api.layoutMermaid(result.value) } catch (error: any) { throw Error('Candidate layout fault: ' + String(error?.message ?? error), { cause: error }) }
       return layout
     } : undefined
-    return { ...result.value.body, nativeLayout: auditedNativeLayout(nativeLayout), ...(result.value.meta?.title !== undefined ? { title: result.value.meta.title } : {}), ...(result.value.meta?.accessibility?.title !== undefined ? { accessibilityTitle: result.value.meta.accessibility.title } : {}), ...(result.value.meta?.accessibility?.descr !== undefined ? { accessibilityDescription: result.value.meta.accessibility.descr } : {}) }
+    return { ...result.value.body, nativeLayout: auditedNativeLayout(nativeLayout), ...(family === 'treeview' ? { nativeTreeviewSource: { map: result.value.source, text: source } } : {}), ...(result.value.meta?.title !== undefined ? { title: result.value.meta.title } : {}), ...(result.value.meta?.accessibility?.title !== undefined ? { accessibilityTitle: result.value.meta.accessibility.title } : {}), ...(result.value.meta?.accessibility?.descr !== undefined ? { accessibilityDescription: result.value.meta.accessibility.descr } : {}) }
   }
   if (job.target.tool === 'beautiful') {
     const names: Record<string, string> = { flowchart: 'parseMermaid', state: 'parseMermaid', sequence: 'parseSequenceDiagram', class: 'parseClassDiagram', er: 'parseErDiagram' }

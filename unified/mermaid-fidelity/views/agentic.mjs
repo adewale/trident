@@ -96,9 +96,27 @@ function railroadAst(raw, hooks) {
   }, 'Railroad', ['title', 'accTitle', 'accDescr', 'rules'], {}, hooks)
 }
 
-// TreeviewNode has explicit parentId and source-order positional ids, but does
-// not retain indentation widths. Depth is not a substitute for written spaces.
-const TREE_INDENT = 'Agentic TreeviewBody keeps parent references, not authored indentation widths'
+// Full public parsing also returns exact authored spans and legacy locations.
+// Read their column, never reconstruct whitespace from parent/depth. The source
+// token is inspected only to REFUSE ambiguous box-prefix normalization; no
+// model value is obtained by parsing or scanning the diagram source.
+const TREE_BOX_INDENT = 'Agentic Treeview source positions retain physical box-prefix columns, not normalized virtual indentation widths'
+function treeviewIndent(raw, node, hooks) {
+  const evidence = raw.nativeTreeviewSource
+  if (!evidence) return hooks.unavailable('Agentic Treeview indentation requires its native source-map carrier')
+  if (!evidence.map) return hooks.unsupported('Agentic parseRegisteredMermaid result retains no Treeview source positions')
+  const positions = evidence.map.nodes, spans = evidence.map.spans?.nodes
+  if (typeof positions?.get !== 'function' || typeof positions?.[Symbol.iterator] !== 'function' || typeof spans?.get !== 'function') return hooks.unavailable('Agentic Treeview native source position maps are missing or malformed')
+  const point = positions?.get(node.id), span = spans?.get(node.id)
+  if (!point || !span || !Number.isSafeInteger(point.col) || point.col < 1 || !Number.isSafeInteger(point.line) || point.line < 1 || point.col !== span.start?.col || !Number.isSafeInteger(span.start?.line) || span.start.line < 1 || !Number.isSafeInteger(span.start?.offset) || !Number.isSafeInteger(span.end?.offset) || typeof evidence.text !== 'string' || span.start.offset < 0 || span.end.offset <= span.start.offset || span.end.offset > evidence.text.length) return hooks.unavailable('Agentic Treeview native source position and authored span are missing or inconsistent')
+  // Legacy location lines address canonicalSource, while exact spans address
+  // the original input (including frontmatter). Their columns agree; their
+  // line numbers need not. Validate the authored offset's whitespace prefix.
+  const start = span.start.offset, lineStart = start - (point.col - 1)
+  if (lineStart < 0 || lineStart > 0 && !['\r', '\n'].includes(evidence.text[lineStart - 1]) || !/^[\t ]*$/.test(evidence.text.slice(lineStart, start)) || [...positions].filter(([, value]) => value.line === point.line && value.col === point.col).length !== 1) return hooks.unavailable('Agentic Treeview native source column is ambiguous or inconsistent with its authored span')
+  if ('├└┣┗│┃'.includes(evidence.text[start])) return hooks.unsupported(TREE_BOX_INDENT)
+  return point.col - 1
+}
 function treeview(raw, hooks) {
   const byId = new Map(raw.nodes.map((n, i) => [n.id, { ...n, ordinal: i + 1 }]))
   if (byId.size !== raw.nodes.length) return hooks.unavailable('Agentic tree has duplicate native identities')
@@ -114,17 +132,17 @@ function treeview(raw, hooks) {
   const visit = (node, ancestors = new Set()) => {
     if (ancestors.has(node.id)) return hooks.unavailable('Agentic tree has cyclic parents')
     const next = new Set(ancestors); next.add(node.id)
-    return record({ id: byId.get(node.id).ordinal, name: node.label, nodeType: node.nodeType, icon: node.icon, cssClass: node.className, description: node.description,
+    return record({ id: byId.get(node.id).ordinal, name: node.label, nodeType: node.nodeType, icon: node.icon, cssClass: node.className, description: node.description, get level() { return treeviewIndent(raw, node, hooks) },
       children: (children.get(node.id) ?? []).map(child => visit(child, next)),
-    }, 'TreeView node', ['level', 'BBox'], { level: TREE_INDENT, BBox: 'TreeView bounds are renderer data' }, hooks, ['level'])
+    }, 'TreeView node', ['level', 'BBox'], { BBox: 'TreeView bounds are renderer data' }, hooks)
   }
   return { ...text(raw), getCount: () => raw.nodes.length + 1, getRoot: () => ({ id: 0, level: -1, name: '/', nodeType: 'directory', children: (children.get(undefined) ?? []).map(n => visit(n)) }) }
 }
 function treeviewAst(raw, hooks) {
   return { $type: 'TreeView', title: raw.title, accTitle: raw.accessibilityTitle, accDescr: raw.accessibilityDescription,
-    nodes: raw.nodes.map(n => record({ $type: 'TreeNode', name: n.label + (n.nodeType === 'directory' ? '/' : ''), classAnnotation: n.className, descAnnotation: n.description,
+    nodes: raw.nodes.map(n => record({ $type: 'TreeNode', name: n.label + (n.nodeType === 'directory' ? '/' : ''), classAnnotation: n.className, descAnnotation: n.description, get indent() { const width = treeviewIndent(raw, n, hooks); return width === 0 ? undefined : width },
       ...(n.icon !== 'none' ? { iconAnnotation: n.icon } : {}),
-    }, 'TreeNode', ['indent', 'iconAnnotation'], { indent: TREE_INDENT, ...(n.icon === 'none' ? { iconAnnotation: 'Agentic normalizes empty icon() and icon(none) to the same value' } : {}) }, hooks, ['indent'])),
+    }, 'TreeNode', ['indent', 'iconAnnotation'], { ...(n.icon === 'none' ? { iconAnnotation: 'Agentic normalizes empty icon() and icon(none) to the same value' } : {}) }, hooks)),
   }
 }
 

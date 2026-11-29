@@ -8,12 +8,14 @@
   "comparisons": {
     "railroadSequenceCollapses": true,
     "railroadChoiceCollapses": true,
-    "treeIndentLost": true,
     "treeEmptyIconCollapses": true,
     "classOrderRenderModelLost": true,
     "classOrderEditingModelLost": true,
     "actorPropertiesLost": true,
     "flowStepLost": false,
-    "droppedMembershipLost": true
-  }
+    "droppedMembershipLost": true,
+    "treeIndentBodyEqual": true,
+    "treeIndentPublicLocationDiffers": true
+  },
+  "treeviewComparisonCorrection": "The original compressedcapture summary named body-onlyequality treeIndentLost;publicsourcecolumnsretainplainindentation.Thatabsenceinterpretationiswithdrawn;originalcapturebytesunchanged."
 }

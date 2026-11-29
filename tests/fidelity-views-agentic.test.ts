@@ -81,11 +81,11 @@ test('Agentic tree keeps explicit parent identity and annotations without invent
   expect(view.getCount()).toBe(3)
   expect(root.children[0].children[0].name).toBe('main.ts')
   expect(root.children[0].children[0].cssClass).toBe('hot')
-  expect(() => root.children[0].level).toThrow('indentation')
+  expect(() => root.children[0].level).toThrow('gap:')
   const ast = nativeAstView(project, 'TreeView', raw, hooks)
   expect(ast.nodes[0].name).toBe('src/')
   expect(ast.nodes[1].iconAnnotation).toBe('code')
-  expect(() => ast.nodes[1].indent).toThrow('unsupported:')
+  expect(() => ast.nodes[1].indent).toThrow('gap:')
   expect(() => nativeSchemaView(project, 'treeview', { ...raw, nodes: [{ ...raw.nodes[0], parentId: 'absent' }] }, hooks)).toThrow('gap:')
 })
 test('Agentic usecase preserves record kinds and JSON key order; the absent normalized AST is unsupported', () => {

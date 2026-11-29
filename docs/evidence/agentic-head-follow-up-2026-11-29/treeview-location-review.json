@@ -1,0 +1,20 @@
+{
+  "previousVerdict": "confirmed",
+  "baselineCallbacks": 8,
+  "finding": "The original comparison inspected value.body only and missed public value.source.nodes and source.spans.nodes. The full public result retains physical node columns and authored offsets. Body equality is not a proof of public information loss.",
+  "plainCallbacks": 4,
+  "boxEquivalenceCallbacks": 4,
+  "plainEvidence": "For the exact four AST callbacks, columns minus one are [0], [0], [0,4,4,8], [0,4]. An unindented AST node uses undefined; root database level uses zero. Tabs count one UTF-16 code unit each, agreeing with the upstream INDENTATION value converter.",
+  "boxLimit": "Native positions locate physical prefix starts, not the box preprocessor virtual indentation. Exact box callback columns differ from virtual 4/8/12/16 values. The blanket absence claim is withdrawn for all eight; box cases need a guarded binding or an independently justified narrower assessment, not depth reconstruction or a Trident box parser.",
+  "coordinateContract": "Legacy source.nodes locations address canonicalSource; source.spans nodes address exact authored input. Frontmatter/leading blank lines change line numbers between these carriers but plain indentation columns remain equal.",
+  "evidence": [
+    "treeview-location-probes-frozen.json.gz",
+    "treeview-location-probes-compat.json.gz",
+    "treeview-wrapper-probes-frozen.json.gz"
+  ],
+  "originalCaptureDigestsUnchanged": {
+    "frozen-native-probes.json.gz": "c4014eadaddf4f78bfe3bbd87b458e74c45045a0642871019a7d6afcc845d771",
+    "compat-native-probes.json.gz": "b14dfdab08fcef6b0536a1a89d49437eb5615d222f0265117c8e1eceb7d949d7"
+  },
+  "compatibilityCaptureComparison": "All17fullpublicrepliesincludingnativeSourceMapandspansmatchfrozenHEAD"
+}

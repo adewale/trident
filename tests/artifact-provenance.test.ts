@@ -9,6 +9,13 @@ import { useTempDirs } from './helpers/temp-dir.ts'
 
 const temporary = useTempDirs('trident-artifact-provenance-')
 const digest = (bytes: string) => createHash('sha256').update(bytes).digest('hex')
+// Source preparation is intentionally forbidden in CI, even with a local fake
+// compiler. Keep those production-path reproductions local; receipt admission
+// and frozen candidate checks below remain CI-safe.
+const localPreparation = test.skipIf(['CI', 'GITHUB_ACTIONS', 'GITLAB_CI', 'BUILDKITE', 'CIRCLECI', 'TF_BUILD', 'JENKINS_URL', 'TEAMCITY_VERSION'].some(name => {
+  const value = process.env[name]
+  return value !== undefined && value !== '' && !/^(?:0|false|no)$/i.test(value)
+}))
 
 function frozenFixture(revision?: string) {
   const root = temporary.dir(), prefix = join(root, 'install'), packageRoot = join(prefix, 'node_modules/fixture'), module = join(packageRoot, 'index.js'), tarball = join(root, 'candidate.tgz')
@@ -76,7 +83,7 @@ if(${barrier}&&label==='A'){writeFileSync(${JSON.stringify(ready)},'built');whil
   return { root, remote, cache, ready, resume, compiler, revisions, node: (label: string) => ({ id: '1jehuang/mermaid-rs-renderer', release: { commit: revisions[label]! } }) }
 }
 
-test('Rust source revisions own build output through copying after concurrent builds complete', async () => {
+localPreparation('Rust source revisions own build output through copying after concurrent builds complete', async () => {
   const fixture = sourceFixture(true), previous = process.env.AM_BENCH_CARGO
   process.env.AM_BENCH_CARGO = fixture.compiler
   let first: ReturnType<typeof prepareCommunitySource> | undefined
@@ -100,7 +107,14 @@ test('Rust source revisions own build output through copying after concurrent bu
   }
 })
 
-test('legacy shared-target Rust receipts require a rebuild and cannot be admitted as frozen artifacts', async () => {
+test('legacy shared-target Rust receipts cannot be admitted as frozen artifacts', () => {
+  const root = temporary.dir(), executable = join(root, 'mmdr')
+  writeFileSync(executable, 'REV-B')
+  const artifact = { kind: 'cli' as const, executable, args: [], input: 'stdin' as const, format: 'svg' as const, version: 'git-' + 'a'.repeat(12), revision: 'a'.repeat(40), sha256: digest('REV-B'), sourceRoot: root, buildCommand: ['cargo', 'build', '--release', '--bin', 'mmdr'], boundary: 'cold-public-cli' as const, defaults: 'old receipt' }
+  expect(() => verifyProvidedCommunityArtifact(artifact)).toThrow('build recipe')
+})
+
+localPreparation('legacy shared-target Rust receipts require a rebuild', async () => {
   const fixture = sourceFixture(), revision = fixture.revisions.A!, directory = join(fixture.cache, `1jehuang--mermaid-rs-renderer@${revision}`), executable = join(directory, 'bin/mmdr'), previous = process.env.AM_BENCH_CARGO
   mkdirSync(join(directory, 'bin'), { recursive: true }); writeFileSync(executable, 'REV-B')
   const old = { kind: 'cli' as const, executable, args: [], input: 'stdin' as const, format: 'svg' as const, version: `git-${revision.slice(0, 12)}`, revision, sha256: digest('REV-B'), sourceRoot: join(directory, 'source'), buildCommand: ['cargo', 'build', '--release', '--bin', 'mmdr'], boundary: 'cold-public-cli' as const, defaults: 'old receipt' }

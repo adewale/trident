@@ -1,7 +1,7 @@
 {
   "protocol": "fidelity-model-concept-review-v2",
   "reviewed": "2026-11-29",
-  "subject": "Exact model-concept assessments for frozen Agentic Mermaid HEAD. Eight reasons affect forty callbacks; no other reason or artifact is confirmed by this review.",
+  "subject": "Exact model-concept review for frozen Agentic Mermaid HEAD: seven confirmed reasons affect 32 original callbacks. The former eight-callback TreeView indentation absence is disproved by public native source-location metadata and is binding-owned.",
   "artifacts": [
     {
       "project": "adewale/agentic-mermaid",
@@ -19,9 +19,9 @@
   "method": "Source types/parsers inspected at the declared revision; captured public dist/agent.js responses from the verified npm archive. Paired sources establish lost distinctions. Opaque source text was not parsed by the view. Native diagnostics facilities were distinguished from the absent Mermaid-compatible parser diagnostic list.",
   "baseline": "Frozen 29 November Agentic HEAD scored callbacks, before the binding corrections in this follow-up.",
   "summary": {
-    "confirmedReasons": 8,
-    "confirmedCallbacks": 40,
-    "bindingOwnedOrReassess": 52,
+    "confirmedReasons": 7,
+    "confirmedCallbacks": 32,
+    "bindingOwnedOrReassess": 60,
     "unverifiedRefusals": 4
   },
   "concepts": [
@@ -173,7 +173,7 @@
     {
       "basis": "model-concept",
       "concept": "agentic-head-3",
-      "verdict": "confirmed",
+      "verdict": "disproved",
       "projects": {
         "adewale/agentic-mermaid": {
           "Agentic TreeviewBody keeps parent references, not authored indentation widths": 8
@@ -187,12 +187,13 @@
         "tree-indent6"
       ],
       "sourceReferences": [
-        "src/treeview/types.ts:5-13",
-        "src/treeview/parser.ts:58",
-        "src/treeview/parser.ts:83-88"
+        "src/agent/treeview-body.ts:186-204",
+        "src/agent/types.ts:984-996",
+        "src/treeview/parser.ts:12-35",
+        "packages/parser/src/language/treeView/valueConverter.ts:10-11 (upstream)"
       ],
-      "evidence": "Widths 2 and 6 produce identical TreeviewBody. Width is parser-local stack data, not published node data.",
-      "action": "Retain the exact native-model capability assessment for this reviewed artifact; do not reconstruct it from source.",
+      "evidence": "The original comparison inspected value.body only and missed public value.source.nodes and source.spans.nodes. The full public result retains physical node columns and authored offsets. Body equality is not a proof of public information loss. For the exact four AST callbacks, columns minus one are [0], [0], [0,4,4,8], [0,4]. An unindented AST node uses undefined; root database level uses zero. Tabs count one UTF-16 code unit each, agreeing with the upstream INDENTATION value converter. Native positions locate physical prefix starts, not the box preprocessor virtual indentation. Exact box callback columns differ from virtual 4/8/12/16 values. The blanket absence claim is withdrawn for all eight; box cases need a guarded binding or an independently justified narrower assessment, not depth reconstruction or a Trident box parser.",
+      "action": "Withdraw confirmation. Bind plain indentation from verified public node locations with coordinate/token guards; keep unproven box virtual indentation binding-owned.",
       "cases": [
         {
           "file": "packages/parser/tests/treeView.test.ts",
@@ -226,7 +227,18 @@
           "file": "packages/mermaid/src/diagrams/treeView/parser.spec.ts",
           "name": "box-drawing \u2194 indent equivalence deeply nested (4 levels)"
         }
-      ]
+      ],
+      "retraction": {
+        "previousVerdict": "confirmed",
+        "baselineCallbacks": 8,
+        "finding": "The original comparison inspected value.body only and missed public value.source.nodes and source.spans.nodes. The full public result retains physical node columns and authored offsets. Body equality is not a proof of public information loss.",
+        "plainCallbacks": 4,
+        "boxEquivalenceCallbacks": 4,
+        "plainEvidence": "For the exact four AST callbacks, columns minus one are [0], [0], [0,4,4,8], [0,4]. An unindented AST node uses undefined; root database level uses zero. Tabs count one UTF-16 code unit each, agreeing with the upstream INDENTATION value converter.",
+        "boxLimit": "Native positions locate physical prefix starts, not the box preprocessor virtual indentation. Exact box callback columns differ from virtual 4/8/12/16 values. The blanket absence claim is withdrawn for all eight; box cases need a guarded binding or an independently justified narrower assessment, not depth reconstruction or a Trident box parser.",
+        "coordinateContract": "Legacy source.nodes locations address canonicalSource; source.spans nodes address exact authored input. Frontmatter/leading blank lines change line numbers between these carriers but plain indentation columns remain equal.",
+        "evidence": "agentic-head-follow-up-2026-11-29/treeview-location-review.json anditscompressednativecaptures"
+      }
     },
     {
       "basis": "model-concept",
@@ -2666,13 +2678,14 @@
   "comparisons": {
     "railroadSequenceCollapses": true,
     "railroadChoiceCollapses": true,
-    "treeIndentLost": true,
     "treeEmptyIconCollapses": true,
     "classOrderRenderModelLost": true,
     "classOrderEditingModelLost": true,
     "actorPropertiesLost": true,
     "flowStepLost": false,
-    "droppedMembershipLost": true
+    "droppedMembershipLost": true,
+    "treeIndentBodyEqual": true,
+    "treeIndentPublicLocationDiffers": true
   },
   "compatibilityRecheck": {
     "revision": "e78e68a7448b13ff54668578e9b29ca8b59f4b6c",
@@ -2681,6 +2694,17 @@
     "changedProbes": [],
     "protectedParserSourceChanges": [],
     "agentTypesChange": "JourneyTask.score documentation only; reviewed Class/Sequence/other body types unchanged",
-    "scope": "Gantt weekdays admission, finite Journey score admission/scaling and safe inert themeCSS paint; source wrappers and rendering helpers updated accordingly. All eight absent-concept proofs retain identical public model captures."
+    "scope": "Gantt weekdays, finite Journey scores and inert themeCSS paint. Public captures are identical across both reviewed packages, including the source locations that disprove the prior TreeView indentation absence. Seven other confirmed reason proofs are unchanged."
+  },
+  "treeviewRetraction": {
+    "previousVerdict": "confirmed",
+    "baselineCallbacks": 8,
+    "finding": "The original comparison inspected value.body only and missed public value.source.nodes and source.spans.nodes. The full public result retains physical node columns and authored offsets. Body equality is not a proof of public information loss.",
+    "plainCallbacks": 4,
+    "boxEquivalenceCallbacks": 4,
+    "plainEvidence": "For the exact four AST callbacks, columns minus one are [0], [0], [0,4,4,8], [0,4]. An unindented AST node uses undefined; root database level uses zero. Tabs count one UTF-16 code unit each, agreeing with the upstream INDENTATION value converter.",
+    "boxLimit": "Native positions locate physical prefix starts, not the box preprocessor virtual indentation. Exact box callback columns differ from virtual 4/8/12/16 values. The blanket absence claim is withdrawn for all eight; box cases need a guarded binding or an independently justified narrower assessment, not depth reconstruction or a Trident box parser.",
+    "coordinateContract": "Legacy source.nodes locations address canonicalSource; source.spans nodes address exact authored input. Frontmatter/leading blank lines change line numbers between these carriers but plain indentation columns remain equal.",
+    "evidence": "agentic-head-follow-up-2026-11-29/treeview-location-review.json anditscompressednativecaptures"
   }
 }
