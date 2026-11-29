@@ -148,3 +148,35 @@ test('terminal output that boxes each body line of the source is a fallback, not
   // A drawing that adds structure beyond the source lines is not an echo.
   expect(davebenchTerminalValidity('┌───┐     ┌───┐\n│ A ├────►│ B │\n└───┘     └───┘', 'flowchart LR\n  A-->B\n  B-->C\n').valid).toBe(true)
 })
+
+const nativeGanttTimeline = require('./fixtures/latias-gantt-terminal.json') as { cases: { id: string; source: string; output: string }[] }
+for (const input of nativeGanttTimeline.cases) test(`terminal admission keeps the complete native Gantt timeline and metadata: ${input.id}`, () => {
+  // Exact public 0.11.0 CLI stdout, with its timeline and records appendix intact.
+  expect(davebenchTerminalValidity(input.output, input.source)).toEqual({ valid: true })
+})
+
+test('terminal source headers occupy a visible line or framed cell, rather than words within metadata', () => {
+  const source = 'gantt\n  Task :a, 2024-01-01, 1d'
+  for (const text of [
+    'Timeline\nTask  [────]\ngantt links: {}\ngantt details: {title: "Plan"}',
+    '┌─────────────────────┐\n│ gantt links/details │\n└─────────────────────┘',
+    '+---------------------+\n| gantt links/details |\n+---------------------+',
+  ]) expect(davebenchTerminalValidity(text, source)).toEqual({ valid: true })
+  // SVG retains its existing visible-text rule; this fix owns terminal framing.
+  expect(davebenchSvgValidity('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="40"><text>gantt links/details</text></svg>', source)).toEqual({ valid: false, reason: 'fallback render: source header shown: gantt' })
+})
+
+test('terminal standalone, boxed and wrapped headers remain fallback text, with side-by-side cells kept separate', () => {
+  const source = 'flowchart LR\n  A[Start] --> B[End]'
+  for (const text of [
+    'flowchart LR\nStart ──► End',
+    '┌──────────────┐\n│ flowchart LR │\n└──────────────┘',
+    '+--------------+\n| flowchart LR |\n+--------------+',
+    '┌──────┐ ┌──────────────┐\n│ Info │ │ flowchart LR │\n└──────┘ └──────────────┘',
+    '+------+ +--------------+\n| Info | | flowchart LR |\n+------+ +--------------+',
+    '┌───────────┐\n│ flowchart │\n│ LR        │\n└───────────┘',
+    '+-----------+\n| flowchart |\n| LR        |\n+-----------+',
+    '┌───────────┐ ┌───────┐\n│ flowchart │ │ Info  │\n│ LR        │ │ Other │\n└───────────┘ └───────┘',
+  ]) expect(davebenchTerminalValidity(text, source)).toEqual({ valid: false, reason: 'fallback render: source header shown: flowchart LR' })
+  expect(davebenchTerminalValidity('┌───────────┐ ┌────┐\n│ flowchart │ │ LR │\n└───────────┘ └────┘', source)).toEqual({ valid: true })
+})

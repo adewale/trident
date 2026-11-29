@@ -1,0 +1,26 @@
+[
+  {
+    "id": "docs/intro/index.md:120",
+    "family": "usecase",
+    "before": "completed",
+    "after": "invalid: draws nothing",
+    "source": "usecase-beta\ndirection LR\nactor Customer\nCheckout(\"Place order\")\nCustomer --> Checkout\n",
+    "sourceSha256": "f478c08bd179ce39fbaf34fc7a5df05956683341fffbeb1d9f62cf83c41f70d2"
+  },
+  {
+    "id": "docs/syntax/agentflow.md:25",
+    "family": "agentflow",
+    "before": "completed",
+    "after": "invalid: draws nothing",
+    "source": "agentflow-beta TB\n  flow reviewer[\"Review Agent\"]\n    changes[\"Gather changes\"]@{ shape: input }\n    analyse[\"Analyse diff\"]@{ shape: task }\n    lint[\"run_linter\"]@{ shape: tool }\n    ok[\"Clean?\"]@{ shape: decision }\n\n    changes --> analyse --> lint --> ok\n  end\n",
+    "sourceSha256": "55831a75f37d1eeb46ac1403b17e96c8e0a95da90a4664088cc243842e8e29ef"
+  },
+  {
+    "id": "docs/syntax/all-examples.md:177",
+    "family": "c4",
+    "before": "completed",
+    "after": "invalid: draws nothing",
+    "source": "C4Context\n    title System Context diagram for Internet Banking System\n    Enterprise_Boundary(b0, \"BankBoundary0\") {\n        Person(customerA, \"Banking Customer A\", \"A customer of the bank, with personal bank accounts.\")\n        Person(customerB, \"Banking Customer B\")\n        Person_Ext(customerC, \"Banking Customer C\", \"desc\")\n\n        Person(customerD, \"Banking Customer D\", \"A customer of the bank, <br/> with personal bank accounts.\")\n\n        System(SystemAA, \"Internet Banking System\", \"Allows customers to view information about their bank accounts, and make payments.\")\n\n        Enterprise_Boundary(b1, \"BankBoundary\") {\n            SystemDb_Ext(SystemE, \"Mainframe Banking System\", \"Stores all of the core banking information about customers, accounts, transactions, etc.\")\n\n            System_Boundary(b2, \"BankBoundary2\") {\n                System(SystemA, \"Banking System A\")\n                System(SystemB, \"Banking System B\", \"A system of the bank, with personal bank accounts. next line.\")\n            }\n\n            System_Ext(SystemC, \"E-mail system\", \"The internal Microsoft Exchange e-mail system.\")\n            SystemDb(SystemD, \"Banking System D Database\", \"A system of the bank, with personal bank accounts.\")\n\n            Boundary(b3, \"BankBoundary3\", \"boundary\") {\n                SystemQueue(SystemF, \"Banking System F Queue\", \"A system of the bank.\")\n                SystemQueue_Ext(SystemG, \"Banking System G Queue\", \"A system of the bank, with personal bank accounts.\")\n            }\n        }\n    }\n\n    BiRel(customerA, SystemAA, \"Uses\")\n    BiRel(SystemAA, SystemE, \"Uses\")\n    Rel(SystemAA, SystemC, \"Sends e-mails\", \"SMTP\")\n    Rel(SystemC, customerA, \"Sends e-mails to\")\n",
+    "sourceSha256": "605bb778f56a757336bc1d7b81b76d31fdcd48f640e4eafddfab4a4e2fc28e8d"
+  }
+]

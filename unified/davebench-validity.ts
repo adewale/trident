@@ -158,6 +158,37 @@ export function svgVisibleText(svg: string) {
   return svg.replace(/<(style|script|title|desc|metadata)\b[\s\S]*?<\/\1\s*>/gi, ' ').replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&')
 }
 
+/** A terminal header occupies a line or one framed cell, not a word in a
+ * metadata record. Consecutive rows of the same cell may wrap it at spaces;
+ * neighbouring cells are never joined. SVG retains its visible-text rule. */
+function terminalHeaderShown(visible: string, header: string | undefined) {
+  if (!header) return false
+  const partial = new Map<string, { row: number; text: string }>()
+  const matches = (key: string, text: string, row: number) => {
+    const previous = partial.get(key)
+    const joined = previous?.row === row - 1 ? previous.text + ' ' + text : text
+    if (text === header || joined === header) return true
+    const prefix = header.startsWith(joined + ' ') ? joined : text
+    if (text && header.startsWith(prefix + ' ')) partial.set(key, { row, text: prefix })
+    else partial.delete(key)
+    return false
+  }
+  for (const [row, line] of visible.split('\n').entries()) {
+    if (matches('line', squash(line), row)) return true
+    const borders = [...line.matchAll(/[\u2500-\u257f|+]/g)]
+    for (let index = 1; index < borders.length; index++) {
+      const left = borders[index - 1]!, right = borders[index]!
+      let cell = line.slice(left.index! + 1, right.index)
+      if (left[0] === '+' && right[0] === '+') {
+        if (!/^\s*[-=]+.*[-=]+\s*$/.test(cell)) continue
+        cell = cell.replace(/^\s*[-=]+|[-=]+\s*$/g, '')
+      } else if ((left[0] === '+' || left[0] === '|') && (right[0] === '+' || right[0] === '|') && left[0] !== right[0]) continue
+      if (matches(`${left.index}:${right.index}`, squash(cell), row)) return true
+    }
+  }
+  return false
+}
+
 /** DaveBench admission for terminal text: the mechanical checks, the reviewed empty-output
  * rule for this source, and the fallback check. */
 export function davebenchTerminalValidity(value: unknown, source: string): Validity {
@@ -165,7 +196,8 @@ export function davebenchTerminalValidity(value: unknown, source: string): Valid
   if (!validity.valid) return validity
   const text = typeof value === 'string' ? value : value instanceof Uint8Array ? new TextDecoder().decode(value) : String((value as any)?.output ?? (value as any)?.text)
   const visible = text.replace(ansi, '')
-  const fallback = fallbackShown(visible, rawStatements(source)) ?? (boxesSourceLines(visible, source) ? 'source lines boxed' : undefined)
+  const raw = rawStatements(source)
+  const fallback = terminalHeaderShown(visible, raw.header) ? 'source header shown: ' + raw.header : fallbackShown(visible, { ...raw, header: undefined }) ?? (boxesSourceLines(visible, source) ? 'source lines boxed' : undefined)
   return fallback ? { valid: false, reason: 'fallback render: ' + fallback } : validity
 }
 

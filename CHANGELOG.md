@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Correct terminal fallback admission: a source header must occupy a whole
+  visible line or framed cell. Family names inside renderer metadata no longer
+  reject complete charts; source echoes and boxed syntax remain rejected.
+
 - Bind Agentic Wardley, Cynefin, Venn, Block, Timeline and C4 native data,
   UseCase AST records, and lazy public Agentflow/Eventmodeling layouts. Retain
   native layout faults even when an upstream assertion catches the exception.

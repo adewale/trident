@@ -1,0 +1,48 @@
+[
+  {
+    "version": "0.10.0",
+    "rows": [
+      {
+        "id": "docs/config/accessibility.md:222",
+        "nativeOutputAdmission": {
+          "valid": true
+        },
+        "chartPrefixAdmission": null
+      },
+      {
+        "id": "docs/syntax/gantt.md:25",
+        "nativeOutputAdmission": {
+          "valid": true
+        },
+        "chartPrefixAdmission": null
+      }
+    ]
+  },
+  {
+    "version": "0.11.0",
+    "rows": [
+      {
+        "id": "docs/config/accessibility.md:222",
+        "nativeOutputAdmission": {
+          "valid": false,
+          "reason": "fallback render: source header shown: gantt"
+        },
+        "fallbackReason": "source header shown: gantt",
+        "chartPrefixAdmission": {
+          "valid": true
+        }
+      },
+      {
+        "id": "docs/syntax/gantt.md:25",
+        "nativeOutputAdmission": {
+          "valid": false,
+          "reason": "fallback render: source header shown: gantt"
+        },
+        "fallbackReason": "source header shown: gantt",
+        "chartPrefixAdmission": {
+          "valid": true
+        }
+      }
+    ]
+  }
+]

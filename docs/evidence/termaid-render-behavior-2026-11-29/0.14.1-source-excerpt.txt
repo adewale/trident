@@ -1,0 +1,100 @@
+49: # Mermaid types termaid has no renderer for: keyword prefix, lower case, and its name.
+50: _NOT_DRAWN_TYPES = (
+51:     ("sankey", "sankey"), ("c4", "C4"), ("radar", "radar"), ("zenuml", "zenuml"),
+52:     ("requirement", "requirement"),
+53: )
+54: _EDGE_RE = re.compile(r"-->|---|==>|===|-\.-|--[ox]|~~~")
+55: _HEADERLESS = "flowchart TD\n"
+56: 
+57: 
+58: def _names_drawn_type(word: str) -> bool:
+59:     """Whether *word*, the first word of a source, is a diagram keyword.
+60: 
+61:     The whole word counts, up to a ``-`` suffix or a closing colon
+62:     (``stateDiagram-v2``, ``flowchart-elk``, ``gitGraph:``), so an id that
+63:     only starts like a keyword (``graphql``, ``pieces``) is not one.
+64:     """
+65:     keyword = word.rstrip(":;").split("-", 1)[0]
+66:     return keyword.lower() in ("graph", "flowchart") or keyword in _DRAWN_TYPES
+67: 
+68: 
+69: def _type_problem(text: str) -> str | None:
+70:     """Why the first line of *text* names no diagram termaid draws, or None.
+71: 
+72:     A first line that is already an edge (``A --> B``) is a flowchart with
+73:     no header, which is drawn.
+74:     """
+75:     first = text.split("\n", 1)[0].strip()
+76:     if not first:
+77:         return None
+78:     word = first.split()[0]
+79:     lower = word.lower()
+80:     if _names_drawn_type(word):
+81:         return None
+82:     for prefix, name in _NOT_DRAWN_TYPES:
+83:         if lower.startswith(prefix):
+84:             return f"termaid does not draw {name} diagrams."
+85:     if _EDGE_RE.search(first):
+86:         return None
+87:     return (
+88:         f"Unknown diagram type {word!r}. Start the diagram with its type, "
+89:         "such as flowchart TD, sequenceDiagram or classDiagram."
+90:     )
+91: 
+92: 
+93: def type_problem(source: str) -> str | None:
+94:     """Why *source* cannot be drawn because of its first line, or None.
+95: 
+96:     :func:`render` draws nothing for such a source; this says why.
+97:     """
+98:     return _type_problem(_skip_directives(_prepare_source(source)))
+99: 
+100: 
+101: def _typed(text: str, *, arriving: bool = False) -> str | None:
+102:     """*text* ready for its parser, or None when its type is unknown.
+103: 
+104:     Drawn as a flowchart, an unknown type came out as boxes of raw syntax
+105:     that looked like a diagram, so it is not drawn at all. *arriving* is
+106:     for a first line still being streamed, whose keyword may be half there.
+107:     """
+108:     if _type_problem(text) is not None:
+109:         return text if arriving else None
+110:     first = text.split("\n", 1)[0]
+111:     if first.strip() and not _names_drawn_type(first.split()[0]):
+112:         return _HEADERLESS + text
+148: 
+149: def _source_text(source: str, partial: bool) -> tuple[str, str | None]:
+150:     """The prepared source, and the text its parser reads or None for an unknown type."""
+151:     arriving = _keyword_arriving(source, partial)
+152:     if partial:
+153:         from .partial import complete_partial
+154: 
+155:         source = complete_partial(source)
+156:     prepared = _prepare_source(source)
+157:     return prepared, _typed(_skip_directives(prepared), arriving=arriving)
+158: 
+159: 
+368:             hasn't arrived is left out until it has.
+369: 
+370:     Returns:
+371:         Rendered diagram as a string
+372: 
+373:     Example:
+374:         >>> from termaid import render
+375:         >>> print(render("graph LR\\n  A --> B --> C"))
+376:     """
+377:     canvas = _render_canvas(
+378:         source,
+379:         use_ascii=use_ascii,
+380:         padding_x=padding_x,
+381:         padding_y=padding_y,
+382:         rounded_edges=rounded_edges,
+383:         gap=gap,
+384:         inline_edge_labels=inline_edge_labels,
+385:         max_label_width=max_label_width,
+386:         arrow_style=arrow_style,
+387:         partial=partial,
+388:     ).canvas
+389:     return canvas.to_string() if canvas is not None else ""
+390: 
+391: 
