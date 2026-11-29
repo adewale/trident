@@ -11,9 +11,9 @@
     "unified/results-snapshot.ts": "0c0dde0213fa6f595a1eb1fd3b7c270851928c114d5da31c62af4817af57edc4",
     "unified/published-facts.ts": "a43e33834ca9d6d1eb8efeaf551d6b49ff455c1c00794d820a172130b35824bb",
     "tests/published-facts.test.ts": "d0042d32dfca4e9a420072ff5fc9215c398cb3b1a42294ae7419517cf3302291",
-    "tests/results-snapshot-concurrency.test.ts": "acaafb03dff141d6f2c619392c6de632ba687b24173c720c4819823eddd1e472",
+    "tests/results-snapshot-concurrency.test.ts": "046b1f2ea6bf651f12a86071b6f033e467176b8d3f6aa5dee6bddcfa216ba7f7",
     "tests/three-benchmark-report.test.ts": "279e89d4b37d5de8c26f3ebc22acf413e73d0c6a39f343ca6f12236d2ba988b3",
-    "tests/fixtures/results-snapshot-race-driver.mjs": "515f19fe29c16df37e420c86012fe94c65dc70fa4af5aaa00f504ed5877fa325"
+    "tests/fixtures/results-snapshot-race-driver.mjs": "949332e77e9f888b9cdf7c0ea941e3dec3964d384c5dcbdc33d9b7066530b368"
   },
   "evidenceSha256": {
     "FactGuard.tla": "a43acaccff61b350d83f387ea10fa38ac0ec1d536d1b1bb42de64768fe0356af",
@@ -22,7 +22,7 @@
     "FactOwnership.cfg": "c6ec238ce562ca2c1e8f695cb5f8243eb9c0bb976612d9e5f77265459efeae80",
     "FactOwnership.tla": "9bf853d8ffa185345f599142879478affd2421d00821868685abcd69e437c692",
     "FactOwnershipMixed.cfg": "69eccb5a9e205f59024f80f692a3e290ac3213d4d07a000d14352fe85e2455ad",
-    "README.md": "25f8b9dd3181d17485b3c178fc540b8f0907dfd53836fdc1457c8df829a8425b",
+    "README.md": "493811aa4dac250eef2829d5b4fff995ef2f60f43de0b8aed8af479f98e381de",
     "baseline-late-conform.json": "6dd67abf3b65ace05722c2652833a5f450308d541237a3cd824cdb84bd7cbe9d",
     "baseline-late.repro.json": "2af820654269dc0a76f401fd1b6dd7f9928c27a191fc0bdcab06d3e8b473318d",
     "baseline-late.trace.jsonl": "447b9b6c61d06bbc400a5b9b7577cb5a13f4b6e718556d1b34277fb1bd8daf8d",
@@ -36,6 +36,12 @@
     "late.repro.json": "3ec98e1ab682bf02c4a9dec5ed51c30a14922b0cf7c5009569a2d385065e74b9",
     "late.trace.jsonl": "f1c49b58fe776f41fe100032368bcff97f0dd9e3efe232d8ce3348ddb2f579b4",
     "lint.log": "ec9c635f6453415ce8915a9070c792fd8ab3a296b3db9c6c7c22013183b3fdee",
+    "macos-alias/README.md": "c105371f3044ddb54b32f45ef819f7ff3578e780b3ebcda9af76b4ad6d41f397",
+    "macos-alias/green.log": "29c93e5c0d607bf9c807fda2ec0dc2cc2a23fe314b13458cd474b290dc4ec502",
+    "macos-alias/lint.log": "c8aa557563f48f8cdaa2ad3cf32bbb7098dd5e88d9386671c144ae5a745d962f",
+    "macos-alias/original-publication-witness.json": "0ec5d9c2ac30b259d0de81a0f3d29c69cdd11dbae9f28ac2e76f3ebccda76012",
+    "macos-alias/red.log": "d5ee67a192d2ff1eabba0658cf904f7d5c9600f1423a489f69a9923414c73e5b",
+    "macos-alias/typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "model-mutation.json": "a1b89fb1b85c545b74aaa15ea81eb0281a6ea8bb50739306fe5c9a970fc3c279",
     "model-pass.json": "d156181cd7a71e1714a9704e3e8b608fb150712fa0db1565d8ee4f270dd8c932",
     "red.log": "0d44e8fd58833e358baa13a94ace1a422a23fd050d7e96da99762d2654040f5c",
@@ -44,5 +50,30 @@
   },
   "logPresentationTrailingWhitespaceRemoved": [
     "red.log"
-  ]
+  ],
+  "historicalSourceWitnesses": [
+    {
+      "context": "Original generated-only publication repair; parent green.log records31tests239assertions, before Mac alias fixture repair.",
+      "commit": "925f583eeee830565c1dc2310697f5a8f7a52233",
+      "originalManifest": "macos-alias/original-publication-witness.json",
+      "sourceSha256": {
+        "unified/results-snapshot.ts": "0c0dde0213fa6f595a1eb1fd3b7c270851928c114d5da31c62af4817af57edc4",
+        "unified/published-facts.ts": "a43e33834ca9d6d1eb8efeaf551d6b49ff455c1c00794d820a172130b35824bb",
+        "tests/published-facts.test.ts": "d0042d32dfca4e9a420072ff5fc9215c398cb3b1a42294ae7419517cf3302291",
+        "tests/results-snapshot-concurrency.test.ts": "acaafb03dff141d6f2c619392c6de632ba687b24173c720c4819823eddd1e472",
+        "tests/three-benchmark-report.test.ts": "279e89d4b37d5de8c26f3ebc22acf413e73d0c6a39f343ca6f12236d2ba988b3",
+        "tests/fixtures/results-snapshot-race-driver.mjs": "515f19fe29c16df37e420c86012fe94c65dc70fa4af5aaa00f504ed5877fa325"
+      },
+      "allSourceHashesMatchCommit": true
+    }
+  ],
+  "currentSourceWitness": {
+    "context": "Mac alias fixture-only portability repair; publication source unchanged. Current tests do not retroactively witness original31-test run.",
+    "greenLog": "macos-alias/green.log",
+    "testsPassed": 37,
+    "assertions": 291,
+    "redLog": "macos-alias/red.log",
+    "redFailures": 6,
+    "directMacOSRunClaim": false
+  }
 }

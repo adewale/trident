@@ -1,0 +1,49 @@
+bun test v1.4.5 (a7733435c)
+
+tests/published-facts.test.ts:
+(pass) every published fact has a stable anchor and unknown facts are errors [33.96ms]
+(pass) results:snapshot checks generated fact drift and never replaces or checks handwritten documents [823.71ms]
+(pass) handwritten documents link to generated facts instead of embedding managed fact values [1.00ms]
+(pass) a leader fact names ties and is marked while an unassessed case could still overtake it [16.85ms]
+(pass) the README's install commands check out the pinned Mermaid reference's tag [5.68ms]
+
+tests/results-snapshot-concurrency.test.ts:
+(pass) snapshot never touches handwritten prose when an editor saves before temporary preparation [56.29ms]
+(pass) snapshot never touches handwritten prose when an editor saves temporary prepared [53.64ms]
+(pass) snapshot never touches handwritten prose when an editor saves validation finished, before rename [55.86ms]
+(pass) snapshot never touches handwritten prose when an editor saves before temporary preparation through an aliased input root [56.29ms]
+(pass) snapshot never touches handwritten prose when an editor saves temporary prepared through an aliased input root [51.12ms]
+(pass) snapshot never touches handwritten prose when an editor saves validation finished, before rename through an aliased input root [70.66ms]
+(pass) snapshot preserves a separate editor's deletion at the delete boundary [77.68ms]
+(pass) snapshot preserves a separate editor's deletion at the late-delete boundary [69.69ms]
+(pass) snapshot preserves a separate editor's deletion at the delete boundary through an aliased input root [50.85ms]
+(pass) snapshot preserves a separate editor's deletion at the late-delete boundary through an aliased input root [61.25ms]
+(pass) snapshot ownership excludes a concurrent write generation before publication [84.51ms]
+(pass) snapshot ownership excludes a concurrent check generation before publication [65.17ms]
+(pass) snapshot ownership excludes a concurrent alias generation before publication [80.61ms]
+(pass) snapshot ownership excludes a concurrent temp generation before publication [68.92ms]
+(pass) a changed benchmark input aborts generation and a subsequent stable retry recovers [77.32ms]
+(pass) the reproduced mixed-generation schedule cannot complete either overlapping generation against changed inputs [96.07ms]
+(pass) the reproduced mixed-generation schedule cannot complete either overlapping generation against changed inputs through an aliased input root [110.35ms]
+
+tests/three-benchmark-report.test.ts:
+(pass) report measured formats directly without requiring another catalog or synthesizing missing benchmark scores [1.35ms]
+(pass) incomplete or mismatched workloads cannot be published [0.25ms]
+(pass) the landing page names timing boundaries, label scope and uncertainty alongside its leagues [0.70ms]
+(pass) observed zero and wholly unassessed drawing outputs remain different [0.34ms]
+(pass) snapshot regeneration reads all three current results [3.14ms]
+(pass) snapshot regeneration removes obsolete managed output docs/davebench-families.md [4.45ms]
+(pass) snapshot regeneration removes obsolete managed output docs/davebench-completion.md [3.76ms]
+(pass) snapshot regeneration removes obsolete managed output docs/fidelity-unassessed.md [2.77ms]
+(pass) Fidelity scores the reference-qualified population; callbacks the control cannot pass are not everyone's unknowns [0.36ms]
+(pass) shared Fidelity gaps remain distinct from additional gaps and unsupported operations [0.52ms]
+(pass) with no shared Fidelity gap the unassessed column is one number, and the owner page is linked when recorded [0.37ms]
+(pass) a v3 Fidelity result with an owner breakdown links the unassessed page and keeps the split only for shared gaps [1.07ms]
+(pass) current result files carry no hand-chosen collection date in their names [0.11ms]
+(pass) a labelled functional subset cannot silently become the current league [0.21ms]
+(pass) a collection that recorded reference rejections ranks completion over accepted inputs only [2.43ms]
+
+ 37 pass
+ 0 fail
+ 291 expect() calls
+Ran 37 tests across 3 files. [2.12s]

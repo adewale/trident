@@ -1,0 +1,103 @@
+bun test v1.4.5 (a7733435c)
+
+tests/results-snapshot-concurrency.test.ts:
+(pass) snapshot never touches handwritten prose when an editor saves before temporary preparation [62.50ms]
+(pass) snapshot never touches handwritten prose when an editor saves temporary prepared [53.41ms]
+(pass) snapshot never touches handwritten prose when an editor saves validation finished, before rename [63.67ms]
+35 |   return path
+36 | }
+37 |
+38 | for (const alias of [false, true]) for (const [mode, phase] of [['before', 'before temporary preparation'], ['edit', 'temporary prepared'], ['late', 'validation finished, before rename']]) test(`snapshot never touches handwritten prose when an editor saves ${phase}${alias ? ' through an aliased input root' : ''}`, () => {
+39 |   const root = fixture(), result = run(inputRoot(root, alias), mode!)
+40 |   expect(result.injected).toBe(true)
+                               ^
+error: expect(received).toBe(expected)
+
+Expected: true
+Received: false
+
+      at <anonymous> (/workspace/trident/tests/results-snapshot-concurrency.test.ts:40:27)
+(fail) snapshot never touches handwritten prose when an editor saves before temporary preparation through an aliased input root [66.65ms]
+35 |   return path
+36 | }
+37 |
+38 | for (const alias of [false, true]) for (const [mode, phase] of [['before', 'before temporary preparation'], ['edit', 'temporary prepared'], ['late', 'validation finished, before rename']]) test(`snapshot never touches handwritten prose when an editor saves ${phase}${alias ? ' through an aliased input root' : ''}`, () => {
+39 |   const root = fixture(), result = run(inputRoot(root, alias), mode!)
+40 |   expect(result.injected).toBe(true)
+                               ^
+error: expect(received).toBe(expected)
+
+Expected: true
+Received: false
+
+      at <anonymous> (/workspace/trident/tests/results-snapshot-concurrency.test.ts:40:27)
+(fail) snapshot never touches handwritten prose when an editor saves temporary prepared through an aliased input root [51.94ms]
+35 |   return path
+36 | }
+37 |
+38 | for (const alias of [false, true]) for (const [mode, phase] of [['before', 'before temporary preparation'], ['edit', 'temporary prepared'], ['late', 'validation finished, before rename']]) test(`snapshot never touches handwritten prose when an editor saves ${phase}${alias ? ' through an aliased input root' : ''}`, () => {
+39 |   const root = fixture(), result = run(inputRoot(root, alias), mode!)
+40 |   expect(result.injected).toBe(true)
+                               ^
+error: expect(received).toBe(expected)
+
+Expected: true
+Received: false
+
+      at <anonymous> (/workspace/trident/tests/results-snapshot-concurrency.test.ts:40:27)
+(fail) snapshot never touches handwritten prose when an editor saves validation finished, before rename through an aliased input root [40.28ms]
+(pass) snapshot preserves a separate editor's deletion at the delete boundary [54.70ms]
+(pass) snapshot preserves a separate editor's deletion at the late-delete boundary [58.83ms]
+48 |   expect(readdirSync(root).filter(file => file.includes('.pending-'))).toEqual([])
+49 | })
+50 |
+51 | for (const alias of [false, true]) for (const mode of ['delete', 'late-delete']) test(`snapshot preserves a separate editor's deletion at the ${mode} boundary${alias ? ' through an aliased input root' : ''}`, () => {
+52 |   const root = fixture(), result = run(inputRoot(root, alias), mode)
+53 |   expect(result.injected).toBe(true)
+                               ^
+error: expect(received).toBe(expected)
+
+Expected: true
+Received: false
+
+      at <anonymous> (/workspace/trident/tests/results-snapshot-concurrency.test.ts:53:27)
+(fail) snapshot preserves a separate editor's deletion at the delete boundary through an aliased input root [40.12ms]
+48 |   expect(readdirSync(root).filter(file => file.includes('.pending-'))).toEqual([])
+49 | })
+50 |
+51 | for (const alias of [false, true]) for (const mode of ['delete', 'late-delete']) test(`snapshot preserves a separate editor's deletion at the ${mode} boundary${alias ? ' through an aliased input root' : ''}`, () => {
+52 |   const root = fixture(), result = run(inputRoot(root, alias), mode)
+53 |   expect(result.injected).toBe(true)
+                               ^
+error: expect(received).toBe(expected)
+
+Expected: true
+Received: false
+
+      at <anonymous> (/workspace/trident/tests/results-snapshot-concurrency.test.ts:53:27)
+(fail) snapshot preserves a separate editor's deletion at the late-delete boundary through an aliased input root [40.60ms]
+(pass) snapshot ownership excludes a concurrent write generation before publication [71.51ms]
+(pass) snapshot ownership excludes a concurrent check generation before publication [61.20ms]
+(pass) snapshot ownership excludes a concurrent alias generation before publication [60.79ms]
+(pass) snapshot ownership excludes a concurrent temp generation before publication [58.87ms]
+(pass) a changed benchmark input aborts generation and a subsequent stable retry recovers [48.65ms]
+(pass) the reproduced mixed-generation schedule cannot complete either overlapping generation against changed inputs [82.59ms]
+77 |   expect(result.recoveredFacts).toContain('id="fact-drawing-correct"></a> Drawing correct results | 3 |')
+78 | })
+79 |
+80 | for (const alias of [false, true]) test(`the reproduced mixed-generation schedule cannot complete either overlapping generation against changed inputs${alias ? ' through an aliased input root' : ''}`, () => {
+81 |   const root = fixture(), result = run(inputRoot(root, alias), 'mixed')
+82 |   expect(result.injected).toBe(true)
+                               ^
+error: expect(received).toBe(expected)
+
+Expected: true
+Received: false
+
+      at <anonymous> (/workspace/trident/tests/results-snapshot-concurrency.test.ts:82:27)
+(fail) the reproduced mixed-generation schedule cannot complete either overlapping generation against changed inputs through an aliased input root [43.48ms]
+
+ 11 pass
+ 6 fail
+ 88 expect() calls
+Ran 17 tests across 1 file. [994.00ms]
