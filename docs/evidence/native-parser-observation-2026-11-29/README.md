@@ -63,4 +63,8 @@ documents remain intact; current reductions can apply the correction explicitly.
 
 Related portable evidence: [root/API parity](public-root-parity/README.md),
 [Gantt](gantt/README.md), [Class](class/README.md), and
-[Sequence](sequence/README.md).
+[Sequence](sequence/README.md), [State](state/README.md),
+[Treeview/Railroad](tree-railroad/README.md), and the
+[78 actual targeted callback results](targeted-callbacks/README.md).
+
+Captured presentation logs have trailing whitespace removed; retained JSON results, native observations and model properties are unchanged. Manifest digests identify the packaged bytes.

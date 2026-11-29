@@ -51,7 +51,7 @@
     },
     {
       "path": "red.log",
-      "sha256": "a8d999b560e7599b9a15680cb9a863894a95671f2f306f286f0bf3b019427dfd"
+      "sha256": "315bdce544f37f42e8bc8c98aa34645981d6c255ca5f1ad4cd5aaa01c159870b"
     },
     {
       "path": "reproduce.mjs",

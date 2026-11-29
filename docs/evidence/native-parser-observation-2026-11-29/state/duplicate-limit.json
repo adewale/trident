@@ -1,0 +1,177 @@
+{
+  "artifacts": [
+    {
+      "version": "0.5.7",
+      "revision": "927b907d79325d8db5b6b892f51fd7b3fd7c94d6",
+      "archiveSha256": "98a0cc422976e479c25010ac3ebfe8b1c08a70ac26470050c6a6f92f8ce984bb"
+    },
+    {
+      "version": "0.5.7",
+      "revision": "e78e68a7448b13ff54668578e9b29ca8b59f4b6c",
+      "archiveSha256": "3931cbb2e33af62364028ce06ac6e1e68301f53918e4b4a3952f3059df651d54"
+    }
+  ],
+  "all15NativeEventStreamsEqual": true,
+  "counterexamples": [
+    {
+      "artifact": "frozen927",
+      "pair": [
+        "duplicate-A",
+        "duplicate-B"
+      ],
+      "structuredEventsEqualWithTextRemoved": true,
+      "typedBodyEqual": true,
+      "renderedOutputEqual": true,
+      "referenceDocuments": [
+        [
+          {
+            "stmt": "state",
+            "id": "A",
+            "type": "default",
+            "description": ""
+          },
+          {
+            "stmt": "state",
+            "id": "B",
+            "type": "default",
+            "description": ""
+          },
+          {
+            "stmt": "state",
+            "id": "A",
+            "type": "default",
+            "description": ""
+          }
+        ],
+        [
+          {
+            "stmt": "state",
+            "id": "A",
+            "type": "default",
+            "description": ""
+          },
+          {
+            "stmt": "state",
+            "id": "B",
+            "type": "default",
+            "description": ""
+          },
+          {
+            "stmt": "state",
+            "id": "B",
+            "type": "default",
+            "description": ""
+          }
+        ]
+      ]
+    },
+    {
+      "artifact": "frozen927",
+      "pair": [
+        "bare-id",
+        "alias-id"
+      ],
+      "structuredEventsEqualWithTextRemoved": true,
+      "typedBodyEqual": false,
+      "renderedOutputEqual": true,
+      "referenceDocuments": [
+        [
+          {
+            "stmt": "state",
+            "id": "A",
+            "type": "default",
+            "description": ""
+          }
+        ],
+        [
+          {
+            "stmt": "state",
+            "id": "A",
+            "type": "default",
+            "description": "A"
+          }
+        ]
+      ]
+    },
+    {
+      "artifact": "locale78",
+      "pair": [
+        "duplicate-A",
+        "duplicate-B"
+      ],
+      "structuredEventsEqualWithTextRemoved": true,
+      "typedBodyEqual": true,
+      "renderedOutputEqual": true,
+      "referenceDocuments": [
+        [
+          {
+            "stmt": "state",
+            "id": "A",
+            "type": "default",
+            "description": ""
+          },
+          {
+            "stmt": "state",
+            "id": "B",
+            "type": "default",
+            "description": ""
+          },
+          {
+            "stmt": "state",
+            "id": "A",
+            "type": "default",
+            "description": ""
+          }
+        ],
+        [
+          {
+            "stmt": "state",
+            "id": "A",
+            "type": "default",
+            "description": ""
+          },
+          {
+            "stmt": "state",
+            "id": "B",
+            "type": "default",
+            "description": ""
+          },
+          {
+            "stmt": "state",
+            "id": "B",
+            "type": "default",
+            "description": ""
+          }
+        ]
+      ]
+    },
+    {
+      "artifact": "locale78",
+      "pair": [
+        "bare-id",
+        "alias-id"
+      ],
+      "structuredEventsEqualWithTextRemoved": true,
+      "typedBodyEqual": false,
+      "renderedOutputEqual": true,
+      "referenceDocuments": [
+        [
+          {
+            "stmt": "state",
+            "id": "A",
+            "type": "default",
+            "description": ""
+          }
+        ],
+        [
+          {
+            "stmt": "state",
+            "id": "A",
+            "type": "default",
+            "description": "A"
+          }
+        ]
+      ]
+    }
+  ]
+}

@@ -3,7 +3,7 @@ bun test v1.4.5 (a7733435c)
 tests/results-snapshot-concurrency.test.ts:
 28 |   return JSON.parse(result.stdout)
 29 | }
-30 | 
+30 |
 31 | test('snapshot replacement detects a separate editor save immediately before committing a fact document', () => {
 32 |   const root = fixture(), result = run(root, 'edit')
 33 |   expect(result.error).toContain('changed during results snapshot')
@@ -13,7 +13,7 @@ error: Received value must be an array type, or both received and expected value
 (fail) snapshot replacement detects a separate editor save immediately before committing a fact document [64.92ms]
 39 |   expect(readdirSync(root).filter(file => file.includes('.pending-'))).toEqual([])
 40 | })
-41 | 
+41 |
 42 | test('snapshot conflict detection preserves a separately deleted fact document', () => {
 43 |   const root = fixture(), result = run(root, 'delete')
 44 |   expect(result.error).toContain('changed during results snapshot')
@@ -79,7 +79,7 @@ Received: true
 (fail) snapshot ownership excludes a concurrent temp generation before publication [77.55ms]
 59 |   expect(result.recoveryError).toBeUndefined()
 60 | })
-61 | 
+61 |
 62 | test('a changed benchmark input aborts generation and a subsequent stable retry recovers', () => {
 63 |   const result = run(fixture(), 'input')
 64 |   expect(result.error).toContain('changed during results snapshot')
@@ -89,7 +89,7 @@ error: Received value must be an array type, or both received and expected value
 (fail) a changed benchmark input aborts generation and a subsequent stable retry recovers [64.83ms]
 67 |   expect(result.recoveredDocument).toContain('<!-- fact:drawing-correct -->3<!-- /fact -->')
 68 | })
-69 | 
+69 |
 70 | test('the reproduced mixed-generation schedule cannot complete either overlapping generation against changed inputs', () => {
 71 |   const result = run(fixture(), 'mixed')
 72 |   expect(result.peer.completed).toBe(false)

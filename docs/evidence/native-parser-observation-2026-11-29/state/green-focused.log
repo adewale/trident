@@ -1,0 +1,59 @@
+Historical local verification; not a benchmark collection or CI result.
+Command: bun test tests/fidelity-agentic-state-documents.test.ts tests/fidelity-views-state.test.ts tests/fidelity-schema-views.test.ts
+
+bun test v1.4.5 (a7733435c)
+
+tests/fidelity-agentic-state-documents.test.ts:
+(pass) original StateDoc reads retained by public native values: self-link [2.63ms]
+(pass) original StateDoc reads retained by public native values: group-names [0.61ms]
+(pass) original StateDoc reads retained by public native values: group-descriptions [0.30ms]
+(pass) original StateDoc reads retained by public native values: class-node [0.46ms]
+(pass) original StateDoc reads retained by public native values: class-start [0.27ms]
+(pass) original StateDoc reads retained by public native values: comments-count [0.20ms]
+(pass) original StateDoc reads retained by public native values: comments-find [0.19ms]
+(pass) native State documents are lazy, nested and ordered independently of final node membership [0.51ms]
+(pass) unattributable native State documents stay gaps: duplicate-A [1.96ms]
+(pass) unattributable native State documents stay gaps: duplicate-B [0.26ms]
+(pass) unattributable native State documents stay gaps: repeat-description [0.15ms]
+(pass) reopened observations cannot replace a coalesced native body with one invented document [0.38ms]
+(pass) equal-id display labels do not invent a declaration description: bare-id [0.29ms]
+(pass) equal-id display labels do not invent a declaration description: alias-id [0.13ms]
+(pass) State document projection never interprets arbitrary statement text [0.46ms]
+(pass) mismatched, incomplete and unreviewed observation records cannot supply State documents [1.68ms]
+(pass) a failed public render observation remains a native fault, never an empty document [0.21ms]
+
+tests/fidelity-views-state.test.ts:
+(pass) a flowchart-graph state model answers the root document in Mermaid vocabulary [1.78ms]
+(pass) state layout data follows dataFetcher: shapes, parents, note groups and dashed note edges [1.13ms]
+(pass) a transition between documents in a global edge list has no recorded document [0.69ms]
+(pass) a port keeping Mermaid records is read directly, with Rust None as Mermaid writes it [0.68ms]
+(pass) a concurrency region kept without an id leaves its ids unsupported, not invented [1.09ms]
+(pass) nested documents name each [*] by its document; composite markers are undone only where unambiguous [1.09ms]
+(pass) models that collapse readings declare only those readings unsupported [1.92ms]
+
+tests/fidelity-schema-views.test.ts:
+(pass) an index-addressed graph maps identities, markers and strokes into Mermaid vocabulary [0.96ms]
+(pass) a concept the native model does not carry is unsupported; an unmapped expected field is a gap [0.20ms]
+(pass) ER cardinalities follow Mermaid: cardA from the right-hand marker, IDENTIFYING for a solid line [0.58ms]
+(pass) class relations, notes and absent notes [1.27ms]
+(pass) Ondine has no model, and an AST view claims only what a resolved database can tell apart [0.71ms]
+(pass) zombie-mermaid: crow's-foot words map to Mermaid cardinalities; beautiful-mermaid's association is not a recorded marker [0.62ms]
+(pass) XMermaid: exactly_one is ONLY_ONE, and normalized class relations are unsupported [0.28ms]
+(pass) XMermaid flowchart: a null label is the id on a bare node; style words and markers make the edge type [0.58ms]
+(pass) agentic-mermaid class relations: markerAt and kind give each end; notes keep their class [0.50ms]
+(pass) VitePress relations keep no marker side; Merslim ER keeps keys but not cardinalities [0.85ms]
+(pass) Frankenmermaid flowchart IR: arrow words name both ends and the line; subgraphs come out innermost first [0.98ms]
+(pass) C4 views: Mermaid shape types, the global boundary, and what each model keeps [1.00ms]
+(pass) sequence: block events flatten into Mermaid start, section and end markers in source order [1.44ms]
+(pass) ports: kanban sections and getData nodes; treeView root [0.49ms]
+(pass) Pele and Bezel event modeling relations expose only each endpoint's frame id [0.36ms]
+(pass) Pele's XY chart keeps axes and plots; a plot's colour is Mermaid's theme [0.21ms]
+(pass) Pele's requirement edges follow Mermaid's id translation; their styling is the renderer's [0.22ms]
+(pass) a bridged port's requirements are a Map, and its Kanban section keeps its icon [0.33ms]
+(pass) a tree view AST gets a directory's trailing slash back; an ambiguous icon is not guessed [0.16ms]
+(pass) Loom's mindmap maps each node's text and nesting; its ids and shapes stay unmapped [0.18ms]
+
+ 44 pass
+ 0 fail
+ 254 expect() calls
+Ran 44 tests across 3 files. [61.00ms]

@@ -1,0 +1,23 @@
+{
+  "problem": "Snapshot ownership canonicalizes the output root. macOS /var aliases /private/var, so the earlier diagnostic assertion expected the wrong path.",
+  "productionWorkerChanged": false,
+  "macOSCI": {
+    "commit": "0db46fed506ed667e9f764c5d363dab80c8a017e",
+    "job": 141454073800,
+    "failures": 3,
+    "affected": "three obsolete-managed-output diagnostics"
+  },
+  "isolatedAliasReproduction": {
+    "method": "Run the unchanged 15-test file under a TMPDIR symlink, retaining current publication code. Compare the prior assertion with the canonical-path assertion.",
+    "prior": {
+      "passed": 12,
+      "failed": 3
+    },
+    "updated": {
+      "passed": 15,
+      "failed": 0,
+      "assertions": 73
+    }
+  },
+  "change": "Use join(realpathSync(root), managed) in the exact obsolete-output diagnostic expectation. Cleanup and no-mutation assertions remain intact."
+}

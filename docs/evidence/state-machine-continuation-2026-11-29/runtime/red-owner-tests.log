@@ -15,7 +15,7 @@ error: expect(received).toEqual(expected)
 -   "status": 0,
 -   "stderr": "",
 +   "status": 1,
-+   "stderr": 
++   "stderr":
 + "Traceback (most recent call last):
 +   File "<string>", line 28, in <module>
 + RuntimeError: parser survived owner death: R
@@ -42,7 +42,7 @@ error: expect(received).toEqual(expected)
 -   "status": 0,
 -   "stderr": "",
 +   "status": 1,
-+   "stderr": 
++   "stderr":
 + "Traceback (most recent call last):
 +   File "<string>", line 28, in <module>
 + RuntimeError: parser survived owner death: R
@@ -69,7 +69,7 @@ error: expect(received).toEqual(expected)
 -   "status": 0,
 -   "stderr": "",
 +   "status": 1,
-+   "stderr": 
++   "stderr":
 + "Traceback (most recent call last):
 +   File "<string>", line 28, in <module>
 + RuntimeError: parser survived owner death: R
@@ -96,7 +96,7 @@ error: expect(received).toEqual(expected)
 -   "status": 0,
 -   "stderr": "",
 +   "status": 1,
-+   "stderr": 
++   "stderr":
 + "Traceback (most recent call last):
 +   File "<string>", line 28, in <module>
 + RuntimeError: parser survived owner death: R

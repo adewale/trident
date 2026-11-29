@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { existsSync, readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync, realpathSync } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { writeSnapshot } from '../unified/results-snapshot.ts'
@@ -98,7 +98,7 @@ for (const managed of ['docs/davebench-families.md', 'docs/davebench-completion.
     writeFileSync(path, 'A generated page from the preceding result generation.\n')
     writeFileSync(notes, 'Keep this independently maintained document.\n')
     const results = readFileSync(join(root, 'RESULTS.md'), 'utf8')
-    expect(() => writeSnapshot(root, true)).toThrow('obsolete output ' + path)
+    expect(() => writeSnapshot(root, true)).toThrow('obsolete output ' + join(realpathSync(root), managed))
     expect(readFileSync(path, 'utf8')).toBe('A generated page from the preceding result generation.\n')
     expect(readFileSync(join(root, 'RESULTS.md'), 'utf8')).toBe(results)
     writeSnapshot(root)

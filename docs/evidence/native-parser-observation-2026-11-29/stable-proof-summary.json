@@ -1,0 +1,42 @@
+{
+  "artifact": {
+    "project": "adewale/agentic-mermaid",
+    "version": "0.5.6",
+    "revision": null,
+    "registryIntegrity": "sha512-fHA2btF+GZ6s+AInzOJFzQQOCRX1ntFG94fpmu68TECTXg5iTOeDiVvhT6AhyALXtcDCpr51EfJFGipjq642TQ==",
+    "moduleSha256": "01c277a6b3e55bf99d313e9ce0aea0860f46f80f5a09f74913007d0915028fdf",
+    "installedClosureSha256": "6f991b2cefdc2f4bafd3f40c7b25281d1e2dc64ac50ab37b5336613f51fd286d",
+    "observationRootEntrySha256": "5d910ddc4658b2c0423c390e206aa36ce31eb7873f0d0bb558ea609c255499f1"
+  },
+  "providedArtifactVerification": "passed",
+  "existingProbes": 99,
+  "supplementalPublicRendererProbes": 13,
+  "conceptsRetracted": 7,
+  "exactReasonsRetracted": 8,
+  "retractionReview": "../fidelity-model-concept-disproof-2026-11-29-agentic-stable.json",
+  "keyedDuplicateNativeBodySame": true,
+  "keyedDuplicateStructuredValuesSame": true,
+  "files": [
+    {
+      "path": "stable056-public-probes.json.gz",
+      "sha256": "48e47db36c5f14b90bee426cb755ee89fc6f78adb603634077cd60d33f01662c",
+      "uncompressedSha256": "7809bf350d604a090fda035111b429219e215ee7911243a4d0cdc1189103359c",
+      "bytes": 14756,
+      "uncompressedBytes": 443894
+    },
+    {
+      "path": "stable056-renderer-probes.json.gz",
+      "sha256": "fac32722040c312dad145138a61b0b4ca908ce90a676871dbef953b0faac69ba",
+      "uncompressedSha256": "c8acf39311a064c1bd3c08b6cc5d7d19f2e90703735c008f1c2c2e6c9bd42ed0",
+      "bytes": 1983,
+      "uncompressedBytes": 39122
+    },
+    {
+      "path": "stable056-keyed-duplicate.json.gz",
+      "sha256": "ab68442190a65a20db0861476d3c6fbf631109a142424204a0a9c6a5334ce0de",
+      "uncompressedSha256": "9fbdfc0216d265fc4a26d698f8f0eb3eb6c9fe58bf5540ae32cab1be86cae164",
+      "bytes": 1278,
+      "uncompressedBytes": 11913
+    }
+  ]
+}

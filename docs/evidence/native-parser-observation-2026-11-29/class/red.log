@@ -4,7 +4,7 @@ tests/fidelity-agentic-class-observation.test.ts:
 1 | import { expect, test } from 'bun:test'
 2 | import captured from './fixtures/agentic-class-observation-models.json'
 3 | import { nativeSchemaView } from '../unified/mermaid-fidelity/schema-views.mjs'
-4 | 
+4 |
 5 | const hooks = { unavailable: (reason: string): never => { throw Error('gap: ' + reason) }, unsupported: (reason: string): never => { throw Error('unsupported: ' + reason) } }
                                                                                                                                                                              ^
 error: unsupported: Agentic renders assigned classDefs separately without retaining Mermaid's classDef/assignment mutation order
@@ -44,7 +44,7 @@ Received message: "unsupported: Agentic renders assigned classDefs separately wi
 1 | import { expect, test } from 'bun:test'
 2 | import captured from './fixtures/agentic-class-observation-models.json'
 3 | import { nativeSchemaView } from '../unified/mermaid-fidelity/schema-views.mjs'
-4 | 
+4 |
 5 | const hooks = { unavailable: (reason: string): never => { throw Error('gap: ' + reason) }, unsupported: (reason: string): never => { throw Error('unsupported: ' + reason) } }
                                                                                                                                                                              ^
 error: unsupported: Agentic renders assigned classDefs separately without retaining Mermaid's classDef/assignment mutation order

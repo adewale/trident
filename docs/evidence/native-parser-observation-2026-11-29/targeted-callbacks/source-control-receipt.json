@@ -1,0 +1,11 @@
+{
+  "protocol": "native-observation-source-control-receipt-context-v1",
+  "receipt": {
+    "protocol": "fidelity-control-v1",
+    "identity": "1add030cee8b4394c2cb91b4e3d1dd8e9c8433256cc84b4afad669db1229825f",
+    "resultsSha256": "ee0dd25199496f924df571a300b5fe2740b46d1ae2acef91f77bd9d511135868",
+    "auditSha256": "e147fc5ebee0e905dbe1f357659171689f71c2b8326538ccf5cc547744d83bfb",
+    "environmentSha256": "269d39f6b800a31984a9ce3ac8142ba1883bc8344ca5680c03575294905af664"
+  },
+  "note": "The receipt hashes refer to the original complete410-callback raw control files. target-audits.json.gz is an explicitly selected39-record control subset plus39records per candidate; its packaged bytes have their own SHA256SUMS entry."
+}

@@ -1,0 +1,36 @@
+{
+  "protocol": "native-parser-observation-repository-reference-bytes-v1",
+  "note": "These source/fixture bytes are already retained in the repository and are not duplicated here. Hashes describe the actual bytes referenced when packaging this evidence.",
+  "files": [
+    {
+      "repositoryPath": "unified/mermaid-fidelity/treeview-observation.mjs",
+      "sha256": "70ee908b6ba9867753f1c4d569a9015d4023368e5b7f83060484a0a446c7b072",
+      "bytes": 2426
+    },
+    {
+      "repositoryPath": "unified/mermaid-fidelity/railroad-observation.mjs",
+      "sha256": "84b167ff975e7ffc25b95632f4b3d9eab741b31d3d462de38af52ee790c23ccf",
+      "bytes": 3031
+    },
+    {
+      "repositoryPath": "tests/fidelity-agentic-treeview-observation.test.ts",
+      "sha256": "3b3ced300cb98eb71bcac8be6ae89d9fb5130477a679ab40f0c8103115588878",
+      "bytes": 3721
+    },
+    {
+      "repositoryPath": "tests/fidelity-agentic-railroad-observation.test.ts",
+      "sha256": "c72abfa0019b50c4c922f26b6492711571d050e900f258ae40d6720ce214a9f4",
+      "bytes": 5072
+    },
+    {
+      "repositoryPath": "tests/fixtures/agentic-head-treeview-observation.json",
+      "sha256": "3889683b506513b7a37864122d6ffae3ee692a08e2bddc0d5f35164597d79143",
+      "bytes": 115892
+    },
+    {
+      "repositoryPath": "tests/fixtures/agentic-head-railroad-observation.json",
+      "sha256": "86a738090d53b1a1f9a98ea26e6f14b08423aca560719dfd4a17973d78c2943a",
+      "bytes": 327116
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "protocol": "native-treeview-railroad-contract-proof-v1",
+  "artifacts": {
+    "frozen927": {
+      "artifact": {
+        "version": "0.5.7",
+        "revision": "927b907d79325d8db5b6b892f51fd7b3fd7c94d6",
+        "sha256": "98a0cc422976e479c25010ac3ebfe8b1c08a70ac26470050c6a6f92f8ce984bb"
+      },
+      "allNativeAssociationsOneToOne": true,
+      "fourOriginalBoxPairs": {
+        "flat list": {
+          "box": [
+            4,
+            8,
+            8,
+            4
+          ],
+          "indent": [
+            4,
+            8,
+            8,
+            4
+          ],
+          "equal": true
+        },
+        "nested directories": {
+          "box": [
+            4,
+            8,
+            12,
+            12,
+            8,
+            12,
+            4
+          ],
+          "indent": [
+            4,
+            8,
+            12,
+            12,
+            8,
+            12,
+            4
+          ],
+          "equal": true
+        },
+        "with annotations": {
+          "box": [
+            4,
+            8,
+            8,
+            4
+          ],
+          "indent": [
+            4,
+            8,
+            8,
+            4
+          ],
+          "equal": true
+        },
+        "deeply nested (4 levels)": {
+          "box": [
+            4,
+            8,
+            12,
+            16,
+            12,
+            8
+          ],
+          "indent": [
+            4,
+            8,
+            12,
+            16,
+            12,
+            8
+          ],
+          "equal": true
+        }
+      },
+      "railroad": {
+        "railroad-missing": {
+          "kind": "preserved",
+          "thrownError": null,
+          "nativeEvents": 0
+        },
+        "ebnf-missing": {
+          "kind": "preserved",
+          "thrownError": null,
+          "nativeEvents": 0
+        },
+        "abnf-missing": {
+          "kind": "preserved",
+          "thrownError": null,
+          "nativeEvents": 0
+        },
+        "peg-missing": {
+          "kind": "preserved",
+          "thrownError": null,
+          "nativeEvents": 0
+        },
+        "railroad-valid": {
+          "kind": "railroad",
+          "thrownError": null,
+          "nativeEvents": 3
+        },
+        "railroad-invalid": {
+          "kind": "opaque",
+          "thrownError": null,
+          "nativeEvents": 0
+        }
+      },
+      "publicObservationSurfaces": [
+        "."
+      ],
+      "publicRailroadOrTreeSpecificParsers": {
+        ".": [],
+        "./agent": [],
+        "./agent/core": [],
+        "./svg": [],
+        "./svg/styles": [],
+        "./browser/lazy": [],
+        "./zenuml": []
+      }
+    },
+    "locale78": {
+      "artifact": {
+        "version": "0.5.7",
+        "revision": "e78e68a7448b13ff54668578e9b29ca8b59f4b6c",
+        "sha256": "3931cbb2e33af62364028ce06ac6e1e68301f53918e4b4a3952f3059df651d54"
+      },
+      "allNativeAssociationsOneToOne": true,
+      "fourOriginalBoxPairs": {
+        "flat list": {
+          "box": [
+            4,
+            8,
+            8,
+            4
+          ],
+          "indent": [
+            4,
+            8,
+            8,
+            4
+          ],
+          "equal": true
+        },
+        "nested directories": {
+          "box": [
+            4,
+            8,
+            12,
+            12,
+            8,
+            12,
+            4
+          ],
+          "indent": [
+            4,
+            8,
+            12,
+            12,
+            8,
+            12,
+            4
+          ],
+          "equal": true
+        },
+        "with annotations": {
+          "box": [
+            4,
+            8,
+            8,
+            4
+          ],
+          "indent": [
+            4,
+            8,
+            8,
+            4
+          ],
+          "equal": true
+        },
+        "deeply nested (4 levels)": {
+          "box": [
+            4,
+            8,
+            12,
+            16,
+            12,
+            8
+          ],
+          "indent": [
+            4,
+            8,
+            12,
+            16,
+            12,
+            8
+          ],
+          "equal": true
+        }
+      },
+      "railroad": {
+        "railroad-missing": {
+          "kind": "preserved",
+          "thrownError": null,
+          "nativeEvents": 0
+        },
+        "ebnf-missing": {
+          "kind": "preserved",
+          "thrownError": null,
+          "nativeEvents": 0
+        },
+        "abnf-missing": {
+          "kind": "preserved",
+          "thrownError": null,
+          "nativeEvents": 0
+        },
+        "peg-missing": {
+          "kind": "preserved",
+          "thrownError": null,
+          "nativeEvents": 0
+        },
+        "railroad-valid": {
+          "kind": "railroad",
+          "thrownError": null,
+          "nativeEvents": 3
+        },
+        "railroad-invalid": {
+          "kind": "opaque",
+          "thrownError": null,
+          "nativeEvents": 0
+        }
+      },
+      "publicObservationSurfaces": [
+        "."
+      ],
+      "publicRailroadOrTreeSpecificParsers": {
+        ".": [],
+        "./agent": [],
+        "./agent/core": [],
+        "./svg": [],
+        "./svg/styles": [],
+        "./browser/lazy": [],
+        "./zenuml": []
+      }
+    }
+  },
+  "fixtureReferences": [
+    "tests/fixtures/agentic-head-treeview-observation.json",
+    "tests/fixtures/agentic-head-railroad-observation.json"
+  ],
+  "targetedVerification": "../targeted-callbacks/verification.json",
+  "knownRemainingLimit": "All four original headerless Railroad inputs return preserved/unknown and emit zero Railroad observation events on both artifacts. No public strict family-specific parser is exposed; no exception was fabricated."
+}

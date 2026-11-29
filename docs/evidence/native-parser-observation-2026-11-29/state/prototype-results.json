@@ -1,0 +1,264 @@
+[
+  {
+    "label": "frozen927",
+    "artifact": {
+      "version": "0.5.7",
+      "revision": "927b907d79325d8db5b6b892f51fd7b3fd7c94d6",
+      "archiveSha256": "98a0cc422976e479c25010ac3ebfe8b1c08a70ac26470050c6a6f92f8ce984bb"
+    },
+    "operation": "withParserObservation(state, renderMermaidASCII)",
+    "callbacks": [
+      {
+        "key": "packages/mermaid/src/diagrams/state/stateDiagram-v2.spec.js\u000028",
+        "name": "state diagram V2,  when parsing an info graph it A composite state should be able to link to itself",
+        "status": "all-original-assertions-pass"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/state/parser/state-parser.spec.js\u00008",
+        "name": "state parser can parse... groups (clusters/containers) state \"Group Name\" as stateIdentifier",
+        "status": "all-original-assertions-pass"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/state/parser/state-parser.spec.js\u00009",
+        "name": "state parser can parse... groups (clusters/containers) group has a state with stateID AS \"state name\" and state2ID: \"another state name\"",
+        "status": "all-original-assertions-pass"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/state/parser/state-style.spec.js\u000011",
+        "name": "ClassDefs and classes when parsing a State diagram class for a state (classDef) applying to states in the diagram ::: syntax inside composite states can be applied to a state inside a composite state",
+        "status": "all-original-assertions-pass"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/state/parser/state-style.spec.js\u000012",
+        "name": "ClassDefs and classes when parsing a State diagram class for a state (classDef) applying to states in the diagram ::: syntax inside composite states can be applied to a [*] state inside a composite state",
+        "status": "all-original-assertions-pass"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/state/parser/state-style.spec.js\u000013",
+        "name": "ClassDefs and classes when parsing a State diagram class for a state (classDef) applying to states in the diagram comments parsing working inside states",
+        "status": "all-original-assertions-pass"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/state/parser/state-style.spec.js\u000015",
+        "name": "ClassDefs and classes when parsing a State diagram class for a state (classDef) applying to states in the diagram comments parsing should handle comments correctly inside states",
+        "status": "all-original-assertions-pass"
+      }
+    ],
+    "controls": [
+      {
+        "key": "order",
+        "refused": false,
+        "documentEntries": [
+          {
+            "stmt": "state",
+            "id": "A"
+          },
+          {
+            "stmt": "relation",
+            "from": "A",
+            "to": "B"
+          },
+          {
+            "stmt": "state",
+            "id": "C"
+          },
+          {
+            "stmt": "relation",
+            "from": "B",
+            "to": "C"
+          }
+        ]
+      },
+      {
+        "key": "nested",
+        "refused": false,
+        "documentEntries": [
+          {
+            "stmt": "state",
+            "id": "A"
+          },
+          {
+            "stmt": "state",
+            "id": "Inner"
+          },
+          {
+            "stmt": "relation",
+            "from": "A",
+            "to": "Inner"
+          }
+        ]
+      },
+      {
+        "key": "duplicate-A",
+        "refused": true,
+        "reason": "State statement has no uniquely attributable structured declaration/relation value"
+      },
+      {
+        "key": "duplicate-B",
+        "refused": true,
+        "reason": "State statement has no uniquely attributable structured declaration/relation value"
+      },
+      {
+        "key": "bare-id",
+        "refused": false,
+        "documentEntries": [
+          {
+            "stmt": "state",
+            "id": "A"
+          }
+        ]
+      },
+      {
+        "key": "alias-id",
+        "refused": false,
+        "documentEntries": [
+          {
+            "stmt": "state",
+            "id": "A"
+          }
+        ]
+      },
+      {
+        "key": "repeat-description",
+        "refused": true,
+        "reason": "State statement has no uniquely attributable structured declaration/relation value"
+      },
+      {
+        "key": "reopened",
+        "refused": true,
+        "reason": "Reopened native composite merges separate Mermaid documents"
+      }
+    ]
+  },
+  {
+    "label": "locale78",
+    "artifact": {
+      "version": "0.5.7",
+      "revision": "e78e68a7448b13ff54668578e9b29ca8b59f4b6c",
+      "archiveSha256": "3931cbb2e33af62364028ce06ac6e1e68301f53918e4b4a3952f3059df651d54"
+    },
+    "operation": "withParserObservation(state, renderMermaidASCII)",
+    "callbacks": [
+      {
+        "key": "packages/mermaid/src/diagrams/state/stateDiagram-v2.spec.js\u000028",
+        "name": "state diagram V2,  when parsing an info graph it A composite state should be able to link to itself",
+        "status": "all-original-assertions-pass"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/state/parser/state-parser.spec.js\u00008",
+        "name": "state parser can parse... groups (clusters/containers) state \"Group Name\" as stateIdentifier",
+        "status": "all-original-assertions-pass"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/state/parser/state-parser.spec.js\u00009",
+        "name": "state parser can parse... groups (clusters/containers) group has a state with stateID AS \"state name\" and state2ID: \"another state name\"",
+        "status": "all-original-assertions-pass"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/state/parser/state-style.spec.js\u000011",
+        "name": "ClassDefs and classes when parsing a State diagram class for a state (classDef) applying to states in the diagram ::: syntax inside composite states can be applied to a state inside a composite state",
+        "status": "all-original-assertions-pass"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/state/parser/state-style.spec.js\u000012",
+        "name": "ClassDefs and classes when parsing a State diagram class for a state (classDef) applying to states in the diagram ::: syntax inside composite states can be applied to a [*] state inside a composite state",
+        "status": "all-original-assertions-pass"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/state/parser/state-style.spec.js\u000013",
+        "name": "ClassDefs and classes when parsing a State diagram class for a state (classDef) applying to states in the diagram comments parsing working inside states",
+        "status": "all-original-assertions-pass"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/state/parser/state-style.spec.js\u000015",
+        "name": "ClassDefs and classes when parsing a State diagram class for a state (classDef) applying to states in the diagram comments parsing should handle comments correctly inside states",
+        "status": "all-original-assertions-pass"
+      }
+    ],
+    "controls": [
+      {
+        "key": "order",
+        "refused": false,
+        "documentEntries": [
+          {
+            "stmt": "state",
+            "id": "A"
+          },
+          {
+            "stmt": "relation",
+            "from": "A",
+            "to": "B"
+          },
+          {
+            "stmt": "state",
+            "id": "C"
+          },
+          {
+            "stmt": "relation",
+            "from": "B",
+            "to": "C"
+          }
+        ]
+      },
+      {
+        "key": "nested",
+        "refused": false,
+        "documentEntries": [
+          {
+            "stmt": "state",
+            "id": "A"
+          },
+          {
+            "stmt": "state",
+            "id": "Inner"
+          },
+          {
+            "stmt": "relation",
+            "from": "A",
+            "to": "Inner"
+          }
+        ]
+      },
+      {
+        "key": "duplicate-A",
+        "refused": true,
+        "reason": "State statement has no uniquely attributable structured declaration/relation value"
+      },
+      {
+        "key": "duplicate-B",
+        "refused": true,
+        "reason": "State statement has no uniquely attributable structured declaration/relation value"
+      },
+      {
+        "key": "bare-id",
+        "refused": false,
+        "documentEntries": [
+          {
+            "stmt": "state",
+            "id": "A"
+          }
+        ]
+      },
+      {
+        "key": "alias-id",
+        "refused": false,
+        "documentEntries": [
+          {
+            "stmt": "state",
+            "id": "A"
+          }
+        ]
+      },
+      {
+        "key": "repeat-description",
+        "refused": true,
+        "reason": "State statement has no uniquely attributable structured declaration/relation value"
+      },
+      {
+        "key": "reopened",
+        "refused": true,
+        "reason": "Reopened native composite merges separate Mermaid documents"
+      }
+    ]
+  }
+]

@@ -78,3 +78,5 @@ TRIDENT_FIDELITY_TEST_RUNTIME=/path/to/fidelity-runtime bun test tests/fidelity-
 ```
 
 The [snapshot test](../../../tests/results-snapshot-concurrency.test.ts) and [standalone race driver](../../../tests/fixtures/results-snapshot-race-driver.mjs) retain deterministic separate-process scheduling at real filesystem boundaries. Historical PIDs/local paths in raw records are observations, not dependencies. Workspace-bound diagnostic scripts, caches, binaries and temporary fixture trees are excluded. The portable model/trace checks do not recreate all historical production setups or prove TypeScript/JavaScript semantics. These fixes change execution identity and require fresh campaign evidence under the combined frozen source; previous campaign contamination is not inferred.
+
+Captured presentation logs have trailing whitespace removed; retained JSON results, native observations and model properties are unchanged. Manifest digests identify the packaged bytes.
