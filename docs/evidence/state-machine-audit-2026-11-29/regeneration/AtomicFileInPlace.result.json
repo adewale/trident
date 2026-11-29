@@ -1,0 +1,1 @@
+{"status":"invariant","name":"NoPartialTarget","generated":2,"distinct":2,"queue":0,"depth":2,"trace":[{"action":null,"state":{"target":"0","temporary":"0","pc":"0"}},{"action":"StartWrite","state":{"target":"1","temporary":"1","pc":"1"}}]}

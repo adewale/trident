@@ -33,7 +33,7 @@ Native Wardley, Cynefin, Venn, Block, Timeline and C4 data are now exposed direc
 
 ## What the audit established
 
-Three sub-agents used [EveryState 0.4.1](https://github.com/mattzcarey/everystate) with the requested implicit-state-machine prompt. Finite models, failing mutations, production-path reproductions and trace conformance support **three repaired findings and four open findings**:
+Three sub-agents used [EveryState 0.4.1](https://github.com/mattzcarey/everystate) with the requested implicit-state-machine prompt. The [portable audit report](implicit-state-machine-audit-2026-11-29.md) includes the state/transition maps and executable bounded models. Finite models, failing mutations, production-path reproductions and trace conformance support **three repaired findings and four open findings**:
 
 | Boundary | Disposition |
 |---|---|
@@ -45,7 +45,7 @@ Three sub-agents used [EveryState 0.4.1](https://github.com/mattzcarey/everystat
 | Busy parser → abrupt POSIX owner death | Open: foreground SIGTERM can leave a detached parser; normal close/deadline reaping works. |
 | Concurrent cold source-cache initialization | Open: Git initialization can collide; one caller fails. No wrong-byte admission was established. |
 
-These bounded findings do not establish contamination of the sequential retained campaign or prove whole-program safety. Final portable audit evidence and the fresh benchmark reduction will extend the existing `docs/evidence/agentic-head-follow-up-2026-11-29/` evidence set.
+These bounded findings do not establish contamination of the sequential retained campaign or prove whole-program safety. The [audit evidence bundle](evidence/state-machine-audit-2026-11-29/README.md) records 14 models, 26 finite configurations and 17 trace-conformance checks, including deliberately failing controls.
 
 ## Measurements and unresolved boundaries
 

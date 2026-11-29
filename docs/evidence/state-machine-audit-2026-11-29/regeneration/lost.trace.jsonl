@@ -1,0 +1,4 @@
+{"action":null,"state":{"pc":0,"document":0,"captured":0,"edited":false}}
+{"action":"ReadDocument","state":{"pc":1,"document":0,"captured":0,"edited":false}}
+{"action":"EditDocument","state":{"pc":1,"document":1,"captured":0,"edited":true}}
+{"action":"PublishDocument","state":{"pc":2,"document":0,"captured":0,"edited":true}}

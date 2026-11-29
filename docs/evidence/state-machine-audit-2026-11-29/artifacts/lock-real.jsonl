@@ -1,0 +1,10 @@
+{"state":{"owner":"none","phase":{"w1":"waiting","w2":"waiting"}}}
+{"action":"Acquire","params":["w1"],"state":{"owner":"w1","phase":{"w1":"holding","w2":"waiting"}}}
+{"action":"Reject","params":["w2"],"state":{"owner":"w1","phase":{"w1":"holding","w2":"rejected"}}}
+{"action":"Crash","params":["w1"],"state":{"owner":"w1","phase":{"w1":"crashed","w2":"rejected"}}}
+{"action":"Retry","params":["w2"],"state":{"owner":"w1","phase":{"w1":"crashed","w2":"waiting"}}}
+{"action":"Reject","params":["w2"],"state":{"owner":"w1","phase":{"w1":"crashed","w2":"rejected"}}}
+{"action":"InspectDeadOwner","state":{"owner":"none","phase":{"w1":"crashed","w2":"rejected"}}}
+{"action":"Retry","params":["w2"],"state":{"owner":"none","phase":{"w1":"crashed","w2":"waiting"}}}
+{"action":"Acquire","params":["w2"],"state":{"owner":"w2","phase":{"w1":"crashed","w2":"holding"}}}
+{"action":"Release","params":["w2"],"state":{"owner":"none","phase":{"w1":"crashed","w2":"done"}}}

@@ -1,0 +1,1 @@
+{"status":"invariant","name":"NoOrphan","generated":4,"distinct":4,"queue":1,"depth":3,"trace":[{"action":null,"state":{"owner":"TRUE","phase":"\"initial\"","bridge":"FALSE"}},{"action":"Start","state":{"owner":"TRUE","phase":"\"ready\"","bridge":"TRUE"}},{"action":"AbruptOwnerExit","state":{"owner":"FALSE","phase":"\"abrupt\"","bridge":"TRUE"}}]}

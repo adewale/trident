@@ -1,0 +1,5 @@
+{"action":null,"state":{"pc":{"1":0,"2":0},"results":0,"facts":0}}
+{"action":"PublishResults","state":{"pc":{"1":1,"2":0},"results":1,"facts":0},"params":[1]}
+{"action":"PublishResults","state":{"pc":{"1":1,"2":1},"results":2,"facts":0},"params":[2]}
+{"action":"PublishFacts","state":{"pc":{"1":1,"2":2},"results":2,"facts":2},"params":[2]}
+{"action":"PublishFacts","state":{"pc":{"1":2,"2":2},"results":2,"facts":1},"params":[1]}

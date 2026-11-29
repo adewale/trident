@@ -1,0 +1,14 @@
+{
+  "expectedRunnerExit": 1,
+  "callbackOwnershipRecords": [
+    [
+      0,
+      "first cleanup"
+    ],
+    [
+      1,
+      "second cleanup"
+    ]
+  ],
+  "recordedBothDespiteBeforeAndAfterThrows": true
+}

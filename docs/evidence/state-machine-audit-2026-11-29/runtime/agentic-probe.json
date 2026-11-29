@@ -1,0 +1,9 @@
+{
+  "agentflowRetainedModel": true,
+  "layoutMutationIsolated": true,
+  "secondRequestIsolated": true,
+  "changedSourceRefusedHandoff": true,
+  "changedFamilyRefusedHandoff": true,
+  "capturedOptionsIgnoreLaterMutation": true,
+  "defaultsIgnorePreviousRequest": true
+}

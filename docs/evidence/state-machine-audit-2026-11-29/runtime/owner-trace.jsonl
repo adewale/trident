@@ -1,0 +1,3 @@
+{"state": {"owner": true, "bridge": false, "phase": "initial"}}
+{"action": "Start", "state": {"owner": true, "bridge": true, "phase": "ready"}}
+{"action": "AbruptOwnerExit", "state": {"owner": false, "bridge": true, "phase": "abrupt"}}

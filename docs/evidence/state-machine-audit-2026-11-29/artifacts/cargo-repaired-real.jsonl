@@ -1,0 +1,5 @@
+{"state": {"phase": {"A": "waiting", "B": "waiting"}, "target": {"A": "none", "B": "none"}, "copied": {"A": "none", "B": "none"}}}
+{"action": "Build", "params": ["A"], "state": {"phase": {"A": "built", "B": "waiting"}, "target": {"A": "A", "B": "none"}, "copied": {"A": "none", "B": "none"}}}
+{"action": "Build", "params": ["B"], "state": {"phase": {"A": "built", "B": "built"}, "target": {"A": "A", "B": "B"}, "copied": {"A": "none", "B": "none"}}}
+{"action": "Copy", "params": ["B"], "state": {"phase": {"A": "built", "B": "sealed"}, "target": {"A": "A", "B": "B"}, "copied": {"A": "none", "B": "B"}}}
+{"action": "Copy", "params": ["A"], "state": {"phase": {"A": "sealed", "B": "sealed"}, "target": {"A": "A", "B": "B"}, "copied": {"A": "A", "B": "B"}}}

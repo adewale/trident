@@ -1,0 +1,26 @@
+bun test v1.4.5 (a7733435c)
+
+tests/fidelity-views-version-review.test.ts:
+(pass) zombie-mermaid 5.16's note -> state edge is a note, never a transition, and its side is not inferred [1.76ms]
+(pass) Frankenmermaid 0.5.0 keeps a later concurrency region's start without Mermaid's divider id [2.39ms]
+(pass) zombie-mermaid 5.16 messages translate a recorded wrap; an unrecorded one stays absent [0.62ms]
+(pass) Agentic requirement direction is read as recorded, with no default filled in by the view [0.07ms]
+(pass) zombie-mermaid 5.17 participants translate a recorded wrap: / nowrap:; an unrecorded one stays absent [0.18ms]
+(pass) mermaid_core LabelText is read as native semantic text without flattening ordinary text records [0.78ms]
+(pass) Frankenmermaid 0.7 kanban reads retained card metadata without inventing fields for older IR [0.32ms]
+(pass) Frankenmermaid central connections come only from recorded message metadata [0.61ms]
+114 | 
+115 | test('Agentic unreleased model review requires captured archive bytes as well as the declared HEAD revision', () => {
+116 |   const revision = '927b907d79325d8db5b6b892f51fd7b3fd7c94d6', archiveSha256 = '98a0cc422976e479c25010ac3ebfe8b1c08a70ac26470050c6a6f92f8ce984bb'
+117 |   expect(unreviewedViewGap('adewale/agentic-mermaid', '0.5.7', revision, undefined, archiveSha256)).toBeUndefined()
+118 |   // A later archive cannot inherit this review by repeating its claimed commit.
+119 |   expect(unreviewedViewGap('adewale/agentic-mermaid', '0.5.7', revision, undefined, 'b'.repeat(64))).toContain('archive')
+                                                                                                           ^
+error: Received value must be an array type, or both received and expected values must be strings.
+      at <anonymous> (/workspace/trident/tests/fidelity-views-version-review.test.ts:119:102)
+(fail) Agentic unreleased model review requires captured archive bytes as well as the declared HEAD revision [0.20ms]
+
+ 8 pass
+ 1 fail
+ 24 expect() calls
+Ran 9 tests across 1 file. [32.00ms]

@@ -1,0 +1,12 @@
+{
+  "collectorExit": 143,
+  "afterFirstSignal": {
+    "child": "absent",
+    "descendant": "S"
+  },
+  "afterForcedCleanup": {
+    "child": "absent",
+    "descendant": "Z"
+  },
+  "retainedGroupKilledIgnoringDescendant": true
+}

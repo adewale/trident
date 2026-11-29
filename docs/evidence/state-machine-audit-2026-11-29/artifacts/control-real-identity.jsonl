@@ -1,0 +1,3 @@
+{"state":{"bytes":{"results":0,"audit":0,"environment":0},"requestedIdentity":"A","stage":"retained"}}
+{"action":"RequestOtherInputs","state":{"bytes":{"results":0,"audit":0,"environment":0},"requestedIdentity":"B","stage":"retained"}}
+{"action":"Validate","state":{"bytes":{"results":0,"audit":0,"environment":0},"requestedIdentity":"B","stage":"rejected"}}
