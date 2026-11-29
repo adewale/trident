@@ -1,0 +1,128 @@
+{
+  "protocol": "agentic-final-unassessed-evidence-v1",
+  "pin": "2086904e76c692331e34a45d7cc3bc30860d040e",
+  "controlIdentity": "6844f90f85c12786b19147c93e3a78b2231467b194ab4245e2d49dde9db5386e",
+  "scoredPopulation": 3327,
+  "unassessed": 11,
+  "counts": {
+    "box-virtual-indentation": 4,
+    "opaque-hash-comment": 3,
+    "unverified-headerless-fragment": 4
+  },
+  "reviewDecision": "Retain all 11 as unassessed. No source parsing, depth reconstruction, blanket absence confirmation or fabricated native exception was used to close them.",
+  "cases": [
+    {
+      "key": "packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js\u000064",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js\u000064",
+      "file": "packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js",
+      "ordinal": 64,
+      "name": "when parsing a sequenceDiagram should handle special characters in loop",
+      "kind": "opaque-hash-comment",
+      "reason": "Agentic records an empty block and a block holding one message the same way",
+      "evidence": "final-hash-comment-probes-frozen.json.gz",
+      "evidenceLimit": "Typed block order exists, but the nested opaque # comment lacks public native classification metadata. The guarded source-index fallback cannot prove the block boundaries; the recorded generic reason does not establish a confirmed absence."
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js\u000065",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js\u000065",
+      "file": "packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js",
+      "ordinal": 65,
+      "name": "when parsing a sequenceDiagram should handle special characters in opt",
+      "kind": "opaque-hash-comment",
+      "reason": "Agentic records an empty block and a block holding one message the same way",
+      "evidence": "final-hash-comment-probes-frozen.json.gz",
+      "evidenceLimit": "Typed block order exists, but the nested opaque # comment lacks public native classification metadata. The guarded source-index fallback cannot prove the block boundaries; the recorded generic reason does not establish a confirmed absence."
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js\u000069",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js\u000069",
+      "file": "packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js",
+      "ordinal": 69,
+      "name": "when parsing a sequenceDiagram should handle no-label opt",
+      "kind": "opaque-hash-comment",
+      "reason": "Agentic records an empty block and a block holding one message the same way",
+      "evidence": "final-hash-comment-probes-frozen.json.gz",
+      "evidenceLimit": "Typed block order exists, but the nested opaque # comment lacks public native classification metadata. The guarded source-index fallback cannot prove the block boundaries; the recorded generic reason does not establish a confirmed absence."
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/treeView/parser.spec.ts\u000029",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/treeView/parser.spec.ts\u000029",
+      "file": "packages/mermaid/src/diagrams/treeView/parser.spec.ts",
+      "ordinal": 29,
+      "name": "box-drawing \u2194 indent equivalence flat list",
+      "kind": "box-virtual-indentation",
+      "reason": "Agentic Treeview source positions retain physical box-prefix columns, not normalized virtual indentation widths",
+      "evidence": "treeview-location-probes-frozen.json.gz"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/treeView/parser.spec.ts\u000030",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/treeView/parser.spec.ts\u000030",
+      "file": "packages/mermaid/src/diagrams/treeView/parser.spec.ts",
+      "ordinal": 30,
+      "name": "box-drawing \u2194 indent equivalence nested directories",
+      "kind": "box-virtual-indentation",
+      "reason": "Agentic Treeview source positions retain physical box-prefix columns, not normalized virtual indentation widths",
+      "evidence": "treeview-location-probes-frozen.json.gz"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/treeView/parser.spec.ts\u000031",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/treeView/parser.spec.ts\u000031",
+      "file": "packages/mermaid/src/diagrams/treeView/parser.spec.ts",
+      "ordinal": 31,
+      "name": "box-drawing \u2194 indent equivalence with annotations",
+      "kind": "box-virtual-indentation",
+      "reason": "Agentic Treeview source positions retain physical box-prefix columns, not normalized virtual indentation widths",
+      "evidence": "treeview-location-probes-frozen.json.gz"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/treeView/parser.spec.ts\u000032",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/treeView/parser.spec.ts\u000032",
+      "file": "packages/mermaid/src/diagrams/treeView/parser.spec.ts",
+      "ordinal": 32,
+      "name": "box-drawing \u2194 indent equivalence deeply nested (4 levels)",
+      "kind": "box-virtual-indentation",
+      "reason": "Agentic Treeview source positions retain physical box-prefix columns, not normalized virtual indentation widths",
+      "evidence": "treeview-location-probes-frozen.json.gz"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/railroad/parser/abnfDiagram.spec.ts\u000010",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/railroad/parser/abnfDiagram.spec.ts\u000010",
+      "file": "packages/mermaid/src/diagrams/railroad/parser/abnfDiagram.spec.ts",
+      "ordinal": 10,
+      "name": "ABNF Parser Error Handling should throw on missing keyword",
+      "kind": "unverified-headerless-fragment",
+      "reason": "Actual native parse returned preserved",
+      "evidence": "frozen-native-probes.json.gz"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/railroad/parser/ebnfDiagram.spec.ts\u000012",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/railroad/parser/ebnfDiagram.spec.ts\u000012",
+      "file": "packages/mermaid/src/diagrams/railroad/parser/ebnfDiagram.spec.ts",
+      "ordinal": 12,
+      "name": "EBNF Parser Error Handling should throw on missing keyword",
+      "kind": "unverified-headerless-fragment",
+      "reason": "Actual native parse returned preserved",
+      "evidence": "frozen-native-probes.json.gz"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/railroad/parser/pegDiagram.spec.ts\u000012",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/railroad/parser/pegDiagram.spec.ts\u000012",
+      "file": "packages/mermaid/src/diagrams/railroad/parser/pegDiagram.spec.ts",
+      "ordinal": 12,
+      "name": "PEG Parser Error Handling should throw on missing keyword",
+      "kind": "unverified-headerless-fragment",
+      "reason": "Actual native parse returned preserved",
+      "evidence": "frozen-native-probes.json.gz"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/railroad/parser/railroadDiagram.spec.ts\u000014",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/railroad/parser/railroadDiagram.spec.ts\u000014",
+      "file": "packages/mermaid/src/diagrams/railroad/parser/railroadDiagram.spec.ts",
+      "ordinal": 14,
+      "name": "Railroad Parser Error Handling should throw on missing railroad-beta keyword",
+      "kind": "unverified-headerless-fragment",
+      "reason": "Actual native parse returned preserved",
+      "evidence": "frozen-native-probes.json.gz"
+    }
+  ]
+}

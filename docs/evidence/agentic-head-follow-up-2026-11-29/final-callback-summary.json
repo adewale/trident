@@ -1,0 +1,109 @@
+{
+  "protocol": "agentic-final-callback-follow-up-v1",
+  "pin": "2086904e76c692331e34a45d7cc3bc30860d040e",
+  "controlIdentity": "6844f90f85c12786b19147c93e3a78b2231467b194ab4245e2d49dde9db5386e",
+  "scoredPopulation": 3327,
+  "sourceKeyMethod": "Pinned file plus expanded ordinal within file; reference qualification and names checked at all keys, with no duplicate-title joins.",
+  "populationProof": {
+    "pin": "2086904e76c692331e34a45d7cc3bc30860d040e",
+    "controlIdentity": "6844f90f85c12786b19147c93e3a78b2231467b194ab4245e2d49dde9db5386e",
+    "priorScoredKeys": 3327,
+    "finalScoredKeys": 3327,
+    "addedSourceKeys": [],
+    "removedSourceKeys": [],
+    "identicalSourceKeyPopulation": true
+  },
+  "sourceFiles": 97,
+  "sourceProof": "final-source-population-proof.json.gz",
+  "sourceProofSha256": "98c5889f1590d9ebdea75cfaeb0623c436ece08f7e163772fcc19e09d37eba2f",
+  "original180": {
+    "total": 180,
+    "passed": 128,
+    "failed": 5,
+    "confirmedAbsent": 39,
+    "unassessed": 8,
+    "binding84": {
+      "passed": 80,
+      "failed": 4
+    }
+  },
+  "sameFrozenArtifactHarnessComparison": {
+    "before": {
+      "passed": 2791,
+      "verified-refusal": 116,
+      "confirmed-absence": 107,
+      "failed": 133,
+      "unassessed": 180
+    },
+    "after": {
+      "passed": 2917,
+      "verified-refusal": 116,
+      "confirmed-absence": 146,
+      "failed": 137,
+      "unassessed": 11
+    },
+    "passGains": 129,
+    "passLosses": 3,
+    "netPassChange": 126,
+    "lossInterpretation": "Three prior passes are now unassessed due to unclassified native opaque hash comments. This is a measurement correction on identical product bytes, not a native product regression.",
+    "losses": [
+      {
+        "key": "packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js\u000064",
+        "file": "packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js",
+        "ordinal": 64,
+        "name": "when parsing a sequenceDiagram should handle special characters in loop"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js\u000065",
+        "file": "packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js",
+        "ordinal": 65,
+        "name": "when parsing a sequenceDiagram should handle special characters in opt"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js\u000069",
+        "file": "packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js",
+        "ordinal": 69,
+        "name": "when parsing a sequenceDiagram should handle no-label opt"
+      }
+    ]
+  },
+  "currentStableToFrozenHead": {
+    "stablePassed": 2309,
+    "headPassed": 2917,
+    "passGains": 608,
+    "passLosses": 0,
+    "netPassChange": 608,
+    "lostPasses": []
+  },
+  "officialRows": {
+    "compatibility": {
+      "version": "0.5.7",
+      "revision": "e78e68a7448b13ff54668578e9b29ca8b59f4b6c",
+      "passed": 2917,
+      "failed": 137,
+      "verifiedRefusals": 116,
+      "confirmedAbsences": 146,
+      "unassessed": 11
+    },
+    "frozen-head": {
+      "version": "0.5.7",
+      "revision": "927b907d79325d8db5b6b892f51fd7b3fd7c94d6",
+      "passed": 2917,
+      "failed": 137,
+      "verifiedRefusals": 116,
+      "confirmedAbsences": 146,
+      "unassessed": 11
+    },
+    "stable": {
+      "version": "0.5.6",
+      "revision": null,
+      "passed": 2309,
+      "failed": 109,
+      "verifiedRefusals": 708,
+      "confirmedAbsences": 197,
+      "unassessed": 4
+    }
+  },
+  "remainingEvidence": "final-remaining-eleven.json",
+  "supersededCounts": "Earlier fa3 classifications of 47 absences and seven unassessed callbacks were withdrawn after the TreeView source-location review; they are not final results."
+}

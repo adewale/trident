@@ -2,13 +2,30 @@
 
 ## Unreleased
 
+- Complete the follow-up campaign for 27 implementations: 174 serial timed
+  passes, 4,445 Drawing observations and all 352 selected Fidelity files.
+  The separately identified local Agentic compatibility candidate completes
+  1,338 accepted documentation occurrences in every format, up from frozen
+  HEAD's 1,332. Within this comparison its SVG/PNG ranks move from 3 to 2,
+  and terminal from 2 to 1. Historical published release results are retained.
 - Read plain Treeview indentation from Agentic's native source positions.
   Retract eight broad absence confirmations based on body-only comparisons;
   box-prefix virtual widths remain unassessed when native positions are insufficient.
+- On the fixed 3,327-callback population, correct frozen Agentic HEAD from 2,791
+  to 2,917 passes: 129 gained observations and three former passes now unassessed.
+  Of its original 180 unknowns, 128 pass, five fail native assertions, 39 have
+  confirmed missing native data and eight remain unassessed. All 84 original
+  operation-binding gaps are bound (80 pass, four fail native assertions).
 
 - Correct terminal fallback admission: a source header must occupy a whole
   visible line or framed cell. Family names inside renderer metadata no longer
   reject complete charts; source echoes and boxed syntax remain rejected.
+  The same-version recollection changes Latias 0.11.0 terminal admission from
+  988 to 1,118 (rank 5 to 4): 30 Gantt, 68 Gitgraph and 32 ZenUML occurrences.
+  Other unchanged-version terminal completion counts stay unchanged. Remeasured
+  0.10.0 completes 798 under that observer; the controlled 0.10.0 → 0.11.0
+  comparison gains 320 admitted occurrences with none lost. Admission does not
+  certify drawing correctness.
 
 - Bind Agentic Wardley, Cynefin, Venn, Block, Timeline and C4 native data,
   UseCase AST records, and lazy public Agentflow/Eventmodeling layouts. Retain
@@ -39,8 +56,9 @@
   cache. A native-package integration test reproduces the previously masked
   loader gap; native inputs and projection rules are unchanged.
 - Support a prepared candidate archive with its SHA-256 and full source revision.
-  Review Agentic Mermaid 0.5.7 only at 927b907d79325d8db5b6b892f51fd7b3fd7c94d6;
-  bind its native typed sequence notes and activations without parsing raw lines.
+  Review Agentic Mermaid 0.5.7 only at the recorded frozen `927b907` and local
+  compatibility `e78e68a` archive/revision pairs; other builds remain unreviewed.
+  Bind native typed sequence notes and activations without parsing raw lines.
 - Update the sealed native Mermaid Flutter/core runner to 0.5.0, rebuild both
   targets at the enforced package lock and report the version from its receipt.
 - Recollect all three benchmarks for 27 implementations and a separate Agentic
