@@ -1,0 +1,147 @@
+import json,gzip,hashlib,re,collections,urllib.parse
+from pathlib import Path
+ROOT=Path('/workspace/trident');RUN=Path('/workspace/trident-next/integrated-full-final');PLAN=Path('/workspace/trident-next/integrated-plan')
+load=lambda p:json.loads(Path(p).read_text());sha=lambda b:hashlib.sha256(b).hexdigest();file_sha=lambda p:sha(Path(p).read_bytes())
+plan=load(PLAN/'plan.json');analysis=load(RUN/'analysis/independent-analysis.json');manifest=load(RUN/'analysis/scored-callback-vectors-manifest.json');compressed=(RUN/'analysis'/manifest['file']).read_bytes();expanded=gzip.decompress(compressed);vectors=json.loads(expanded)
+assert len(compressed)==manifest['bytes'] and len(expanded)==manifest['uncompressedBytes'];assert sha(compressed)==manifest['sha256'] and sha(expanded)==manifest['uncompressedSha256']
+assert vectors['workerCommit']==manifest['workerCommit']==analysis['workerCommit'];assert vectors['controlIdentity']==manifest['controlIdentity']==analysis['controlIdentity']
+table=vectors['scope']['callbackTable'];keys=[r['key']for r in table];assert len(keys)==len(set(keys))==3327
+key_sha=sha(json.dumps(sorted(keys),ensure_ascii=False,separators=(',',':')).encode());assert key_sha==vectors['scope']['orderedKeySha256']==vectors['scope']['tableOrderedKeySha256']==analysis['scoredKeySha256']==plan['expectedKeySha256']
+assert len(vectors['targets'])==28 and sum(len(t['values'])for t in vectors['targets'])==93156
+for t in vectors['targets']:assert len(t['values'])==3327 and t['officialScope']['keySha256']==key_sha and t['officialScope']['population']==3327
+ready=load(PLAN/'reviews-ready.json');freeze=load(PLAN/'freeze.json');sealed_checks=0
+for record in [ready,freeze]:
+ for path,digest in record['inputs'].items():assert file_sha(path)==digest,path;sealed_checks+=1
+reviews=[load(path)for path in load(PLAN/'review-paths.json')]
+for row,path in zip(vectors['reviews'],load(PLAN/'review-paths.json')):assert row['sha256']==file_sha(path) and Path(row['path']).name==Path(path).name
+basis_confirmations=set();model_confirmations={};model_vetoes={};global_models=set()
+canon=lambda text:re.sub(r'\d+','N',text)
+for review in reviews:
+ if review['protocol'].startswith('fidelity-model-concept-'):
+  scoped=review['protocol'] in ['fidelity-model-concept-review-v2','fidelity-model-concept-disproof-v1']
+  for concept in review['concepts']:
+   if concept.get('supersededBy')or concept['verdict']not in ['confirmed','disproved']:continue
+   if not scoped and concept['verdict']=='disproved':continue
+   for project,reasons in concept['projects'].items():
+    for reason in reasons:
+     k=(project,canon(reason))
+     if not scoped:global_models.add(k)
+     else:
+      dest=model_vetoes if concept['verdict']=='disproved'else model_confirmations
+      dest.setdefault(k,[]).extend(a for a in review['artifacts']if a['project']==project)
+ else:
+  for assessment in review['assessments']:
+   if assessment['verdict']=='confirmed'and assessment['basis']!='model-concept':basis_confirmations.update((project,assessment['basis'])for project in assessment['projects'])
+patterns=[('family-table',r'(?:^|\s)has no [\w:<>-]+ parser\b'),('public-library',r'\bdoes not export its [\w:]+ parser\b'),('jison-callback',r'jison yy callback protocol'),('database-protocol',r"spied on or inspected \(Mermaid's parser -> database protocol\)"),('database-api',r"\(the candidate exposes a parser, not Mermaid's database API\)"),('mermaid-pipeline',r'Diagram\.fromText in a shared test|preserveCommentsWhenParsing|\bnot <shared>(?:\W|$)'),('renderer-layout',r"^Mermaid's [\w ]*(?:renderer|getData|getDataStructures|getPacket|host configuration)|Mermaid's maxNodeWidth configuration"),('no-model',r'exposes no parsed model')]
+def matches(scope,row):return scope['version']==row['version'] and (('revision'not in row)if scope['revision']is None else scope['revision']==row.get('revision'))
+def confirmed(reason,row):
+ k=(row['project'],canon(reason))
+ if any(matches(scope,row)for scope in model_vetoes.get(k,[])):return False
+ basis=next((kind for kind,pattern in patterns if re.search(pattern,reason,re.ASCII)),'model-concept')
+ return k in global_models or any(matches(scope,row)for scope in model_confirmations.get(k,[]))if basis=='model-concept'else(row['project'],basis)in basis_confirmations
+oracle=load(RUN/'refusal-verification.json');assert oracle['protocol']==vectors['refusals']['protocol'] and file_sha(RUN/'refusal-verification.json')==vectors['refusals']['fullVerificationSha256']
+for digest,verdict in vectors['refusals']['verdicts'].items():assert verdict==oracle['verdicts'][digest]
+def reasons(case):
+ if isinstance(case.get('unsupportedVerdicts'),list):return list(dict.fromkeys(case['unsupportedVerdicts']))
+ text=str(case.get('reason','')).strip()
+ if not text:return []
+ for match in re.finditer('; ',text):
+  prefix=text[:match.start()];n=(len(text)+2)/(len(prefix)+2)
+  if n.is_integer()and'; '.join([prefix]*int(n))==text:return[prefix]
+ return[text]
+def classify(case,row):
+ status=case['status']
+ if status in ['passed','failed']:return status
+ if status!='unsupported':return'unassessed'
+ if case.get('unsupportedKind')=='native':
+  sources=case.get('refusedSources',[]);vs=[oracle['verdicts'].get(sha(s.encode()),{})for s in sources]
+  return'verified-refusal'if vs and all(v.get('accepted')is True or isinstance(v.get('detectedType'),str)and v['detectedType']for v in vs)else'unassessed'
+ assert case.get('unsupportedKind')=='assessment'
+ rs=reasons(case)
+ return'confirmed-absence'if rs and all(confirmed(reason,row)for reason in rs)else'unassessed'
+def index(row):
+ n=collections.Counter();result={}
+ for case in row['cases']:
+  f=case['file'].replace('\\','/').removeprefix('/workspace/mermaid/');k=f+'\0'+str(n[f]);n[f]+=1;assert k not in result;result[k]=case
+ return result
+def rows(raw):return {r['project']:r for r in raw['results']}
+full=load(RUN/'candidate/results.json');full_rows=rows(full);assert len(full_rows)==24 and full['selectedFiles']==352 and full['controlIdentity']==vectors['controlIdentity']
+reference=full_rows['mermaid-js/mermaid'];reference_index=index(reference)
+for entry in table:
+ assert reference_index[entry['key']]['name']==entry['name']and reference_index[entry['key']]['status']=='passed'
+ assert reference['cases'][entry['referenceRawIndex']]['name']==entry['name']
+variant_rows={};variant_maps={};checked_positions=0;checked_jobs=0;counts={};peer_targets={}
+strings=vectors['strings'];raw_cache={'candidate':full}
+def artifact_fp(artifact):return {k:artifact.get(k)for k in ['version','revision','sourceRevision','sha256','installedClosureSha256','integrity','candidate']}
+for target in vectors['targets']:
+ label='candidate'if target['label']=='full-cohort'else target['label'];project=target['project']
+ if label not in raw_cache:raw_cache[label]=load(RUN/label/'results.json')
+ raw=raw_cache[label];row=rows(raw)[project];actual=index(row)
+ assert row['version']==target['version']and row.get('revision')==target.get('revision')
+ assert raw['pin']==full['pin']and raw['controlIdentity']==full['controlIdentity']and raw['selectedFiles']==352
+ job_path=RUN/label/urllib.parse.quote(project,safe='')/'job.json';job=load(job_path)
+ assert file_sha(job_path)==target['execution']['jobSha256']and job['controlIdentity']==full['controlIdentity'];checked_jobs+=1
+ assert job['target']['project']==project and job['target']['version']==target['version']
+ if project=='adewale/agentic-mermaid':assert job['target']['peer']==load(plan['artifacts'][label]['prepared'])[0]
+ assert artifact_fp(job['target'].get('peer',{}).get('artifact',{}))==artifact_fp(target['execution']['artifact'])
+ counter=collections.Counter()
+ for key,value in zip(keys,target['values']):
+  case=actual[key];assert case['name']==reference_index[key]['name'];disposition=classify(case,row);counter[disposition]+=1
+  assert value[0]==case['status']and value[1]==disposition
+  assert(None if value[2]is None else strings[value[2]])==case.get('reason')
+  assert value[3]==case.get('unsupportedKind')and value[4]==case.get('calls')and value[5]==case.get('rejections')
+  assert(None if value[6]is None else[strings[i]for i in value[6]])==case.get('unsupportedVerdicts')
+  assert(value[7]or[])==[sha(source.encode())for source in case.get('refusedSources',[])]
+  assert(value[8]or[])==(case.get('surfaces')or[])
+  checked_positions+=1
+ assert dict(counter)==target['counts']==target['commonCounts']
+ if project=='adewale/agentic-mermaid':variant_rows[label]=row;variant_maps[label]=actual;counts[label]=dict(counter);assert dict(counter)==analysis['scores'][label]
+ elif project!='mermaid-js/mermaid':peer_targets[project]=(target,row,actual)
+# Every official row in all five counterfactual reductions must agree.
+official_rows_checked=0
+for label in ['candidate','base9069','frozen927','locale78','stable']:
+ official=load(RUN/('official-'+label+'.json'));assert official['controlIdentity']==full['controlIdentity']and official['scoredPopulation']==3327 and not official['blocked'];assert len(official['results'])==24
+ expected_raw={p:(row if p!='adewale/agentic-mermaid'else variant_rows[label])for p,row in full_rows.items()}
+ for official_row in official['results']:
+  row=expected_raw[official_row['project']];actual=index(row);raw_counts=collections.Counter(actual[k]['status']for k in keys);classes=collections.Counter(classify(actual[k],row)for k in keys)
+  for key in ['passed','failed','unsupported','trident-blocked']:assert official_row['scored'][key]==raw_counts[key]
+  assert official_row['known']=={'verifiedRefusals':classes['verified-refusal'],'confirmedAbsences':classes['confirmed-absence']};official_rows_checked+=1
+# Direct transitions, no use of recorded transition counters.
+def transitions(before,brow,after,arow,selected):
+ classes=collections.Counter();lost=[];raw_lost=[]
+ for k in selected:
+  a,b=before[k],after[k];assert a['name']==b['name'];classes[classify(a,brow)+' -> '+classify(b,arow)]+=1
+  if a['status']=='passed'and b['status']!='passed':lost.append(k)
+ return dict(classes),lost
+sdk_transitions,sdk_losses=transitions(variant_maps['base9069'],variant_rows['base9069'],variant_maps['candidate'],variant_rows['candidate'],keys)
+assert sdk_transitions.get('unassessed -> passed')==7 and sdk_transitions.get('verified-refusal -> passed')==5 and not sdk_losses
+same_artifact={};old_raws={}
+for label in ['frozen927','locale78','stable']:
+ old=load(plan['priorRaw'][label]);old_raws[label]=old;oldrow=rows(old)['adewale/agentic-mermaid'];newrow=variant_rows[label];oldmap=index(oldrow);newmap=variant_maps[label]
+ assert oldrow['version']==newrow['version']and oldrow.get('revision')==newrow.get('revision')
+ oldjob=load(Path(plan['priorRaw'][label]).parent/urllib.parse.quote('adewale/agentic-mermaid',safe='')/'job.json');newjob=load(RUN/label/urllib.parse.quote('adewale/agentic-mermaid',safe='')/'job.json');assert artifact_fp(oldjob['target']['peer']['artifact'])==artifact_fp(newjob['target']['peer']['artifact'])
+ _,losses=transitions(oldmap,oldrow,newmap,newrow,keys);assert not losses
+ raw_losses=[k for k,c in oldmap.items()if c['status']=='passed'and newmap[k]['status']!='passed'];assert not raw_losses
+ same_artifact[label]={'scoredPassLosses':len(losses),'rawPassLosses':len(raw_losses)}
+for k,c in variant_maps['base9069'].items():
+ if c['status']=='passed':assert variant_maps['candidate'][k]['status']=='passed'
+# All22 peer rows, scored classification and raw pass preservation.
+old_peer_rows=rows(old_raws['locale78']);peer_checks={}
+for project,(target,row,actual)in peer_targets.items():
+ oldrow=old_peer_rows[project];before=index(oldrow);assert oldrow['version']==row['version']and oldrow.get('revision')==row.get('revision')
+ oldjob=load(Path(plan['priorRaw']['locale78']).parent/urllib.parse.quote(project,safe='')/'job.json');newjob=load(RUN/'candidate'/urllib.parse.quote(project,safe='')/'job.json');assert artifact_fp(oldjob['target'].get('peer',{}).get('artifact',{}))==artifact_fp(newjob['target'].get('peer',{}).get('artifact',{}))
+ changes=[k for k in keys if classify(before[k],oldrow)!=classify(actual[k],row)];losses=[k for k,c in before.items()if c['status']=='passed'and actual[k]['status']!='passed'];assert not changes and not losses
+ peer_checks[project]={'classificationChanges':len(changes),'rawPassLosses':len(losses)}
+assert len(peer_checks)==22
+original_results={};original=plan['original180'];assert len(original)==180 and sum(c['originalBinding']for c in original)==84
+for label,row in variant_rows.items():
+ cases=variant_maps[label];c=collections.Counter(classify(cases[e['key']],row)for e in original);b=collections.Counter(classify(cases[e['key']],row)for e in original if e['originalBinding']);recorded=analysis['original180'][label]
+ assert dict(c)==recorded['counts']and dict(b)==recorded['binding84']['counts']
+ original_results[label]={'original180':dict(c),'binding84':dict(b)}
+unknown=[(k,variant_maps['candidate'][k])for k in keys if classify(variant_maps['candidate'][k],variant_rows['candidate'])=='unassessed'];assert len(unknown)==29
+agentflow=[k for k,c in unknown if 'AgentflowBody does not retain a diagnostic list'in str(c.get('reason'))];wrap=[k for k,c in unknown if'keeps no wrap flag unless one was written'in str(c.get('reason'))];assert len(agentflow)==26 and len(wrap)==3
+original_keys={e['key']for e in original};assert set(agentflow)<=original_keys and not set(wrap)&original_keys
+coverage=set(vectors['coverage']['projects']);assert len(coverage)==27 and len(full_rows)==24 and len(vectors['coverage']['notApplicable'])==3 and not vectors['coverage']['blocked']
+for name,digest in load(RUN/'analysis/input-sha256.json').items():assert file_sha(name)==digest
+result={'protocol':'independent-third-party-final-fidelity-recount-v1','passed':True,'nativeCalls':0,'workerCommit':vectors['workerCommit'],'controlIdentity':vectors['controlIdentity'],'scoredKeySha256':key_sha,'population':3327,'vectors':28,'positionsChecked':checked_positions,'jobsChecked':checked_jobs,'officialRowsChecked':official_rows_checked,'sealedInputHashesChecked':sealed_checks,'agenticCounts':counts,'candidateVsBaseDispositionTransitions':sdk_transitions,'sameArtifactPassGuards':same_artifact,'unchangedPeerCount':len(peer_checks),'unchangedPeerResults':peer_checks,'originalPopulations':original_results,'candidateUnknowns':{'total':29,'agentflowOriginal180':26,'omittedWrapOutsideOriginal180':3},'coverage':{'projects':27,'cohortRows':24,'additionalAgenticRows':4,'notApplicable':3,'blocked':0},'note':'Independent stdlib recount from native raw cases, exact job/peer bytes, compressed vectors, actual review files/refusal verdicts and official reductions. No benchmark/test/native operation was repeated.'}
+Path('/workspace/trident-next/third-party-final-recount.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps({k:v for k,v in result.items()if k not in ['unchangedPeerResults','originalPopulations']},indent=2))

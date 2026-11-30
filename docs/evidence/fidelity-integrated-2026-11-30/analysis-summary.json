@@ -1,0 +1,4043 @@
+{
+  "protocol": "trident-integrated-fidelity-independent-v1",
+  "workerCommit": "313feabeb361a2ecfa6932c9c9fc2bdd3353dca1",
+  "controlIdentity": "973e582dee79075c065fd6c491017aee394d3c24f9dafa686a1dacb4272585f7",
+  "pin": "2086904e76c692331e34a45d7cc3bc30860d040e",
+  "scoredPopulation": 3327,
+  "scoredKeySha256": "74aa5d6f1373635c053228b184245004444c55b5193fd6a5b8317deca28b0f8d",
+  "scores": {
+    "candidate": {
+      "unassessed": 29,
+      "passed": 2969,
+      "failed": 137,
+      "verified-refusal": 111,
+      "confirmed-absence": 81
+    },
+    "base9069": {
+      "unassessed": 36,
+      "passed": 2957,
+      "failed": 137,
+      "verified-refusal": 116,
+      "confirmed-absence": 81
+    },
+    "frozen927": {
+      "confirmed-absence": 110,
+      "passed": 2957,
+      "failed": 137,
+      "verified-refusal": 116,
+      "unassessed": 7
+    },
+    "locale78": {
+      "confirmed-absence": 110,
+      "passed": 2957,
+      "failed": 137,
+      "verified-refusal": 116,
+      "unassessed": 7
+    },
+    "stable": {
+      "verified-refusal": 708,
+      "passed": 2336,
+      "confirmed-absence": 166,
+      "failed": 110,
+      "unassessed": 7
+    }
+  },
+  "prior299": {
+    "frozen927": {
+      "rawChecked": 299,
+      "losses": []
+    },
+    "locale78": {
+      "rawChecked": 299,
+      "losses": []
+    }
+  },
+  "remaining": {
+    "candidate": [
+      {
+        "key": "packages/mermaid/src/diagrams/agentflow/agentflow-diagnostics-lifecycle.spec.ts\u00000",
+        "name": "agentflow diagnostics lifecycle reports an unsupported shape after getData(), without rendering",
+        "status": "unsupported",
+        "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/agentflow/agentflow-diagnostics-lifecycle.spec.ts\u00001",
+        "name": "agentflow diagnostics lifecycle reports a removed shape as an error after getData()",
+        "status": "unsupported",
+        "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/agentflow/agentflow-diagnostics-lifecycle.spec.ts\u00002",
+        "name": "agentflow diagnostics lifecycle does not accumulate duplicates when getData() is called more than once",
+        "status": "unsupported",
+        "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/agentflow/agentflow-diagnostics-lifecycle.spec.ts\u00003",
+        "name": "agentflow diagnostics lifecycle reports the position of the offending node when one was captured",
+        "status": "unsupported",
+        "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/agentflow/agentflow-semantic-model.spec.ts\u00001",
+        "name": "agentflow getSemanticModel() DB surface returns a model with vertices, edges, subGraphs, connectors, diagnostics",
+        "status": "unsupported",
+        "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/agentflow/agentflow-semantic-model.spec.ts\u00002",
+        "name": "agentflow getSemanticModel() styled-vs-unstyled equivalence produces identical models for styled and unstyled variants of the same diagram",
+        "status": "unsupported",
+        "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/agentflow/agentflow-shape-catalogue.spec.ts\u00000",
+        "name": "agentflow shape catalogue carries icon metadata through without selecting an icon shape",
+        "status": "unsupported",
+        "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/agentflow/agentflow-shape-catalogue.spec.ts\u00001",
+        "name": "agentflow shape catalogue carries image metadata through without selecting an image shape",
+        "status": "unsupported",
+        "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/agentflow/agentflow-shape-catalogue.spec.ts\u00003",
+        "name": "agentflow shape catalogue still reports an explicitly authored out-of-catalogue shape",
+        "status": "unsupported",
+        "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/agentflow/agentflow-shape-catalogue.spec.ts\u00005",
+        "name": "agentflow shape catalogue leaves the six domain shapes working",
+        "status": "unsupported",
+        "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/agentflow/agentflow-shape-catalogue.spec.ts\u00006",
+        "name": "agentflow shape catalogue treats the [/\u2026/] short form as an input, same as shape: input",
+        "status": "unsupported",
+        "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/agentflow/diagnostics.spec.ts\u00002",
+        "name": "agentflow diagnostic vocabulary actually emits SHAPE_UNSUPPORTED",
+        "status": "unsupported",
+        "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/agentflow/diagnostics.spec.ts\u00003",
+        "name": "agentflow diagnostic vocabulary actually emits SHAPE_REMOVED",
+        "status": "unsupported",
+        "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/agentflow/diagnostics.spec.ts\u00004",
+        "name": "agentflow diagnostic vocabulary actually emits CONTAINMENT_VIOLATION",
+        "status": "unsupported",
+        "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/agentflow/diagnostics.spec.ts\u00005",
+        "name": "agentflow diagnostic vocabulary emits nothing for a clean diagram",
+        "status": "unsupported",
+        "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js\u00000",
+        "name": "more than one sequence diagram should not have duplicated messages",
+        "status": "unsupported",
+        "reason": "agentic-mermaid keeps no wrap flag unless one was written; Mermaid then reads its configuration"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js\u000046",
+        "name": "when parsing a sequenceDiagram should handle notes and messages without wrap specified",
+        "status": "unsupported",
+        "reason": "agentic-mermaid keeps no wrap flag unless one was written; Mermaid then reads its configuration"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js\u000048",
+        "name": "when parsing a sequenceDiagram should handle notes and messages with nowrap or line breaks",
+        "status": "unsupported",
+        "reason": "agentic-mermaid keeps no wrap flag unless one was written; Mermaid then reads its configuration"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-containment-cycle.spec.ts\u00002",
+        "name": "mutual containment between two flow containers neither container collapsed reports the dropped nesting as a containment violation",
+        "status": "unsupported",
+        "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-flow-metadata.spec.ts\u00003",
+        "name": "issue #63: inline @{ } metadata on flow headers carries inline metadata verbatim without validating it (issue #64)",
+        "status": "unsupported",
+        "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00000",
+        "name": "issue #64: parser does not validate metadata (semantics owns it) metadata is carried, never validated keeps an unknown metadata key on a vertex without warning",
+        "status": "unsupported",
+        "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00001",
+        "name": "issue #64: parser does not validate metadata (semantics owns it) metadata is carried, never validated keeps an unknown metadata key on a flow without warning",
+        "status": "unsupported",
+        "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00002",
+        "name": "issue #64: parser does not validate metadata (semantics owns it) metadata is carried, never validated keeps a \"misapplied\" known key (model on a flow-only? no \u2014 execution on a flow) and does not warn",
+        "status": "unsupported",
+        "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00003",
+        "name": "issue #64: parser does not validate metadata (semantics owns it) metadata is carried, never validated carries arbitrary edge metadata, not just instruction",
+        "status": "unsupported",
+        "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00004",
+        "name": "issue #64: parser does not validate metadata (semantics owns it) metadata is carried, never validated carries `prompt` as an ordinary unknown key (no alias, no rename, no warning)",
+        "status": "unsupported",
+        "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00005",
+        "name": "issue #64: parser does not validate metadata (semantics owns it) removed semantic checks no longer fire does not resolve/validate connectorRef",
+        "status": "unsupported",
+        "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00006",
+        "name": "issue #64: parser does not validate metadata (semantics owns it) removed semantic checks no longer fire does not warn on a flow with no input node",
+        "status": "unsupported",
+        "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00007",
+        "name": "issue #64: parser does not validate metadata (semantics owns it) removed semantic checks no longer fire does not warn on a duplicate id",
+        "status": "unsupported",
+        "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00008",
+        "name": "issue #64: parser does not validate metadata (semantics owns it) removed semantic checks no longer fire does not warn on declaring the reserved `connectors` id",
+        "status": "unsupported",
+        "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+      }
+    ],
+    "base9069": [
+      {
+        "key": "packages/parser/tests/radar.test.ts\u000061",
+        "name": "radar should handle curves should handle one curve with one detailed entry",
+        "status": "unsupported",
+        "reason": "Agentic Radar structured observations retain distinct keyed values but omit duplicate keyed-entry occurrences"
+      },
+      {
+        "key": "packages/parser/tests/radar.test.ts\u000062",
+        "name": "radar should handle curves should handle one curve with one detailed entry",
+        "status": "unsupported",
+        "reason": "Agentic Radar structured observations retain distinct keyed values but omit duplicate keyed-entry occurrences"
+      },
+      {
+        "key": "packages/parser/tests/radar.test.ts\u000063",
+        "name": "radar should handle curves should handle one curve with one detailed entry",
+        "status": "unsupported",
+        "reason": "Agentic Radar structured observations retain distinct keyed values but omit duplicate keyed-entry occurrences"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/agentflow/agentflow-diagnostics-lifecycle.spec.ts\u00000",
+        "name": "agentflow diagnostics lifecycle reports an unsupported shape after getData(), without rendering",
+        "status": "unsupported",
+        "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/agentflow/agentflow-diagnostics-lifecycle.spec.ts\u00001",
+        "name": "agentflow diagnostics lifecycle reports a removed shape as an error after getData()",
+        "status": "unsupported",
+        "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/agentflow/agentflow-diagnostics-lifecycle.spec.ts\u00002",
+        "name": "agentflow diagnostics lifecycle does not accumulate duplicates when getData() is called more than once",
+        "status": "unsupported",
+        "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/agentflow/agentflow-diagnostics-lifecycle.spec.ts\u00003",
+        "name": "agentflow diagnostics lifecycle reports the position of the offending node when one was captured",
+        "status": "unsupported",
+        "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/agentflow/agentflow-semantic-model.spec.ts\u00001",
+        "name": "agentflow getSemanticModel() DB surface returns a model with vertices, edges, subGraphs, connectors, diagnostics",
+        "status": "unsupported",
+        "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/agentflow/agentflow-semantic-model.spec.ts\u00002",
+        "name": "agentflow getSemanticModel() styled-vs-unstyled equivalence produces identical models for styled and unstyled variants of the same diagram",
+        "status": "unsupported",
+        "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/agentflow/agentflow-shape-catalogue.spec.ts\u00000",
+        "name": "agentflow shape catalogue carries icon metadata through without selecting an icon shape",
+        "status": "unsupported",
+        "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/agentflow/agentflow-shape-catalogue.spec.ts\u00001",
+        "name": "agentflow shape catalogue carries image metadata through without selecting an image shape",
+        "status": "unsupported",
+        "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/agentflow/agentflow-shape-catalogue.spec.ts\u00003",
+        "name": "agentflow shape catalogue still reports an explicitly authored out-of-catalogue shape",
+        "status": "unsupported",
+        "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/agentflow/agentflow-shape-catalogue.spec.ts\u00005",
+        "name": "agentflow shape catalogue leaves the six domain shapes working",
+        "status": "unsupported",
+        "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/agentflow/agentflow-shape-catalogue.spec.ts\u00006",
+        "name": "agentflow shape catalogue treats the [/\u2026/] short form as an input, same as shape: input",
+        "status": "unsupported",
+        "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/agentflow/diagnostics.spec.ts\u00002",
+        "name": "agentflow diagnostic vocabulary actually emits SHAPE_UNSUPPORTED",
+        "status": "unsupported",
+        "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/agentflow/diagnostics.spec.ts\u00003",
+        "name": "agentflow diagnostic vocabulary actually emits SHAPE_REMOVED",
+        "status": "unsupported",
+        "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/agentflow/diagnostics.spec.ts\u00004",
+        "name": "agentflow diagnostic vocabulary actually emits CONTAINMENT_VIOLATION",
+        "status": "unsupported",
+        "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/agentflow/diagnostics.spec.ts\u00005",
+        "name": "agentflow diagnostic vocabulary emits nothing for a clean diagram",
+        "status": "unsupported",
+        "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js\u00000",
+        "name": "more than one sequence diagram should not have duplicated messages",
+        "status": "unsupported",
+        "reason": "agentic-mermaid keeps no wrap flag unless one was written; Mermaid then reads its configuration"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js\u000046",
+        "name": "when parsing a sequenceDiagram should handle notes and messages without wrap specified",
+        "status": "unsupported",
+        "reason": "agentic-mermaid keeps no wrap flag unless one was written; Mermaid then reads its configuration"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js\u000048",
+        "name": "when parsing a sequenceDiagram should handle notes and messages with nowrap or line breaks",
+        "status": "unsupported",
+        "reason": "agentic-mermaid keeps no wrap flag unless one was written; Mermaid then reads its configuration"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-containment-cycle.spec.ts\u00002",
+        "name": "mutual containment between two flow containers neither container collapsed reports the dropped nesting as a containment violation",
+        "status": "unsupported",
+        "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-flow-metadata.spec.ts\u00003",
+        "name": "issue #63: inline @{ } metadata on flow headers carries inline metadata verbatim without validating it (issue #64)",
+        "status": "unsupported",
+        "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00000",
+        "name": "issue #64: parser does not validate metadata (semantics owns it) metadata is carried, never validated keeps an unknown metadata key on a vertex without warning",
+        "status": "unsupported",
+        "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00001",
+        "name": "issue #64: parser does not validate metadata (semantics owns it) metadata is carried, never validated keeps an unknown metadata key on a flow without warning",
+        "status": "unsupported",
+        "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00002",
+        "name": "issue #64: parser does not validate metadata (semantics owns it) metadata is carried, never validated keeps a \"misapplied\" known key (model on a flow-only? no \u2014 execution on a flow) and does not warn",
+        "status": "unsupported",
+        "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00003",
+        "name": "issue #64: parser does not validate metadata (semantics owns it) metadata is carried, never validated carries arbitrary edge metadata, not just instruction",
+        "status": "unsupported",
+        "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00004",
+        "name": "issue #64: parser does not validate metadata (semantics owns it) metadata is carried, never validated carries `prompt` as an ordinary unknown key (no alias, no rename, no warning)",
+        "status": "unsupported",
+        "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00005",
+        "name": "issue #64: parser does not validate metadata (semantics owns it) removed semantic checks no longer fire does not resolve/validate connectorRef",
+        "status": "unsupported",
+        "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00006",
+        "name": "issue #64: parser does not validate metadata (semantics owns it) removed semantic checks no longer fire does not warn on a flow with no input node",
+        "status": "unsupported",
+        "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00007",
+        "name": "issue #64: parser does not validate metadata (semantics owns it) removed semantic checks no longer fire does not warn on a duplicate id",
+        "status": "unsupported",
+        "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00008",
+        "name": "issue #64: parser does not validate metadata (semantics owns it) removed semantic checks no longer fire does not warn on declaring the reserved `connectors` id",
+        "status": "unsupported",
+        "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/railroad/parser/abnfDiagram.spec.ts\u000010",
+        "name": "ABNF Parser Error Handling should throw on missing keyword",
+        "status": "unsupported",
+        "reason": "Actual native parse returned preserved"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/railroad/parser/ebnfDiagram.spec.ts\u000012",
+        "name": "EBNF Parser Error Handling should throw on missing keyword",
+        "status": "unsupported",
+        "reason": "Actual native parse returned preserved"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/railroad/parser/pegDiagram.spec.ts\u000012",
+        "name": "PEG Parser Error Handling should throw on missing keyword",
+        "status": "unsupported",
+        "reason": "Actual native parse returned preserved"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/railroad/parser/railroadDiagram.spec.ts\u000014",
+        "name": "Railroad Parser Error Handling should throw on missing railroad-beta keyword",
+        "status": "unsupported",
+        "reason": "Actual native parse returned preserved"
+      }
+    ],
+    "frozen927": [
+      {
+        "key": "packages/parser/tests/radar.test.ts\u000061",
+        "name": "radar should handle curves should handle one curve with one detailed entry",
+        "status": "unsupported",
+        "reason": "Agentic Radar structured observations retain distinct keyed values but omit duplicate keyed-entry occurrences"
+      },
+      {
+        "key": "packages/parser/tests/radar.test.ts\u000062",
+        "name": "radar should handle curves should handle one curve with one detailed entry",
+        "status": "unsupported",
+        "reason": "Agentic Radar structured observations retain distinct keyed values but omit duplicate keyed-entry occurrences"
+      },
+      {
+        "key": "packages/parser/tests/radar.test.ts\u000063",
+        "name": "radar should handle curves should handle one curve with one detailed entry",
+        "status": "unsupported",
+        "reason": "Agentic Radar structured observations retain distinct keyed values but omit duplicate keyed-entry occurrences"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/railroad/parser/abnfDiagram.spec.ts\u000010",
+        "name": "ABNF Parser Error Handling should throw on missing keyword",
+        "status": "unsupported",
+        "reason": "Actual native parse returned preserved"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/railroad/parser/ebnfDiagram.spec.ts\u000012",
+        "name": "EBNF Parser Error Handling should throw on missing keyword",
+        "status": "unsupported",
+        "reason": "Actual native parse returned preserved"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/railroad/parser/pegDiagram.spec.ts\u000012",
+        "name": "PEG Parser Error Handling should throw on missing keyword",
+        "status": "unsupported",
+        "reason": "Actual native parse returned preserved"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/railroad/parser/railroadDiagram.spec.ts\u000014",
+        "name": "Railroad Parser Error Handling should throw on missing railroad-beta keyword",
+        "status": "unsupported",
+        "reason": "Actual native parse returned preserved"
+      }
+    ],
+    "locale78": [
+      {
+        "key": "packages/parser/tests/radar.test.ts\u000061",
+        "name": "radar should handle curves should handle one curve with one detailed entry",
+        "status": "unsupported",
+        "reason": "Agentic Radar structured observations retain distinct keyed values but omit duplicate keyed-entry occurrences"
+      },
+      {
+        "key": "packages/parser/tests/radar.test.ts\u000062",
+        "name": "radar should handle curves should handle one curve with one detailed entry",
+        "status": "unsupported",
+        "reason": "Agentic Radar structured observations retain distinct keyed values but omit duplicate keyed-entry occurrences"
+      },
+      {
+        "key": "packages/parser/tests/radar.test.ts\u000063",
+        "name": "radar should handle curves should handle one curve with one detailed entry",
+        "status": "unsupported",
+        "reason": "Agentic Radar structured observations retain distinct keyed values but omit duplicate keyed-entry occurrences"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/railroad/parser/abnfDiagram.spec.ts\u000010",
+        "name": "ABNF Parser Error Handling should throw on missing keyword",
+        "status": "unsupported",
+        "reason": "Actual native parse returned preserved"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/railroad/parser/ebnfDiagram.spec.ts\u000012",
+        "name": "EBNF Parser Error Handling should throw on missing keyword",
+        "status": "unsupported",
+        "reason": "Actual native parse returned preserved"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/railroad/parser/pegDiagram.spec.ts\u000012",
+        "name": "PEG Parser Error Handling should throw on missing keyword",
+        "status": "unsupported",
+        "reason": "Actual native parse returned preserved"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/railroad/parser/railroadDiagram.spec.ts\u000014",
+        "name": "Railroad Parser Error Handling should throw on missing railroad-beta keyword",
+        "status": "unsupported",
+        "reason": "Actual native parse returned preserved"
+      }
+    ],
+    "stable": [
+      {
+        "key": "packages/parser/tests/radar.test.ts\u000061",
+        "name": "radar should handle curves should handle one curve with one detailed entry",
+        "status": "unsupported",
+        "reason": "Agentic Radar structured observations retain distinct keyed values but omit duplicate keyed-entry occurrences"
+      },
+      {
+        "key": "packages/parser/tests/radar.test.ts\u000062",
+        "name": "radar should handle curves should handle one curve with one detailed entry",
+        "status": "unsupported",
+        "reason": "Agentic Radar structured observations retain distinct keyed values but omit duplicate keyed-entry occurrences"
+      },
+      {
+        "key": "packages/parser/tests/radar.test.ts\u000063",
+        "name": "radar should handle curves should handle one curve with one detailed entry",
+        "status": "unsupported",
+        "reason": "Agentic Radar structured observations retain distinct keyed values but omit duplicate keyed-entry occurrences"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/railroad/parser/abnfDiagram.spec.ts\u000010",
+        "name": "ABNF Parser Error Handling should throw on missing keyword",
+        "status": "unsupported",
+        "reason": "Actual native parse returned preserved"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/railroad/parser/ebnfDiagram.spec.ts\u000012",
+        "name": "EBNF Parser Error Handling should throw on missing keyword",
+        "status": "unsupported",
+        "reason": "Actual native parse returned preserved"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/railroad/parser/pegDiagram.spec.ts\u000012",
+        "name": "PEG Parser Error Handling should throw on missing keyword",
+        "status": "unsupported",
+        "reason": "Actual native parse returned preserved"
+      },
+      {
+        "key": "packages/mermaid/src/diagrams/railroad/parser/railroadDiagram.spec.ts\u000014",
+        "name": "Railroad Parser Error Handling should throw on missing railroad-beta keyword",
+        "status": "unsupported",
+        "reason": "Actual native parse returned preserved"
+      }
+    ]
+  },
+  "problems": [],
+  "ready": true,
+  "note": "Pure Python stdlib recount from actual per-callback raw cases. Independently recomputes v3 scope, evidence-scoped known nonpasses and exact file+ordinal/name joins. Cross-SDK historical changes are informational. Candidate/base losses never hidden; only predeclared rooted exceptions can waive blocking. Timings174 and historical Drawing are retained without collection.",
+  "officialScopes": {
+    "candidate": {
+      "population": 3327,
+      "keySha256": "74aa5d6f1373635c053228b184245004444c55b5193fd6a5b8317deca28b0f8d",
+      "excludedCount": 1517,
+      "excludedSha256": "3c6b4b272112f95bcdfd92e64cd00a7bce8c6fac6390b8a8037e4eaab6d355ba"
+    },
+    "base9069": {
+      "population": 3327,
+      "keySha256": "74aa5d6f1373635c053228b184245004444c55b5193fd6a5b8317deca28b0f8d",
+      "excludedCount": 1517,
+      "excludedSha256": "3c6b4b272112f95bcdfd92e64cd00a7bce8c6fac6390b8a8037e4eaab6d355ba"
+    },
+    "frozen927": {
+      "population": 3327,
+      "keySha256": "74aa5d6f1373635c053228b184245004444c55b5193fd6a5b8317deca28b0f8d",
+      "excludedCount": 1517,
+      "excludedSha256": "3c6b4b272112f95bcdfd92e64cd00a7bce8c6fac6390b8a8037e4eaab6d355ba"
+    },
+    "locale78": {
+      "population": 3327,
+      "keySha256": "74aa5d6f1373635c053228b184245004444c55b5193fd6a5b8317deca28b0f8d",
+      "excludedCount": 1517,
+      "excludedSha256": "3c6b4b272112f95bcdfd92e64cd00a7bce8c6fac6390b8a8037e4eaab6d355ba"
+    },
+    "stable": {
+      "population": 3327,
+      "keySha256": "74aa5d6f1373635c053228b184245004444c55b5193fd6a5b8317deca28b0f8d",
+      "excludedCount": 1517,
+      "excludedSha256": "3c6b4b272112f95bcdfd92e64cd00a7bce8c6fac6390b8a8037e4eaab6d355ba"
+    }
+  },
+  "comparisons": {
+    "frozen927": {
+      "population": 3327,
+      "keySha256": "74aa5d6f1373635c053228b184245004444c55b5193fd6a5b8317deca28b0f8d",
+      "transitions": {
+        "unsupported -> unsupported": 233,
+        "passed -> passed": 2956,
+        "failed -> failed": 137,
+        "unsupported -> passed": 1
+      },
+      "passLosses": [],
+      "passGains": [
+        "packages/mermaid/src/diagrams/class/classDiagram.spec.ts\u000026"
+      ],
+      "changed": [
+        {
+          "key": "packages/mermaid/src/diagrams/class/classDiagram.spec.ts\u000026",
+          "name": "given a basic class diagram,  when parsing class definition should bind click event on generic class",
+          "beforeStatus": "unsupported",
+          "afterStatus": "passed",
+          "beforeReasonSha256": "846eaf0e10e438540c96f2b0f237c570024c8d19ee5c632bfc7dd091960c541f",
+          "afterReasonSha256": null
+        },
+        {
+          "key": "packages/mermaid/src/diagrams/flowchart/parser/flow-singlenode.spec.js\u0000116",
+          "name": "[Singlenodes] when parsing should allow node ids of single special characters",
+          "beforeStatus": "failed",
+          "afterStatus": "failed",
+          "beforeReasonSha256": "39cd8fef80bf07445c40d84a7f2f626fa88f8da44d4d9b911c3abeaf69e23c11",
+          "afterReasonSha256": "31c2ed56aff8822595e781d5246840b402ea6a8e2c286cb22f1659216df19510"
+        },
+        {
+          "key": "packages/mermaid/src/diagrams/flowchart/parser/flow-singlenode.spec.js\u0000128",
+          "name": "[Singlenodes] when parsing should allow node ids with special characters at start of id",
+          "beforeStatus": "failed",
+          "afterStatus": "failed",
+          "beforeReasonSha256": "e73662648ac11cafdd87117a91a25b0e61cbd9a0b1e3304ab72966a2fdc375d4",
+          "afterReasonSha256": "07e1c5e3856e892c52ee6895129a39d35e8ff85dc0d52d657cd45b16c7173bbe"
+        },
+        {
+          "key": "packages/mermaid/src/diagrams/flowchart/parser/flow-singlenode.spec.js\u0000140",
+          "name": "[Singlenodes] when parsing should allow node ids with special characters at end of id",
+          "beforeStatus": "failed",
+          "afterStatus": "failed",
+          "beforeReasonSha256": "80374d7f78cec7052cf3ef608a5b4af2ad55a6dcd8fc011fa09566d69cd426c3",
+          "afterReasonSha256": "6dfb0d2a5d298436e6882955b6cfbad0331b5843be5bf2dc2bbba94818cb1150"
+        }
+      ],
+      "allRawCallbacks": {
+        "population": 7364,
+        "keySha256": "d1ad5d73573fb9d881d3384d803fddca9efedde62d03bb96f6fa7811ad5d7ea0",
+        "transitions": {
+          "trident-blocked -> trident-blocked": 3555,
+          "passed -> passed": 3032,
+          "unsupported -> unsupported": 621,
+          "failed -> failed": 137,
+          "upstream-skipped -> upstream-skipped": 18,
+          "unsupported -> passed": 1
+        },
+        "passLosses": [],
+        "passGains": [
+          "packages/mermaid/src/diagrams/class/classDiagram.spec.ts\u000026"
+        ],
+        "changed": [
+          {
+            "key": "packages/mermaid/src/diagrams/class/classDiagram.spec.ts\u000026",
+            "name": "given a basic class diagram,  when parsing class definition should bind click event on generic class",
+            "beforeStatus": "unsupported",
+            "afterStatus": "passed",
+            "beforeReasonSha256": "846eaf0e10e438540c96f2b0f237c570024c8d19ee5c632bfc7dd091960c541f",
+            "afterReasonSha256": null
+          },
+          {
+            "key": "packages/mermaid/src/diagrams/flowchart/parser/flow-singlenode.spec.js\u0000116",
+            "name": "[Singlenodes] when parsing should allow node ids of single special characters",
+            "beforeStatus": "failed",
+            "afterStatus": "failed",
+            "beforeReasonSha256": "39cd8fef80bf07445c40d84a7f2f626fa88f8da44d4d9b911c3abeaf69e23c11",
+            "afterReasonSha256": "31c2ed56aff8822595e781d5246840b402ea6a8e2c286cb22f1659216df19510"
+          },
+          {
+            "key": "packages/mermaid/src/diagrams/flowchart/parser/flow-singlenode.spec.js\u0000128",
+            "name": "[Singlenodes] when parsing should allow node ids with special characters at start of id",
+            "beforeStatus": "failed",
+            "afterStatus": "failed",
+            "beforeReasonSha256": "e73662648ac11cafdd87117a91a25b0e61cbd9a0b1e3304ab72966a2fdc375d4",
+            "afterReasonSha256": "07e1c5e3856e892c52ee6895129a39d35e8ff85dc0d52d657cd45b16c7173bbe"
+          },
+          {
+            "key": "packages/mermaid/src/diagrams/flowchart/parser/flow-singlenode.spec.js\u0000140",
+            "name": "[Singlenodes] when parsing should allow node ids with special characters at end of id",
+            "beforeStatus": "failed",
+            "afterStatus": "failed",
+            "beforeReasonSha256": "80374d7f78cec7052cf3ef608a5b4af2ad55a6dcd8fc011fa09566d69cd426c3",
+            "afterReasonSha256": "6dfb0d2a5d298436e6882955b6cfbad0331b5843be5bf2dc2bbba94818cb1150"
+          }
+        ]
+      }
+    },
+    "locale78": {
+      "population": 3327,
+      "keySha256": "74aa5d6f1373635c053228b184245004444c55b5193fd6a5b8317deca28b0f8d",
+      "transitions": {
+        "unsupported -> unsupported": 233,
+        "passed -> passed": 2956,
+        "failed -> failed": 137,
+        "unsupported -> passed": 1
+      },
+      "passLosses": [],
+      "passGains": [
+        "packages/mermaid/src/diagrams/class/classDiagram.spec.ts\u000026"
+      ],
+      "changed": [
+        {
+          "key": "packages/mermaid/src/diagrams/class/classDiagram.spec.ts\u000026",
+          "name": "given a basic class diagram,  when parsing class definition should bind click event on generic class",
+          "beforeStatus": "unsupported",
+          "afterStatus": "passed",
+          "beforeReasonSha256": "846eaf0e10e438540c96f2b0f237c570024c8d19ee5c632bfc7dd091960c541f",
+          "afterReasonSha256": null
+        },
+        {
+          "key": "packages/mermaid/src/diagrams/flowchart/parser/flow-singlenode.spec.js\u0000116",
+          "name": "[Singlenodes] when parsing should allow node ids of single special characters",
+          "beforeStatus": "failed",
+          "afterStatus": "failed",
+          "beforeReasonSha256": "39cd8fef80bf07445c40d84a7f2f626fa88f8da44d4d9b911c3abeaf69e23c11",
+          "afterReasonSha256": "31c2ed56aff8822595e781d5246840b402ea6a8e2c286cb22f1659216df19510"
+        },
+        {
+          "key": "packages/mermaid/src/diagrams/flowchart/parser/flow-singlenode.spec.js\u0000128",
+          "name": "[Singlenodes] when parsing should allow node ids with special characters at start of id",
+          "beforeStatus": "failed",
+          "afterStatus": "failed",
+          "beforeReasonSha256": "e73662648ac11cafdd87117a91a25b0e61cbd9a0b1e3304ab72966a2fdc375d4",
+          "afterReasonSha256": "07e1c5e3856e892c52ee6895129a39d35e8ff85dc0d52d657cd45b16c7173bbe"
+        },
+        {
+          "key": "packages/mermaid/src/diagrams/flowchart/parser/flow-singlenode.spec.js\u0000140",
+          "name": "[Singlenodes] when parsing should allow node ids with special characters at end of id",
+          "beforeStatus": "failed",
+          "afterStatus": "failed",
+          "beforeReasonSha256": "80374d7f78cec7052cf3ef608a5b4af2ad55a6dcd8fc011fa09566d69cd426c3",
+          "afterReasonSha256": "6dfb0d2a5d298436e6882955b6cfbad0331b5843be5bf2dc2bbba94818cb1150"
+        }
+      ],
+      "allRawCallbacks": {
+        "population": 7364,
+        "keySha256": "d1ad5d73573fb9d881d3384d803fddca9efedde62d03bb96f6fa7811ad5d7ea0",
+        "transitions": {
+          "trident-blocked -> trident-blocked": 3555,
+          "passed -> passed": 3032,
+          "unsupported -> unsupported": 621,
+          "failed -> failed": 137,
+          "upstream-skipped -> upstream-skipped": 18,
+          "unsupported -> passed": 1
+        },
+        "passLosses": [],
+        "passGains": [
+          "packages/mermaid/src/diagrams/class/classDiagram.spec.ts\u000026"
+        ],
+        "changed": [
+          {
+            "key": "packages/mermaid/src/diagrams/class/classDiagram.spec.ts\u000026",
+            "name": "given a basic class diagram,  when parsing class definition should bind click event on generic class",
+            "beforeStatus": "unsupported",
+            "afterStatus": "passed",
+            "beforeReasonSha256": "846eaf0e10e438540c96f2b0f237c570024c8d19ee5c632bfc7dd091960c541f",
+            "afterReasonSha256": null
+          },
+          {
+            "key": "packages/mermaid/src/diagrams/flowchart/parser/flow-singlenode.spec.js\u0000116",
+            "name": "[Singlenodes] when parsing should allow node ids of single special characters",
+            "beforeStatus": "failed",
+            "afterStatus": "failed",
+            "beforeReasonSha256": "39cd8fef80bf07445c40d84a7f2f626fa88f8da44d4d9b911c3abeaf69e23c11",
+            "afterReasonSha256": "31c2ed56aff8822595e781d5246840b402ea6a8e2c286cb22f1659216df19510"
+          },
+          {
+            "key": "packages/mermaid/src/diagrams/flowchart/parser/flow-singlenode.spec.js\u0000128",
+            "name": "[Singlenodes] when parsing should allow node ids with special characters at start of id",
+            "beforeStatus": "failed",
+            "afterStatus": "failed",
+            "beforeReasonSha256": "e73662648ac11cafdd87117a91a25b0e61cbd9a0b1e3304ab72966a2fdc375d4",
+            "afterReasonSha256": "07e1c5e3856e892c52ee6895129a39d35e8ff85dc0d52d657cd45b16c7173bbe"
+          },
+          {
+            "key": "packages/mermaid/src/diagrams/flowchart/parser/flow-singlenode.spec.js\u0000140",
+            "name": "[Singlenodes] when parsing should allow node ids with special characters at end of id",
+            "beforeStatus": "failed",
+            "afterStatus": "failed",
+            "beforeReasonSha256": "80374d7f78cec7052cf3ef608a5b4af2ad55a6dcd8fc011fa09566d69cd426c3",
+            "afterReasonSha256": "6dfb0d2a5d298436e6882955b6cfbad0331b5843be5bf2dc2bbba94818cb1150"
+          }
+        ]
+      }
+    },
+    "stable": {
+      "population": 3327,
+      "keySha256": "74aa5d6f1373635c053228b184245004444c55b5193fd6a5b8317deca28b0f8d",
+      "transitions": {
+        "unsupported -> unsupported": 881,
+        "passed -> passed": 2335,
+        "unsupported -> passed": 1,
+        "unsupported -> failed": 1,
+        "failed -> failed": 109
+      },
+      "passLosses": [],
+      "passGains": [
+        "packages/mermaid/src/diagrams/class/classDiagram-styles.spec.js\u00008"
+      ],
+      "changed": [
+        {
+          "key": "packages/mermaid/src/diagrams/class/classDiagram-styles.spec.js\u00008",
+          "name": "class diagram,  when parsing data from a classDiagram it should properly assign styles from a class defined inside the diagram",
+          "beforeStatus": "unsupported",
+          "afterStatus": "passed",
+          "beforeReasonSha256": "c211c824b696c86c182292c3fafb6c5c4fffcccd804308752cc75081cb9a9ff3",
+          "afterReasonSha256": null
+        },
+        {
+          "key": "packages/mermaid/src/diagrams/class/classDiagram-styles.spec.js\u00009",
+          "name": "class diagram,  when parsing data from a classDiagram it should properly assign multiple classes and styles from classes defined inside the diagram",
+          "beforeStatus": "unsupported",
+          "afterStatus": "failed",
+          "beforeReasonSha256": "c211c824b696c86c182292c3fafb6c5c4fffcccd804308752cc75081cb9a9ff3",
+          "afterReasonSha256": "5c4450f2591ff838cd910d384336f9812c094c34c2dc2c5aa12f3bd233c9a208"
+        },
+        {
+          "key": "packages/mermaid/src/diagrams/flowchart/parser/flow-edges.spec.js\u000040",
+          "name": "[Edges] when parsing edges with ids double ended edges with ids and labels should handle normal double_arrow_cross with  text",
+          "beforeStatus": "failed",
+          "afterStatus": "failed",
+          "beforeReasonSha256": "16ccaf994bc20b6b025444857d93fa3c1e36ec20983907ef03f82be977225553",
+          "afterReasonSha256": "a1886204ed8a09cdca50d8e050eac0b02ec73f60374906c6fee0ded947746ebd"
+        },
+        {
+          "key": "packages/mermaid/src/diagrams/flowchart/parser/flow-edges.spec.js\u000041",
+          "name": "[Edges] when parsing edges with ids double ended edges with ids and labels should handle thick double_arrow_cross with  text",
+          "beforeStatus": "failed",
+          "afterStatus": "failed",
+          "beforeReasonSha256": "55304e3d68a2d0c0c05923b0eda048e532709fc733b31d97ea8befe21079a40d",
+          "afterReasonSha256": "ba6865b64e7aa6e5f46d718819237496341e6340bf182ca7b3ec1aba60ffdbbd"
+        },
+        {
+          "key": "packages/mermaid/src/diagrams/flowchart/parser/flow-edges.spec.js\u000042",
+          "name": "[Edges] when parsing edges with ids double ended edges with ids and labels should handle dotted double_arrow_cross with  text",
+          "beforeStatus": "failed",
+          "afterStatus": "failed",
+          "beforeReasonSha256": "6bbe9860ce255eb6ebabf7c5e86e012668f5f6a205e2f2cfe84e9a8b015525b9",
+          "afterReasonSha256": "59aa3d48c5b565cf96dad6814d469e98f3e4b0f34e0d52e9e3313f3b0b8d8105"
+        },
+        {
+          "key": "packages/mermaid/src/diagrams/flowchart/parser/flow-edges.spec.js\u000043",
+          "name": "[Edges] when parsing edges with ids double ended edges with ids and labels should handle normal double_arrow_circle with  text",
+          "beforeStatus": "failed",
+          "afterStatus": "failed",
+          "beforeReasonSha256": "57d1c002ca8f62172df406be2347e15418caa96f19742426a27fc527a67ef9f7",
+          "afterReasonSha256": "f0f4cba241d92447bf2f8c233120a253ce78ed71111e9327f8065cd655df3bb0"
+        },
+        {
+          "key": "packages/mermaid/src/diagrams/flowchart/parser/flow-edges.spec.js\u000044",
+          "name": "[Edges] when parsing edges with ids double ended edges with ids and labels should handle thick double_arrow_circle with  text",
+          "beforeStatus": "failed",
+          "afterStatus": "failed",
+          "beforeReasonSha256": "a6b7a2926ba7d921240037d6cc456670e89cc7084834da334dae0def4426cef0",
+          "afterReasonSha256": "61957d5c13513fe58910fe75800f88daa0604e5bd95503c672feb1bd69e445e0"
+        },
+        {
+          "key": "packages/mermaid/src/diagrams/flowchart/parser/flow-edges.spec.js\u000045",
+          "name": "[Edges] when parsing edges with ids double ended edges with ids and labels should handle dotted double_arrow_circle with  text",
+          "beforeStatus": "failed",
+          "afterStatus": "failed",
+          "beforeReasonSha256": "8a11ec0af2a32e387160f823a30df0b910b49e59d9a4a9dd199dd2934fe96435",
+          "afterReasonSha256": "e8e3a24772658687bef053f4fbfd55f2c0d0a1d74933d4e52cec18805640a7e5"
+        },
+        {
+          "key": "packages/mermaid/src/diagrams/flowchart/parser/flow-edges.spec.js\u000046",
+          "name": "[Edges] when parsing edges with ids double ended edges with ids and labels should handle normal double_arrow_point with  text",
+          "beforeStatus": "failed",
+          "afterStatus": "failed",
+          "beforeReasonSha256": "5c17a6481e000f665f289a6736a0485bb615cd30a2201b6a9c8b036f0a641447",
+          "afterReasonSha256": "9ac93aa0beb890acd9fd84c0433a29602fcd002638faecc0f00ffe90278b5866"
+        },
+        {
+          "key": "packages/mermaid/src/diagrams/flowchart/parser/flow-edges.spec.js\u000047",
+          "name": "[Edges] when parsing edges with ids double ended edges with ids and labels should handle thick double_arrow_point with  text",
+          "beforeStatus": "failed",
+          "afterStatus": "failed",
+          "beforeReasonSha256": "ff3f4968e49b8d2fea73851fde095dd8188680d96a6e1bd14ffcd0d13263d814",
+          "afterReasonSha256": "e111a921674d238591861d29c5decadbfc7eb55bcc192371456705ba2111d781"
+        },
+        {
+          "key": "packages/mermaid/src/diagrams/flowchart/parser/flow-edges.spec.js\u000048",
+          "name": "[Edges] when parsing edges with ids double ended edges with ids and labels should handle dotted double_arrow_point with  text",
+          "beforeStatus": "failed",
+          "afterStatus": "failed",
+          "beforeReasonSha256": "8fd12463fad8a4e208779e007806195a6e5a5beef824324fb65c604cd6d57ac1",
+          "afterReasonSha256": "a8bae80b79f73490eca65a59a131ce6df2f7c459973f510ed40ae1e488ac425b"
+        },
+        {
+          "key": "packages/mermaid/src/diagrams/flowchart/parser/flow-lines.spec.js\u00006",
+          "name": "[Lines] when parsing should handle line interpolation default with style",
+          "beforeStatus": "failed",
+          "afterStatus": "failed",
+          "beforeReasonSha256": "c124c626905850d686f5bab3704e7f44f40d7572da74086502a2ffa03d154c10",
+          "afterReasonSha256": "ab6c52a9dd346c20105da4ca103af479a102c0c4aa448c65a2998b12382eb11a"
+        },
+        {
+          "key": "packages/mermaid/src/diagrams/flowchart/parser/flow-lines.spec.js\u00007",
+          "name": "[Lines] when parsing should handle line interpolation numbered with style",
+          "beforeStatus": "failed",
+          "afterStatus": "failed",
+          "beforeReasonSha256": "06ddcc85e725a1dfbe518ee721e470b78266a1b30a7cffc04ae07d522d7a865d",
+          "afterReasonSha256": "f92e8e4da9a4bf1807cc5d698bc16b2dc026627c252647659b7084885089dd76"
+        },
+        {
+          "key": "packages/mermaid/src/diagrams/flowchart/parser/flow-lines.spec.js\u00008",
+          "name": "[Lines] when parsing should handle line interpolation multi-numbered with style",
+          "beforeStatus": "failed",
+          "afterStatus": "failed",
+          "beforeReasonSha256": "c31e249f6e2e2a5ca0601f3fb40e2da6db541143ce557b901b67e2a37f7b4bd6",
+          "afterReasonSha256": "73d7c7f9439dc753f398ee6f938eb5055cece6d05ff2e0df35bb4faeeacbc64e"
+        },
+        {
+          "key": "packages/mermaid/src/diagrams/flowchart/parser/flow-singlenode.spec.js\u0000116",
+          "name": "[Singlenodes] when parsing should allow node ids of single special characters",
+          "beforeStatus": "failed",
+          "afterStatus": "failed",
+          "beforeReasonSha256": "031bfdaee105145ca6f9367e9b92c1f5fbd11bd390404858090903f71a70878e",
+          "afterReasonSha256": "f008be11797b40aa64d24339a3e7faf41d223e5ab87d9b1087367dced23a9892"
+        },
+        {
+          "key": "packages/mermaid/src/diagrams/flowchart/parser/flow-singlenode.spec.js\u0000128",
+          "name": "[Singlenodes] when parsing should allow node ids with special characters at start of id",
+          "beforeStatus": "failed",
+          "afterStatus": "failed",
+          "beforeReasonSha256": "18f651491132c748541817351449e18fe8a12019713da2c73fecbaee9e13ea03",
+          "afterReasonSha256": "596b956f7f4e8bdb5e2e66f43b806911f731759346500631dd3d690b4bbfc03b"
+        },
+        {
+          "key": "packages/mermaid/src/diagrams/flowchart/parser/flow-singlenode.spec.js\u0000140",
+          "name": "[Singlenodes] when parsing should allow node ids with special characters at end of id",
+          "beforeStatus": "failed",
+          "afterStatus": "failed",
+          "beforeReasonSha256": "776f0f1ccd4fb523b8d50f8f323bb898b84d208bee24ceb32488c05da2dc9fb6",
+          "afterReasonSha256": "76952d23cb577051fc4c0c4db1cba7f6caed380b4ce2a0996d7b514bd1aab82c"
+        }
+      ],
+      "allRawCallbacks": {
+        "population": 7364,
+        "keySha256": "d1ad5d73573fb9d881d3384d803fddca9efedde62d03bb96f6fa7811ad5d7ea0",
+        "transitions": {
+          "trident-blocked -> trident-blocked": 3531,
+          "unsupported -> unsupported": 1363,
+          "passed -> passed": 2341,
+          "unsupported -> passed": 1,
+          "unsupported -> failed": 1,
+          "upstream-skipped -> upstream-skipped": 18,
+          "failed -> failed": 109
+        },
+        "passLosses": [],
+        "passGains": [
+          "packages/mermaid/src/diagrams/class/classDiagram-styles.spec.js\u00008"
+        ],
+        "changed": [
+          {
+            "key": "packages/mermaid/src/diagrams/class/classDiagram-styles.spec.js\u00008",
+            "name": "class diagram,  when parsing data from a classDiagram it should properly assign styles from a class defined inside the diagram",
+            "beforeStatus": "unsupported",
+            "afterStatus": "passed",
+            "beforeReasonSha256": "c211c824b696c86c182292c3fafb6c5c4fffcccd804308752cc75081cb9a9ff3",
+            "afterReasonSha256": null
+          },
+          {
+            "key": "packages/mermaid/src/diagrams/class/classDiagram-styles.spec.js\u00009",
+            "name": "class diagram,  when parsing data from a classDiagram it should properly assign multiple classes and styles from classes defined inside the diagram",
+            "beforeStatus": "unsupported",
+            "afterStatus": "failed",
+            "beforeReasonSha256": "c211c824b696c86c182292c3fafb6c5c4fffcccd804308752cc75081cb9a9ff3",
+            "afterReasonSha256": "5c4450f2591ff838cd910d384336f9812c094c34c2dc2c5aa12f3bd233c9a208"
+          },
+          {
+            "key": "packages/mermaid/src/diagrams/flowchart/parser/flow-edges.spec.js\u000040",
+            "name": "[Edges] when parsing edges with ids double ended edges with ids and labels should handle normal double_arrow_cross with  text",
+            "beforeStatus": "failed",
+            "afterStatus": "failed",
+            "beforeReasonSha256": "16ccaf994bc20b6b025444857d93fa3c1e36ec20983907ef03f82be977225553",
+            "afterReasonSha256": "a1886204ed8a09cdca50d8e050eac0b02ec73f60374906c6fee0ded947746ebd"
+          },
+          {
+            "key": "packages/mermaid/src/diagrams/flowchart/parser/flow-edges.spec.js\u000041",
+            "name": "[Edges] when parsing edges with ids double ended edges with ids and labels should handle thick double_arrow_cross with  text",
+            "beforeStatus": "failed",
+            "afterStatus": "failed",
+            "beforeReasonSha256": "55304e3d68a2d0c0c05923b0eda048e532709fc733b31d97ea8befe21079a40d",
+            "afterReasonSha256": "ba6865b64e7aa6e5f46d718819237496341e6340bf182ca7b3ec1aba60ffdbbd"
+          },
+          {
+            "key": "packages/mermaid/src/diagrams/flowchart/parser/flow-edges.spec.js\u000042",
+            "name": "[Edges] when parsing edges with ids double ended edges with ids and labels should handle dotted double_arrow_cross with  text",
+            "beforeStatus": "failed",
+            "afterStatus": "failed",
+            "beforeReasonSha256": "6bbe9860ce255eb6ebabf7c5e86e012668f5f6a205e2f2cfe84e9a8b015525b9",
+            "afterReasonSha256": "59aa3d48c5b565cf96dad6814d469e98f3e4b0f34e0d52e9e3313f3b0b8d8105"
+          },
+          {
+            "key": "packages/mermaid/src/diagrams/flowchart/parser/flow-edges.spec.js\u000043",
+            "name": "[Edges] when parsing edges with ids double ended edges with ids and labels should handle normal double_arrow_circle with  text",
+            "beforeStatus": "failed",
+            "afterStatus": "failed",
+            "beforeReasonSha256": "57d1c002ca8f62172df406be2347e15418caa96f19742426a27fc527a67ef9f7",
+            "afterReasonSha256": "f0f4cba241d92447bf2f8c233120a253ce78ed71111e9327f8065cd655df3bb0"
+          },
+          {
+            "key": "packages/mermaid/src/diagrams/flowchart/parser/flow-edges.spec.js\u000044",
+            "name": "[Edges] when parsing edges with ids double ended edges with ids and labels should handle thick double_arrow_circle with  text",
+            "beforeStatus": "failed",
+            "afterStatus": "failed",
+            "beforeReasonSha256": "a6b7a2926ba7d921240037d6cc456670e89cc7084834da334dae0def4426cef0",
+            "afterReasonSha256": "61957d5c13513fe58910fe75800f88daa0604e5bd95503c672feb1bd69e445e0"
+          },
+          {
+            "key": "packages/mermaid/src/diagrams/flowchart/parser/flow-edges.spec.js\u000045",
+            "name": "[Edges] when parsing edges with ids double ended edges with ids and labels should handle dotted double_arrow_circle with  text",
+            "beforeStatus": "failed",
+            "afterStatus": "failed",
+            "beforeReasonSha256": "8a11ec0af2a32e387160f823a30df0b910b49e59d9a4a9dd199dd2934fe96435",
+            "afterReasonSha256": "e8e3a24772658687bef053f4fbfd55f2c0d0a1d74933d4e52cec18805640a7e5"
+          },
+          {
+            "key": "packages/mermaid/src/diagrams/flowchart/parser/flow-edges.spec.js\u000046",
+            "name": "[Edges] when parsing edges with ids double ended edges with ids and labels should handle normal double_arrow_point with  text",
+            "beforeStatus": "failed",
+            "afterStatus": "failed",
+            "beforeReasonSha256": "5c17a6481e000f665f289a6736a0485bb615cd30a2201b6a9c8b036f0a641447",
+            "afterReasonSha256": "9ac93aa0beb890acd9fd84c0433a29602fcd002638faecc0f00ffe90278b5866"
+          },
+          {
+            "key": "packages/mermaid/src/diagrams/flowchart/parser/flow-edges.spec.js\u000047",
+            "name": "[Edges] when parsing edges with ids double ended edges with ids and labels should handle thick double_arrow_point with  text",
+            "beforeStatus": "failed",
+            "afterStatus": "failed",
+            "beforeReasonSha256": "ff3f4968e49b8d2fea73851fde095dd8188680d96a6e1bd14ffcd0d13263d814",
+            "afterReasonSha256": "e111a921674d238591861d29c5decadbfc7eb55bcc192371456705ba2111d781"
+          },
+          {
+            "key": "packages/mermaid/src/diagrams/flowchart/parser/flow-edges.spec.js\u000048",
+            "name": "[Edges] when parsing edges with ids double ended edges with ids and labels should handle dotted double_arrow_point with  text",
+            "beforeStatus": "failed",
+            "afterStatus": "failed",
+            "beforeReasonSha256": "8fd12463fad8a4e208779e007806195a6e5a5beef824324fb65c604cd6d57ac1",
+            "afterReasonSha256": "a8bae80b79f73490eca65a59a131ce6df2f7c459973f510ed40ae1e488ac425b"
+          },
+          {
+            "key": "packages/mermaid/src/diagrams/flowchart/parser/flow-lines.spec.js\u00006",
+            "name": "[Lines] when parsing should handle line interpolation default with style",
+            "beforeStatus": "failed",
+            "afterStatus": "failed",
+            "beforeReasonSha256": "c124c626905850d686f5bab3704e7f44f40d7572da74086502a2ffa03d154c10",
+            "afterReasonSha256": "ab6c52a9dd346c20105da4ca103af479a102c0c4aa448c65a2998b12382eb11a"
+          },
+          {
+            "key": "packages/mermaid/src/diagrams/flowchart/parser/flow-lines.spec.js\u00007",
+            "name": "[Lines] when parsing should handle line interpolation numbered with style",
+            "beforeStatus": "failed",
+            "afterStatus": "failed",
+            "beforeReasonSha256": "06ddcc85e725a1dfbe518ee721e470b78266a1b30a7cffc04ae07d522d7a865d",
+            "afterReasonSha256": "f92e8e4da9a4bf1807cc5d698bc16b2dc026627c252647659b7084885089dd76"
+          },
+          {
+            "key": "packages/mermaid/src/diagrams/flowchart/parser/flow-lines.spec.js\u00008",
+            "name": "[Lines] when parsing should handle line interpolation multi-numbered with style",
+            "beforeStatus": "failed",
+            "afterStatus": "failed",
+            "beforeReasonSha256": "c31e249f6e2e2a5ca0601f3fb40e2da6db541143ce557b901b67e2a37f7b4bd6",
+            "afterReasonSha256": "73d7c7f9439dc753f398ee6f938eb5055cece6d05ff2e0df35bb4faeeacbc64e"
+          },
+          {
+            "key": "packages/mermaid/src/diagrams/flowchart/parser/flow-singlenode.spec.js\u0000116",
+            "name": "[Singlenodes] when parsing should allow node ids of single special characters",
+            "beforeStatus": "failed",
+            "afterStatus": "failed",
+            "beforeReasonSha256": "031bfdaee105145ca6f9367e9b92c1f5fbd11bd390404858090903f71a70878e",
+            "afterReasonSha256": "f008be11797b40aa64d24339a3e7faf41d223e5ab87d9b1087367dced23a9892"
+          },
+          {
+            "key": "packages/mermaid/src/diagrams/flowchart/parser/flow-singlenode.spec.js\u0000128",
+            "name": "[Singlenodes] when parsing should allow node ids with special characters at start of id",
+            "beforeStatus": "failed",
+            "afterStatus": "failed",
+            "beforeReasonSha256": "18f651491132c748541817351449e18fe8a12019713da2c73fecbaee9e13ea03",
+            "afterReasonSha256": "596b956f7f4e8bdb5e2e66f43b806911f731759346500631dd3d690b4bbfc03b"
+          },
+          {
+            "key": "packages/mermaid/src/diagrams/flowchart/parser/flow-singlenode.spec.js\u0000140",
+            "name": "[Singlenodes] when parsing should allow node ids with special characters at end of id",
+            "beforeStatus": "failed",
+            "afterStatus": "failed",
+            "beforeReasonSha256": "776f0f1ccd4fb523b8d50f8f323bb898b84d208bee24ceb32488c05da2dc9fb6",
+            "afterReasonSha256": "76952d23cb577051fc4c0c4db1cba7f6caed380b4ce2a0996d7b514bd1aab82c"
+          }
+        ]
+      }
+    },
+    "candidate-vs-base9069": {
+      "population": 3327,
+      "keySha256": "74aa5d6f1373635c053228b184245004444c55b5193fd6a5b8317deca28b0f8d",
+      "transitions": {
+        "unsupported -> unsupported": 221,
+        "passed -> passed": 2957,
+        "failed -> failed": 137,
+        "unsupported -> passed": 12
+      },
+      "passLosses": [],
+      "passGains": [
+        "packages/mermaid/src/diagrams/railroad/parser/abnfDiagram.spec.ts\u000010",
+        "packages/mermaid/src/diagrams/railroad/parser/abnfDiagram.spec.ts\u000011",
+        "packages/mermaid/src/diagrams/railroad/parser/ebnfDiagram.spec.ts\u000012",
+        "packages/mermaid/src/diagrams/railroad/parser/ebnfDiagram.spec.ts\u000013",
+        "packages/mermaid/src/diagrams/railroad/parser/pegDiagram.spec.ts\u000012",
+        "packages/mermaid/src/diagrams/railroad/parser/pegDiagram.spec.ts\u000013",
+        "packages/mermaid/src/diagrams/railroad/parser/railroadDiagram.spec.ts\u000014",
+        "packages/mermaid/src/diagrams/railroad/parser/railroadDiagram.spec.ts\u000015",
+        "packages/mermaid/src/diagrams/railroad/parser/railroadDiagram.spec.ts\u000016",
+        "packages/parser/tests/radar.test.ts\u000061",
+        "packages/parser/tests/radar.test.ts\u000062",
+        "packages/parser/tests/radar.test.ts\u000063"
+      ],
+      "changed": [
+        {
+          "key": "packages/mermaid/src/diagrams/railroad/parser/abnfDiagram.spec.ts\u000010",
+          "name": "ABNF Parser Error Handling should throw on missing keyword",
+          "beforeStatus": "unsupported",
+          "afterStatus": "passed",
+          "beforeReasonSha256": "d4d803d5c110945e49b554906ac6d442229be0275f274e926e9e5ca11df0f8a7",
+          "afterReasonSha256": null
+        },
+        {
+          "key": "packages/mermaid/src/diagrams/railroad/parser/abnfDiagram.spec.ts\u000011",
+          "name": "ABNF Parser Error Handling should throw on missing semicolon",
+          "beforeStatus": "unsupported",
+          "afterStatus": "passed",
+          "beforeReasonSha256": "a5396c0d2301173dbf05167331ebb271cf7bbfe5ce9e6fc42695990e50369a5d",
+          "afterReasonSha256": null
+        },
+        {
+          "key": "packages/mermaid/src/diagrams/railroad/parser/ebnfDiagram.spec.ts\u000012",
+          "name": "EBNF Parser Error Handling should throw on missing keyword",
+          "beforeStatus": "unsupported",
+          "afterStatus": "passed",
+          "beforeReasonSha256": "d4d803d5c110945e49b554906ac6d442229be0275f274e926e9e5ca11df0f8a7",
+          "afterReasonSha256": null
+        },
+        {
+          "key": "packages/mermaid/src/diagrams/railroad/parser/ebnfDiagram.spec.ts\u000013",
+          "name": "EBNF Parser Error Handling should throw on missing semicolon",
+          "beforeStatus": "unsupported",
+          "afterStatus": "passed",
+          "beforeReasonSha256": "a5396c0d2301173dbf05167331ebb271cf7bbfe5ce9e6fc42695990e50369a5d",
+          "afterReasonSha256": null
+        },
+        {
+          "key": "packages/mermaid/src/diagrams/railroad/parser/pegDiagram.spec.ts\u000012",
+          "name": "PEG Parser Error Handling should throw on missing keyword",
+          "beforeStatus": "unsupported",
+          "afterStatus": "passed",
+          "beforeReasonSha256": "d4d803d5c110945e49b554906ac6d442229be0275f274e926e9e5ca11df0f8a7",
+          "afterReasonSha256": null
+        },
+        {
+          "key": "packages/mermaid/src/diagrams/railroad/parser/pegDiagram.spec.ts\u000013",
+          "name": "PEG Parser Error Handling should throw on missing semicolon",
+          "beforeStatus": "unsupported",
+          "afterStatus": "passed",
+          "beforeReasonSha256": "a5396c0d2301173dbf05167331ebb271cf7bbfe5ce9e6fc42695990e50369a5d",
+          "afterReasonSha256": null
+        },
+        {
+          "key": "packages/mermaid/src/diagrams/railroad/parser/railroadDiagram.spec.ts\u000014",
+          "name": "Railroad Parser Error Handling should throw on missing railroad-beta keyword",
+          "beforeStatus": "unsupported",
+          "afterStatus": "passed",
+          "beforeReasonSha256": "d4d803d5c110945e49b554906ac6d442229be0275f274e926e9e5ca11df0f8a7",
+          "afterReasonSha256": null
+        },
+        {
+          "key": "packages/mermaid/src/diagrams/railroad/parser/railroadDiagram.spec.ts\u000015",
+          "name": "Railroad Parser Error Handling should throw on missing semicolon",
+          "beforeStatus": "unsupported",
+          "afterStatus": "passed",
+          "beforeReasonSha256": "a5396c0d2301173dbf05167331ebb271cf7bbfe5ce9e6fc42695990e50369a5d",
+          "afterReasonSha256": null
+        },
+        {
+          "key": "packages/mermaid/src/diagrams/railroad/parser/railroadDiagram.spec.ts\u000016",
+          "name": "Railroad Parser Error Handling should throw on unterminated string",
+          "beforeStatus": "unsupported",
+          "afterStatus": "passed",
+          "beforeReasonSha256": "a5396c0d2301173dbf05167331ebb271cf7bbfe5ce9e6fc42695990e50369a5d",
+          "afterReasonSha256": null
+        },
+        {
+          "key": "packages/parser/tests/radar.test.ts\u000061",
+          "name": "radar should handle curves should handle one curve with one detailed entry",
+          "beforeStatus": "unsupported",
+          "afterStatus": "passed",
+          "beforeReasonSha256": "e7d30d078c93722552a380515d63234af17aa4ed6e4a1c95a8c86094223262e4",
+          "afterReasonSha256": null
+        },
+        {
+          "key": "packages/parser/tests/radar.test.ts\u000062",
+          "name": "radar should handle curves should handle one curve with one detailed entry",
+          "beforeStatus": "unsupported",
+          "afterStatus": "passed",
+          "beforeReasonSha256": "e7d30d078c93722552a380515d63234af17aa4ed6e4a1c95a8c86094223262e4",
+          "afterReasonSha256": null
+        },
+        {
+          "key": "packages/parser/tests/radar.test.ts\u000063",
+          "name": "radar should handle curves should handle one curve with one detailed entry",
+          "beforeStatus": "unsupported",
+          "afterStatus": "passed",
+          "beforeReasonSha256": "e7d30d078c93722552a380515d63234af17aa4ed6e4a1c95a8c86094223262e4",
+          "afterReasonSha256": null
+        }
+      ],
+      "allRawCallbacks": {
+        "population": 7364,
+        "keySha256": "d1ad5d73573fb9d881d3384d803fddca9efedde62d03bb96f6fa7811ad5d7ea0",
+        "transitions": {
+          "trident-blocked -> trident-blocked": 3555,
+          "passed -> passed": 3033,
+          "unsupported -> unsupported": 609,
+          "failed -> failed": 137,
+          "upstream-skipped -> upstream-skipped": 18,
+          "unsupported -> passed": 12
+        },
+        "passLosses": [],
+        "passGains": [
+          "packages/mermaid/src/diagrams/railroad/parser/abnfDiagram.spec.ts\u000010",
+          "packages/mermaid/src/diagrams/railroad/parser/abnfDiagram.spec.ts\u000011",
+          "packages/mermaid/src/diagrams/railroad/parser/ebnfDiagram.spec.ts\u000012",
+          "packages/mermaid/src/diagrams/railroad/parser/ebnfDiagram.spec.ts\u000013",
+          "packages/mermaid/src/diagrams/railroad/parser/pegDiagram.spec.ts\u000012",
+          "packages/mermaid/src/diagrams/railroad/parser/pegDiagram.spec.ts\u000013",
+          "packages/mermaid/src/diagrams/railroad/parser/railroadDiagram.spec.ts\u000014",
+          "packages/mermaid/src/diagrams/railroad/parser/railroadDiagram.spec.ts\u000015",
+          "packages/mermaid/src/diagrams/railroad/parser/railroadDiagram.spec.ts\u000016",
+          "packages/parser/tests/radar.test.ts\u000061",
+          "packages/parser/tests/radar.test.ts\u000062",
+          "packages/parser/tests/radar.test.ts\u000063"
+        ],
+        "changed": [
+          {
+            "key": "packages/mermaid/src/diagrams/railroad/parser/abnfDiagram.spec.ts\u000010",
+            "name": "ABNF Parser Error Handling should throw on missing keyword",
+            "beforeStatus": "unsupported",
+            "afterStatus": "passed",
+            "beforeReasonSha256": "d4d803d5c110945e49b554906ac6d442229be0275f274e926e9e5ca11df0f8a7",
+            "afterReasonSha256": null
+          },
+          {
+            "key": "packages/mermaid/src/diagrams/railroad/parser/abnfDiagram.spec.ts\u000011",
+            "name": "ABNF Parser Error Handling should throw on missing semicolon",
+            "beforeStatus": "unsupported",
+            "afterStatus": "passed",
+            "beforeReasonSha256": "a5396c0d2301173dbf05167331ebb271cf7bbfe5ce9e6fc42695990e50369a5d",
+            "afterReasonSha256": null
+          },
+          {
+            "key": "packages/mermaid/src/diagrams/railroad/parser/ebnfDiagram.spec.ts\u000012",
+            "name": "EBNF Parser Error Handling should throw on missing keyword",
+            "beforeStatus": "unsupported",
+            "afterStatus": "passed",
+            "beforeReasonSha256": "d4d803d5c110945e49b554906ac6d442229be0275f274e926e9e5ca11df0f8a7",
+            "afterReasonSha256": null
+          },
+          {
+            "key": "packages/mermaid/src/diagrams/railroad/parser/ebnfDiagram.spec.ts\u000013",
+            "name": "EBNF Parser Error Handling should throw on missing semicolon",
+            "beforeStatus": "unsupported",
+            "afterStatus": "passed",
+            "beforeReasonSha256": "a5396c0d2301173dbf05167331ebb271cf7bbfe5ce9e6fc42695990e50369a5d",
+            "afterReasonSha256": null
+          },
+          {
+            "key": "packages/mermaid/src/diagrams/railroad/parser/pegDiagram.spec.ts\u000012",
+            "name": "PEG Parser Error Handling should throw on missing keyword",
+            "beforeStatus": "unsupported",
+            "afterStatus": "passed",
+            "beforeReasonSha256": "d4d803d5c110945e49b554906ac6d442229be0275f274e926e9e5ca11df0f8a7",
+            "afterReasonSha256": null
+          },
+          {
+            "key": "packages/mermaid/src/diagrams/railroad/parser/pegDiagram.spec.ts\u000013",
+            "name": "PEG Parser Error Handling should throw on missing semicolon",
+            "beforeStatus": "unsupported",
+            "afterStatus": "passed",
+            "beforeReasonSha256": "a5396c0d2301173dbf05167331ebb271cf7bbfe5ce9e6fc42695990e50369a5d",
+            "afterReasonSha256": null
+          },
+          {
+            "key": "packages/mermaid/src/diagrams/railroad/parser/railroadDiagram.spec.ts\u000014",
+            "name": "Railroad Parser Error Handling should throw on missing railroad-beta keyword",
+            "beforeStatus": "unsupported",
+            "afterStatus": "passed",
+            "beforeReasonSha256": "d4d803d5c110945e49b554906ac6d442229be0275f274e926e9e5ca11df0f8a7",
+            "afterReasonSha256": null
+          },
+          {
+            "key": "packages/mermaid/src/diagrams/railroad/parser/railroadDiagram.spec.ts\u000015",
+            "name": "Railroad Parser Error Handling should throw on missing semicolon",
+            "beforeStatus": "unsupported",
+            "afterStatus": "passed",
+            "beforeReasonSha256": "a5396c0d2301173dbf05167331ebb271cf7bbfe5ce9e6fc42695990e50369a5d",
+            "afterReasonSha256": null
+          },
+          {
+            "key": "packages/mermaid/src/diagrams/railroad/parser/railroadDiagram.spec.ts\u000016",
+            "name": "Railroad Parser Error Handling should throw on unterminated string",
+            "beforeStatus": "unsupported",
+            "afterStatus": "passed",
+            "beforeReasonSha256": "a5396c0d2301173dbf05167331ebb271cf7bbfe5ce9e6fc42695990e50369a5d",
+            "afterReasonSha256": null
+          },
+          {
+            "key": "packages/parser/tests/radar.test.ts\u000061",
+            "name": "radar should handle curves should handle one curve with one detailed entry",
+            "beforeStatus": "unsupported",
+            "afterStatus": "passed",
+            "beforeReasonSha256": "e7d30d078c93722552a380515d63234af17aa4ed6e4a1c95a8c86094223262e4",
+            "afterReasonSha256": null
+          },
+          {
+            "key": "packages/parser/tests/radar.test.ts\u000062",
+            "name": "radar should handle curves should handle one curve with one detailed entry",
+            "beforeStatus": "unsupported",
+            "afterStatus": "passed",
+            "beforeReasonSha256": "e7d30d078c93722552a380515d63234af17aa4ed6e4a1c95a8c86094223262e4",
+            "afterReasonSha256": null
+          },
+          {
+            "key": "packages/parser/tests/radar.test.ts\u000063",
+            "name": "radar should handle curves should handle one curve with one detailed entry",
+            "beforeStatus": "unsupported",
+            "afterStatus": "passed",
+            "beforeReasonSha256": "e7d30d078c93722552a380515d63234af17aa4ed6e4a1c95a8c86094223262e4",
+            "afterReasonSha256": null
+          }
+        ]
+      }
+    },
+    "candidate-vs-frozen927-informational": {
+      "population": 3327,
+      "keySha256": "74aa5d6f1373635c053228b184245004444c55b5193fd6a5b8317deca28b0f8d",
+      "transitions": {
+        "unsupported -> unsupported": 221,
+        "passed -> passed": 2957,
+        "failed -> failed": 137,
+        "unsupported -> passed": 12
+      },
+      "passLosses": [],
+      "passGains": [
+        "packages/mermaid/src/diagrams/railroad/parser/abnfDiagram.spec.ts\u000010",
+        "packages/mermaid/src/diagrams/railroad/parser/abnfDiagram.spec.ts\u000011",
+        "packages/mermaid/src/diagrams/railroad/parser/ebnfDiagram.spec.ts\u000012",
+        "packages/mermaid/src/diagrams/railroad/parser/ebnfDiagram.spec.ts\u000013",
+        "packages/mermaid/src/diagrams/railroad/parser/pegDiagram.spec.ts\u000012",
+        "packages/mermaid/src/diagrams/railroad/parser/pegDiagram.spec.ts\u000013",
+        "packages/mermaid/src/diagrams/railroad/parser/railroadDiagram.spec.ts\u000014",
+        "packages/mermaid/src/diagrams/railroad/parser/railroadDiagram.spec.ts\u000015",
+        "packages/mermaid/src/diagrams/railroad/parser/railroadDiagram.spec.ts\u000016",
+        "packages/parser/tests/radar.test.ts\u000061",
+        "packages/parser/tests/radar.test.ts\u000062",
+        "packages/parser/tests/radar.test.ts\u000063"
+      ],
+      "changed": [
+        {
+          "key": "packages/mermaid/src/diagrams/railroad/parser/abnfDiagram.spec.ts\u000010",
+          "name": "ABNF Parser Error Handling should throw on missing keyword",
+          "beforeStatus": "unsupported",
+          "afterStatus": "passed",
+          "beforeReasonSha256": "d4d803d5c110945e49b554906ac6d442229be0275f274e926e9e5ca11df0f8a7",
+          "afterReasonSha256": null
+        },
+        {
+          "key": "packages/mermaid/src/diagrams/railroad/parser/abnfDiagram.spec.ts\u000011",
+          "name": "ABNF Parser Error Handling should throw on missing semicolon",
+          "beforeStatus": "unsupported",
+          "afterStatus": "passed",
+          "beforeReasonSha256": "a5396c0d2301173dbf05167331ebb271cf7bbfe5ce9e6fc42695990e50369a5d",
+          "afterReasonSha256": null
+        },
+        {
+          "key": "packages/mermaid/src/diagrams/railroad/parser/ebnfDiagram.spec.ts\u000012",
+          "name": "EBNF Parser Error Handling should throw on missing keyword",
+          "beforeStatus": "unsupported",
+          "afterStatus": "passed",
+          "beforeReasonSha256": "d4d803d5c110945e49b554906ac6d442229be0275f274e926e9e5ca11df0f8a7",
+          "afterReasonSha256": null
+        },
+        {
+          "key": "packages/mermaid/src/diagrams/railroad/parser/ebnfDiagram.spec.ts\u000013",
+          "name": "EBNF Parser Error Handling should throw on missing semicolon",
+          "beforeStatus": "unsupported",
+          "afterStatus": "passed",
+          "beforeReasonSha256": "a5396c0d2301173dbf05167331ebb271cf7bbfe5ce9e6fc42695990e50369a5d",
+          "afterReasonSha256": null
+        },
+        {
+          "key": "packages/mermaid/src/diagrams/railroad/parser/pegDiagram.spec.ts\u000012",
+          "name": "PEG Parser Error Handling should throw on missing keyword",
+          "beforeStatus": "unsupported",
+          "afterStatus": "passed",
+          "beforeReasonSha256": "d4d803d5c110945e49b554906ac6d442229be0275f274e926e9e5ca11df0f8a7",
+          "afterReasonSha256": null
+        },
+        {
+          "key": "packages/mermaid/src/diagrams/railroad/parser/pegDiagram.spec.ts\u000013",
+          "name": "PEG Parser Error Handling should throw on missing semicolon",
+          "beforeStatus": "unsupported",
+          "afterStatus": "passed",
+          "beforeReasonSha256": "a5396c0d2301173dbf05167331ebb271cf7bbfe5ce9e6fc42695990e50369a5d",
+          "afterReasonSha256": null
+        },
+        {
+          "key": "packages/mermaid/src/diagrams/railroad/parser/railroadDiagram.spec.ts\u000014",
+          "name": "Railroad Parser Error Handling should throw on missing railroad-beta keyword",
+          "beforeStatus": "unsupported",
+          "afterStatus": "passed",
+          "beforeReasonSha256": "d4d803d5c110945e49b554906ac6d442229be0275f274e926e9e5ca11df0f8a7",
+          "afterReasonSha256": null
+        },
+        {
+          "key": "packages/mermaid/src/diagrams/railroad/parser/railroadDiagram.spec.ts\u000015",
+          "name": "Railroad Parser Error Handling should throw on missing semicolon",
+          "beforeStatus": "unsupported",
+          "afterStatus": "passed",
+          "beforeReasonSha256": "a5396c0d2301173dbf05167331ebb271cf7bbfe5ce9e6fc42695990e50369a5d",
+          "afterReasonSha256": null
+        },
+        {
+          "key": "packages/mermaid/src/diagrams/railroad/parser/railroadDiagram.spec.ts\u000016",
+          "name": "Railroad Parser Error Handling should throw on unterminated string",
+          "beforeStatus": "unsupported",
+          "afterStatus": "passed",
+          "beforeReasonSha256": "a5396c0d2301173dbf05167331ebb271cf7bbfe5ce9e6fc42695990e50369a5d",
+          "afterReasonSha256": null
+        },
+        {
+          "key": "packages/parser/tests/radar.test.ts\u000061",
+          "name": "radar should handle curves should handle one curve with one detailed entry",
+          "beforeStatus": "unsupported",
+          "afterStatus": "passed",
+          "beforeReasonSha256": "e7d30d078c93722552a380515d63234af17aa4ed6e4a1c95a8c86094223262e4",
+          "afterReasonSha256": null
+        },
+        {
+          "key": "packages/parser/tests/radar.test.ts\u000062",
+          "name": "radar should handle curves should handle one curve with one detailed entry",
+          "beforeStatus": "unsupported",
+          "afterStatus": "passed",
+          "beforeReasonSha256": "e7d30d078c93722552a380515d63234af17aa4ed6e4a1c95a8c86094223262e4",
+          "afterReasonSha256": null
+        },
+        {
+          "key": "packages/parser/tests/radar.test.ts\u000063",
+          "name": "radar should handle curves should handle one curve with one detailed entry",
+          "beforeStatus": "unsupported",
+          "afterStatus": "passed",
+          "beforeReasonSha256": "e7d30d078c93722552a380515d63234af17aa4ed6e4a1c95a8c86094223262e4",
+          "afterReasonSha256": null
+        }
+      ]
+    },
+    "base9069-vs-frozen927-informational": {
+      "population": 3327,
+      "keySha256": "74aa5d6f1373635c053228b184245004444c55b5193fd6a5b8317deca28b0f8d",
+      "transitions": {
+        "unsupported -> unsupported": 233,
+        "passed -> passed": 2957,
+        "failed -> failed": 137
+      },
+      "passLosses": [],
+      "passGains": [],
+      "changed": []
+    }
+  },
+  "unchangedPeerComparisons": {
+    "Dicklesworthstone/frankenmermaid": {
+      "population": 3327,
+      "keySha256": "74aa5d6f1373635c053228b184245004444c55b5193fd6a5b8317deca28b0f8d",
+      "transitions": {
+        "unsupported -> unsupported": 759,
+        "passed -> passed": 1771,
+        "failed -> failed": 752,
+        "trident-blocked -> trident-blocked": 45
+      },
+      "passLosses": [],
+      "passGains": [],
+      "version": "0.7.0",
+      "revision": "8008746f7164fb5aa79a0eb259bfc488915d5b40",
+      "previousControlIdentity": "b744748826487f2063fa68163c9d61e4c6d3ef3ea5e51f2f8c7d0ae676dd793f",
+      "freshControlIdentity": "973e582dee79075c065fd6c491017aee394d3c24f9dafa686a1dacb4272585f7",
+      "beforeCounts": {
+        "verified-refusal": 291,
+        "passed": 1771,
+        "failed": 752,
+        "unassessed": 58,
+        "confirmed-absence": 455
+      },
+      "afterCounts": {
+        "verified-refusal": 291,
+        "passed": 1771,
+        "failed": 752,
+        "unassessed": 58,
+        "confirmed-absence": 455
+      },
+      "classificationChanges": [],
+      "actualJobSha256": "4646806f7df16c4a603d6cf6dec8459a45ecc539dac13b1315668b4fc1cf93d9",
+      "preparedPeerUnchanged": true,
+      "reasonOnlyChangeCount": 0,
+      "allRawCallbacks": {
+        "population": 7364,
+        "keySha256": "d1ad5d73573fb9d881d3384d803fddca9efedde62d03bb96f6fa7811ad5d7ea0",
+        "transitions": {
+          "trident-blocked -> trident-blocked": 3601,
+          "unsupported -> unsupported": 1180,
+          "passed -> passed": 1771,
+          "failed -> failed": 794,
+          "upstream-skipped -> upstream-skipped": 18
+        },
+        "passLosses": [],
+        "passGains": [],
+        "reasonOnlyChangeCount": 0
+      }
+    },
+    "wevm/ondine": {
+      "population": 3327,
+      "keySha256": "74aa5d6f1373635c053228b184245004444c55b5193fd6a5b8317deca28b0f8d",
+      "transitions": {
+        "unsupported -> unsupported": 2970,
+        "passed -> passed": 303,
+        "failed -> failed": 53,
+        "trident-blocked -> trident-blocked": 1
+      },
+      "passLosses": [],
+      "passGains": [],
+      "version": "0.0.3",
+      "revision": null,
+      "previousControlIdentity": "b744748826487f2063fa68163c9d61e4c6d3ef3ea5e51f2f8c7d0ae676dd793f",
+      "freshControlIdentity": "973e582dee79075c065fd6c491017aee394d3c24f9dafa686a1dacb4272585f7",
+      "beforeCounts": {
+        "confirmed-absence": 2965,
+        "passed": 303,
+        "failed": 53,
+        "unassessed": 5,
+        "verified-refusal": 1
+      },
+      "afterCounts": {
+        "confirmed-absence": 2965,
+        "passed": 303,
+        "failed": 53,
+        "unassessed": 5,
+        "verified-refusal": 1
+      },
+      "classificationChanges": [],
+      "actualJobSha256": "4e366f2822adf6c078e848c12292a437ea5d5e129cc3d7445aabe757894990f5",
+      "preparedPeerUnchanged": true,
+      "reasonOnlyChangeCount": 17,
+      "allRawCallbacks": {
+        "population": 7364,
+        "keySha256": "d1ad5d73573fb9d881d3384d803fddca9efedde62d03bb96f6fa7811ad5d7ea0",
+        "transitions": {
+          "trident-blocked -> trident-blocked": 3529,
+          "unsupported -> unsupported": 3416,
+          "passed -> passed": 320,
+          "failed -> failed": 81,
+          "upstream-skipped -> upstream-skipped": 18
+        },
+        "passLosses": [],
+        "passGains": [],
+        "reasonOnlyChangeCount": 17
+      }
+    },
+    "orestesgaolin/mermaid": {
+      "population": 3327,
+      "keySha256": "74aa5d6f1373635c053228b184245004444c55b5193fd6a5b8317deca28b0f8d",
+      "transitions": {
+        "unsupported -> unsupported": 922,
+        "passed -> passed": 1970,
+        "failed -> failed": 425,
+        "trident-blocked -> trident-blocked": 10
+      },
+      "passLosses": [],
+      "passGains": [],
+      "version": "0.5.0",
+      "revision": null,
+      "previousControlIdentity": "b744748826487f2063fa68163c9d61e4c6d3ef3ea5e51f2f8c7d0ae676dd793f",
+      "freshControlIdentity": "973e582dee79075c065fd6c491017aee394d3c24f9dafa686a1dacb4272585f7",
+      "beforeCounts": {
+        "confirmed-absence": 921,
+        "passed": 1970,
+        "failed": 425,
+        "unassessed": 11
+      },
+      "afterCounts": {
+        "confirmed-absence": 921,
+        "passed": 1970,
+        "failed": 425,
+        "unassessed": 11
+      },
+      "classificationChanges": [],
+      "actualJobSha256": "c6c1c148f6cd2c0ea7725c4af3dd4662d4275dc9f52c54d17408961a096f9332",
+      "preparedPeerUnchanged": true,
+      "reasonOnlyChangeCount": 166,
+      "allRawCallbacks": {
+        "population": 7364,
+        "keySha256": "d1ad5d73573fb9d881d3384d803fddca9efedde62d03bb96f6fa7811ad5d7ea0",
+        "transitions": {
+          "trident-blocked -> trident-blocked": 3532,
+          "unsupported -> unsupported": 1380,
+          "passed -> passed": 1983,
+          "failed -> failed": 451,
+          "upstream-skipped -> upstream-skipped": 18
+        },
+        "passLosses": [],
+        "passGains": [],
+        "reasonOnlyChangeCount": 168
+      }
+    },
+    "pub:mermaid_flutter": {
+      "population": 3327,
+      "keySha256": "74aa5d6f1373635c053228b184245004444c55b5193fd6a5b8317deca28b0f8d",
+      "transitions": {
+        "unsupported -> unsupported": 922,
+        "passed -> passed": 1970,
+        "failed -> failed": 425,
+        "trident-blocked -> trident-blocked": 10
+      },
+      "passLosses": [],
+      "passGains": [],
+      "version": "0.5.0",
+      "revision": null,
+      "previousControlIdentity": "b744748826487f2063fa68163c9d61e4c6d3ef3ea5e51f2f8c7d0ae676dd793f",
+      "freshControlIdentity": "973e582dee79075c065fd6c491017aee394d3c24f9dafa686a1dacb4272585f7",
+      "beforeCounts": {
+        "confirmed-absence": 921,
+        "passed": 1970,
+        "failed": 425,
+        "unassessed": 11
+      },
+      "afterCounts": {
+        "confirmed-absence": 921,
+        "passed": 1970,
+        "failed": 425,
+        "unassessed": 11
+      },
+      "classificationChanges": [],
+      "actualJobSha256": "1e7d67e3b723f010df3346044521d1f19bddbfa43d235ef7a9942e611bd51d3f",
+      "preparedPeerUnchanged": true,
+      "reasonOnlyChangeCount": 166,
+      "allRawCallbacks": {
+        "population": 7364,
+        "keySha256": "d1ad5d73573fb9d881d3384d803fddca9efedde62d03bb96f6fa7811ad5d7ea0",
+        "transitions": {
+          "trident-blocked -> trident-blocked": 3532,
+          "unsupported -> unsupported": 1380,
+          "passed -> passed": 1983,
+          "failed -> failed": 451,
+          "upstream-skipped -> upstream-skipped": 18
+        },
+        "passLosses": [],
+        "passGains": [],
+        "reasonOnlyChangeCount": 168
+      }
+    },
+    "dfadler/zombie-mermaid": {
+      "population": 3327,
+      "keySha256": "74aa5d6f1373635c053228b184245004444c55b5193fd6a5b8317deca28b0f8d",
+      "transitions": {
+        "unsupported -> unsupported": 864,
+        "passed -> passed": 1217,
+        "failed -> failed": 1242,
+        "trident-blocked -> trident-blocked": 4
+      },
+      "passLosses": [],
+      "passGains": [],
+      "version": "5.18.0",
+      "revision": null,
+      "previousControlIdentity": "b744748826487f2063fa68163c9d61e4c6d3ef3ea5e51f2f8c7d0ae676dd793f",
+      "freshControlIdentity": "973e582dee79075c065fd6c491017aee394d3c24f9dafa686a1dacb4272585f7",
+      "beforeCounts": {
+        "confirmed-absence": 729,
+        "passed": 1217,
+        "failed": 1242,
+        "unassessed": 139
+      },
+      "afterCounts": {
+        "confirmed-absence": 729,
+        "passed": 1217,
+        "failed": 1242,
+        "unassessed": 139
+      },
+      "classificationChanges": [],
+      "actualJobSha256": "a199c0dd9839aef9695b6aaae84ebd244651e750ef7c56fccd3b20edc2dfd789",
+      "preparedPeerUnchanged": true,
+      "reasonOnlyChangeCount": 30,
+      "allRawCallbacks": {
+        "population": 7364,
+        "keySha256": "d1ad5d73573fb9d881d3384d803fddca9efedde62d03bb96f6fa7811ad5d7ea0",
+        "transitions": {
+          "trident-blocked -> trident-blocked": 3528,
+          "unsupported -> unsupported": 1321,
+          "passed -> passed": 1233,
+          "failed -> failed": 1264,
+          "upstream-skipped -> upstream-skipped": 18
+        },
+        "passLosses": [],
+        "passGains": [],
+        "reasonOnlyChangeCount": 30
+      }
+    },
+    "1jehuang/mermaid-rs-renderer": {
+      "population": 3327,
+      "keySha256": "74aa5d6f1373635c053228b184245004444c55b5193fd6a5b8317deca28b0f8d",
+      "transitions": {
+        "unsupported -> unsupported": 1317,
+        "passed -> passed": 1482,
+        "failed -> failed": 495,
+        "trident-blocked -> trident-blocked": 33
+      },
+      "passLosses": [],
+      "passGains": [],
+      "version": "0.3.1",
+      "revision": "2f993bd79a55235eb59a34d807852276ba25bea7",
+      "previousControlIdentity": "b744748826487f2063fa68163c9d61e4c6d3ef3ea5e51f2f8c7d0ae676dd793f",
+      "freshControlIdentity": "973e582dee79075c065fd6c491017aee394d3c24f9dafa686a1dacb4272585f7",
+      "beforeCounts": {
+        "verified-refusal": 448,
+        "passed": 1482,
+        "failed": 495,
+        "confirmed-absence": 862,
+        "unassessed": 40
+      },
+      "afterCounts": {
+        "verified-refusal": 448,
+        "passed": 1482,
+        "failed": 495,
+        "confirmed-absence": 862,
+        "unassessed": 40
+      },
+      "classificationChanges": [],
+      "actualJobSha256": "04b75967e2da23f60bb660550b8f9454099886a702a3e926beb3cd248a190026",
+      "preparedPeerUnchanged": true,
+      "reasonOnlyChangeCount": 8,
+      "allRawCallbacks": {
+        "population": 7364,
+        "keySha256": "d1ad5d73573fb9d881d3384d803fddca9efedde62d03bb96f6fa7811ad5d7ea0",
+        "transitions": {
+          "trident-blocked -> trident-blocked": 3556,
+          "unsupported -> unsupported": 1813,
+          "passed -> passed": 1482,
+          "failed -> failed": 495,
+          "upstream-skipped -> upstream-skipped": 18
+        },
+        "passLosses": [],
+        "passGains": [],
+        "reasonOnlyChangeCount": 8
+      }
+    },
+    "AlexanderGrooff/mermaid-ascii": {
+      "population": 3327,
+      "keySha256": "74aa5d6f1373635c053228b184245004444c55b5193fd6a5b8317deca28b0f8d",
+      "transitions": {
+        "unsupported -> unsupported": 1656,
+        "passed -> passed": 717,
+        "failed -> failed": 954
+      },
+      "passLosses": [],
+      "passGains": [],
+      "version": "1.6.2",
+      "revision": "e7a2d2f81cdb71e7db47db63f8317dd2aba86284",
+      "previousControlIdentity": "b744748826487f2063fa68163c9d61e4c6d3ef3ea5e51f2f8c7d0ae676dd793f",
+      "freshControlIdentity": "973e582dee79075c065fd6c491017aee394d3c24f9dafa686a1dacb4272585f7",
+      "beforeCounts": {
+        "confirmed-absence": 1651,
+        "passed": 717,
+        "failed": 954,
+        "unassessed": 3,
+        "verified-refusal": 2
+      },
+      "afterCounts": {
+        "confirmed-absence": 1651,
+        "passed": 717,
+        "failed": 954,
+        "unassessed": 3,
+        "verified-refusal": 2
+      },
+      "classificationChanges": [],
+      "actualJobSha256": "bf6be7dd55f6a4d53a7613d0d3a53523bf18f8afcdc6026cd41f19aea8751f28",
+      "preparedPeerUnchanged": true,
+      "reasonOnlyChangeCount": 578,
+      "allRawCallbacks": {
+        "population": 7364,
+        "keySha256": "d1ad5d73573fb9d881d3384d803fddca9efedde62d03bb96f6fa7811ad5d7ea0",
+        "transitions": {
+          "trident-blocked -> trident-blocked": 3516,
+          "unsupported -> unsupported": 2157,
+          "upstream-skipped -> upstream-skipped": 18,
+          "passed -> passed": 718,
+          "failed -> failed": 955
+        },
+        "passLosses": [],
+        "passGains": [],
+        "reasonOnlyChangeCount": 578
+      }
+    },
+    "anomalyco/opencode": {
+      "population": 3327,
+      "keySha256": "74aa5d6f1373635c053228b184245004444c55b5193fd6a5b8317deca28b0f8d",
+      "transitions": {
+        "unsupported -> unsupported": 2077,
+        "failed -> failed": 1115,
+        "passed -> passed": 127,
+        "trident-blocked -> trident-blocked": 8
+      },
+      "passLosses": [],
+      "passGains": [],
+      "version": "2.4.1",
+      "revision": "d1d46b906865e626e0371c26d9d9d0917a65c847",
+      "previousControlIdentity": "b744748826487f2063fa68163c9d61e4c6d3ef3ea5e51f2f8c7d0ae676dd793f",
+      "freshControlIdentity": "973e582dee79075c065fd6c491017aee394d3c24f9dafa686a1dacb4272585f7",
+      "beforeCounts": {
+        "confirmed-absence": 2076,
+        "unassessed": 9,
+        "failed": 1115,
+        "passed": 127
+      },
+      "afterCounts": {
+        "confirmed-absence": 2076,
+        "unassessed": 9,
+        "failed": 1115,
+        "passed": 127
+      },
+      "classificationChanges": [],
+      "actualJobSha256": "034b8888e995c8626944d720822219a2a701c08f993bbae7384deeeb54784298",
+      "preparedPeerUnchanged": true,
+      "reasonOnlyChangeCount": 1038,
+      "allRawCallbacks": {
+        "population": 7364,
+        "keySha256": "d1ad5d73573fb9d881d3384d803fddca9efedde62d03bb96f6fa7811ad5d7ea0",
+        "transitions": {
+          "trident-blocked -> trident-blocked": 3525,
+          "unsupported -> unsupported": 2570,
+          "upstream-skipped -> upstream-skipped": 18,
+          "failed -> failed": 1123,
+          "passed -> passed": 128
+        },
+        "passLosses": [],
+        "passGains": [],
+        "reasonOnlyChangeCount": 1045
+      }
+    },
+    "crafter-station/mermaid": {
+      "population": 3327,
+      "keySha256": "74aa5d6f1373635c053228b184245004444c55b5193fd6a5b8317deca28b0f8d",
+      "transitions": {
+        "unsupported -> unsupported": 1432,
+        "failed -> failed": 1663,
+        "passed -> passed": 229,
+        "trident-blocked -> trident-blocked": 3
+      },
+      "passLosses": [],
+      "passGains": [],
+      "version": "0.0.3",
+      "revision": null,
+      "previousControlIdentity": "b744748826487f2063fa68163c9d61e4c6d3ef3ea5e51f2f8c7d0ae676dd793f",
+      "freshControlIdentity": "973e582dee79075c065fd6c491017aee394d3c24f9dafa686a1dacb4272585f7",
+      "beforeCounts": {
+        "verified-refusal": 1137,
+        "failed": 1663,
+        "confirmed-absence": 290,
+        "passed": 229,
+        "unassessed": 8
+      },
+      "afterCounts": {
+        "verified-refusal": 1137,
+        "failed": 1663,
+        "confirmed-absence": 290,
+        "passed": 229,
+        "unassessed": 8
+      },
+      "classificationChanges": [],
+      "actualJobSha256": "40dc3a31ee9a75fca549811f3e8be62f96a50d9a290d88297056f60bb41cf58f",
+      "preparedPeerUnchanged": true,
+      "reasonOnlyChangeCount": 110,
+      "allRawCallbacks": {
+        "population": 7364,
+        "keySha256": "d1ad5d73573fb9d881d3384d803fddca9efedde62d03bb96f6fa7811ad5d7ea0",
+        "transitions": {
+          "trident-blocked -> trident-blocked": 3521,
+          "unsupported -> unsupported": 1930,
+          "failed -> failed": 1666,
+          "upstream-skipped -> upstream-skipped": 18,
+          "passed -> passed": 229
+        },
+        "passLosses": [],
+        "passGains": [],
+        "reasonOnlyChangeCount": 111
+      }
+    },
+    "emtyty/merslim": {
+      "population": 3327,
+      "keySha256": "74aa5d6f1373635c053228b184245004444c55b5193fd6a5b8317deca28b0f8d",
+      "transitions": {
+        "unsupported -> unsupported": 1227,
+        "passed -> passed": 318,
+        "failed -> failed": 1771,
+        "trident-blocked -> trident-blocked": 11
+      },
+      "passLosses": [],
+      "passGains": [],
+      "version": "0.2.3",
+      "revision": null,
+      "previousControlIdentity": "b744748826487f2063fa68163c9d61e4c6d3ef3ea5e51f2f8c7d0ae676dd793f",
+      "freshControlIdentity": "973e582dee79075c065fd6c491017aee394d3c24f9dafa686a1dacb4272585f7",
+      "beforeCounts": {
+        "verified-refusal": 671,
+        "passed": 318,
+        "failed": 1771,
+        "confirmed-absence": 551,
+        "unassessed": 16
+      },
+      "afterCounts": {
+        "verified-refusal": 671,
+        "passed": 318,
+        "failed": 1771,
+        "confirmed-absence": 551,
+        "unassessed": 16
+      },
+      "classificationChanges": [],
+      "actualJobSha256": "50aa1209fcadbed2fc310e82e6a9df3021ec93ba0f6da22e740ad06c8eb1512f",
+      "preparedPeerUnchanged": true,
+      "reasonOnlyChangeCount": 9,
+      "allRawCallbacks": {
+        "population": 7364,
+        "keySha256": "d1ad5d73573fb9d881d3384d803fddca9efedde62d03bb96f6fa7811ad5d7ea0",
+        "transitions": {
+          "trident-blocked -> trident-blocked": 3535,
+          "unsupported -> unsupported": 1720,
+          "passed -> passed": 318,
+          "failed -> failed": 1773,
+          "upstream-skipped -> upstream-skipped": 18
+        },
+        "passLosses": [],
+        "passGains": [],
+        "reasonOnlyChangeCount": 9
+      }
+    },
+    "evangwt/xmermaid": {
+      "population": 3327,
+      "keySha256": "74aa5d6f1373635c053228b184245004444c55b5193fd6a5b8317deca28b0f8d",
+      "transitions": {
+        "failed -> failed": 2068,
+        "passed -> passed": 896,
+        "trident-blocked -> trident-blocked": 30,
+        "unsupported -> unsupported": 333
+      },
+      "passLosses": [],
+      "passGains": [],
+      "version": "0.4.2",
+      "revision": null,
+      "previousControlIdentity": "b744748826487f2063fa68163c9d61e4c6d3ef3ea5e51f2f8c7d0ae676dd793f",
+      "freshControlIdentity": "973e582dee79075c065fd6c491017aee394d3c24f9dafa686a1dacb4272585f7",
+      "beforeCounts": {
+        "failed": 2068,
+        "passed": 896,
+        "unassessed": 32,
+        "confirmed-absence": 330,
+        "verified-refusal": 1
+      },
+      "afterCounts": {
+        "failed": 2068,
+        "passed": 896,
+        "unassessed": 32,
+        "confirmed-absence": 330,
+        "verified-refusal": 1
+      },
+      "classificationChanges": [],
+      "actualJobSha256": "3167d7f69b4e41762f6f496c0addf9b9e5c938b049e83ad87f7c6fb8316c9c7f",
+      "preparedPeerUnchanged": true,
+      "reasonOnlyChangeCount": 1235,
+      "allRawCallbacks": {
+        "population": 7364,
+        "keySha256": "d1ad5d73573fb9d881d3384d803fddca9efedde62d03bb96f6fa7811ad5d7ea0",
+        "transitions": {
+          "trident-blocked -> trident-blocked": 3640,
+          "failed -> failed": 2134,
+          "unsupported -> unsupported": 659,
+          "passed -> passed": 913,
+          "upstream-skipped -> upstream-skipped": 18
+        },
+        "passLosses": [],
+        "passGains": [],
+        "reasonOnlyChangeCount": 1253
+      }
+    },
+    "fasouto/termaid": {
+      "population": 3327,
+      "keySha256": "74aa5d6f1373635c053228b184245004444c55b5193fd6a5b8317deca28b0f8d",
+      "transitions": {
+        "trident-blocked -> trident-blocked": 786,
+        "passed -> passed": 1304,
+        "failed -> failed": 894,
+        "unsupported -> unsupported": 343
+      },
+      "passLosses": [],
+      "passGains": [],
+      "version": "0.14.1",
+      "revision": null,
+      "previousControlIdentity": "b744748826487f2063fa68163c9d61e4c6d3ef3ea5e51f2f8c7d0ae676dd793f",
+      "freshControlIdentity": "973e582dee79075c065fd6c491017aee394d3c24f9dafa686a1dacb4272585f7",
+      "beforeCounts": {
+        "unassessed": 789,
+        "passed": 1304,
+        "failed": 894,
+        "confirmed-absence": 340
+      },
+      "afterCounts": {
+        "unassessed": 789,
+        "passed": 1304,
+        "failed": 894,
+        "confirmed-absence": 340
+      },
+      "classificationChanges": [],
+      "actualJobSha256": "a91c4c1c9dd074b1e402ce03a4ef540d224f851c79ae503e311554595a4491f9",
+      "preparedPeerUnchanged": true,
+      "reasonOnlyChangeCount": 0,
+      "allRawCallbacks": {
+        "population": 7364,
+        "keySha256": "d1ad5d73573fb9d881d3384d803fddca9efedde62d03bb96f6fa7811ad5d7ea0",
+        "transitions": {
+          "trident-blocked -> trident-blocked": 4407,
+          "unsupported -> unsupported": 741,
+          "passed -> passed": 1304,
+          "failed -> failed": 894,
+          "upstream-skipped -> upstream-skipped": 18
+        },
+        "passLosses": [],
+        "passGains": [],
+        "reasonOnlyChangeCount": 0
+      }
+    },
+    "kitlangton/merman": {
+      "population": 3327,
+      "keySha256": "74aa5d6f1373635c053228b184245004444c55b5193fd6a5b8317deca28b0f8d",
+      "transitions": {
+        "unsupported -> unsupported": 2987,
+        "failed -> failed": 281,
+        "passed -> passed": 59
+      },
+      "passLosses": [],
+      "passGains": [],
+      "version": "0.2.1",
+      "revision": null,
+      "previousControlIdentity": "b744748826487f2063fa68163c9d61e4c6d3ef3ea5e51f2f8c7d0ae676dd793f",
+      "freshControlIdentity": "973e582dee79075c065fd6c491017aee394d3c24f9dafa686a1dacb4272585f7",
+      "beforeCounts": {
+        "verified-refusal": 2954,
+        "failed": 281,
+        "confirmed-absence": 29,
+        "passed": 59,
+        "unassessed": 4
+      },
+      "afterCounts": {
+        "verified-refusal": 2954,
+        "failed": 281,
+        "confirmed-absence": 29,
+        "passed": 59,
+        "unassessed": 4
+      },
+      "classificationChanges": [],
+      "actualJobSha256": "df6acda3a67355724b337983907c343eac7c85383239119e3774a5b3195a76a6",
+      "preparedPeerUnchanged": true,
+      "reasonOnlyChangeCount": 226,
+      "allRawCallbacks": {
+        "population": 7364,
+        "keySha256": "d1ad5d73573fb9d881d3384d803fddca9efedde62d03bb96f6fa7811ad5d7ea0",
+        "transitions": {
+          "trident-blocked -> trident-blocked": 3518,
+          "unsupported -> unsupported": 3477,
+          "upstream-skipped -> upstream-skipped": 18,
+          "failed -> failed": 292,
+          "passed -> passed": 59
+        },
+        "passLosses": [],
+        "passGains": [],
+        "reasonOnlyChangeCount": 237
+      }
+    },
+    "KlangHaus/vitepress-plugin-diagram": {
+      "population": 3327,
+      "keySha256": "74aa5d6f1373635c053228b184245004444c55b5193fd6a5b8317deca28b0f8d",
+      "transitions": {
+        "unsupported -> unsupported": 2112,
+        "failed -> failed": 1071,
+        "passed -> passed": 144
+      },
+      "passLosses": [],
+      "passGains": [],
+      "version": "0.3.2",
+      "revision": null,
+      "previousControlIdentity": "b744748826487f2063fa68163c9d61e4c6d3ef3ea5e51f2f8c7d0ae676dd793f",
+      "freshControlIdentity": "973e582dee79075c065fd6c491017aee394d3c24f9dafa686a1dacb4272585f7",
+      "beforeCounts": {
+        "confirmed-absence": 2102,
+        "failed": 1071,
+        "passed": 144,
+        "unassessed": 10
+      },
+      "afterCounts": {
+        "confirmed-absence": 2102,
+        "failed": 1071,
+        "passed": 144,
+        "unassessed": 10
+      },
+      "classificationChanges": [],
+      "actualJobSha256": "fd49dcd166256cccfbc37b754dff9931f4b00fb9f0856afa0649c20f493e56d7",
+      "preparedPeerUnchanged": true,
+      "reasonOnlyChangeCount": 67,
+      "allRawCallbacks": {
+        "population": 7364,
+        "keySha256": "d1ad5d73573fb9d881d3384d803fddca9efedde62d03bb96f6fa7811ad5d7ea0",
+        "transitions": {
+          "trident-blocked -> trident-blocked": 3511,
+          "unsupported -> unsupported": 2604,
+          "failed -> failed": 1086,
+          "upstream-skipped -> upstream-skipped": 18,
+          "passed -> passed": 145
+        },
+        "passLosses": [],
+        "passGains": [],
+        "reasonOnlyChangeCount": 79
+      }
+    },
+    "Latias94/merman": {
+      "population": 3327,
+      "keySha256": "74aa5d6f1373635c053228b184245004444c55b5193fd6a5b8317deca28b0f8d",
+      "transitions": {
+        "passed -> passed": 3018,
+        "unsupported -> unsupported": 115,
+        "failed -> failed": 162,
+        "trident-blocked -> trident-blocked": 32
+      },
+      "passLosses": [],
+      "passGains": [],
+      "version": "0.11.0",
+      "revision": null,
+      "previousControlIdentity": "b744748826487f2063fa68163c9d61e4c6d3ef3ea5e51f2f8c7d0ae676dd793f",
+      "freshControlIdentity": "973e582dee79075c065fd6c491017aee394d3c24f9dafa686a1dacb4272585f7",
+      "beforeCounts": {
+        "passed": 3018,
+        "confirmed-absence": 110,
+        "failed": 162,
+        "unassessed": 36,
+        "verified-refusal": 1
+      },
+      "afterCounts": {
+        "passed": 3018,
+        "confirmed-absence": 110,
+        "failed": 162,
+        "unassessed": 36,
+        "verified-refusal": 1
+      },
+      "classificationChanges": [],
+      "actualJobSha256": "ebc9b4a0ce7357fcaa97b61f905efd39e5687f984e00c14eaec0ef4e1d2b1904",
+      "preparedPeerUnchanged": true,
+      "reasonOnlyChangeCount": 0,
+      "allRawCallbacks": {
+        "population": 7364,
+        "keySha256": "d1ad5d73573fb9d881d3384d803fddca9efedde62d03bb96f6fa7811ad5d7ea0",
+        "transitions": {
+          "trident-blocked -> trident-blocked": 3562,
+          "unsupported -> unsupported": 519,
+          "passed -> passed": 3059,
+          "failed -> failed": 206,
+          "upstream-skipped -> upstream-skipped": 18
+        },
+        "passLosses": [],
+        "passGains": [],
+        "reasonOnlyChangeCount": 0
+      }
+    },
+    "lukilabs/beautiful-mermaid": {
+      "population": 3327,
+      "keySha256": "74aa5d6f1373635c053228b184245004444c55b5193fd6a5b8317deca28b0f8d",
+      "transitions": {
+        "unsupported -> unsupported": 1436,
+        "failed -> failed": 1654,
+        "passed -> passed": 237
+      },
+      "passLosses": [],
+      "passGains": [],
+      "version": "1.1.3",
+      "revision": null,
+      "previousControlIdentity": "b744748826487f2063fa68163c9d61e4c6d3ef3ea5e51f2f8c7d0ae676dd793f",
+      "freshControlIdentity": "973e582dee79075c065fd6c491017aee394d3c24f9dafa686a1dacb4272585f7",
+      "beforeCounts": {
+        "confirmed-absence": 1435,
+        "failed": 1654,
+        "passed": 237,
+        "unassessed": 1
+      },
+      "afterCounts": {
+        "confirmed-absence": 1435,
+        "failed": 1654,
+        "passed": 237,
+        "unassessed": 1
+      },
+      "classificationChanges": [],
+      "actualJobSha256": "f2723084fa77efbe9926df60925b8b083e4ac1d62abde5690a393518be5de36b",
+      "preparedPeerUnchanged": true,
+      "reasonOnlyChangeCount": 823,
+      "allRawCallbacks": {
+        "population": 7364,
+        "keySha256": "d1ad5d73573fb9d881d3384d803fddca9efedde62d03bb96f6fa7811ad5d7ea0",
+        "transitions": {
+          "trident-blocked -> trident-blocked": 3520,
+          "unsupported -> unsupported": 1933,
+          "failed -> failed": 1656,
+          "passed -> passed": 237,
+          "upstream-skipped -> upstream-skipped": 18
+        },
+        "passLosses": [],
+        "passGains": [],
+        "reasonOnlyChangeCount": 823
+      }
+    },
+    "Mootikins/figurehead-rs": {
+      "population": 3327,
+      "keySha256": "74aa5d6f1373635c053228b184245004444c55b5193fd6a5b8317deca28b0f8d",
+      "transitions": {
+        "unsupported -> unsupported": 1834,
+        "failed -> failed": 1131,
+        "passed -> passed": 362
+      },
+      "passLosses": [],
+      "passGains": [],
+      "version": "v0.4.3",
+      "revision": "34c47a93cd792f24e06b49b5196a1c876240f03a",
+      "previousControlIdentity": "b744748826487f2063fa68163c9d61e4c6d3ef3ea5e51f2f8c7d0ae676dd793f",
+      "freshControlIdentity": "973e582dee79075c065fd6c491017aee394d3c24f9dafa686a1dacb4272585f7",
+      "beforeCounts": {
+        "confirmed-absence": 1834,
+        "failed": 1131,
+        "passed": 362
+      },
+      "afterCounts": {
+        "confirmed-absence": 1834,
+        "failed": 1131,
+        "passed": 362
+      },
+      "classificationChanges": [],
+      "actualJobSha256": "16c2d7cb76f6fe3d8dda7ba082dd771c826dac43038ab284ffc5f259e82bce1a",
+      "preparedPeerUnchanged": true,
+      "reasonOnlyChangeCount": 887,
+      "allRawCallbacks": {
+        "population": 7364,
+        "keySha256": "d1ad5d73573fb9d881d3384d803fddca9efedde62d03bb96f6fa7811ad5d7ea0",
+        "transitions": {
+          "trident-blocked -> trident-blocked": 3520,
+          "unsupported -> unsupported": 2330,
+          "failed -> failed": 1134,
+          "upstream-skipped -> upstream-skipped": 18,
+          "passed -> passed": 362
+        },
+        "passLosses": [],
+        "passGains": [],
+        "reasonOnlyChangeCount": 890
+      }
+    },
+    "obsidianmd/pele": {
+      "population": 3327,
+      "keySha256": "74aa5d6f1373635c053228b184245004444c55b5193fd6a5b8317deca28b0f8d",
+      "transitions": {
+        "passed -> passed": 3134,
+        "failed -> failed": 80,
+        "unsupported -> unsupported": 109,
+        "trident-blocked -> trident-blocked": 4
+      },
+      "passLosses": [],
+      "passGains": [],
+      "version": "1.13.0",
+      "revision": null,
+      "previousControlIdentity": "b744748826487f2063fa68163c9d61e4c6d3ef3ea5e51f2f8c7d0ae676dd793f",
+      "freshControlIdentity": "973e582dee79075c065fd6c491017aee394d3c24f9dafa686a1dacb4272585f7",
+      "beforeCounts": {
+        "passed": 3134,
+        "failed": 80,
+        "confirmed-absence": 95,
+        "unassessed": 18
+      },
+      "afterCounts": {
+        "passed": 3134,
+        "failed": 80,
+        "confirmed-absence": 95,
+        "unassessed": 18
+      },
+      "classificationChanges": [],
+      "actualJobSha256": "5471868f091b37b849e6fce2944a3d8bb9092e00eedbbc27de5b43ef99447682",
+      "preparedPeerUnchanged": true,
+      "reasonOnlyChangeCount": 0,
+      "allRawCallbacks": {
+        "population": 7364,
+        "keySha256": "d1ad5d73573fb9d881d3384d803fddca9efedde62d03bb96f6fa7811ad5d7ea0",
+        "transitions": {
+          "trident-blocked -> trident-blocked": 3584,
+          "passed -> passed": 3402,
+          "unsupported -> unsupported": 266,
+          "failed -> failed": 94,
+          "upstream-skipped -> upstream-skipped": 18
+        },
+        "passLosses": [],
+        "passGains": [],
+        "reasonOnlyChangeCount": 0
+      }
+    },
+    "sandyyst/dsh-plugin-mermaid-gb-svg": {
+      "population": 3327,
+      "keySha256": "74aa5d6f1373635c053228b184245004444c55b5193fd6a5b8317deca28b0f8d",
+      "transitions": {
+        "unsupported -> unsupported": 2534,
+        "failed -> failed": 666,
+        "passed -> passed": 127
+      },
+      "passLosses": [],
+      "passGains": [],
+      "version": "0.1.5",
+      "revision": null,
+      "previousControlIdentity": "b744748826487f2063fa68163c9d61e4c6d3ef3ea5e51f2f8c7d0ae676dd793f",
+      "freshControlIdentity": "973e582dee79075c065fd6c491017aee394d3c24f9dafa686a1dacb4272585f7",
+      "beforeCounts": {
+        "confirmed-absence": 2533,
+        "unassessed": 1,
+        "failed": 666,
+        "passed": 127
+      },
+      "afterCounts": {
+        "confirmed-absence": 2533,
+        "unassessed": 1,
+        "failed": 666,
+        "passed": 127
+      },
+      "classificationChanges": [],
+      "actualJobSha256": "8dd85823cc78a707f53c96da0ea433c1a2256c06c8eb86077db61786462e7eee",
+      "preparedPeerUnchanged": true,
+      "reasonOnlyChangeCount": 0,
+      "allRawCallbacks": {
+        "population": 7364,
+        "keySha256": "d1ad5d73573fb9d881d3384d803fddca9efedde62d03bb96f6fa7811ad5d7ea0",
+        "transitions": {
+          "trident-blocked -> trident-blocked": 3508,
+          "unsupported -> unsupported": 3043,
+          "upstream-skipped -> upstream-skipped": 18,
+          "failed -> failed": 668,
+          "passed -> passed": 127
+        },
+        "passLosses": [],
+        "passGains": [],
+        "reasonOnlyChangeCount": 0
+      }
+    },
+    "tariqshams/mermaidtui": {
+      "population": 3327,
+      "keySha256": "74aa5d6f1373635c053228b184245004444c55b5193fd6a5b8317deca28b0f8d",
+      "transitions": {
+        "unsupported -> unsupported": 3274,
+        "failed -> failed": 53
+      },
+      "passLosses": [],
+      "passGains": [],
+      "version": "0.0.6",
+      "revision": null,
+      "previousControlIdentity": "b744748826487f2063fa68163c9d61e4c6d3ef3ea5e51f2f8c7d0ae676dd793f",
+      "freshControlIdentity": "973e582dee79075c065fd6c491017aee394d3c24f9dafa686a1dacb4272585f7",
+      "beforeCounts": {
+        "verified-refusal": 3270,
+        "failed": 53,
+        "unassessed": 4
+      },
+      "afterCounts": {
+        "verified-refusal": 3270,
+        "failed": 53,
+        "unassessed": 4
+      },
+      "classificationChanges": [],
+      "actualJobSha256": "f55ec93fb15c41ed6b280beb23f4fe982be2c7cc5a19cddb5b4ccb8cd5f1d1d8",
+      "preparedPeerUnchanged": true,
+      "reasonOnlyChangeCount": 51,
+      "allRawCallbacks": {
+        "population": 7364,
+        "keySha256": "d1ad5d73573fb9d881d3384d803fddca9efedde62d03bb96f6fa7811ad5d7ea0",
+        "transitions": {
+          "trident-blocked -> trident-blocked": 3509,
+          "unsupported -> unsupported": 3781,
+          "failed -> failed": 56,
+          "upstream-skipped -> upstream-skipped": 18
+        },
+        "passLosses": [],
+        "passGains": [],
+        "reasonOnlyChangeCount": 53
+      }
+    },
+    "kais-radwan/ascii-mermaid": {
+      "population": 3327,
+      "keySha256": "74aa5d6f1373635c053228b184245004444c55b5193fd6a5b8317deca28b0f8d",
+      "transitions": {
+        "unsupported -> unsupported": 1386,
+        "failed -> failed": 1576,
+        "passed -> passed": 355,
+        "trident-blocked -> trident-blocked": 10
+      },
+      "passLosses": [],
+      "passGains": [],
+      "version": "0.1.0",
+      "revision": "a91a0c7baec6392212c59221bc67389bb617feb7",
+      "previousControlIdentity": "b744748826487f2063fa68163c9d61e4c6d3ef3ea5e51f2f8c7d0ae676dd793f",
+      "freshControlIdentity": "973e582dee79075c065fd6c491017aee394d3c24f9dafa686a1dacb4272585f7",
+      "beforeCounts": {
+        "confirmed-absence": 1385,
+        "failed": 1576,
+        "passed": 355,
+        "unassessed": 11
+      },
+      "afterCounts": {
+        "confirmed-absence": 1385,
+        "failed": 1576,
+        "passed": 355,
+        "unassessed": 11
+      },
+      "classificationChanges": [],
+      "actualJobSha256": "d228ed9fcbaee43c2d93045f0cc1e36dcb009311d4368e0cda7d6731748bbb5e",
+      "preparedPeerUnchanged": true,
+      "reasonOnlyChangeCount": 6,
+      "allRawCallbacks": {
+        "population": 7364,
+        "keySha256": "d1ad5d73573fb9d881d3384d803fddca9efedde62d03bb96f6fa7811ad5d7ea0",
+        "transitions": {
+          "trident-blocked -> trident-blocked": 3532,
+          "unsupported -> unsupported": 1881,
+          "failed -> failed": 1578,
+          "passed -> passed": 355,
+          "upstream-skipped -> upstream-skipped": 18
+        },
+        "passLosses": [],
+        "passGains": [],
+        "reasonOnlyChangeCount": 6
+      }
+    },
+    "crabtalk/bezel": {
+      "population": 3327,
+      "keySha256": "74aa5d6f1373635c053228b184245004444c55b5193fd6a5b8317deca28b0f8d",
+      "transitions": {
+        "passed -> passed": 3141,
+        "failed -> failed": 71,
+        "trident-blocked -> trident-blocked": 5,
+        "unsupported -> unsupported": 110
+      },
+      "passLosses": [],
+      "passGains": [],
+      "version": "0.2.32",
+      "revision": "2119f5211303e4d586ad4a77c037492fd04e98e5",
+      "previousControlIdentity": "b744748826487f2063fa68163c9d61e4c6d3ef3ea5e51f2f8c7d0ae676dd793f",
+      "freshControlIdentity": "973e582dee79075c065fd6c491017aee394d3c24f9dafa686a1dacb4272585f7",
+      "beforeCounts": {
+        "passed": 3141,
+        "failed": 71,
+        "unassessed": 19,
+        "confirmed-absence": 95,
+        "verified-refusal": 1
+      },
+      "afterCounts": {
+        "passed": 3141,
+        "failed": 71,
+        "unassessed": 19,
+        "confirmed-absence": 95,
+        "verified-refusal": 1
+      },
+      "classificationChanges": [],
+      "actualJobSha256": "fed947ccdcc68a691deed05ff5ba2c1a51ca5fd9824812c707ec5aafbdc7bc2b",
+      "preparedPeerUnchanged": true,
+      "reasonOnlyChangeCount": 17,
+      "allRawCallbacks": {
+        "population": 7364,
+        "keySha256": "d1ad5d73573fb9d881d3384d803fddca9efedde62d03bb96f6fa7811ad5d7ea0",
+        "transitions": {
+          "trident-blocked -> trident-blocked": 3572,
+          "unsupported -> unsupported": 411,
+          "passed -> passed": 3283,
+          "failed -> failed": 80,
+          "upstream-skipped -> upstream-skipped": 18
+        },
+        "passLosses": [],
+        "passGains": [],
+        "reasonOnlyChangeCount": 17
+      }
+    }
+  },
+  "original180": {
+    "candidate": {
+      "total": 180,
+      "counts": {
+        "unassessed": 26,
+        "passed": 143,
+        "failed": 5,
+        "confirmed-absence": 6
+      },
+      "binding84": {
+        "total": 84,
+        "counts": {
+          "passed": 80,
+          "failed": 4
+        }
+      }
+    },
+    "base9069": {
+      "total": 180,
+      "counts": {
+        "unassessed": 30,
+        "passed": 139,
+        "failed": 5,
+        "confirmed-absence": 6
+      },
+      "binding84": {
+        "total": 84,
+        "counts": {
+          "passed": 80,
+          "failed": 4
+        }
+      }
+    },
+    "frozen927": {
+      "total": 180,
+      "counts": {
+        "confirmed-absence": 32,
+        "passed": 139,
+        "failed": 5,
+        "unassessed": 4
+      },
+      "binding84": {
+        "total": 84,
+        "counts": {
+          "passed": 80,
+          "failed": 4
+        }
+      }
+    },
+    "locale78": {
+      "total": 180,
+      "counts": {
+        "confirmed-absence": 32,
+        "passed": 139,
+        "failed": 5,
+        "unassessed": 4
+      },
+      "binding84": {
+        "total": 84,
+        "counts": {
+          "passed": 80,
+          "failed": 4
+        }
+      }
+    },
+    "stable": {
+      "total": 180,
+      "counts": {
+        "verified-refusal": 125,
+        "passed": 38,
+        "failed": 3,
+        "unassessed": 4,
+        "confirmed-absence": 10
+      },
+      "binding84": {
+        "total": 84,
+        "counts": {
+          "passed": 35,
+          "verified-refusal": 47,
+          "failed": 2
+        }
+      }
+    }
+  },
+  "executionProof": {
+    "candidate": {
+      "jobPath": "/workspace/trident-next/integrated-full-final/candidate/adewale%2Fagentic-mermaid/job.json",
+      "jobSha256": "109b88c92e8946f7f7c2d44ce2bfbfd250a1a958f65a408c3b779623bc33cb3e",
+      "project": "adewale/agentic-mermaid",
+      "version": "0.5.7",
+      "tool": "agentic",
+      "entry": "/workspace/benchmark-run/artifact-cache/candidates/agentic-mermaid/efd4e57c8f6f21c87f6597203f07eba5572eff2fd58c4bea0acc2223edb62fbf/node_modules/agentic-mermaid/dist/agent-core.js",
+      "observationEntry": "/workspace/benchmark-run/artifact-cache/candidates/agentic-mermaid/efd4e57c8f6f21c87f6597203f07eba5572eff2fd58c4bea0acc2223edb62fbf/node_modules/agentic-mermaid/dist/index.js",
+      "observationEntrySha256": "c2f4d717853fa45321cae7ca62225725fe71f70941faa315eac9b4bc193510e7",
+      "artifact": {
+        "version": "0.5.7",
+        "revision": "a651db1b977fa48e5053cdb392d5f824c0f19eef",
+        "sourceRevision": "a651db1b977fa48e5053cdb392d5f824c0f19eef",
+        "sha256": "19353728db9c205ab3b5db71c52daed32b51712040173f19feb66dda3d3102bc",
+        "installedClosureSha256": "47702d2ca85f3d2bf4388d899a0c88665b7363446052bfa137754205764780e5",
+        "integrity": "sha512-xZrLY/UtTl2v2yLvHiFSlIitoEEbWRPmX5rSrgpOvGYLpGY3YPTBfD9hDrf69KbWBs8T3nMvxLRclAGGNAQSyw==",
+        "candidate": {
+          "sha256": "efd4e57c8f6f21c87f6597203f07eba5572eff2fd58c4bea0acc2223edb62fbf",
+          "tarball": "/workspace/benchmark-run/artifact-cache/candidates/agentic-mermaid/efd4e57c8f6f21c87f6597203f07eba5572eff2fd58c4bea0acc2223edb62fbf/candidate.tgz",
+          "sourceRevision": "a651db1b977fa48e5053cdb392d5f824c0f19eef"
+        }
+      },
+      "independentOfficialRecount": [
+        {
+          "project": "Dicklesworthstone/frankenmermaid",
+          "version": "0.7.0",
+          "revision": "8008746f7164fb5aa79a0eb259bfc488915d5b40",
+          "counts": {
+            "verified-refusal": 291,
+            "passed": 1771,
+            "failed": 752,
+            "unassessed": 58,
+            "confirmed-absence": 455
+          }
+        },
+        {
+          "project": "wevm/ondine",
+          "version": "0.0.3",
+          "revision": null,
+          "counts": {
+            "confirmed-absence": 2965,
+            "passed": 303,
+            "failed": 53,
+            "unassessed": 5,
+            "verified-refusal": 1
+          }
+        },
+        {
+          "project": "orestesgaolin/mermaid",
+          "version": "0.5.0",
+          "revision": null,
+          "counts": {
+            "confirmed-absence": 921,
+            "passed": 1970,
+            "failed": 425,
+            "unassessed": 11
+          }
+        },
+        {
+          "project": "pub:mermaid_flutter",
+          "version": "0.5.0",
+          "revision": null,
+          "counts": {
+            "confirmed-absence": 921,
+            "passed": 1970,
+            "failed": 425,
+            "unassessed": 11
+          }
+        },
+        {
+          "project": "dfadler/zombie-mermaid",
+          "version": "5.18.0",
+          "revision": null,
+          "counts": {
+            "confirmed-absence": 729,
+            "passed": 1217,
+            "failed": 1242,
+            "unassessed": 139
+          }
+        },
+        {
+          "project": "1jehuang/mermaid-rs-renderer",
+          "version": "0.3.1",
+          "revision": "2f993bd79a55235eb59a34d807852276ba25bea7",
+          "counts": {
+            "verified-refusal": 448,
+            "passed": 1482,
+            "failed": 495,
+            "confirmed-absence": 862,
+            "unassessed": 40
+          }
+        },
+        {
+          "project": "AlexanderGrooff/mermaid-ascii",
+          "version": "1.6.2",
+          "revision": "e7a2d2f81cdb71e7db47db63f8317dd2aba86284",
+          "counts": {
+            "confirmed-absence": 1651,
+            "passed": 717,
+            "failed": 954,
+            "unassessed": 3,
+            "verified-refusal": 2
+          }
+        },
+        {
+          "project": "anomalyco/opencode",
+          "version": "2.4.1",
+          "revision": "d1d46b906865e626e0371c26d9d9d0917a65c847",
+          "counts": {
+            "confirmed-absence": 2076,
+            "unassessed": 9,
+            "failed": 1115,
+            "passed": 127
+          }
+        },
+        {
+          "project": "crafter-station/mermaid",
+          "version": "0.0.3",
+          "revision": null,
+          "counts": {
+            "verified-refusal": 1137,
+            "failed": 1663,
+            "confirmed-absence": 290,
+            "passed": 229,
+            "unassessed": 8
+          }
+        },
+        {
+          "project": "emtyty/merslim",
+          "version": "0.2.3",
+          "revision": null,
+          "counts": {
+            "verified-refusal": 671,
+            "passed": 318,
+            "failed": 1771,
+            "confirmed-absence": 551,
+            "unassessed": 16
+          }
+        },
+        {
+          "project": "evangwt/xmermaid",
+          "version": "0.4.2",
+          "revision": null,
+          "counts": {
+            "failed": 2068,
+            "passed": 896,
+            "unassessed": 32,
+            "confirmed-absence": 330,
+            "verified-refusal": 1
+          }
+        },
+        {
+          "project": "fasouto/termaid",
+          "version": "0.14.1",
+          "revision": null,
+          "counts": {
+            "unassessed": 789,
+            "passed": 1304,
+            "failed": 894,
+            "confirmed-absence": 340
+          }
+        },
+        {
+          "project": "kitlangton/merman",
+          "version": "0.2.1",
+          "revision": null,
+          "counts": {
+            "verified-refusal": 2954,
+            "failed": 281,
+            "confirmed-absence": 29,
+            "passed": 59,
+            "unassessed": 4
+          }
+        },
+        {
+          "project": "KlangHaus/vitepress-plugin-diagram",
+          "version": "0.3.2",
+          "revision": null,
+          "counts": {
+            "confirmed-absence": 2102,
+            "failed": 1071,
+            "passed": 144,
+            "unassessed": 10
+          }
+        },
+        {
+          "project": "Latias94/merman",
+          "version": "0.11.0",
+          "revision": null,
+          "counts": {
+            "passed": 3018,
+            "confirmed-absence": 110,
+            "failed": 162,
+            "unassessed": 36,
+            "verified-refusal": 1
+          }
+        },
+        {
+          "project": "lukilabs/beautiful-mermaid",
+          "version": "1.1.3",
+          "revision": null,
+          "counts": {
+            "confirmed-absence": 1435,
+            "failed": 1654,
+            "passed": 237,
+            "unassessed": 1
+          }
+        },
+        {
+          "project": "Mootikins/figurehead-rs",
+          "version": "v0.4.3",
+          "revision": "34c47a93cd792f24e06b49b5196a1c876240f03a",
+          "counts": {
+            "confirmed-absence": 1834,
+            "failed": 1131,
+            "passed": 362
+          }
+        },
+        {
+          "project": "obsidianmd/pele",
+          "version": "1.13.0",
+          "revision": null,
+          "counts": {
+            "passed": 3134,
+            "failed": 80,
+            "confirmed-absence": 95,
+            "unassessed": 18
+          }
+        },
+        {
+          "project": "sandyyst/dsh-plugin-mermaid-gb-svg",
+          "version": "0.1.5",
+          "revision": null,
+          "counts": {
+            "confirmed-absence": 2533,
+            "unassessed": 1,
+            "failed": 666,
+            "passed": 127
+          }
+        },
+        {
+          "project": "tariqshams/mermaidtui",
+          "version": "0.0.6",
+          "revision": null,
+          "counts": {
+            "verified-refusal": 3270,
+            "failed": 53,
+            "unassessed": 4
+          }
+        },
+        {
+          "project": "kais-radwan/ascii-mermaid",
+          "version": "0.1.0",
+          "revision": "a91a0c7baec6392212c59221bc67389bb617feb7",
+          "counts": {
+            "confirmed-absence": 1385,
+            "failed": 1576,
+            "passed": 355,
+            "unassessed": 11
+          }
+        },
+        {
+          "project": "crabtalk/bezel",
+          "version": "0.2.32",
+          "revision": "2119f5211303e4d586ad4a77c037492fd04e98e5",
+          "counts": {
+            "passed": 3141,
+            "failed": 71,
+            "unassessed": 19,
+            "confirmed-absence": 95,
+            "verified-refusal": 1
+          }
+        },
+        {
+          "project": "adewale/agentic-mermaid",
+          "version": "0.5.7",
+          "revision": "a651db1b977fa48e5053cdb392d5f824c0f19eef",
+          "counts": {
+            "unassessed": 29,
+            "passed": 2969,
+            "failed": 137,
+            "verified-refusal": 111,
+            "confirmed-absence": 81
+          }
+        }
+      ]
+    },
+    "base9069": {
+      "jobPath": "/workspace/trident-next/integrated-full-final/base9069/adewale%2Fagentic-mermaid/job.json",
+      "jobSha256": "218ef92099163500245ecdb67c3aaf991b6be6ff0b7c45a612054c431d0a200b",
+      "project": "adewale/agentic-mermaid",
+      "version": "0.5.7",
+      "tool": "agentic",
+      "entry": "/workspace/benchmark-run/artifact-cache/candidates/agentic-mermaid/69334b2ab5c432658546a161d81e0a5e4017812b7c49439c49cac7b5710a5985/node_modules/agentic-mermaid/dist/agent-core.js",
+      "observationEntry": "/workspace/benchmark-run/artifact-cache/candidates/agentic-mermaid/69334b2ab5c432658546a161d81e0a5e4017812b7c49439c49cac7b5710a5985/node_modules/agentic-mermaid/dist/index.js",
+      "observationEntrySha256": "f0c7dbf632cb16709e2fe6b10046642f6ec3c045d7fb9505dd1bcba276d10e23",
+      "artifact": {
+        "version": "0.5.7",
+        "revision": "9069a4a54702e2a6e22d24f622bd7fc567eccaf2",
+        "sourceRevision": "9069a4a54702e2a6e22d24f622bd7fc567eccaf2",
+        "sha256": "e5b1ab750bd77d20da59cb1d26c993947bd7225640f0a949b9f57fabb41cdf5c",
+        "installedClosureSha256": "cb71897096eac5cafa6b87400f257ad064e5344ea9a5aabf989015df22aa0a60",
+        "integrity": "sha512-+5hNzLbJlF+FL2lTedzo/D4uQN3RvLPyoMCe66eAkevRip57ThVm06WNyoNeQtuu7EPgjuocyk8VjqgJQBq8CQ==",
+        "candidate": {
+          "sha256": "69334b2ab5c432658546a161d81e0a5e4017812b7c49439c49cac7b5710a5985",
+          "tarball": "/workspace/benchmark-run/artifact-cache/candidates/agentic-mermaid/69334b2ab5c432658546a161d81e0a5e4017812b7c49439c49cac7b5710a5985/candidate.tgz",
+          "sourceRevision": "9069a4a54702e2a6e22d24f622bd7fc567eccaf2"
+        }
+      },
+      "independentOfficialRecount": [
+        {
+          "project": "Dicklesworthstone/frankenmermaid",
+          "version": "0.7.0",
+          "revision": "8008746f7164fb5aa79a0eb259bfc488915d5b40",
+          "counts": {
+            "verified-refusal": 291,
+            "passed": 1771,
+            "failed": 752,
+            "unassessed": 58,
+            "confirmed-absence": 455
+          }
+        },
+        {
+          "project": "wevm/ondine",
+          "version": "0.0.3",
+          "revision": null,
+          "counts": {
+            "confirmed-absence": 2965,
+            "passed": 303,
+            "failed": 53,
+            "unassessed": 5,
+            "verified-refusal": 1
+          }
+        },
+        {
+          "project": "orestesgaolin/mermaid",
+          "version": "0.5.0",
+          "revision": null,
+          "counts": {
+            "confirmed-absence": 921,
+            "passed": 1970,
+            "failed": 425,
+            "unassessed": 11
+          }
+        },
+        {
+          "project": "pub:mermaid_flutter",
+          "version": "0.5.0",
+          "revision": null,
+          "counts": {
+            "confirmed-absence": 921,
+            "passed": 1970,
+            "failed": 425,
+            "unassessed": 11
+          }
+        },
+        {
+          "project": "dfadler/zombie-mermaid",
+          "version": "5.18.0",
+          "revision": null,
+          "counts": {
+            "confirmed-absence": 729,
+            "passed": 1217,
+            "failed": 1242,
+            "unassessed": 139
+          }
+        },
+        {
+          "project": "1jehuang/mermaid-rs-renderer",
+          "version": "0.3.1",
+          "revision": "2f993bd79a55235eb59a34d807852276ba25bea7",
+          "counts": {
+            "verified-refusal": 448,
+            "passed": 1482,
+            "failed": 495,
+            "confirmed-absence": 862,
+            "unassessed": 40
+          }
+        },
+        {
+          "project": "AlexanderGrooff/mermaid-ascii",
+          "version": "1.6.2",
+          "revision": "e7a2d2f81cdb71e7db47db63f8317dd2aba86284",
+          "counts": {
+            "confirmed-absence": 1651,
+            "passed": 717,
+            "failed": 954,
+            "unassessed": 3,
+            "verified-refusal": 2
+          }
+        },
+        {
+          "project": "anomalyco/opencode",
+          "version": "2.4.1",
+          "revision": "d1d46b906865e626e0371c26d9d9d0917a65c847",
+          "counts": {
+            "confirmed-absence": 2076,
+            "unassessed": 9,
+            "failed": 1115,
+            "passed": 127
+          }
+        },
+        {
+          "project": "crafter-station/mermaid",
+          "version": "0.0.3",
+          "revision": null,
+          "counts": {
+            "verified-refusal": 1137,
+            "failed": 1663,
+            "confirmed-absence": 290,
+            "passed": 229,
+            "unassessed": 8
+          }
+        },
+        {
+          "project": "emtyty/merslim",
+          "version": "0.2.3",
+          "revision": null,
+          "counts": {
+            "verified-refusal": 671,
+            "passed": 318,
+            "failed": 1771,
+            "confirmed-absence": 551,
+            "unassessed": 16
+          }
+        },
+        {
+          "project": "evangwt/xmermaid",
+          "version": "0.4.2",
+          "revision": null,
+          "counts": {
+            "failed": 2068,
+            "passed": 896,
+            "unassessed": 32,
+            "confirmed-absence": 330,
+            "verified-refusal": 1
+          }
+        },
+        {
+          "project": "fasouto/termaid",
+          "version": "0.14.1",
+          "revision": null,
+          "counts": {
+            "unassessed": 789,
+            "passed": 1304,
+            "failed": 894,
+            "confirmed-absence": 340
+          }
+        },
+        {
+          "project": "kitlangton/merman",
+          "version": "0.2.1",
+          "revision": null,
+          "counts": {
+            "verified-refusal": 2954,
+            "failed": 281,
+            "confirmed-absence": 29,
+            "passed": 59,
+            "unassessed": 4
+          }
+        },
+        {
+          "project": "KlangHaus/vitepress-plugin-diagram",
+          "version": "0.3.2",
+          "revision": null,
+          "counts": {
+            "confirmed-absence": 2102,
+            "failed": 1071,
+            "passed": 144,
+            "unassessed": 10
+          }
+        },
+        {
+          "project": "Latias94/merman",
+          "version": "0.11.0",
+          "revision": null,
+          "counts": {
+            "passed": 3018,
+            "confirmed-absence": 110,
+            "failed": 162,
+            "unassessed": 36,
+            "verified-refusal": 1
+          }
+        },
+        {
+          "project": "lukilabs/beautiful-mermaid",
+          "version": "1.1.3",
+          "revision": null,
+          "counts": {
+            "confirmed-absence": 1435,
+            "failed": 1654,
+            "passed": 237,
+            "unassessed": 1
+          }
+        },
+        {
+          "project": "Mootikins/figurehead-rs",
+          "version": "v0.4.3",
+          "revision": "34c47a93cd792f24e06b49b5196a1c876240f03a",
+          "counts": {
+            "confirmed-absence": 1834,
+            "failed": 1131,
+            "passed": 362
+          }
+        },
+        {
+          "project": "obsidianmd/pele",
+          "version": "1.13.0",
+          "revision": null,
+          "counts": {
+            "passed": 3134,
+            "failed": 80,
+            "confirmed-absence": 95,
+            "unassessed": 18
+          }
+        },
+        {
+          "project": "sandyyst/dsh-plugin-mermaid-gb-svg",
+          "version": "0.1.5",
+          "revision": null,
+          "counts": {
+            "confirmed-absence": 2533,
+            "unassessed": 1,
+            "failed": 666,
+            "passed": 127
+          }
+        },
+        {
+          "project": "tariqshams/mermaidtui",
+          "version": "0.0.6",
+          "revision": null,
+          "counts": {
+            "verified-refusal": 3270,
+            "failed": 53,
+            "unassessed": 4
+          }
+        },
+        {
+          "project": "kais-radwan/ascii-mermaid",
+          "version": "0.1.0",
+          "revision": "a91a0c7baec6392212c59221bc67389bb617feb7",
+          "counts": {
+            "confirmed-absence": 1385,
+            "failed": 1576,
+            "passed": 355,
+            "unassessed": 11
+          }
+        },
+        {
+          "project": "crabtalk/bezel",
+          "version": "0.2.32",
+          "revision": "2119f5211303e4d586ad4a77c037492fd04e98e5",
+          "counts": {
+            "passed": 3141,
+            "failed": 71,
+            "unassessed": 19,
+            "confirmed-absence": 95,
+            "verified-refusal": 1
+          }
+        },
+        {
+          "project": "adewale/agentic-mermaid",
+          "version": "0.5.7",
+          "revision": "9069a4a54702e2a6e22d24f622bd7fc567eccaf2",
+          "counts": {
+            "unassessed": 36,
+            "passed": 2957,
+            "failed": 137,
+            "verified-refusal": 116,
+            "confirmed-absence": 81
+          }
+        }
+      ]
+    },
+    "frozen927": {
+      "jobPath": "/workspace/trident-next/integrated-full-final/frozen927/adewale%2Fagentic-mermaid/job.json",
+      "jobSha256": "315503638a875c75e2ec97ad8497b9880f153b1aeeb8908e51ff479fc067868e",
+      "project": "adewale/agentic-mermaid",
+      "version": "0.5.7",
+      "tool": "agentic",
+      "entry": "/workspace/benchmark-run/artifact-cache/candidates/agentic-mermaid/98a0cc422976e479c25010ac3ebfe8b1c08a70ac26470050c6a6f92f8ce984bb/node_modules/agentic-mermaid/dist/agent-core.js",
+      "observationEntry": "/workspace/benchmark-run/artifact-cache/candidates/agentic-mermaid/98a0cc422976e479c25010ac3ebfe8b1c08a70ac26470050c6a6f92f8ce984bb/node_modules/agentic-mermaid/dist/index.js",
+      "observationEntrySha256": "666fea316cbe97e242102a17895ac52db7b69b42cc66bc5d8bcc9b50ba7c9e52",
+      "artifact": {
+        "version": "0.5.7",
+        "revision": "927b907d79325d8db5b6b892f51fd7b3fd7c94d6",
+        "sourceRevision": "927b907d79325d8db5b6b892f51fd7b3fd7c94d6",
+        "sha256": "b78c45b54574d941d4ad360c5ca17382006f455a545b96f0eab39e31e18a15f6",
+        "installedClosureSha256": "3348d79414640f30d4715f3f403782ad38a1cba7d4ad9478930f8bb6142f36a9",
+        "integrity": "sha512-ccaRFaMsb3BWf2jAQf1S+O51xPIHM1ggE7hTXwCN+ly1fM6dd1fxWsYtn0GC59knlJdMbTBeb/NZIDQV0Q0tzA==",
+        "candidate": {
+          "sha256": "98a0cc422976e479c25010ac3ebfe8b1c08a70ac26470050c6a6f92f8ce984bb",
+          "tarball": "/workspace/benchmark-run/artifact-cache/candidates/agentic-mermaid/98a0cc422976e479c25010ac3ebfe8b1c08a70ac26470050c6a6f92f8ce984bb/candidate.tgz",
+          "sourceRevision": "927b907d79325d8db5b6b892f51fd7b3fd7c94d6"
+        }
+      },
+      "independentOfficialRecount": [
+        {
+          "project": "Dicklesworthstone/frankenmermaid",
+          "version": "0.7.0",
+          "revision": "8008746f7164fb5aa79a0eb259bfc488915d5b40",
+          "counts": {
+            "verified-refusal": 291,
+            "passed": 1771,
+            "failed": 752,
+            "unassessed": 58,
+            "confirmed-absence": 455
+          }
+        },
+        {
+          "project": "wevm/ondine",
+          "version": "0.0.3",
+          "revision": null,
+          "counts": {
+            "confirmed-absence": 2965,
+            "passed": 303,
+            "failed": 53,
+            "unassessed": 5,
+            "verified-refusal": 1
+          }
+        },
+        {
+          "project": "orestesgaolin/mermaid",
+          "version": "0.5.0",
+          "revision": null,
+          "counts": {
+            "confirmed-absence": 921,
+            "passed": 1970,
+            "failed": 425,
+            "unassessed": 11
+          }
+        },
+        {
+          "project": "pub:mermaid_flutter",
+          "version": "0.5.0",
+          "revision": null,
+          "counts": {
+            "confirmed-absence": 921,
+            "passed": 1970,
+            "failed": 425,
+            "unassessed": 11
+          }
+        },
+        {
+          "project": "dfadler/zombie-mermaid",
+          "version": "5.18.0",
+          "revision": null,
+          "counts": {
+            "confirmed-absence": 729,
+            "passed": 1217,
+            "failed": 1242,
+            "unassessed": 139
+          }
+        },
+        {
+          "project": "1jehuang/mermaid-rs-renderer",
+          "version": "0.3.1",
+          "revision": "2f993bd79a55235eb59a34d807852276ba25bea7",
+          "counts": {
+            "verified-refusal": 448,
+            "passed": 1482,
+            "failed": 495,
+            "confirmed-absence": 862,
+            "unassessed": 40
+          }
+        },
+        {
+          "project": "AlexanderGrooff/mermaid-ascii",
+          "version": "1.6.2",
+          "revision": "e7a2d2f81cdb71e7db47db63f8317dd2aba86284",
+          "counts": {
+            "confirmed-absence": 1651,
+            "passed": 717,
+            "failed": 954,
+            "unassessed": 3,
+            "verified-refusal": 2
+          }
+        },
+        {
+          "project": "anomalyco/opencode",
+          "version": "2.4.1",
+          "revision": "d1d46b906865e626e0371c26d9d9d0917a65c847",
+          "counts": {
+            "confirmed-absence": 2076,
+            "unassessed": 9,
+            "failed": 1115,
+            "passed": 127
+          }
+        },
+        {
+          "project": "crafter-station/mermaid",
+          "version": "0.0.3",
+          "revision": null,
+          "counts": {
+            "verified-refusal": 1137,
+            "failed": 1663,
+            "confirmed-absence": 290,
+            "passed": 229,
+            "unassessed": 8
+          }
+        },
+        {
+          "project": "emtyty/merslim",
+          "version": "0.2.3",
+          "revision": null,
+          "counts": {
+            "verified-refusal": 671,
+            "passed": 318,
+            "failed": 1771,
+            "confirmed-absence": 551,
+            "unassessed": 16
+          }
+        },
+        {
+          "project": "evangwt/xmermaid",
+          "version": "0.4.2",
+          "revision": null,
+          "counts": {
+            "failed": 2068,
+            "passed": 896,
+            "unassessed": 32,
+            "confirmed-absence": 330,
+            "verified-refusal": 1
+          }
+        },
+        {
+          "project": "fasouto/termaid",
+          "version": "0.14.1",
+          "revision": null,
+          "counts": {
+            "unassessed": 789,
+            "passed": 1304,
+            "failed": 894,
+            "confirmed-absence": 340
+          }
+        },
+        {
+          "project": "kitlangton/merman",
+          "version": "0.2.1",
+          "revision": null,
+          "counts": {
+            "verified-refusal": 2954,
+            "failed": 281,
+            "confirmed-absence": 29,
+            "passed": 59,
+            "unassessed": 4
+          }
+        },
+        {
+          "project": "KlangHaus/vitepress-plugin-diagram",
+          "version": "0.3.2",
+          "revision": null,
+          "counts": {
+            "confirmed-absence": 2102,
+            "failed": 1071,
+            "passed": 144,
+            "unassessed": 10
+          }
+        },
+        {
+          "project": "Latias94/merman",
+          "version": "0.11.0",
+          "revision": null,
+          "counts": {
+            "passed": 3018,
+            "confirmed-absence": 110,
+            "failed": 162,
+            "unassessed": 36,
+            "verified-refusal": 1
+          }
+        },
+        {
+          "project": "lukilabs/beautiful-mermaid",
+          "version": "1.1.3",
+          "revision": null,
+          "counts": {
+            "confirmed-absence": 1435,
+            "failed": 1654,
+            "passed": 237,
+            "unassessed": 1
+          }
+        },
+        {
+          "project": "Mootikins/figurehead-rs",
+          "version": "v0.4.3",
+          "revision": "34c47a93cd792f24e06b49b5196a1c876240f03a",
+          "counts": {
+            "confirmed-absence": 1834,
+            "failed": 1131,
+            "passed": 362
+          }
+        },
+        {
+          "project": "obsidianmd/pele",
+          "version": "1.13.0",
+          "revision": null,
+          "counts": {
+            "passed": 3134,
+            "failed": 80,
+            "confirmed-absence": 95,
+            "unassessed": 18
+          }
+        },
+        {
+          "project": "sandyyst/dsh-plugin-mermaid-gb-svg",
+          "version": "0.1.5",
+          "revision": null,
+          "counts": {
+            "confirmed-absence": 2533,
+            "unassessed": 1,
+            "failed": 666,
+            "passed": 127
+          }
+        },
+        {
+          "project": "tariqshams/mermaidtui",
+          "version": "0.0.6",
+          "revision": null,
+          "counts": {
+            "verified-refusal": 3270,
+            "failed": 53,
+            "unassessed": 4
+          }
+        },
+        {
+          "project": "kais-radwan/ascii-mermaid",
+          "version": "0.1.0",
+          "revision": "a91a0c7baec6392212c59221bc67389bb617feb7",
+          "counts": {
+            "confirmed-absence": 1385,
+            "failed": 1576,
+            "passed": 355,
+            "unassessed": 11
+          }
+        },
+        {
+          "project": "crabtalk/bezel",
+          "version": "0.2.32",
+          "revision": "2119f5211303e4d586ad4a77c037492fd04e98e5",
+          "counts": {
+            "passed": 3141,
+            "failed": 71,
+            "unassessed": 19,
+            "confirmed-absence": 95,
+            "verified-refusal": 1
+          }
+        },
+        {
+          "project": "adewale/agentic-mermaid",
+          "version": "0.5.7",
+          "revision": "927b907d79325d8db5b6b892f51fd7b3fd7c94d6",
+          "counts": {
+            "confirmed-absence": 110,
+            "passed": 2957,
+            "failed": 137,
+            "verified-refusal": 116,
+            "unassessed": 7
+          }
+        }
+      ]
+    },
+    "locale78": {
+      "jobPath": "/workspace/trident-next/integrated-full-final/locale78/adewale%2Fagentic-mermaid/job.json",
+      "jobSha256": "d04ff58a965dba95e766d86ca2a275e7267cb7e8261acd7236b516ad682738b7",
+      "project": "adewale/agentic-mermaid",
+      "version": "0.5.7",
+      "tool": "agentic",
+      "entry": "/workspace/benchmark-run/artifact-cache/candidates/agentic-mermaid/3931cbb2e33af62364028ce06ac6e1e68301f53918e4b4a3952f3059df651d54/node_modules/agentic-mermaid/dist/agent-core.js",
+      "observationEntry": "/workspace/benchmark-run/artifact-cache/candidates/agentic-mermaid/3931cbb2e33af62364028ce06ac6e1e68301f53918e4b4a3952f3059df651d54/node_modules/agentic-mermaid/dist/index.js",
+      "observationEntrySha256": "b8c6cd08c6f280b08db6f782170fc89bb89f954d587b1dece6ca3c03f74c5799",
+      "artifact": {
+        "version": "0.5.7",
+        "revision": "e78e68a7448b13ff54668578e9b29ca8b59f4b6c",
+        "sourceRevision": "e78e68a7448b13ff54668578e9b29ca8b59f4b6c",
+        "sha256": "f2eabdf0ec4b0b1b6faf8846dba3e728427f3367c0789a6193786f43c5c3ea76",
+        "installedClosureSha256": "4a21ec6ffb0c7a799509758e7580e7ee8c4c9fae52be66ce13d53bbcf0ef9d77",
+        "integrity": "sha512-o3A7j50+t3wBQm1lmqtT7wn9OkyJwH+/CNX++E/lTN774zJOb/I+D+x4+xVgEyv3dWFUNh58rb/VFQCJk8w7ng==",
+        "candidate": {
+          "sha256": "3931cbb2e33af62364028ce06ac6e1e68301f53918e4b4a3952f3059df651d54",
+          "tarball": "/workspace/benchmark-run/artifact-cache/candidates/agentic-mermaid/3931cbb2e33af62364028ce06ac6e1e68301f53918e4b4a3952f3059df651d54/candidate.tgz",
+          "sourceRevision": "e78e68a7448b13ff54668578e9b29ca8b59f4b6c"
+        }
+      },
+      "independentOfficialRecount": [
+        {
+          "project": "Dicklesworthstone/frankenmermaid",
+          "version": "0.7.0",
+          "revision": "8008746f7164fb5aa79a0eb259bfc488915d5b40",
+          "counts": {
+            "verified-refusal": 291,
+            "passed": 1771,
+            "failed": 752,
+            "unassessed": 58,
+            "confirmed-absence": 455
+          }
+        },
+        {
+          "project": "wevm/ondine",
+          "version": "0.0.3",
+          "revision": null,
+          "counts": {
+            "confirmed-absence": 2965,
+            "passed": 303,
+            "failed": 53,
+            "unassessed": 5,
+            "verified-refusal": 1
+          }
+        },
+        {
+          "project": "orestesgaolin/mermaid",
+          "version": "0.5.0",
+          "revision": null,
+          "counts": {
+            "confirmed-absence": 921,
+            "passed": 1970,
+            "failed": 425,
+            "unassessed": 11
+          }
+        },
+        {
+          "project": "pub:mermaid_flutter",
+          "version": "0.5.0",
+          "revision": null,
+          "counts": {
+            "confirmed-absence": 921,
+            "passed": 1970,
+            "failed": 425,
+            "unassessed": 11
+          }
+        },
+        {
+          "project": "dfadler/zombie-mermaid",
+          "version": "5.18.0",
+          "revision": null,
+          "counts": {
+            "confirmed-absence": 729,
+            "passed": 1217,
+            "failed": 1242,
+            "unassessed": 139
+          }
+        },
+        {
+          "project": "1jehuang/mermaid-rs-renderer",
+          "version": "0.3.1",
+          "revision": "2f993bd79a55235eb59a34d807852276ba25bea7",
+          "counts": {
+            "verified-refusal": 448,
+            "passed": 1482,
+            "failed": 495,
+            "confirmed-absence": 862,
+            "unassessed": 40
+          }
+        },
+        {
+          "project": "AlexanderGrooff/mermaid-ascii",
+          "version": "1.6.2",
+          "revision": "e7a2d2f81cdb71e7db47db63f8317dd2aba86284",
+          "counts": {
+            "confirmed-absence": 1651,
+            "passed": 717,
+            "failed": 954,
+            "unassessed": 3,
+            "verified-refusal": 2
+          }
+        },
+        {
+          "project": "anomalyco/opencode",
+          "version": "2.4.1",
+          "revision": "d1d46b906865e626e0371c26d9d9d0917a65c847",
+          "counts": {
+            "confirmed-absence": 2076,
+            "unassessed": 9,
+            "failed": 1115,
+            "passed": 127
+          }
+        },
+        {
+          "project": "crafter-station/mermaid",
+          "version": "0.0.3",
+          "revision": null,
+          "counts": {
+            "verified-refusal": 1137,
+            "failed": 1663,
+            "confirmed-absence": 290,
+            "passed": 229,
+            "unassessed": 8
+          }
+        },
+        {
+          "project": "emtyty/merslim",
+          "version": "0.2.3",
+          "revision": null,
+          "counts": {
+            "verified-refusal": 671,
+            "passed": 318,
+            "failed": 1771,
+            "confirmed-absence": 551,
+            "unassessed": 16
+          }
+        },
+        {
+          "project": "evangwt/xmermaid",
+          "version": "0.4.2",
+          "revision": null,
+          "counts": {
+            "failed": 2068,
+            "passed": 896,
+            "unassessed": 32,
+            "confirmed-absence": 330,
+            "verified-refusal": 1
+          }
+        },
+        {
+          "project": "fasouto/termaid",
+          "version": "0.14.1",
+          "revision": null,
+          "counts": {
+            "unassessed": 789,
+            "passed": 1304,
+            "failed": 894,
+            "confirmed-absence": 340
+          }
+        },
+        {
+          "project": "kitlangton/merman",
+          "version": "0.2.1",
+          "revision": null,
+          "counts": {
+            "verified-refusal": 2954,
+            "failed": 281,
+            "confirmed-absence": 29,
+            "passed": 59,
+            "unassessed": 4
+          }
+        },
+        {
+          "project": "KlangHaus/vitepress-plugin-diagram",
+          "version": "0.3.2",
+          "revision": null,
+          "counts": {
+            "confirmed-absence": 2102,
+            "failed": 1071,
+            "passed": 144,
+            "unassessed": 10
+          }
+        },
+        {
+          "project": "Latias94/merman",
+          "version": "0.11.0",
+          "revision": null,
+          "counts": {
+            "passed": 3018,
+            "confirmed-absence": 110,
+            "failed": 162,
+            "unassessed": 36,
+            "verified-refusal": 1
+          }
+        },
+        {
+          "project": "lukilabs/beautiful-mermaid",
+          "version": "1.1.3",
+          "revision": null,
+          "counts": {
+            "confirmed-absence": 1435,
+            "failed": 1654,
+            "passed": 237,
+            "unassessed": 1
+          }
+        },
+        {
+          "project": "Mootikins/figurehead-rs",
+          "version": "v0.4.3",
+          "revision": "34c47a93cd792f24e06b49b5196a1c876240f03a",
+          "counts": {
+            "confirmed-absence": 1834,
+            "failed": 1131,
+            "passed": 362
+          }
+        },
+        {
+          "project": "obsidianmd/pele",
+          "version": "1.13.0",
+          "revision": null,
+          "counts": {
+            "passed": 3134,
+            "failed": 80,
+            "confirmed-absence": 95,
+            "unassessed": 18
+          }
+        },
+        {
+          "project": "sandyyst/dsh-plugin-mermaid-gb-svg",
+          "version": "0.1.5",
+          "revision": null,
+          "counts": {
+            "confirmed-absence": 2533,
+            "unassessed": 1,
+            "failed": 666,
+            "passed": 127
+          }
+        },
+        {
+          "project": "tariqshams/mermaidtui",
+          "version": "0.0.6",
+          "revision": null,
+          "counts": {
+            "verified-refusal": 3270,
+            "failed": 53,
+            "unassessed": 4
+          }
+        },
+        {
+          "project": "kais-radwan/ascii-mermaid",
+          "version": "0.1.0",
+          "revision": "a91a0c7baec6392212c59221bc67389bb617feb7",
+          "counts": {
+            "confirmed-absence": 1385,
+            "failed": 1576,
+            "passed": 355,
+            "unassessed": 11
+          }
+        },
+        {
+          "project": "crabtalk/bezel",
+          "version": "0.2.32",
+          "revision": "2119f5211303e4d586ad4a77c037492fd04e98e5",
+          "counts": {
+            "passed": 3141,
+            "failed": 71,
+            "unassessed": 19,
+            "confirmed-absence": 95,
+            "verified-refusal": 1
+          }
+        },
+        {
+          "project": "adewale/agentic-mermaid",
+          "version": "0.5.7",
+          "revision": "e78e68a7448b13ff54668578e9b29ca8b59f4b6c",
+          "counts": {
+            "confirmed-absence": 110,
+            "passed": 2957,
+            "failed": 137,
+            "verified-refusal": 116,
+            "unassessed": 7
+          }
+        }
+      ]
+    },
+    "stable": {
+      "jobPath": "/workspace/trident-next/integrated-full-final/stable/adewale%2Fagentic-mermaid/job.json",
+      "jobSha256": "7eb7a5aed86a2f87378d32ee3c6d2d1232816ae965f83833a6db163c92f355d2",
+      "project": "adewale/agentic-mermaid",
+      "version": "0.5.6",
+      "tool": "agentic",
+      "entry": "/workspace/benchmark-run/artifact-cache/agentic-mermaid@0.5.6-recipe-d5b22dc11b300620/node_modules/agentic-mermaid/dist/agent-core.js",
+      "observationEntry": "/workspace/benchmark-run/artifact-cache/agentic-mermaid@0.5.6-recipe-d5b22dc11b300620/node_modules/agentic-mermaid/dist/index.js",
+      "observationEntrySha256": "5d910ddc4658b2c0423c390e206aa36ce31eb7873f0d0bb558ea609c255499f1",
+      "artifact": {
+        "version": "0.5.6",
+        "sha256": "01c277a6b3e55bf99d313e9ce0aea0860f46f80f5a09f74913007d0915028fdf",
+        "installedClosureSha256": "6f991b2cefdc2f4bafd3f40c7b25281d1e2dc64ac50ab37b5336613f51fd286d",
+        "integrity": "sha512-fHA2btF+GZ6s+AInzOJFzQQOCRX1ntFG94fpmu68TECTXg5iTOeDiVvhT6AhyALXtcDCpr51EfJFGipjq642TQ=="
+      },
+      "independentOfficialRecount": [
+        {
+          "project": "Dicklesworthstone/frankenmermaid",
+          "version": "0.7.0",
+          "revision": "8008746f7164fb5aa79a0eb259bfc488915d5b40",
+          "counts": {
+            "verified-refusal": 291,
+            "passed": 1771,
+            "failed": 752,
+            "unassessed": 58,
+            "confirmed-absence": 455
+          }
+        },
+        {
+          "project": "wevm/ondine",
+          "version": "0.0.3",
+          "revision": null,
+          "counts": {
+            "confirmed-absence": 2965,
+            "passed": 303,
+            "failed": 53,
+            "unassessed": 5,
+            "verified-refusal": 1
+          }
+        },
+        {
+          "project": "orestesgaolin/mermaid",
+          "version": "0.5.0",
+          "revision": null,
+          "counts": {
+            "confirmed-absence": 921,
+            "passed": 1970,
+            "failed": 425,
+            "unassessed": 11
+          }
+        },
+        {
+          "project": "pub:mermaid_flutter",
+          "version": "0.5.0",
+          "revision": null,
+          "counts": {
+            "confirmed-absence": 921,
+            "passed": 1970,
+            "failed": 425,
+            "unassessed": 11
+          }
+        },
+        {
+          "project": "dfadler/zombie-mermaid",
+          "version": "5.18.0",
+          "revision": null,
+          "counts": {
+            "confirmed-absence": 729,
+            "passed": 1217,
+            "failed": 1242,
+            "unassessed": 139
+          }
+        },
+        {
+          "project": "1jehuang/mermaid-rs-renderer",
+          "version": "0.3.1",
+          "revision": "2f993bd79a55235eb59a34d807852276ba25bea7",
+          "counts": {
+            "verified-refusal": 448,
+            "passed": 1482,
+            "failed": 495,
+            "confirmed-absence": 862,
+            "unassessed": 40
+          }
+        },
+        {
+          "project": "AlexanderGrooff/mermaid-ascii",
+          "version": "1.6.2",
+          "revision": "e7a2d2f81cdb71e7db47db63f8317dd2aba86284",
+          "counts": {
+            "confirmed-absence": 1651,
+            "passed": 717,
+            "failed": 954,
+            "unassessed": 3,
+            "verified-refusal": 2
+          }
+        },
+        {
+          "project": "anomalyco/opencode",
+          "version": "2.4.1",
+          "revision": "d1d46b906865e626e0371c26d9d9d0917a65c847",
+          "counts": {
+            "confirmed-absence": 2076,
+            "unassessed": 9,
+            "failed": 1115,
+            "passed": 127
+          }
+        },
+        {
+          "project": "crafter-station/mermaid",
+          "version": "0.0.3",
+          "revision": null,
+          "counts": {
+            "verified-refusal": 1137,
+            "failed": 1663,
+            "confirmed-absence": 290,
+            "passed": 229,
+            "unassessed": 8
+          }
+        },
+        {
+          "project": "emtyty/merslim",
+          "version": "0.2.3",
+          "revision": null,
+          "counts": {
+            "verified-refusal": 671,
+            "passed": 318,
+            "failed": 1771,
+            "confirmed-absence": 551,
+            "unassessed": 16
+          }
+        },
+        {
+          "project": "evangwt/xmermaid",
+          "version": "0.4.2",
+          "revision": null,
+          "counts": {
+            "failed": 2068,
+            "passed": 896,
+            "unassessed": 32,
+            "confirmed-absence": 330,
+            "verified-refusal": 1
+          }
+        },
+        {
+          "project": "fasouto/termaid",
+          "version": "0.14.1",
+          "revision": null,
+          "counts": {
+            "unassessed": 789,
+            "passed": 1304,
+            "failed": 894,
+            "confirmed-absence": 340
+          }
+        },
+        {
+          "project": "kitlangton/merman",
+          "version": "0.2.1",
+          "revision": null,
+          "counts": {
+            "verified-refusal": 2954,
+            "failed": 281,
+            "confirmed-absence": 29,
+            "passed": 59,
+            "unassessed": 4
+          }
+        },
+        {
+          "project": "KlangHaus/vitepress-plugin-diagram",
+          "version": "0.3.2",
+          "revision": null,
+          "counts": {
+            "confirmed-absence": 2102,
+            "failed": 1071,
+            "passed": 144,
+            "unassessed": 10
+          }
+        },
+        {
+          "project": "Latias94/merman",
+          "version": "0.11.0",
+          "revision": null,
+          "counts": {
+            "passed": 3018,
+            "confirmed-absence": 110,
+            "failed": 162,
+            "unassessed": 36,
+            "verified-refusal": 1
+          }
+        },
+        {
+          "project": "lukilabs/beautiful-mermaid",
+          "version": "1.1.3",
+          "revision": null,
+          "counts": {
+            "confirmed-absence": 1435,
+            "failed": 1654,
+            "passed": 237,
+            "unassessed": 1
+          }
+        },
+        {
+          "project": "Mootikins/figurehead-rs",
+          "version": "v0.4.3",
+          "revision": "34c47a93cd792f24e06b49b5196a1c876240f03a",
+          "counts": {
+            "confirmed-absence": 1834,
+            "failed": 1131,
+            "passed": 362
+          }
+        },
+        {
+          "project": "obsidianmd/pele",
+          "version": "1.13.0",
+          "revision": null,
+          "counts": {
+            "passed": 3134,
+            "failed": 80,
+            "confirmed-absence": 95,
+            "unassessed": 18
+          }
+        },
+        {
+          "project": "sandyyst/dsh-plugin-mermaid-gb-svg",
+          "version": "0.1.5",
+          "revision": null,
+          "counts": {
+            "confirmed-absence": 2533,
+            "unassessed": 1,
+            "failed": 666,
+            "passed": 127
+          }
+        },
+        {
+          "project": "tariqshams/mermaidtui",
+          "version": "0.0.6",
+          "revision": null,
+          "counts": {
+            "verified-refusal": 3270,
+            "failed": 53,
+            "unassessed": 4
+          }
+        },
+        {
+          "project": "kais-radwan/ascii-mermaid",
+          "version": "0.1.0",
+          "revision": "a91a0c7baec6392212c59221bc67389bb617feb7",
+          "counts": {
+            "confirmed-absence": 1385,
+            "failed": 1576,
+            "passed": 355,
+            "unassessed": 11
+          }
+        },
+        {
+          "project": "crabtalk/bezel",
+          "version": "0.2.32",
+          "revision": "2119f5211303e4d586ad4a77c037492fd04e98e5",
+          "counts": {
+            "passed": 3141,
+            "failed": 71,
+            "unassessed": 19,
+            "confirmed-absence": 95,
+            "verified-refusal": 1
+          }
+        },
+        {
+          "project": "adewale/agentic-mermaid",
+          "version": "0.5.6",
+          "revision": null,
+          "counts": {
+            "verified-refusal": 708,
+            "passed": 2336,
+            "confirmed-absence": 166,
+            "failed": 110,
+            "unassessed": 7
+          }
+        }
+      ]
+    }
+  },
+  "packagingNote": "Full rawanalysis27.9MB contains verbose failure reasons. This portable summary retains every scored transition/loss/gain identity and SHA256s for changed reasons; unchangedpeer reason-only textdifferences summarized bycount. Complete fresh scored reason strings are in compressedvectors. Source/fullrawdigests retained; no outcome changed bypackaging."
+}

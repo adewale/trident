@@ -1,5 +1,7 @@
 # Agentic Mermaid and Trident follow-up — 29 November 2026
 
+**Later follow-up (30 November):** [Parser APIs, remaining gaps and publication ownership](parser-gap-closure-2026-11-30.md) adds the new SDK candidate, fresh artifact reviews and completed full collection. The figures below retain this earlier continuation’s artifacts and review scope.
+
 **176 of the original 180 callbacks are now assessed**: 138 pass, five fail native assertions, 33 have confirmed absences and four headerless Railroad fragments remain unassessed. Every original operation-binding gap is assessed: **80 pass and four fail native assertions**.
 
 Trident now reads parser information that its earlier bindings and absence reviews missed. The same frozen HEAD artifact gains **39 passes with none lost**. The continuation also repairs three previously open state-machine findings; a concurrent prose-edit race remains mitigated and open. Agentic's packed artifacts did not change during this continuation.
