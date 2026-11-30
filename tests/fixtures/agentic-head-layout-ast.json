@@ -1,0 +1,1532 @@
+{
+  "agentflow-flow-layout": {
+    "source": "agentflow-beta TB\nflow f[\"Flow\"]\na[\"A\"] --> b[\"B\"]\nend",
+    "operation": "parseRegisteredMermaid",
+    "native": {
+      "ok": true,
+      "value": {
+        "kind": "agentflow",
+        "meta": {
+          "initDirectives": [],
+          "comments": [],
+          "accessibility": {},
+          "wrapperSource": ""
+        },
+        "body": {
+          "kind": "agentflow",
+          "graph": {
+            "direction": "TB",
+            "nodes": {
+              "$map": [
+                [
+                  "a",
+                  {
+                    "id": "a",
+                    "label": "A",
+                    "shape": "rectangle"
+                  }
+                ],
+                [
+                  "b",
+                  {
+                    "id": "b",
+                    "label": "B",
+                    "shape": "rectangle"
+                  }
+                ]
+              ]
+            },
+            "edges": [
+              {
+                "source": "a",
+                "target": "b",
+                "style": "solid",
+                "hasArrowStart": false,
+                "hasArrowEnd": true,
+                "endMarker": "arrow"
+              }
+            ],
+            "subgraphs": [
+              {
+                "id": "f",
+                "label": "Flow",
+                "nodeIds": [
+                  "a",
+                  "b"
+                ],
+                "children": []
+              }
+            ],
+            "classDefs": {
+              "$map": []
+            },
+            "classAssignments": {
+              "$map": []
+            },
+            "nodeStyles": {
+              "$map": []
+            },
+            "linkStyles": {
+              "$map": []
+            }
+          },
+          "metadata": {
+            "$map": []
+          },
+          "roles": {
+            "$map": [
+              [
+                "a",
+                "task"
+              ],
+              [
+                "b",
+                "task"
+              ]
+            ]
+          },
+          "connectors": {
+            "$set": []
+          },
+          "globals": {
+            "$set": []
+          },
+          "mappings": [
+            {
+              "id": "f",
+              "type": "flow",
+              "line": 2,
+              "col": 1,
+              "endLine": 4,
+              "endCol": 4
+            },
+            {
+              "id": "a",
+              "type": "vertex",
+              "line": 3,
+              "col": 1,
+              "endLine": 3,
+              "endCol": 7
+            },
+            {
+              "id": "a",
+              "type": "edge",
+              "line": 3,
+              "col": 1,
+              "endLine": 3,
+              "endCol": 18
+            },
+            {
+              "id": "b",
+              "type": "vertex",
+              "line": 3,
+              "col": 12,
+              "endLine": 3,
+              "endCol": 18
+            }
+          ]
+        },
+        "source": {
+          "nodes": {
+            "$map": [
+              [
+                "a",
+                {
+                  "line": 3,
+                  "col": 1
+                }
+              ],
+              [
+                "b",
+                {
+                  "line": 3,
+                  "col": 12
+                }
+              ]
+            ]
+          },
+          "edges": {
+            "$map": [
+              [
+                "edge#0:a->b",
+                {
+                  "line": 3,
+                  "col": 1
+                }
+              ],
+              [
+                "a->b",
+                {
+                  "line": 3,
+                  "col": 1
+                }
+              ]
+            ]
+          },
+          "groups": {
+            "$map": [
+              [
+                "f",
+                {
+                  "line": 2,
+                  "col": 6
+                }
+              ]
+            ]
+          },
+          "labels": {
+            "$map": [
+              [
+                "node:a",
+                {
+                  "line": 3,
+                  "col": 4
+                }
+              ],
+              [
+                "node:b",
+                {
+                  "line": 3,
+                  "col": 15
+                }
+              ],
+              [
+                "group:f",
+                {
+                  "line": 2,
+                  "col": 9
+                }
+              ]
+            ]
+          },
+          "spans": {
+            "preserved": {
+              "source": {
+                "start": {
+                  "offset": 0,
+                  "line": 1,
+                  "col": 1
+                },
+                "end": {
+                  "offset": 54,
+                  "line": 4,
+                  "col": 4
+                }
+              },
+              "header": {
+                "start": {
+                  "offset": 0,
+                  "line": 1,
+                  "col": 1
+                },
+                "end": {
+                  "offset": 17,
+                  "line": 1,
+                  "col": 18
+                }
+              },
+              "body": {
+                "start": {
+                  "offset": 18,
+                  "line": 2,
+                  "col": 1
+                },
+                "end": {
+                  "offset": 54,
+                  "line": 4,
+                  "col": 4
+                }
+              }
+            },
+            "nodes": {
+              "$map": [
+                [
+                  "a",
+                  {
+                    "start": {
+                      "offset": 33,
+                      "line": 3,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 50,
+                      "line": 3,
+                      "col": 18
+                    }
+                  }
+                ],
+                [
+                  "b",
+                  {
+                    "start": {
+                      "offset": 33,
+                      "line": 3,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 50,
+                      "line": 3,
+                      "col": 18
+                    }
+                  }
+                ]
+              ]
+            },
+            "edges": {
+              "$map": [
+                [
+                  "edge#0:a->b",
+                  {
+                    "start": {
+                      "offset": 33,
+                      "line": 3,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 50,
+                      "line": 3,
+                      "col": 18
+                    }
+                  }
+                ],
+                [
+                  "a->b",
+                  {
+                    "start": {
+                      "offset": 33,
+                      "line": 3,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 50,
+                      "line": 3,
+                      "col": 18
+                    }
+                  }
+                ]
+              ]
+            },
+            "groups": {
+              "$map": [
+                [
+                  "f",
+                  {
+                    "start": {
+                      "offset": 18,
+                      "line": 2,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 32,
+                      "line": 2,
+                      "col": 15
+                    }
+                  }
+                ]
+              ]
+            },
+            "labels": {
+              "$map": [
+                [
+                  "node:a",
+                  {
+                    "start": {
+                      "offset": 36,
+                      "line": 3,
+                      "col": 4
+                    },
+                    "end": {
+                      "offset": 37,
+                      "line": 3,
+                      "col": 5
+                    }
+                  }
+                ],
+                [
+                  "node:b",
+                  {
+                    "start": {
+                      "offset": 47,
+                      "line": 3,
+                      "col": 15
+                    },
+                    "end": {
+                      "offset": 48,
+                      "line": 3,
+                      "col": 16
+                    }
+                  }
+                ],
+                [
+                  "group:f",
+                  {
+                    "start": {
+                      "offset": 26,
+                      "line": 2,
+                      "col": 9
+                    },
+                    "end": {
+                      "offset": 30,
+                      "line": 2,
+                      "col": 13
+                    }
+                  }
+                ]
+              ]
+            }
+          }
+        },
+        "canonicalSource": "agentflow-beta TB\nflow f[\"Flow\"]\na[\"A\"] --> b[\"B\"]\nend"
+      }
+    },
+    "layout": {
+      "version": 1,
+      "kind": "agentflow",
+      "nodes": [
+        {
+          "id": "a",
+          "x": 56,
+          "y": 84,
+          "w": 60,
+          "h": 36.900000000000006,
+          "shape": "rounded",
+          "label": "A",
+          "labelBounds": {
+            "x": 80.57900000000001,
+            "y": 94,
+            "w": 10.841999999999999,
+            "h": 16.900000000000002
+          },
+          "labelContainer": {
+            "x": 56,
+            "y": 84,
+            "w": 60,
+            "h": 36.900000000000006
+          },
+          "parentId": "f"
+        },
+        {
+          "id": "b",
+          "x": 56,
+          "y": 168.9,
+          "w": 60,
+          "h": 36.900000000000006,
+          "shape": "rounded",
+          "label": "B",
+          "labelBounds": {
+            "x": 80.57900000000001,
+            "y": 178.90000000000003,
+            "w": 10.841999999999999,
+            "h": 16.900000000000002
+          },
+          "labelContainer": {
+            "x": 56,
+            "y": 168.9,
+            "w": 60,
+            "h": 36.900000000000006
+          },
+          "parentId": "f"
+        }
+      ],
+      "edges": [
+        {
+          "id": "a->b",
+          "from": "a",
+          "to": "b",
+          "path": [
+            [
+              86,
+              120.9
+            ],
+            [
+              86,
+              168.9
+            ]
+          ]
+        }
+      ],
+      "groups": [
+        {
+          "id": "f",
+          "x": 40,
+          "y": 40,
+          "w": 92,
+          "h": 181.8,
+          "members": [
+            "a",
+            "b"
+          ],
+          "label": "Flow",
+          "headerHeight": 28
+        }
+      ],
+      "bounds": {
+        "w": 172,
+        "h": 261.8
+      }
+    }
+  },
+  "agentflow-collapsed-layout": {
+    "source": "agentflow-beta TB\nflow f[\"Flow\"]\na[\"A\"] --> b[\"B\"]\nend\nf@{ view: \"collapsed\" }",
+    "operation": "parseRegisteredMermaid",
+    "native": {
+      "ok": true,
+      "value": {
+        "kind": "agentflow",
+        "meta": {
+          "initDirectives": [],
+          "comments": [],
+          "accessibility": {},
+          "wrapperSource": ""
+        },
+        "body": {
+          "kind": "agentflow",
+          "graph": {
+            "direction": "TB",
+            "nodes": {
+              "$map": [
+                [
+                  "a",
+                  {
+                    "id": "a",
+                    "label": "A",
+                    "shape": "rectangle"
+                  }
+                ],
+                [
+                  "b",
+                  {
+                    "id": "b",
+                    "label": "B",
+                    "shape": "rectangle"
+                  }
+                ]
+              ]
+            },
+            "edges": [
+              {
+                "source": "a",
+                "target": "b",
+                "style": "solid",
+                "hasArrowStart": false,
+                "hasArrowEnd": true,
+                "endMarker": "arrow"
+              }
+            ],
+            "subgraphs": [
+              {
+                "id": "f",
+                "label": "Flow",
+                "nodeIds": [
+                  "a",
+                  "b"
+                ],
+                "children": []
+              }
+            ],
+            "classDefs": {
+              "$map": []
+            },
+            "classAssignments": {
+              "$map": []
+            },
+            "nodeStyles": {
+              "$map": []
+            },
+            "linkStyles": {
+              "$map": []
+            }
+          },
+          "metadata": {
+            "$map": [
+              [
+                "f",
+                {
+                  "view": "collapsed"
+                }
+              ]
+            ]
+          },
+          "roles": {
+            "$map": [
+              [
+                "a",
+                "task"
+              ],
+              [
+                "b",
+                "task"
+              ]
+            ]
+          },
+          "connectors": {
+            "$set": []
+          },
+          "globals": {
+            "$set": []
+          },
+          "mappings": [
+            {
+              "id": "f",
+              "type": "flow",
+              "line": 2,
+              "col": 1,
+              "endLine": 4,
+              "endCol": 4
+            },
+            {
+              "id": "a",
+              "type": "vertex",
+              "line": 3,
+              "col": 1,
+              "endLine": 3,
+              "endCol": 7
+            },
+            {
+              "id": "a",
+              "type": "edge",
+              "line": 3,
+              "col": 1,
+              "endLine": 3,
+              "endCol": 18
+            },
+            {
+              "id": "b",
+              "type": "vertex",
+              "line": 3,
+              "col": 12,
+              "endLine": 3,
+              "endCol": 18
+            },
+            {
+              "id": "f",
+              "type": "attachment",
+              "line": 5,
+              "col": 1,
+              "endLine": 5,
+              "endCol": 24
+            }
+          ]
+        },
+        "source": {
+          "nodes": {
+            "$map": [
+              [
+                "a",
+                {
+                  "line": 3,
+                  "col": 1
+                }
+              ],
+              [
+                "b",
+                {
+                  "line": 3,
+                  "col": 12
+                }
+              ]
+            ]
+          },
+          "edges": {
+            "$map": [
+              [
+                "edge#0:a->b",
+                {
+                  "line": 3,
+                  "col": 1
+                }
+              ],
+              [
+                "a->b",
+                {
+                  "line": 3,
+                  "col": 1
+                }
+              ]
+            ]
+          },
+          "groups": {
+            "$map": [
+              [
+                "f",
+                {
+                  "line": 2,
+                  "col": 6
+                }
+              ]
+            ]
+          },
+          "labels": {
+            "$map": [
+              [
+                "node:a",
+                {
+                  "line": 3,
+                  "col": 4
+                }
+              ],
+              [
+                "node:b",
+                {
+                  "line": 3,
+                  "col": 15
+                }
+              ],
+              [
+                "group:f",
+                {
+                  "line": 2,
+                  "col": 9
+                }
+              ]
+            ]
+          },
+          "spans": {
+            "preserved": {
+              "source": {
+                "start": {
+                  "offset": 0,
+                  "line": 1,
+                  "col": 1
+                },
+                "end": {
+                  "offset": 78,
+                  "line": 5,
+                  "col": 24
+                }
+              },
+              "header": {
+                "start": {
+                  "offset": 0,
+                  "line": 1,
+                  "col": 1
+                },
+                "end": {
+                  "offset": 17,
+                  "line": 1,
+                  "col": 18
+                }
+              },
+              "body": {
+                "start": {
+                  "offset": 18,
+                  "line": 2,
+                  "col": 1
+                },
+                "end": {
+                  "offset": 78,
+                  "line": 5,
+                  "col": 24
+                }
+              }
+            },
+            "nodes": {
+              "$map": [
+                [
+                  "a",
+                  {
+                    "start": {
+                      "offset": 33,
+                      "line": 3,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 50,
+                      "line": 3,
+                      "col": 18
+                    }
+                  }
+                ],
+                [
+                  "b",
+                  {
+                    "start": {
+                      "offset": 33,
+                      "line": 3,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 50,
+                      "line": 3,
+                      "col": 18
+                    }
+                  }
+                ]
+              ]
+            },
+            "edges": {
+              "$map": [
+                [
+                  "edge#0:a->b",
+                  {
+                    "start": {
+                      "offset": 33,
+                      "line": 3,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 50,
+                      "line": 3,
+                      "col": 18
+                    }
+                  }
+                ],
+                [
+                  "a->b",
+                  {
+                    "start": {
+                      "offset": 33,
+                      "line": 3,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 50,
+                      "line": 3,
+                      "col": 18
+                    }
+                  }
+                ]
+              ]
+            },
+            "groups": {
+              "$map": [
+                [
+                  "f",
+                  {
+                    "start": {
+                      "offset": 18,
+                      "line": 2,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 32,
+                      "line": 2,
+                      "col": 15
+                    }
+                  }
+                ]
+              ]
+            },
+            "labels": {
+              "$map": [
+                [
+                  "node:a",
+                  {
+                    "start": {
+                      "offset": 36,
+                      "line": 3,
+                      "col": 4
+                    },
+                    "end": {
+                      "offset": 37,
+                      "line": 3,
+                      "col": 5
+                    }
+                  }
+                ],
+                [
+                  "node:b",
+                  {
+                    "start": {
+                      "offset": 47,
+                      "line": 3,
+                      "col": 15
+                    },
+                    "end": {
+                      "offset": 48,
+                      "line": 3,
+                      "col": 16
+                    }
+                  }
+                ],
+                [
+                  "group:f",
+                  {
+                    "start": {
+                      "offset": 26,
+                      "line": 2,
+                      "col": 9
+                    },
+                    "end": {
+                      "offset": 30,
+                      "line": 2,
+                      "col": 13
+                    }
+                  }
+                ]
+              ]
+            }
+          }
+        },
+        "canonicalSource": "agentflow-beta TB\nflow f[\"Flow\"]\na[\"A\"] --> b[\"B\"]\nend\nf@{ view: \"collapsed\" }"
+      }
+    },
+    "layout": {
+      "version": 1,
+      "kind": "agentflow",
+      "nodes": [
+        {
+          "id": "f",
+          "x": 40,
+          "y": 40,
+          "w": 70.108,
+          "h": 36.900000000000006,
+          "shape": "subroutine",
+          "label": "Flow",
+          "labelBounds": {
+            "x": 60,
+            "y": 50,
+            "w": 30.107999999999997,
+            "h": 16.900000000000002
+          },
+          "labelContainer": {
+            "x": 40,
+            "y": 40,
+            "w": 70.108,
+            "h": 36.900000000000006
+          }
+        }
+      ],
+      "edges": [],
+      "groups": [],
+      "bounds": {
+        "w": 150.108,
+        "h": 116.9
+      }
+    }
+  },
+  "usecase-geometry": {
+    "source": "usecase-beta\nactor Normal\nactor Hollow@{ type: hollow, business: true }\nBusiness(Business)@{ business: true }\nEllipse\nRectCase[Rectangle]",
+    "operation": "parseUsecaseModel",
+    "native": {
+      "type": "usecase",
+      "actors": {
+        "$map": [
+          [
+            "Normal",
+            {
+              "id": "Normal",
+              "label": "Normal",
+              "labelType": "text",
+              "business": false,
+              "classes": [],
+              "type": "normal",
+              "styles": []
+            }
+          ],
+          [
+            "Hollow",
+            {
+              "id": "Hollow",
+              "label": "Hollow",
+              "labelType": "text",
+              "business": true,
+              "classes": [],
+              "type": "hollow",
+              "styles": []
+            }
+          ]
+        ]
+      },
+      "useCases": {
+        "$map": [
+          [
+            "Business",
+            {
+              "id": "Business",
+              "label": "Business",
+              "labelType": "text",
+              "business": true,
+              "classes": [],
+              "shape": "ellipse",
+              "styles": []
+            }
+          ],
+          [
+            "Ellipse",
+            {
+              "id": "Ellipse",
+              "label": "Ellipse",
+              "labelType": "text",
+              "business": false,
+              "classes": [],
+              "shape": "ellipse",
+              "styles": []
+            }
+          ],
+          [
+            "RectCase",
+            {
+              "id": "RectCase",
+              "label": "Rectangle",
+              "labelType": "text",
+              "business": false,
+              "classes": [],
+              "shape": "rect",
+              "styles": []
+            }
+          ]
+        ]
+      },
+      "systemBoundaries": {
+        "$map": []
+      },
+      "relationships": [],
+      "notes": {
+        "$map": []
+      },
+      "jsonNodes": {
+        "$map": []
+      },
+      "classDefs": {
+        "$map": []
+      },
+      "direction": "LR",
+      "accTitle": "",
+      "accDescr": "",
+      "accDescription": "",
+      "source": "usecase-beta\nactor Normal\nactor Hollow@{ type: hollow, business: true }\nBusiness(Business)@{ business: true }\nEllipse\nRectCase[Rectangle]",
+      "headerSpan": [
+        0,
+        12
+      ],
+      "statements": [
+        {
+          "kind": "node",
+          "span": [
+            13,
+            25
+          ],
+          "nodes": [
+            {
+              "id": "Normal",
+              "span": [
+                19,
+                25
+              ],
+              "idSpan": [
+                19,
+                25
+              ],
+              "labelSpan": [
+                19,
+                25
+              ],
+              "defines": true
+            }
+          ]
+        },
+        {
+          "kind": "node",
+          "span": [
+            26,
+            71
+          ],
+          "nodes": [
+            {
+              "id": "Hollow",
+              "span": [
+                32,
+                71
+              ],
+              "idSpan": [
+                32,
+                38
+              ],
+              "labelSpan": [
+                32,
+                38
+              ],
+              "defines": true,
+              "metadata": [
+                {
+                  "key": "type",
+                  "span": [
+                    41,
+                    53
+                  ],
+                  "keySpan": [
+                    41,
+                    45
+                  ],
+                  "valueSpan": [
+                    47,
+                    53
+                  ]
+                },
+                {
+                  "key": "business",
+                  "span": [
+                    55,
+                    69
+                  ],
+                  "keySpan": [
+                    55,
+                    63
+                  ],
+                  "valueSpan": [
+                    65,
+                    69
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "node",
+          "span": [
+            72,
+            109
+          ],
+          "nodes": [
+            {
+              "id": "Business",
+              "span": [
+                72,
+                109
+              ],
+              "idSpan": [
+                72,
+                80
+              ],
+              "labelSpan": [
+                81,
+                89
+              ],
+              "defines": true,
+              "metadata": [
+                {
+                  "key": "business",
+                  "span": [
+                    93,
+                    107
+                  ],
+                  "keySpan": [
+                    93,
+                    101
+                  ],
+                  "valueSpan": [
+                    103,
+                    107
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "node",
+          "span": [
+            110,
+            117
+          ],
+          "nodes": [
+            {
+              "id": "Ellipse",
+              "span": [
+                110,
+                117
+              ],
+              "idSpan": [
+                110,
+                117
+              ],
+              "labelSpan": [
+                110,
+                117
+              ],
+              "defines": true
+            }
+          ]
+        },
+        {
+          "kind": "node",
+          "span": [
+            118,
+            137
+          ],
+          "nodes": [
+            {
+              "id": "RectCase",
+              "span": [
+                118,
+                137
+              ],
+              "idSpan": [
+                118,
+                126
+              ],
+              "labelSpan": [
+                127,
+                136
+              ],
+              "defines": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "usecase-lengths": {
+    "source": "usecase-beta\nA base@--> B\nB two@---> C\nC many@-----> D\nD labelled@-- \"long\" ----> E",
+    "operation": "parseUsecaseModel",
+    "native": {
+      "type": "usecase",
+      "actors": {
+        "$map": []
+      },
+      "useCases": {
+        "$map": [
+          [
+            "A",
+            {
+              "id": "A",
+              "label": "A",
+              "labelType": "text",
+              "business": false,
+              "classes": [],
+              "shape": "ellipse",
+              "styles": []
+            }
+          ],
+          [
+            "B",
+            {
+              "id": "B",
+              "label": "B",
+              "labelType": "text",
+              "business": false,
+              "classes": [],
+              "shape": "ellipse",
+              "styles": []
+            }
+          ],
+          [
+            "C",
+            {
+              "id": "C",
+              "label": "C",
+              "labelType": "text",
+              "business": false,
+              "classes": [],
+              "shape": "ellipse",
+              "styles": []
+            }
+          ],
+          [
+            "D",
+            {
+              "id": "D",
+              "label": "D",
+              "labelType": "text",
+              "business": false,
+              "classes": [],
+              "shape": "ellipse",
+              "styles": []
+            }
+          ],
+          [
+            "E",
+            {
+              "id": "E",
+              "label": "E",
+              "labelType": "text",
+              "business": false,
+              "classes": [],
+              "shape": "ellipse",
+              "styles": []
+            }
+          ]
+        ]
+      },
+      "systemBoundaries": {
+        "$map": []
+      },
+      "relationships": [
+        {
+          "id": "base",
+          "explicitId": true,
+          "source": "A",
+          "target": "B",
+          "type": "association",
+          "arrowType": 0,
+          "minlen": 1,
+          "classes": [],
+          "styles": [],
+          "animate": false
+        },
+        {
+          "id": "two",
+          "explicitId": true,
+          "source": "B",
+          "target": "C",
+          "type": "association",
+          "arrowType": 0,
+          "minlen": 2,
+          "classes": [],
+          "styles": [],
+          "animate": false
+        },
+        {
+          "id": "many",
+          "explicitId": true,
+          "source": "C",
+          "target": "D",
+          "type": "association",
+          "arrowType": 0,
+          "minlen": 4,
+          "classes": [],
+          "styles": [],
+          "animate": false
+        },
+        {
+          "id": "labelled",
+          "explicitId": true,
+          "source": "D",
+          "target": "E",
+          "type": "association",
+          "arrowType": 0,
+          "minlen": 3,
+          "classes": [],
+          "styles": [],
+          "animate": false,
+          "label": "long",
+          "labelType": "text"
+        }
+      ],
+      "notes": {
+        "$map": []
+      },
+      "jsonNodes": {
+        "$map": []
+      },
+      "classDefs": {
+        "$map": []
+      },
+      "direction": "LR",
+      "accTitle": "",
+      "accDescr": "",
+      "accDescription": "",
+      "source": "usecase-beta\nA base@--> B\nB two@---> C\nC many@-----> D\nD labelled@-- \"long\" ----> E",
+      "headerSpan": [
+        0,
+        12
+      ],
+      "statements": [
+        {
+          "kind": "edge",
+          "span": [
+            13,
+            25
+          ],
+          "nodes": [
+            {
+              "id": "A",
+              "span": [
+                13,
+                14
+              ],
+              "idSpan": [
+                13,
+                14
+              ],
+              "labelSpan": [
+                13,
+                14
+              ]
+            },
+            {
+              "id": "B",
+              "span": [
+                24,
+                25
+              ],
+              "idSpan": [
+                24,
+                25
+              ],
+              "labelSpan": [
+                24,
+                25
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "id": "base",
+              "span": [
+                13,
+                25
+              ],
+              "idSpan": [
+                15,
+                19
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "edge",
+          "span": [
+            26,
+            38
+          ],
+          "nodes": [
+            {
+              "id": "B",
+              "span": [
+                26,
+                27
+              ],
+              "idSpan": [
+                26,
+                27
+              ],
+              "labelSpan": [
+                26,
+                27
+              ]
+            },
+            {
+              "id": "C",
+              "span": [
+                37,
+                38
+              ],
+              "idSpan": [
+                37,
+                38
+              ],
+              "labelSpan": [
+                37,
+                38
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "id": "two",
+              "span": [
+                26,
+                38
+              ],
+              "idSpan": [
+                28,
+                31
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "edge",
+          "span": [
+            39,
+            54
+          ],
+          "nodes": [
+            {
+              "id": "C",
+              "span": [
+                39,
+                40
+              ],
+              "idSpan": [
+                39,
+                40
+              ],
+              "labelSpan": [
+                39,
+                40
+              ]
+            },
+            {
+              "id": "D",
+              "span": [
+                53,
+                54
+              ],
+              "idSpan": [
+                53,
+                54
+              ],
+              "labelSpan": [
+                53,
+                54
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "id": "many",
+              "span": [
+                39,
+                54
+              ],
+              "idSpan": [
+                41,
+                45
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "edge",
+          "span": [
+            55,
+            83
+          ],
+          "nodes": [
+            {
+              "id": "D",
+              "span": [
+                55,
+                56
+              ],
+              "idSpan": [
+                55,
+                56
+              ],
+              "labelSpan": [
+                55,
+                56
+              ]
+            },
+            {
+              "id": "E",
+              "span": [
+                82,
+                83
+              ],
+              "idSpan": [
+                82,
+                83
+              ],
+              "labelSpan": [
+                82,
+                83
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "id": "labelled",
+              "span": [
+                55,
+                83
+              ],
+              "idSpan": [
+                57,
+                65
+              ],
+              "labelSpan": [
+                70,
+                74
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, readdirSync, symlinkSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { join, resolve } from 'node:path'
 import { spawnSync } from 'node:child_process'
@@ -57,3 +57,21 @@ test.skipIf(!process.env.TRIDENT_FIDELITY_TEST_RUNTIME)('the actual Vitest confi
   expect(audit[2]!.gaps).toContain('Native module namespace is not bound: ./unbound.js')
   expect(audit[3]!.gaps.some((reason: string) => reason.startsWith('Nonliteral production import has no native binding: '))).toBe(true)
 }, 40000)
+
+test.skipIf(!process.env.TRIDENT_FIDELITY_TEST_RUNTIME).each([false, true])('the actual Vitest runner loads a public native package from a separate artifact cache (symlink=%s)', (symlink) => {
+  const runtime = resolve(process.env.TRIDENT_FIDELITY_TEST_RUNTIME!), root = temporary.dir(), artifact = temporary.dir(), require = createRequire(join(runtime, 'package.json'))
+  mkdirSync(join(root, '.vite'))
+  for (const name of ['jisonPlugin', 'jsonSchemaPlugin']) writeFileSync(join(root, '.vite', name + '.ts'), `export default () => ({name:${JSON.stringify(name)}})`)
+  writeFileSync(join(artifact, 'package.json'), '{"type":"module"}')
+  const entry = join(artifact, 'parser.js'), absolute = join(root, 'native.spec.ts')
+  writeFileSync(entry, 'export function parse(source){return {kind:"flowchart",diagram:{observed:source}}}')
+  writeFileSync(absolute, `import {it,expect} from 'vitest';import {probeNative} from ${JSON.stringify(resolve(import.meta.dirname, '../unified/mermaid-fidelity/runtime.ts'))};it('native cached package',()=>expect(probeNative('flowchart','flowchart LR\\nA').observed).toBe('flowchart LR\\nA'));`)
+  const cache = symlink ? join(temporary.dir(), 'cache') : artifact
+  if (symlink) symlinkSync(artifact, cache, 'dir')
+  const job = { upstream: root, reference: runtime, runtime, target: { tool: 'native', project: 'fixture', root: cache, entry: join(cache, 'parser.js') }, files: [{ path: 'native.spec.ts', absolute, family: 'flowchart', declarations: [] }], workers: 1, results: join(root, 'vitest.json'), audit: join(root, 'audit.jsonl'), environmentAudit: join(root, 'environments.jsonl') }
+  const jobPath = join(root, 'job.json'); writeFileSync(jobPath, JSON.stringify(job))
+  const child = spawnSync('node', [join(require.resolve('vitest/package.json'), '..', 'vitest.mjs'), 'run', '--config', resolve(import.meta.dirname, '../unified/mermaid-fidelity/config.ts')], { cwd: root, env: { ...process.env, TRIDENT_FIDELITY_JOB: jobPath }, encoding: 'utf8', timeout: 30000 })
+  const results = JSON.parse(readFileSync(job.results, 'utf8'))
+  expect({ status: child.status, stderr: child.stderr, failed: results.numFailedTests }).toMatchObject({ status: 0, failed: 0 })
+  expect(results.numPassedTests).toBe(1)
+})

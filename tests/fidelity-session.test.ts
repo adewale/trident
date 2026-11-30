@@ -75,20 +75,41 @@ test('stopping a bridge reaps its process, after a deadline and on close', () =>
   // A dead child that is never reaped stays in the process table. kill(pid, 0)
   // still succeeds for such a zombie and fails only once the child is reaped.
   const file = join(temporary.dir(), 'bridge.mjs')
-  writeFileSync(file, `import {serve} from ${JSON.stringify(resolve(import.meta.dir, '../unified/mermaid-fidelity/bridges/common.mjs'))};await serve(async(family,source)=>{if(source==='hang')await new Promise(()=>{});return {value:process.pid}})`)
+  writeFileSync(file, `import {serve} from ${JSON.stringify(resolve(import.meta.dir, '../unified/mermaid-fidelity/bridges/common.mjs'))};await serve(async(family,source)=>{if(source==='hang')while(true){};return {value:{parser:process.pid,supervisor:process.ppid}}})`)
   const exists = (pid: number) => {
     try { process.kill(pid, 0); return true } catch { return false }
   }
   const client = persistentBridge('node', [file], undefined, 1000)
-  let restarted: number
+  let restarted: { parser: number; supervisor: number }
   try {
     const first = JSON.parse(client.call({ family: 'flowchart', source: 'pid' }).line!).value
     expect(client.call({ family: 'flowchart', source: 'hang' }).failure).toContain('no reply')
-    expect(exists(first)).toBe(false)
+    expect(exists(first.parser)).toBe(false)
+    expect(exists(first.supervisor)).toBe(false)
     restarted = JSON.parse(client.call({ family: 'flowchart', source: 'pid' }).line!).value
-    expect(restarted).not.toBe(first)
+    expect(restarted.parser).not.toBe(first.parser)
   } finally {
     client.close()
   }
-  expect(exists(restarted)).toBe(false)
+  expect(exists(restarted.parser)).toBe(false)
+  expect(exists(restarted.supervisor)).toBe(false)
+})
+
+test('a parser that exits before replying does not leave its supervisor behind', () => {
+  const root = temporary.dir(), file = join(root, 'exit.mjs'), pid = join(root, 'supervisor.pid')
+  writeFileSync(file, `import {writeFileSync} from 'node:fs';writeFileSync(${JSON.stringify(pid)},String(process.ppid));process.exit(1)`)
+  const client = persistentBridge('node', [file], undefined, 1000)
+  try {
+    expect(client.call({ source: 'first' }).failure).toContain('bridge exited')
+    expect(() => process.kill(Number(readFileSync(pid, 'utf8')), 0)).toThrow()
+    expect(client.call({ source: 'retry' }).failure).toContain('bridge exited')
+    expect(() => process.kill(Number(readFileSync(pid, 'utf8')), 0)).toThrow()
+  } finally { client.close() }
+})
+
+test('failed parser process creation stays a transport gap and can be retried', () => {
+  const client = persistentBridge(join(temporary.dir(), 'missing-parser'), [], undefined, 1000)
+  try {
+    for (let attempt = 0; attempt < 2; attempt++) expect(client.call({ source: 'input' }).failure).toContain('Parser bridge could not start')
+  } finally { client.close() }
 })

@@ -1,0 +1,76 @@
+[
+  {
+    "source": "sequenceDiagram\nautonumber 4 2\nA->>B: hello\nB->>A: done",
+    "model": {
+      "participants": [
+        {
+          "id": "A",
+          "label": "A",
+          "kind": "participant"
+        },
+        {
+          "id": "B",
+          "label": "B",
+          "kind": "participant"
+        }
+      ],
+      "events": [
+        {
+          "source": "A",
+          "target": "B",
+          "label": "hello",
+          "line_type": "solid",
+          "arrow_type": "arrow"
+        },
+        {
+          "source": "B",
+          "target": "A",
+          "label": "done",
+          "line_type": "solid",
+          "arrow_type": "arrow"
+        }
+      ],
+      "autonumber": true,
+      "autonumber_start": 4,
+      "autonumber_step": 2,
+      "warnings": []
+    }
+  },
+  {
+    "source": "sequenceDiagram\nA->>B: hello\nautonumber 4 2\nB->>A: done",
+    "model": {
+      "participants": [
+        {
+          "id": "A",
+          "label": "A",
+          "kind": "participant"
+        },
+        {
+          "id": "B",
+          "label": "B",
+          "kind": "participant"
+        }
+      ],
+      "events": [
+        {
+          "source": "A",
+          "target": "B",
+          "label": "hello",
+          "line_type": "solid",
+          "arrow_type": "arrow"
+        },
+        {
+          "source": "B",
+          "target": "A",
+          "label": "done",
+          "line_type": "solid",
+          "arrow_type": "arrow"
+        }
+      ],
+      "autonumber": true,
+      "autonumber_start": 4,
+      "autonumber_step": 2,
+      "warnings": []
+    }
+  }
+]

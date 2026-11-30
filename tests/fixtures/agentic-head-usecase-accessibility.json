@@ -1,0 +1,88 @@
+{
+  "source": "usecase-beta\naccTitle: Authentication use cases\naccDescr {\n  First line\n  Second line\n}\nactor User",
+  "model": {
+    "type": "usecase",
+    "actors": {
+      "__map": [
+        [
+          "User",
+          {
+            "id": "User",
+            "label": "User",
+            "labelType": "text",
+            "business": false,
+            "classes": [],
+            "type": "normal",
+            "styles": []
+          }
+        ]
+      ]
+    },
+    "useCases": {
+      "__map": []
+    },
+    "systemBoundaries": {
+      "__map": []
+    },
+    "relationships": [],
+    "notes": {
+      "__map": []
+    },
+    "jsonNodes": {
+      "__map": []
+    },
+    "classDefs": {
+      "__map": []
+    },
+    "direction": "LR",
+    "accTitle": "Authentication use cases",
+    "accDescr": "First line\nSecond line",
+    "accDescription": "First line\n  Second line",
+    "source": "usecase-beta\naccTitle: Authentication use cases\naccDescr {\n  First line\n  Second line\n}\nactor User",
+    "headerSpan": [
+      0,
+      12
+    ],
+    "statements": [
+      {
+        "kind": "accTitle",
+        "span": [
+          13,
+          47
+        ]
+      },
+      {
+        "kind": "accDescr",
+        "span": [
+          48,
+          87
+        ]
+      },
+      {
+        "kind": "node",
+        "span": [
+          88,
+          98
+        ],
+        "nodes": [
+          {
+            "id": "User",
+            "span": [
+              94,
+              98
+            ],
+            "idSpan": [
+              94,
+              98
+            ],
+            "labelSpan": [
+              94,
+              98
+            ],
+            "defines": true
+          }
+        ]
+      }
+    ]
+  }
+}

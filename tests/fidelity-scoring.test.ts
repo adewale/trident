@@ -9,6 +9,7 @@ import { fidelityPopulation, synthesiseBenchmarks } from '../unified/overall-sco
 import { renderBenchmarkLeagues, threeBenchmarkReport } from '../unified/three-benchmark-report.ts'
 import { fidelityScoring, isScoredFidelityFile } from '../unified/mermaid-fidelity/scoring.ts'
 import { REVIEWED_VIEW_VERSIONS, unreviewedViewGap } from '../unified/mermaid-fidelity/views/reviewed-versions.mjs'
+import { parserBridgeRelationship } from '../unified/mermaid-fidelity/bridges.ts'
 import { flutterLock, lockedVersions } from '../unified/mermaid-fidelity/bridges/dart/lock.ts'
 
 const DIAGRAM = 'packages/mermaid/src/diagrams/flowchart/parser/flow.spec.js'
@@ -122,7 +123,7 @@ test("Mermaid Flutter's row names Mermaid Dart's parser at the versions its app 
   const flutter = { ...candidate('pub:mermaid_flutter', ['passed', 'passed', 'failed', 'failed', 'failed', 'failed'], '0.3.2'), sharedParserWith: 'orestesgaolin/mermaid', parserVersion: '0.3.2' }
   const merged = mergeFidelityRuns([run([reference, dart, flutter])])
   expect(merged.results.find(row => row.project === 'pub:mermaid_flutter')).toMatchObject({ sharedParserWith: 'orestesgaolin/mermaid', parserVersion: '0.3.2' })
-  expect(() => mergeFidelityRuns([run([reference, dart, { ...flutter, parserVersion: '0.3.3' }])])).toThrow("orestesgaolin/mermaid's parser 0.3.3")
+  expect(mergeFidelityRuns([run([reference, dart, { ...flutter, parserVersion: '0.3.3' }])]).results.find(row => row.project === flutter.project)).not.toHaveProperty('sharedParserWith')
   const { davebench, drawing, catalog } = synthesisInputs(['orestesgaolin/mermaid', 'pub:mermaid_flutter'], '0.3.2')
   expect(renderBenchmarkLeagues(davebench, drawing, merged, catalog, { 'orestesgaolin/mermaid': 'Mermaid Dart', 'pub:mermaid_flutter': 'Mermaid Flutter' })).toContain('Mermaid Flutter 0.3.2 (same parser as Mermaid Dart 0.3.2)')
 })
@@ -163,3 +164,13 @@ test('a merged row keeps the source revision its view review was checked against
   const merged = mergeFidelityRuns([run([reference, { ...candidate('a', ['passed', 'failed', 'failed', 'failed', 'failed', 'failed']), revision: 'abc123' }])])
   expect(merged.results.find(row => row.project === 'a')!.revision).toBe('abc123')
 })
+
+ test('different frozen Mermaid Dart and Flutter parser versions remain independent measurements', () => {
+  const dart = candidate('orestesgaolin/mermaid', ['passed', 'passed', 'failed', 'failed', 'failed', 'failed'], '0.5.0')
+  const relation = parserBridgeRelationship({ command: [], version: '0.3.2', description: 'public parser', sharedParserWith: dart.project, parserVersion: '0.3.2' })
+  const flutter = { ...candidate('pub:mermaid_flutter', ['passed', 'passed', 'failed', 'failed', 'failed', 'failed'], '0.3.2'), ...relation }
+  const merged = mergeFidelityRuns([run([reference, dart, flutter])])
+  expect(merged.results.find(row => row.project === flutter.project)).toMatchObject({ parserProject: dart.project, parserVersion: '0.3.2' })
+  expect(merged.results.find(row => row.project === flutter.project)).not.toHaveProperty('sharedParserWith')
+  expect(parserBridgeRelationship({ command: [], version: '0.5.0', description: 'public parser', sharedParserWith: dart.project, parserVersion: '0.5.0' })).toEqual({ parserProject: dart.project, parserVersion: '0.5.0' })
+ })

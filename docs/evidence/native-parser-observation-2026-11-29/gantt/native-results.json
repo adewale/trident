@@ -1,0 +1,274 @@
+[
+  {
+    "artifact": {
+      "label": "frozen927",
+      "revision": "927b907d79325d8db5b6b892f51fd7b3fd7c94d6",
+      "sha256": "98a0cc422976e479c25010ac3ebfe8b1c08a70ac26470050c6a6f92f8ce984bb"
+    },
+    "name": "weekday-sunday",
+    "actual": {
+      "weekday": "sunday",
+      "excludes": []
+    },
+    "calls": 1
+  },
+  {
+    "artifact": {
+      "label": "frozen927",
+      "revision": "927b907d79325d8db5b6b892f51fd7b3fd7c94d6",
+      "sha256": "98a0cc422976e479c25010ac3ebfe8b1c08a70ac26470050c6a6f92f8ce984bb"
+    },
+    "name": "weekday-monday",
+    "actual": {
+      "weekday": "monday",
+      "excludes": []
+    },
+    "calls": 1
+  },
+  {
+    "artifact": {
+      "label": "frozen927",
+      "revision": "927b907d79325d8db5b6b892f51fd7b3fd7c94d6",
+      "sha256": "98a0cc422976e479c25010ac3ebfe8b1c08a70ac26470050c6a6f92f8ce984bb"
+    },
+    "name": "weekday-tuesday",
+    "actual": {
+      "weekday": "tuesday",
+      "excludes": []
+    },
+    "calls": 1
+  },
+  {
+    "artifact": {
+      "label": "frozen927",
+      "revision": "927b907d79325d8db5b6b892f51fd7b3fd7c94d6",
+      "sha256": "98a0cc422976e479c25010ac3ebfe8b1c08a70ac26470050c6a6f92f8ce984bb"
+    },
+    "name": "weekday-wednesday",
+    "actual": {
+      "weekday": "wednesday",
+      "excludes": []
+    },
+    "calls": 1
+  },
+  {
+    "artifact": {
+      "label": "frozen927",
+      "revision": "927b907d79325d8db5b6b892f51fd7b3fd7c94d6",
+      "sha256": "98a0cc422976e479c25010ac3ebfe8b1c08a70ac26470050c6a6f92f8ce984bb"
+    },
+    "name": "weekday-thursday",
+    "actual": {
+      "weekday": "thursday",
+      "excludes": []
+    },
+    "calls": 1
+  },
+  {
+    "artifact": {
+      "label": "frozen927",
+      "revision": "927b907d79325d8db5b6b892f51fd7b3fd7c94d6",
+      "sha256": "98a0cc422976e479c25010ac3ebfe8b1c08a70ac26470050c6a6f92f8ce984bb"
+    },
+    "name": "weekday-friday",
+    "actual": {
+      "weekday": "friday",
+      "excludes": []
+    },
+    "calls": 1
+  },
+  {
+    "artifact": {
+      "label": "frozen927",
+      "revision": "927b907d79325d8db5b6b892f51fd7b3fd7c94d6",
+      "sha256": "98a0cc422976e479c25010ac3ebfe8b1c08a70ac26470050c6a6f92f8ce984bb"
+    },
+    "name": "weekday-saturday",
+    "actual": {
+      "weekday": "saturday",
+      "excludes": []
+    },
+    "calls": 1
+  },
+  {
+    "artifact": {
+      "label": "frozen927",
+      "revision": "927b907d79325d8db5b6b892f51fd7b3fd7c94d6",
+      "sha256": "98a0cc422976e479c25010ac3ebfe8b1c08a70ac26470050c6a6f92f8ce984bb"
+    },
+    "name": "excludes",
+    "actual": {
+      "weekday": "sunday",
+      "excludes": [
+        "sunday",
+        "monday"
+      ]
+    },
+    "calls": 1
+  },
+  {
+    "artifact": {
+      "label": "frozen927",
+      "revision": "927b907d79325d8db5b6b892f51fd7b3fd7c94d6",
+      "sha256": "98a0cc422976e479c25010ac3ebfe8b1c08a70ac26470050c6a6f92f8ce984bb"
+    },
+    "name": "defaults",
+    "actual": {
+      "weekday": "sunday",
+      "excludes": []
+    },
+    "calls": 1
+  },
+  {
+    "artifact": {
+      "label": "frozen927",
+      "revision": "927b907d79325d8db5b6b892f51fd7b3fd7c94d6",
+      "sha256": "98a0cc422976e479c25010ac3ebfe8b1c08a70ac26470050c6a6f92f8ce984bb"
+    },
+    "name": "later-weekday-and-excludes",
+    "actual": {
+      "weekday": "friday",
+      "excludes": [
+        "weekends",
+        "2024-02-01"
+      ]
+    },
+    "calls": 1
+  },
+  {
+    "artifact": {
+      "label": "locale78",
+      "revision": "e78e68a7448b13ff54668578e9b29ca8b59f4b6c",
+      "sha256": "3931cbb2e33af62364028ce06ac6e1e68301f53918e4b4a3952f3059df651d54"
+    },
+    "name": "weekday-sunday",
+    "actual": {
+      "weekday": "sunday",
+      "excludes": []
+    },
+    "calls": 1
+  },
+  {
+    "artifact": {
+      "label": "locale78",
+      "revision": "e78e68a7448b13ff54668578e9b29ca8b59f4b6c",
+      "sha256": "3931cbb2e33af62364028ce06ac6e1e68301f53918e4b4a3952f3059df651d54"
+    },
+    "name": "weekday-monday",
+    "actual": {
+      "weekday": "monday",
+      "excludes": []
+    },
+    "calls": 1
+  },
+  {
+    "artifact": {
+      "label": "locale78",
+      "revision": "e78e68a7448b13ff54668578e9b29ca8b59f4b6c",
+      "sha256": "3931cbb2e33af62364028ce06ac6e1e68301f53918e4b4a3952f3059df651d54"
+    },
+    "name": "weekday-tuesday",
+    "actual": {
+      "weekday": "tuesday",
+      "excludes": []
+    },
+    "calls": 1
+  },
+  {
+    "artifact": {
+      "label": "locale78",
+      "revision": "e78e68a7448b13ff54668578e9b29ca8b59f4b6c",
+      "sha256": "3931cbb2e33af62364028ce06ac6e1e68301f53918e4b4a3952f3059df651d54"
+    },
+    "name": "weekday-wednesday",
+    "actual": {
+      "weekday": "wednesday",
+      "excludes": []
+    },
+    "calls": 1
+  },
+  {
+    "artifact": {
+      "label": "locale78",
+      "revision": "e78e68a7448b13ff54668578e9b29ca8b59f4b6c",
+      "sha256": "3931cbb2e33af62364028ce06ac6e1e68301f53918e4b4a3952f3059df651d54"
+    },
+    "name": "weekday-thursday",
+    "actual": {
+      "weekday": "thursday",
+      "excludes": []
+    },
+    "calls": 1
+  },
+  {
+    "artifact": {
+      "label": "locale78",
+      "revision": "e78e68a7448b13ff54668578e9b29ca8b59f4b6c",
+      "sha256": "3931cbb2e33af62364028ce06ac6e1e68301f53918e4b4a3952f3059df651d54"
+    },
+    "name": "weekday-friday",
+    "actual": {
+      "weekday": "friday",
+      "excludes": []
+    },
+    "calls": 1
+  },
+  {
+    "artifact": {
+      "label": "locale78",
+      "revision": "e78e68a7448b13ff54668578e9b29ca8b59f4b6c",
+      "sha256": "3931cbb2e33af62364028ce06ac6e1e68301f53918e4b4a3952f3059df651d54"
+    },
+    "name": "weekday-saturday",
+    "actual": {
+      "weekday": "saturday",
+      "excludes": []
+    },
+    "calls": 1
+  },
+  {
+    "artifact": {
+      "label": "locale78",
+      "revision": "e78e68a7448b13ff54668578e9b29ca8b59f4b6c",
+      "sha256": "3931cbb2e33af62364028ce06ac6e1e68301f53918e4b4a3952f3059df651d54"
+    },
+    "name": "excludes",
+    "actual": {
+      "weekday": "sunday",
+      "excludes": [
+        "sunday",
+        "monday"
+      ]
+    },
+    "calls": 1
+  },
+  {
+    "artifact": {
+      "label": "locale78",
+      "revision": "e78e68a7448b13ff54668578e9b29ca8b59f4b6c",
+      "sha256": "3931cbb2e33af62364028ce06ac6e1e68301f53918e4b4a3952f3059df651d54"
+    },
+    "name": "defaults",
+    "actual": {
+      "weekday": "sunday",
+      "excludes": []
+    },
+    "calls": 1
+  },
+  {
+    "artifact": {
+      "label": "locale78",
+      "revision": "e78e68a7448b13ff54668578e9b29ca8b59f4b6c",
+      "sha256": "3931cbb2e33af62364028ce06ac6e1e68301f53918e4b4a3952f3059df651d54"
+    },
+    "name": "later-weekday-and-excludes",
+    "actual": {
+      "weekday": "friday",
+      "excludes": [
+        "weekends",
+        "2024-02-01"
+      ]
+    },
+    "calls": 1
+  }
+]

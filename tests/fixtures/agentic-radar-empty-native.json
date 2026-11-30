@@ -1,0 +1,6022 @@
+{
+  "artifact": {
+    "version": "0.5.7",
+    "revision": "e78e68a7448b13ff54668578e9b29ca8b59f4b6c",
+    "archiveSha256": "3931cbb2e33af62364028ce06ac6e1e68301f53918e4b4a3952f3059df651d54"
+  },
+  "method": "Actual full sources from pinned radar.test.ts global-spacing variants, captured through verified root public observer/registered parser. Native replies retained; raw uses existing runtime envelope fields.",
+  "cases": [
+    {
+      "group": "regular",
+      "source": "radar-beta",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "radar",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {},
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "radar",
+            "axes": [],
+            "curves": [],
+            "min": 0,
+            "ticks": 5,
+            "graticule": "circle",
+            "showLegend": true
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 10,
+                    "line": 1,
+                    "col": 11
+                  }
+                },
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 10,
+                    "line": 1,
+                    "col": 11
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 10,
+                    "line": 1,
+                    "col": 11
+                  },
+                  "end": {
+                    "offset": 10,
+                    "line": 1,
+                    "col": 11
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "radar-beta"
+        }
+      },
+      "raw": {
+        "kind": "radar",
+        "axes": [],
+        "curves": [],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "regular",
+      "source": "  radar-beta  ",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "radar",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {},
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "radar",
+            "axes": [],
+            "curves": [],
+            "min": 0,
+            "ticks": 5,
+            "graticule": "circle",
+            "showLegend": true
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 14,
+                    "line": 1,
+                    "col": 15
+                  }
+                },
+                "header": {
+                  "start": {
+                    "offset": 2,
+                    "line": 1,
+                    "col": 3
+                  },
+                  "end": {
+                    "offset": 12,
+                    "line": 1,
+                    "col": 13
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 14,
+                    "line": 1,
+                    "col": 15
+                  },
+                  "end": {
+                    "offset": 14,
+                    "line": 1,
+                    "col": 15
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "radar-beta"
+        }
+      },
+      "raw": {
+        "kind": "radar",
+        "axes": [],
+        "curves": [],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "regular",
+      "source": "\tradar-beta\t",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "radar",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {},
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "radar",
+            "axes": [],
+            "curves": [],
+            "min": 0,
+            "ticks": 5,
+            "graticule": "circle",
+            "showLegend": true
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 12,
+                    "line": 1,
+                    "col": 13
+                  }
+                },
+                "header": {
+                  "start": {
+                    "offset": 1,
+                    "line": 1,
+                    "col": 2
+                  },
+                  "end": {
+                    "offset": 11,
+                    "line": 1,
+                    "col": 12
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 12,
+                    "line": 1,
+                    "col": 13
+                  },
+                  "end": {
+                    "offset": 12,
+                    "line": 1,
+                    "col": 13
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "radar-beta"
+        }
+      },
+      "raw": {
+        "kind": "radar",
+        "axes": [],
+        "curves": [],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "regular",
+      "source": "\n    \tradar-beta\n    ",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "radar",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {},
+            "wrapperSource": "\n"
+          },
+          "body": {
+            "kind": "radar",
+            "axes": [],
+            "curves": [],
+            "min": 0,
+            "ticks": 5,
+            "graticule": "circle",
+            "showLegend": true
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 21,
+                    "line": 3,
+                    "col": 5
+                  }
+                },
+                "wrapper": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 1,
+                    "line": 2,
+                    "col": 1
+                  }
+                },
+                "header": {
+                  "start": {
+                    "offset": 6,
+                    "line": 2,
+                    "col": 6
+                  },
+                  "end": {
+                    "offset": 16,
+                    "line": 2,
+                    "col": 16
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 17,
+                    "line": 3,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 21,
+                    "line": 3,
+                    "col": 5
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "radar-beta"
+        }
+      },
+      "raw": {
+        "kind": "radar",
+        "axes": [],
+        "curves": [],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "regular",
+      "source": "radar-beta:",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "radar",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {},
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "radar",
+            "axes": [],
+            "curves": [],
+            "min": 0,
+            "ticks": 5,
+            "graticule": "circle",
+            "showLegend": true
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 11,
+                    "line": 1,
+                    "col": 12
+                  }
+                },
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 11,
+                    "line": 1,
+                    "col": 12
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 11,
+                    "line": 1,
+                    "col": 12
+                  },
+                  "end": {
+                    "offset": 11,
+                    "line": 1,
+                    "col": 12
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "radar-beta:"
+        }
+      },
+      "raw": {
+        "kind": "radar",
+        "axes": [],
+        "curves": [],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "regular",
+      "source": "  radar-beta:  ",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "radar",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {},
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "radar",
+            "axes": [],
+            "curves": [],
+            "min": 0,
+            "ticks": 5,
+            "graticule": "circle",
+            "showLegend": true
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 15,
+                    "line": 1,
+                    "col": 16
+                  }
+                },
+                "header": {
+                  "start": {
+                    "offset": 2,
+                    "line": 1,
+                    "col": 3
+                  },
+                  "end": {
+                    "offset": 13,
+                    "line": 1,
+                    "col": 14
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 15,
+                    "line": 1,
+                    "col": 16
+                  },
+                  "end": {
+                    "offset": 15,
+                    "line": 1,
+                    "col": 16
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "radar-beta:"
+        }
+      },
+      "raw": {
+        "kind": "radar",
+        "axes": [],
+        "curves": [],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "regular",
+      "source": "\tradar-beta:\t",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "radar",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {},
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "radar",
+            "axes": [],
+            "curves": [],
+            "min": 0,
+            "ticks": 5,
+            "graticule": "circle",
+            "showLegend": true
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 13,
+                    "line": 1,
+                    "col": 14
+                  }
+                },
+                "header": {
+                  "start": {
+                    "offset": 1,
+                    "line": 1,
+                    "col": 2
+                  },
+                  "end": {
+                    "offset": 12,
+                    "line": 1,
+                    "col": 13
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 13,
+                    "line": 1,
+                    "col": 14
+                  },
+                  "end": {
+                    "offset": 13,
+                    "line": 1,
+                    "col": 14
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "radar-beta:"
+        }
+      },
+      "raw": {
+        "kind": "radar",
+        "axes": [],
+        "curves": [],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "regular",
+      "source": "\n    \tradar-beta:\n    ",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "radar",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {},
+            "wrapperSource": "\n"
+          },
+          "body": {
+            "kind": "radar",
+            "axes": [],
+            "curves": [],
+            "min": 0,
+            "ticks": 5,
+            "graticule": "circle",
+            "showLegend": true
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 22,
+                    "line": 3,
+                    "col": 5
+                  }
+                },
+                "wrapper": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 1,
+                    "line": 2,
+                    "col": 1
+                  }
+                },
+                "header": {
+                  "start": {
+                    "offset": 6,
+                    "line": 2,
+                    "col": 6
+                  },
+                  "end": {
+                    "offset": 17,
+                    "line": 2,
+                    "col": 17
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 18,
+                    "line": 3,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 22,
+                    "line": 3,
+                    "col": 5
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "radar-beta:"
+        }
+      },
+      "raw": {
+        "kind": "radar",
+        "axes": [],
+        "curves": [],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "regular",
+      "source": "radar-beta :",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "radar",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {},
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "radar",
+            "axes": [],
+            "curves": [],
+            "min": 0,
+            "ticks": 5,
+            "graticule": "circle",
+            "showLegend": true
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 12,
+                    "line": 1,
+                    "col": 13
+                  }
+                },
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 12,
+                    "line": 1,
+                    "col": 13
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 12,
+                    "line": 1,
+                    "col": 13
+                  },
+                  "end": {
+                    "offset": 12,
+                    "line": 1,
+                    "col": 13
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "radar-beta :"
+        }
+      },
+      "raw": {
+        "kind": "radar",
+        "axes": [],
+        "curves": [],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "regular",
+      "source": "  radar-beta :  ",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "radar",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {},
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "radar",
+            "axes": [],
+            "curves": [],
+            "min": 0,
+            "ticks": 5,
+            "graticule": "circle",
+            "showLegend": true
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 16,
+                    "line": 1,
+                    "col": 17
+                  }
+                },
+                "header": {
+                  "start": {
+                    "offset": 2,
+                    "line": 1,
+                    "col": 3
+                  },
+                  "end": {
+                    "offset": 14,
+                    "line": 1,
+                    "col": 15
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 16,
+                    "line": 1,
+                    "col": 17
+                  },
+                  "end": {
+                    "offset": 16,
+                    "line": 1,
+                    "col": 17
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "radar-beta :"
+        }
+      },
+      "raw": {
+        "kind": "radar",
+        "axes": [],
+        "curves": [],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "regular",
+      "source": "\tradar-beta :\t",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "radar",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {},
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "radar",
+            "axes": [],
+            "curves": [],
+            "min": 0,
+            "ticks": 5,
+            "graticule": "circle",
+            "showLegend": true
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 14,
+                    "line": 1,
+                    "col": 15
+                  }
+                },
+                "header": {
+                  "start": {
+                    "offset": 1,
+                    "line": 1,
+                    "col": 2
+                  },
+                  "end": {
+                    "offset": 13,
+                    "line": 1,
+                    "col": 14
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 14,
+                    "line": 1,
+                    "col": 15
+                  },
+                  "end": {
+                    "offset": 14,
+                    "line": 1,
+                    "col": 15
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "radar-beta :"
+        }
+      },
+      "raw": {
+        "kind": "radar",
+        "axes": [],
+        "curves": [],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "regular",
+      "source": "\n    \tradar-beta :\n    ",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "radar",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {},
+            "wrapperSource": "\n"
+          },
+          "body": {
+            "kind": "radar",
+            "axes": [],
+            "curves": [],
+            "min": 0,
+            "ticks": 5,
+            "graticule": "circle",
+            "showLegend": true
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 23,
+                    "line": 3,
+                    "col": 5
+                  }
+                },
+                "wrapper": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 1,
+                    "line": 2,
+                    "col": 1
+                  }
+                },
+                "header": {
+                  "start": {
+                    "offset": 6,
+                    "line": 2,
+                    "col": 6
+                  },
+                  "end": {
+                    "offset": 18,
+                    "line": 2,
+                    "col": 18
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 19,
+                    "line": 3,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 23,
+                    "line": 3,
+                    "col": 5
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "radar-beta :"
+        }
+      },
+      "raw": {
+        "kind": "radar",
+        "axes": [],
+        "curves": [],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "title",
+      "source": "radar-beta title My Title",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "radar",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {},
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "radar",
+            "title": "My Title",
+            "axes": [],
+            "curves": [],
+            "min": 0,
+            "ticks": 5,
+            "graticule": "circle",
+            "showLegend": true
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 25,
+                    "line": 1,
+                    "col": 26
+                  }
+                },
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 10,
+                    "line": 1,
+                    "col": 11
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 11,
+                    "line": 1,
+                    "col": 12
+                  },
+                  "end": {
+                    "offset": 25,
+                    "line": 1,
+                    "col": 26
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "radar-beta\ntitle My Title"
+        }
+      },
+      "raw": {
+        "kind": "radar",
+        "title": "My Title",
+        "axes": [],
+        "curves": [],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "title",
+              "text": "title My Title",
+              "source": {
+                "offset": 11,
+                "endOffset": 25,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "setTitle",
+              "value": "My Title"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "title",
+      "source": "radar-beta   title My Title  ",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "radar",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {},
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "radar",
+            "title": "My Title",
+            "axes": [],
+            "curves": [],
+            "min": 0,
+            "ticks": 5,
+            "graticule": "circle",
+            "showLegend": true
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 29,
+                    "line": 1,
+                    "col": 30
+                  }
+                },
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 10,
+                    "line": 1,
+                    "col": 11
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 13,
+                    "line": 1,
+                    "col": 14
+                  },
+                  "end": {
+                    "offset": 29,
+                    "line": 1,
+                    "col": 30
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "radar-beta\ntitle My Title"
+        }
+      },
+      "raw": {
+        "kind": "radar",
+        "title": "My Title",
+        "axes": [],
+        "curves": [],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "title",
+              "text": "title My Title",
+              "source": {
+                "offset": 11,
+                "endOffset": 25,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "setTitle",
+              "value": "My Title"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "title",
+      "source": "radar-beta\t title My Title\t",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "radar",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {},
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "radar",
+            "title": "My Title",
+            "axes": [],
+            "curves": [],
+            "min": 0,
+            "ticks": 5,
+            "graticule": "circle",
+            "showLegend": true
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 27,
+                    "line": 1,
+                    "col": 28
+                  }
+                },
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 10,
+                    "line": 1,
+                    "col": 11
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 12,
+                    "line": 1,
+                    "col": 13
+                  },
+                  "end": {
+                    "offset": 27,
+                    "line": 1,
+                    "col": 28
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "radar-beta\ntitle My Title"
+        }
+      },
+      "raw": {
+        "kind": "radar",
+        "title": "My Title",
+        "axes": [],
+        "curves": [],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "title",
+              "text": "title My Title",
+              "source": {
+                "offset": 11,
+                "endOffset": 25,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "setTitle",
+              "value": "My Title"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "title",
+      "source": "radar-beta\n    \t title My Title\n    ",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "radar",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {},
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "radar",
+            "title": "My Title",
+            "axes": [],
+            "curves": [],
+            "min": 0,
+            "ticks": 5,
+            "graticule": "circle",
+            "showLegend": true
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 36,
+                    "line": 3,
+                    "col": 5
+                  }
+                },
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 10,
+                    "line": 1,
+                    "col": 11
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 11,
+                    "line": 2,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 36,
+                    "line": 3,
+                    "col": 5
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "radar-beta\ntitle My Title"
+        }
+      },
+      "raw": {
+        "kind": "radar",
+        "title": "My Title",
+        "axes": [],
+        "curves": [],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "title",
+              "text": "title My Title",
+              "source": {
+                "offset": 17,
+                "endOffset": 31,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "setTitle",
+              "value": "My Title"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "title",
+      "source": "radar-beta\n  title My Title",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "radar",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {},
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "radar",
+            "title": "My Title",
+            "axes": [],
+            "curves": [],
+            "min": 0,
+            "ticks": 5,
+            "graticule": "circle",
+            "showLegend": true
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 27,
+                    "line": 2,
+                    "col": 17
+                  }
+                },
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 10,
+                    "line": 1,
+                    "col": 11
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 11,
+                    "line": 2,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 27,
+                    "line": 2,
+                    "col": 17
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "radar-beta\ntitle My Title"
+        }
+      },
+      "raw": {
+        "kind": "radar",
+        "title": "My Title",
+        "axes": [],
+        "curves": [],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "title",
+              "text": "title My Title",
+              "source": {
+                "offset": 13,
+                "endOffset": 27,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "setTitle",
+              "value": "My Title"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "title",
+      "source": "radar-beta  \n  title My Title  ",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "radar",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {},
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "radar",
+            "title": "My Title",
+            "axes": [],
+            "curves": [],
+            "min": 0,
+            "ticks": 5,
+            "graticule": "circle",
+            "showLegend": true
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 31,
+                    "line": 2,
+                    "col": 19
+                  }
+                },
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 10,
+                    "line": 1,
+                    "col": 11
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 13,
+                    "line": 2,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 31,
+                    "line": 2,
+                    "col": 19
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "radar-beta\ntitle My Title"
+        }
+      },
+      "raw": {
+        "kind": "radar",
+        "title": "My Title",
+        "axes": [],
+        "curves": [],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "title",
+              "text": "title My Title",
+              "source": {
+                "offset": 13,
+                "endOffset": 29,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "setTitle",
+              "value": "My Title"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "title",
+      "source": "radar-beta\t\n  title My Title\t",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "radar",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {},
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "radar",
+            "title": "My Title",
+            "axes": [],
+            "curves": [],
+            "min": 0,
+            "ticks": 5,
+            "graticule": "circle",
+            "showLegend": true
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 29,
+                    "line": 2,
+                    "col": 18
+                  }
+                },
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 10,
+                    "line": 1,
+                    "col": 11
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 12,
+                    "line": 2,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 29,
+                    "line": 2,
+                    "col": 18
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "radar-beta\ntitle My Title"
+        }
+      },
+      "raw": {
+        "kind": "radar",
+        "title": "My Title",
+        "axes": [],
+        "curves": [],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "title",
+              "text": "title My Title",
+              "source": {
+                "offset": 13,
+                "endOffset": 28,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "setTitle",
+              "value": "My Title"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "title",
+      "source": "radar-beta\n    \t\n  title My Title\n    ",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "radar",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {},
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "radar",
+            "title": "My Title",
+            "axes": [],
+            "curves": [],
+            "min": 0,
+            "ticks": 5,
+            "graticule": "circle",
+            "showLegend": true
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 38,
+                    "line": 4,
+                    "col": 5
+                  }
+                },
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 10,
+                    "line": 1,
+                    "col": 11
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 11,
+                    "line": 2,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 38,
+                    "line": 4,
+                    "col": 5
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "radar-beta\ntitle My Title"
+        }
+      },
+      "raw": {
+        "kind": "radar",
+        "title": "My Title",
+        "axes": [],
+        "curves": [],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "title",
+              "text": "title My Title",
+              "source": {
+                "offset": 19,
+                "endOffset": 33,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "setTitle",
+              "value": "My Title"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "accDescr",
+      "source": "radar-beta accDescr: My Accessible Description",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "radar",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {
+              "descr": "My Accessible Description"
+            },
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "radar",
+            "axes": [],
+            "curves": [],
+            "min": 0,
+            "ticks": 5,
+            "graticule": "circle",
+            "showLegend": true
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 46,
+                    "line": 1,
+                    "col": 47
+                  }
+                },
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 10,
+                    "line": 1,
+                    "col": 11
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 11,
+                    "line": 1,
+                    "col": 12
+                  },
+                  "end": {
+                    "offset": 46,
+                    "line": 1,
+                    "col": 47
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "radar-beta\naccDescr: My Accessible Description"
+        }
+      },
+      "raw": {
+        "kind": "radar",
+        "axes": [],
+        "curves": [],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "accessibilityDescription": "My Accessible Description",
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "accDescr",
+      "source": "radar-beta   accDescr: My Accessible Description  ",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "radar",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {
+              "descr": "My Accessible Description"
+            },
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "radar",
+            "axes": [],
+            "curves": [],
+            "min": 0,
+            "ticks": 5,
+            "graticule": "circle",
+            "showLegend": true
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 50,
+                    "line": 1,
+                    "col": 51
+                  }
+                },
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 10,
+                    "line": 1,
+                    "col": 11
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 13,
+                    "line": 1,
+                    "col": 14
+                  },
+                  "end": {
+                    "offset": 50,
+                    "line": 1,
+                    "col": 51
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "radar-beta\naccDescr: My Accessible Description"
+        }
+      },
+      "raw": {
+        "kind": "radar",
+        "axes": [],
+        "curves": [],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "accessibilityDescription": "My Accessible Description",
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "accDescr",
+      "source": "radar-beta\t accDescr: My Accessible Description\t",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "radar",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {
+              "descr": "My Accessible Description"
+            },
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "radar",
+            "axes": [],
+            "curves": [],
+            "min": 0,
+            "ticks": 5,
+            "graticule": "circle",
+            "showLegend": true
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 48,
+                    "line": 1,
+                    "col": 49
+                  }
+                },
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 10,
+                    "line": 1,
+                    "col": 11
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 12,
+                    "line": 1,
+                    "col": 13
+                  },
+                  "end": {
+                    "offset": 48,
+                    "line": 1,
+                    "col": 49
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "radar-beta\naccDescr: My Accessible Description"
+        }
+      },
+      "raw": {
+        "kind": "radar",
+        "axes": [],
+        "curves": [],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "accessibilityDescription": "My Accessible Description",
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "accDescr",
+      "source": "radar-beta\n    \t accDescr: My Accessible Description\n    ",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "radar",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {
+              "descr": "My Accessible Description"
+            },
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "radar",
+            "axes": [],
+            "curves": [],
+            "min": 0,
+            "ticks": 5,
+            "graticule": "circle",
+            "showLegend": true
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 57,
+                    "line": 3,
+                    "col": 5
+                  }
+                },
+                "accessibilityDirectives": [
+                  {
+                    "start": {
+                      "offset": 11,
+                      "line": 2,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 53,
+                      "line": 3,
+                      "col": 1
+                    }
+                  }
+                ],
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 10,
+                    "line": 1,
+                    "col": 11
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 11,
+                    "line": 2,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 57,
+                    "line": 3,
+                    "col": 5
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "radar-beta\naccDescr: My Accessible Description"
+        }
+      },
+      "raw": {
+        "kind": "radar",
+        "axes": [],
+        "curves": [],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "accessibilityDescription": "My Accessible Description",
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "accDescr",
+      "source": "radar-beta\n  accDescr: My Accessible Description",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "radar",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {
+              "descr": "My Accessible Description"
+            },
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "radar",
+            "axes": [],
+            "curves": [],
+            "min": 0,
+            "ticks": 5,
+            "graticule": "circle",
+            "showLegend": true
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 48,
+                    "line": 2,
+                    "col": 38
+                  }
+                },
+                "accessibilityDirectives": [
+                  {
+                    "start": {
+                      "offset": 11,
+                      "line": 2,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 48,
+                      "line": 2,
+                      "col": 38
+                    }
+                  }
+                ],
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 10,
+                    "line": 1,
+                    "col": 11
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 11,
+                    "line": 2,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 48,
+                    "line": 2,
+                    "col": 38
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "radar-beta\naccDescr: My Accessible Description"
+        }
+      },
+      "raw": {
+        "kind": "radar",
+        "axes": [],
+        "curves": [],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "accessibilityDescription": "My Accessible Description",
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "accDescr",
+      "source": "radar-beta  \n  accDescr: My Accessible Description  ",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "radar",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {
+              "descr": "My Accessible Description"
+            },
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "radar",
+            "axes": [],
+            "curves": [],
+            "min": 0,
+            "ticks": 5,
+            "graticule": "circle",
+            "showLegend": true
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 52,
+                    "line": 2,
+                    "col": 40
+                  }
+                },
+                "accessibilityDirectives": [
+                  {
+                    "start": {
+                      "offset": 13,
+                      "line": 2,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 52,
+                      "line": 2,
+                      "col": 40
+                    }
+                  }
+                ],
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 10,
+                    "line": 1,
+                    "col": 11
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 13,
+                    "line": 2,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 52,
+                    "line": 2,
+                    "col": 40
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "radar-beta\naccDescr: My Accessible Description"
+        }
+      },
+      "raw": {
+        "kind": "radar",
+        "axes": [],
+        "curves": [],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "accessibilityDescription": "My Accessible Description",
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "accDescr",
+      "source": "radar-beta\t\n  accDescr: My Accessible Description\t",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "radar",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {
+              "descr": "My Accessible Description"
+            },
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "radar",
+            "axes": [],
+            "curves": [],
+            "min": 0,
+            "ticks": 5,
+            "graticule": "circle",
+            "showLegend": true
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 50,
+                    "line": 2,
+                    "col": 39
+                  }
+                },
+                "accessibilityDirectives": [
+                  {
+                    "start": {
+                      "offset": 12,
+                      "line": 2,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 50,
+                      "line": 2,
+                      "col": 39
+                    }
+                  }
+                ],
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 10,
+                    "line": 1,
+                    "col": 11
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 12,
+                    "line": 2,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 50,
+                    "line": 2,
+                    "col": 39
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "radar-beta\naccDescr: My Accessible Description"
+        }
+      },
+      "raw": {
+        "kind": "radar",
+        "axes": [],
+        "curves": [],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "accessibilityDescription": "My Accessible Description",
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "accDescr",
+      "source": "radar-beta\n    \t\n  accDescr: My Accessible Description\n    ",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "radar",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {
+              "descr": "My Accessible Description"
+            },
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "radar",
+            "axes": [],
+            "curves": [],
+            "min": 0,
+            "ticks": 5,
+            "graticule": "circle",
+            "showLegend": true
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 59,
+                    "line": 4,
+                    "col": 5
+                  }
+                },
+                "accessibilityDirectives": [
+                  {
+                    "start": {
+                      "offset": 17,
+                      "line": 3,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 55,
+                      "line": 4,
+                      "col": 1
+                    }
+                  }
+                ],
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 10,
+                    "line": 1,
+                    "col": 11
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 11,
+                    "line": 2,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 59,
+                    "line": 4,
+                    "col": 5
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "radar-beta\naccDescr: My Accessible Description"
+        }
+      },
+      "raw": {
+        "kind": "radar",
+        "axes": [],
+        "curves": [],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "accessibilityDescription": "My Accessible Description",
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "accTitle",
+      "source": "radar-beta accTitle: My Accessible Title",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "radar",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {
+              "title": "My Accessible Title"
+            },
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "radar",
+            "axes": [],
+            "curves": [],
+            "min": 0,
+            "ticks": 5,
+            "graticule": "circle",
+            "showLegend": true
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 40,
+                    "line": 1,
+                    "col": 41
+                  }
+                },
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 10,
+                    "line": 1,
+                    "col": 11
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 11,
+                    "line": 1,
+                    "col": 12
+                  },
+                  "end": {
+                    "offset": 40,
+                    "line": 1,
+                    "col": 41
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "radar-beta\naccTitle: My Accessible Title"
+        }
+      },
+      "raw": {
+        "kind": "radar",
+        "axes": [],
+        "curves": [],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "accessibilityTitle": "My Accessible Title",
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "accTitle",
+      "source": "radar-beta   accTitle: My Accessible Title  ",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "radar",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {
+              "title": "My Accessible Title"
+            },
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "radar",
+            "axes": [],
+            "curves": [],
+            "min": 0,
+            "ticks": 5,
+            "graticule": "circle",
+            "showLegend": true
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 44,
+                    "line": 1,
+                    "col": 45
+                  }
+                },
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 10,
+                    "line": 1,
+                    "col": 11
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 13,
+                    "line": 1,
+                    "col": 14
+                  },
+                  "end": {
+                    "offset": 44,
+                    "line": 1,
+                    "col": 45
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "radar-beta\naccTitle: My Accessible Title"
+        }
+      },
+      "raw": {
+        "kind": "radar",
+        "axes": [],
+        "curves": [],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "accessibilityTitle": "My Accessible Title",
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "accTitle",
+      "source": "radar-beta\t accTitle: My Accessible Title\t",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "radar",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {
+              "title": "My Accessible Title"
+            },
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "radar",
+            "axes": [],
+            "curves": [],
+            "min": 0,
+            "ticks": 5,
+            "graticule": "circle",
+            "showLegend": true
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 42,
+                    "line": 1,
+                    "col": 43
+                  }
+                },
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 10,
+                    "line": 1,
+                    "col": 11
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 12,
+                    "line": 1,
+                    "col": 13
+                  },
+                  "end": {
+                    "offset": 42,
+                    "line": 1,
+                    "col": 43
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "radar-beta\naccTitle: My Accessible Title"
+        }
+      },
+      "raw": {
+        "kind": "radar",
+        "axes": [],
+        "curves": [],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "accessibilityTitle": "My Accessible Title",
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "accTitle",
+      "source": "radar-beta\n    \t accTitle: My Accessible Title\n    ",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "radar",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {
+              "title": "My Accessible Title"
+            },
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "radar",
+            "axes": [],
+            "curves": [],
+            "min": 0,
+            "ticks": 5,
+            "graticule": "circle",
+            "showLegend": true
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 51,
+                    "line": 3,
+                    "col": 5
+                  }
+                },
+                "accessibilityDirectives": [
+                  {
+                    "start": {
+                      "offset": 11,
+                      "line": 2,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 47,
+                      "line": 3,
+                      "col": 1
+                    }
+                  }
+                ],
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 10,
+                    "line": 1,
+                    "col": 11
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 11,
+                    "line": 2,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 51,
+                    "line": 3,
+                    "col": 5
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "radar-beta\naccTitle: My Accessible Title"
+        }
+      },
+      "raw": {
+        "kind": "radar",
+        "axes": [],
+        "curves": [],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "accessibilityTitle": "My Accessible Title",
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "accTitle",
+      "source": "radar-beta\n  accTitle: My Accessible Title",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "radar",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {
+              "title": "My Accessible Title"
+            },
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "radar",
+            "axes": [],
+            "curves": [],
+            "min": 0,
+            "ticks": 5,
+            "graticule": "circle",
+            "showLegend": true
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 42,
+                    "line": 2,
+                    "col": 32
+                  }
+                },
+                "accessibilityDirectives": [
+                  {
+                    "start": {
+                      "offset": 11,
+                      "line": 2,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 42,
+                      "line": 2,
+                      "col": 32
+                    }
+                  }
+                ],
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 10,
+                    "line": 1,
+                    "col": 11
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 11,
+                    "line": 2,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 42,
+                    "line": 2,
+                    "col": 32
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "radar-beta\naccTitle: My Accessible Title"
+        }
+      },
+      "raw": {
+        "kind": "radar",
+        "axes": [],
+        "curves": [],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "accessibilityTitle": "My Accessible Title",
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "accTitle",
+      "source": "radar-beta  \n  accTitle: My Accessible Title  ",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "radar",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {
+              "title": "My Accessible Title"
+            },
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "radar",
+            "axes": [],
+            "curves": [],
+            "min": 0,
+            "ticks": 5,
+            "graticule": "circle",
+            "showLegend": true
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 46,
+                    "line": 2,
+                    "col": 34
+                  }
+                },
+                "accessibilityDirectives": [
+                  {
+                    "start": {
+                      "offset": 13,
+                      "line": 2,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 46,
+                      "line": 2,
+                      "col": 34
+                    }
+                  }
+                ],
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 10,
+                    "line": 1,
+                    "col": 11
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 13,
+                    "line": 2,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 46,
+                    "line": 2,
+                    "col": 34
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "radar-beta\naccTitle: My Accessible Title"
+        }
+      },
+      "raw": {
+        "kind": "radar",
+        "axes": [],
+        "curves": [],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "accessibilityTitle": "My Accessible Title",
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "accTitle",
+      "source": "radar-beta\t\n  accTitle: My Accessible Title\t",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "radar",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {
+              "title": "My Accessible Title"
+            },
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "radar",
+            "axes": [],
+            "curves": [],
+            "min": 0,
+            "ticks": 5,
+            "graticule": "circle",
+            "showLegend": true
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 44,
+                    "line": 2,
+                    "col": 33
+                  }
+                },
+                "accessibilityDirectives": [
+                  {
+                    "start": {
+                      "offset": 12,
+                      "line": 2,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 44,
+                      "line": 2,
+                      "col": 33
+                    }
+                  }
+                ],
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 10,
+                    "line": 1,
+                    "col": 11
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 12,
+                    "line": 2,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 44,
+                    "line": 2,
+                    "col": 33
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "radar-beta\naccTitle: My Accessible Title"
+        }
+      },
+      "raw": {
+        "kind": "radar",
+        "axes": [],
+        "curves": [],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "accessibilityTitle": "My Accessible Title",
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "accTitle",
+      "source": "radar-beta\n    \t\n  accTitle: My Accessible Title\n    ",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "radar",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {
+              "title": "My Accessible Title"
+            },
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "radar",
+            "axes": [],
+            "curves": [],
+            "min": 0,
+            "ticks": 5,
+            "graticule": "circle",
+            "showLegend": true
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 53,
+                    "line": 4,
+                    "col": 5
+                  }
+                },
+                "accessibilityDirectives": [
+                  {
+                    "start": {
+                      "offset": 17,
+                      "line": 3,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 49,
+                      "line": 4,
+                      "col": 1
+                    }
+                  }
+                ],
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 10,
+                    "line": 1,
+                    "col": 11
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 11,
+                    "line": 2,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 53,
+                    "line": 4,
+                    "col": 5
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "radar-beta\naccTitle: My Accessible Title"
+        }
+      },
+      "raw": {
+        "kind": "radar",
+        "axes": [],
+        "curves": [],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "accessibilityTitle": "My Accessible Title",
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "all",
+      "source": "radar-beta title My Title\n  accDescr: My Accessible Description\n  accTitle: My Accessible Title",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "radar",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {
+              "descr": "My Accessible Description",
+              "title": "My Accessible Title"
+            },
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "radar",
+            "title": "My Title",
+            "axes": [],
+            "curves": [],
+            "min": 0,
+            "ticks": 5,
+            "graticule": "circle",
+            "showLegend": true
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 95,
+                    "line": 3,
+                    "col": 32
+                  }
+                },
+                "accessibilityDirectives": [
+                  {
+                    "start": {
+                      "offset": 26,
+                      "line": 2,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 64,
+                      "line": 3,
+                      "col": 1
+                    }
+                  },
+                  {
+                    "start": {
+                      "offset": 64,
+                      "line": 3,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 95,
+                      "line": 3,
+                      "col": 32
+                    }
+                  }
+                ],
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 10,
+                    "line": 1,
+                    "col": 11
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 11,
+                    "line": 1,
+                    "col": 12
+                  },
+                  "end": {
+                    "offset": 95,
+                    "line": 3,
+                    "col": 32
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "radar-beta\ntitle My Title\naccDescr: My Accessible Description\naccTitle: My Accessible Title"
+        }
+      },
+      "raw": {
+        "kind": "radar",
+        "title": "My Title",
+        "axes": [],
+        "curves": [],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "accessibilityTitle": "My Accessible Title",
+        "accessibilityDescription": "My Accessible Description",
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "title",
+              "text": "title My Title",
+              "source": {
+                "offset": 11,
+                "endOffset": 25,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "setTitle",
+              "value": "My Title"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "all",
+      "source": "radar-beta   title My Title\n  accDescr: My Accessible Description\n  accTitle: My Accessible Title  ",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "radar",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {
+              "descr": "My Accessible Description",
+              "title": "My Accessible Title"
+            },
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "radar",
+            "title": "My Title",
+            "axes": [],
+            "curves": [],
+            "min": 0,
+            "ticks": 5,
+            "graticule": "circle",
+            "showLegend": true
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 99,
+                    "line": 3,
+                    "col": 34
+                  }
+                },
+                "accessibilityDirectives": [
+                  {
+                    "start": {
+                      "offset": 28,
+                      "line": 2,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 66,
+                      "line": 3,
+                      "col": 1
+                    }
+                  },
+                  {
+                    "start": {
+                      "offset": 66,
+                      "line": 3,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 99,
+                      "line": 3,
+                      "col": 34
+                    }
+                  }
+                ],
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 10,
+                    "line": 1,
+                    "col": 11
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 13,
+                    "line": 1,
+                    "col": 14
+                  },
+                  "end": {
+                    "offset": 99,
+                    "line": 3,
+                    "col": 34
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "radar-beta\ntitle My Title\naccDescr: My Accessible Description\naccTitle: My Accessible Title"
+        }
+      },
+      "raw": {
+        "kind": "radar",
+        "title": "My Title",
+        "axes": [],
+        "curves": [],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "accessibilityTitle": "My Accessible Title",
+        "accessibilityDescription": "My Accessible Description",
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "title",
+              "text": "title My Title",
+              "source": {
+                "offset": 11,
+                "endOffset": 25,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "setTitle",
+              "value": "My Title"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "all",
+      "source": "radar-beta\t title My Title\n  accDescr: My Accessible Description\n  accTitle: My Accessible Title\t",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "radar",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {
+              "descr": "My Accessible Description",
+              "title": "My Accessible Title"
+            },
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "radar",
+            "title": "My Title",
+            "axes": [],
+            "curves": [],
+            "min": 0,
+            "ticks": 5,
+            "graticule": "circle",
+            "showLegend": true
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 97,
+                    "line": 3,
+                    "col": 33
+                  }
+                },
+                "accessibilityDirectives": [
+                  {
+                    "start": {
+                      "offset": 27,
+                      "line": 2,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 65,
+                      "line": 3,
+                      "col": 1
+                    }
+                  },
+                  {
+                    "start": {
+                      "offset": 65,
+                      "line": 3,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 97,
+                      "line": 3,
+                      "col": 33
+                    }
+                  }
+                ],
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 10,
+                    "line": 1,
+                    "col": 11
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 12,
+                    "line": 1,
+                    "col": 13
+                  },
+                  "end": {
+                    "offset": 97,
+                    "line": 3,
+                    "col": 33
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "radar-beta\ntitle My Title\naccDescr: My Accessible Description\naccTitle: My Accessible Title"
+        }
+      },
+      "raw": {
+        "kind": "radar",
+        "title": "My Title",
+        "axes": [],
+        "curves": [],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "accessibilityTitle": "My Accessible Title",
+        "accessibilityDescription": "My Accessible Description",
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "title",
+              "text": "title My Title",
+              "source": {
+                "offset": 11,
+                "endOffset": 25,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "setTitle",
+              "value": "My Title"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "all",
+      "source": "radar-beta\n    \t title My Title\n  accDescr: My Accessible Description\n  accTitle: My Accessible Title\n    ",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "radar",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {
+              "descr": "My Accessible Description",
+              "title": "My Accessible Title"
+            },
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "radar",
+            "title": "My Title",
+            "axes": [],
+            "curves": [],
+            "min": 0,
+            "ticks": 5,
+            "graticule": "circle",
+            "showLegend": true
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 106,
+                    "line": 5,
+                    "col": 5
+                  }
+                },
+                "accessibilityDirectives": [
+                  {
+                    "start": {
+                      "offset": 32,
+                      "line": 3,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 70,
+                      "line": 4,
+                      "col": 1
+                    }
+                  },
+                  {
+                    "start": {
+                      "offset": 70,
+                      "line": 4,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 102,
+                      "line": 5,
+                      "col": 1
+                    }
+                  }
+                ],
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 10,
+                    "line": 1,
+                    "col": 11
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 11,
+                    "line": 2,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 106,
+                    "line": 5,
+                    "col": 5
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "radar-beta\ntitle My Title\naccDescr: My Accessible Description\naccTitle: My Accessible Title"
+        }
+      },
+      "raw": {
+        "kind": "radar",
+        "title": "My Title",
+        "axes": [],
+        "curves": [],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "accessibilityTitle": "My Accessible Title",
+        "accessibilityDescription": "My Accessible Description",
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "title",
+              "text": "title My Title",
+              "source": {
+                "offset": 17,
+                "endOffset": 31,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "setTitle",
+              "value": "My Title"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "all",
+      "source": "radar-beta\n  title My Title\n  accDescr: My Accessible Description\n  accTitle: My Accessible Title",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "radar",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {
+              "descr": "My Accessible Description",
+              "title": "My Accessible Title"
+            },
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "radar",
+            "title": "My Title",
+            "axes": [],
+            "curves": [],
+            "min": 0,
+            "ticks": 5,
+            "graticule": "circle",
+            "showLegend": true
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 97,
+                    "line": 4,
+                    "col": 32
+                  }
+                },
+                "accessibilityDirectives": [
+                  {
+                    "start": {
+                      "offset": 28,
+                      "line": 3,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 66,
+                      "line": 4,
+                      "col": 1
+                    }
+                  },
+                  {
+                    "start": {
+                      "offset": 66,
+                      "line": 4,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 97,
+                      "line": 4,
+                      "col": 32
+                    }
+                  }
+                ],
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 10,
+                    "line": 1,
+                    "col": 11
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 11,
+                    "line": 2,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 97,
+                    "line": 4,
+                    "col": 32
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "radar-beta\ntitle My Title\naccDescr: My Accessible Description\naccTitle: My Accessible Title"
+        }
+      },
+      "raw": {
+        "kind": "radar",
+        "title": "My Title",
+        "axes": [],
+        "curves": [],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "accessibilityTitle": "My Accessible Title",
+        "accessibilityDescription": "My Accessible Description",
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "title",
+              "text": "title My Title",
+              "source": {
+                "offset": 13,
+                "endOffset": 27,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "setTitle",
+              "value": "My Title"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "all",
+      "source": "radar-beta  \n  title My Title\n  accDescr: My Accessible Description\n  accTitle: My Accessible Title  ",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "radar",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {
+              "descr": "My Accessible Description",
+              "title": "My Accessible Title"
+            },
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "radar",
+            "title": "My Title",
+            "axes": [],
+            "curves": [],
+            "min": 0,
+            "ticks": 5,
+            "graticule": "circle",
+            "showLegend": true
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 101,
+                    "line": 4,
+                    "col": 34
+                  }
+                },
+                "accessibilityDirectives": [
+                  {
+                    "start": {
+                      "offset": 30,
+                      "line": 3,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 68,
+                      "line": 4,
+                      "col": 1
+                    }
+                  },
+                  {
+                    "start": {
+                      "offset": 68,
+                      "line": 4,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 101,
+                      "line": 4,
+                      "col": 34
+                    }
+                  }
+                ],
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 10,
+                    "line": 1,
+                    "col": 11
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 13,
+                    "line": 2,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 101,
+                    "line": 4,
+                    "col": 34
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "radar-beta\ntitle My Title\naccDescr: My Accessible Description\naccTitle: My Accessible Title"
+        }
+      },
+      "raw": {
+        "kind": "radar",
+        "title": "My Title",
+        "axes": [],
+        "curves": [],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "accessibilityTitle": "My Accessible Title",
+        "accessibilityDescription": "My Accessible Description",
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "title",
+              "text": "title My Title",
+              "source": {
+                "offset": 13,
+                "endOffset": 27,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "setTitle",
+              "value": "My Title"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "all",
+      "source": "radar-beta\t\n  title My Title\n  accDescr: My Accessible Description\n  accTitle: My Accessible Title\t",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "radar",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {
+              "descr": "My Accessible Description",
+              "title": "My Accessible Title"
+            },
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "radar",
+            "title": "My Title",
+            "axes": [],
+            "curves": [],
+            "min": 0,
+            "ticks": 5,
+            "graticule": "circle",
+            "showLegend": true
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 99,
+                    "line": 4,
+                    "col": 33
+                  }
+                },
+                "accessibilityDirectives": [
+                  {
+                    "start": {
+                      "offset": 29,
+                      "line": 3,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 67,
+                      "line": 4,
+                      "col": 1
+                    }
+                  },
+                  {
+                    "start": {
+                      "offset": 67,
+                      "line": 4,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 99,
+                      "line": 4,
+                      "col": 33
+                    }
+                  }
+                ],
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 10,
+                    "line": 1,
+                    "col": 11
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 12,
+                    "line": 2,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 99,
+                    "line": 4,
+                    "col": 33
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "radar-beta\ntitle My Title\naccDescr: My Accessible Description\naccTitle: My Accessible Title"
+        }
+      },
+      "raw": {
+        "kind": "radar",
+        "title": "My Title",
+        "axes": [],
+        "curves": [],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "accessibilityTitle": "My Accessible Title",
+        "accessibilityDescription": "My Accessible Description",
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "title",
+              "text": "title My Title",
+              "source": {
+                "offset": 13,
+                "endOffset": 27,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "setTitle",
+              "value": "My Title"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "all",
+      "source": "radar-beta\n    \t\n  title My Title\n  accDescr: My Accessible Description\n  accTitle: My Accessible Title\n    ",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "radar",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {
+              "descr": "My Accessible Description",
+              "title": "My Accessible Title"
+            },
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "radar",
+            "title": "My Title",
+            "axes": [],
+            "curves": [],
+            "min": 0,
+            "ticks": 5,
+            "graticule": "circle",
+            "showLegend": true
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 108,
+                    "line": 6,
+                    "col": 5
+                  }
+                },
+                "accessibilityDirectives": [
+                  {
+                    "start": {
+                      "offset": 34,
+                      "line": 4,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 72,
+                      "line": 5,
+                      "col": 1
+                    }
+                  },
+                  {
+                    "start": {
+                      "offset": 72,
+                      "line": 5,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 104,
+                      "line": 6,
+                      "col": 1
+                    }
+                  }
+                ],
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 10,
+                    "line": 1,
+                    "col": 11
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 11,
+                    "line": 2,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 108,
+                    "line": 6,
+                    "col": 5
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "radar-beta\ntitle My Title\naccDescr: My Accessible Description\naccTitle: My Accessible Title"
+        }
+      },
+      "raw": {
+        "kind": "radar",
+        "title": "My Title",
+        "axes": [],
+        "curves": [],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "accessibilityTitle": "My Accessible Title",
+        "accessibilityDescription": "My Accessible Description",
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "title",
+              "text": "title My Title",
+              "source": {
+                "offset": 19,
+                "endOffset": 33,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "setTitle",
+              "value": "My Title"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

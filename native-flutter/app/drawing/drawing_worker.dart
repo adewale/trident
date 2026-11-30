@@ -15,7 +15,7 @@ void main(List<String> arguments) {
   WidgetsFlutterBinding.ensureInitialized();
   runApp(const MaterialApp(home: SizedBox()));
   WidgetsBinding.instance.addPostFrameCallback((_) async {
-    stdout.writeln(jsonEncode({'type': 'ready', 'package': 'mermaid_flutter', 'version': '0.3.2', 'runtime': {'dart': Platform.version, 'platform': Platform.operatingSystem}, 'mode': 'release', 'target': 'drawing', 'pixelRatio': 1}));
+    stdout.writeln(jsonEncode({'type': 'ready', 'package': 'mermaid_flutter', 'version': '0.5.0', 'runtime': {'dart': Platform.version, 'platform': Platform.operatingSystem}, 'mode': 'release', 'target': 'drawing', 'pixelRatio': 1}));
     if (arguments.isNotEmpty) {
       final checks = await nativePngAdmissionControls();
       stdout.writeln(jsonEncode({'type': 'admission-smoke', 'checks': checks}));

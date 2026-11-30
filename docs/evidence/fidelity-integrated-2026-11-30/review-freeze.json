@@ -1,0 +1,16 @@
+{
+  "protocol": "trident-integrated-review-freeze-v1",
+  "rootApproved": true,
+  "inputs": {
+    "/workspace/trident-next/integrated-plan/review-paths.json": "6ba80030c3717f22b4cca252d7f1465a3f4d375c16858be69a694884b772443b",
+    "/workspace/trident/docs/evidence/fidelity-capability-review-2026-11-14.json": "8e881b3fe6ef9acf919cb0806fcaec98dadc62e3aab89cf80957b0d3dcd83386",
+    "/workspace/trident/docs/evidence/fidelity-model-concept-review-2026-11-14.json": "881c3002cf5ae14481cebb2f5bdb9d6f5738467d900fb47899f066c6570aba99",
+    "/workspace/trident/docs/evidence/fidelity-model-concept-review-2026-11-15.json": "79fa33235adfbbb64704217d9541ffbc7453331801f66a10a0d9b7ddee0c9077",
+    "/workspace/trident/docs/evidence/fidelity-model-concept-review-2026-11-29.json": "2f6cc725e580f8dd952c3f42a63acb99540a0c1d9a6ad2b625c2e97e0f0c02c3",
+    "/workspace/trident/docs/evidence/fidelity-model-concept-review-2026-11-29-agentic-head.json": "49d9a4e6f0d9b107b96fed74830d322dc2db9170b2d528c95a9a26d302b6f3d5",
+    "/workspace/trident/docs/evidence/fidelity-model-concept-disproof-2026-11-29-agentic-head.json": "25eeec3a22a88560b12aa4d5258e744a81c5d25b9e49cdc239ee99b07ad9a27b",
+    "/workspace/trident/docs/evidence/fidelity-model-concept-disproof-2026-11-29-agentic-stable.json": "74655dc4e4a6a0100d0325d3170c72f1db08eee4f391de822dc8195e249c47fe",
+    "/workspace/trident/docs/evidence/fidelity-model-concept-review-2026-11-29-agentic-parser-api.json": "90b12c4d40df55ab6de49123cbc6dd693cd7b17d78840bcd93c815807a1d307a"
+  },
+  "note": "This receipt records root-approved native review bytes; it is not independent proof of review content. Do not add new revision scopes without actual native evidence."
+}

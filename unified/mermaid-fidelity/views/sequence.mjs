@@ -464,19 +464,21 @@ function vitepress(raw, hooks) {
 
 // ---------------------------------------------------------------------------------------
 // agentic-mermaid SequenceBody: statements in order (participant, message, actor-links,
-// fragment, opaque-block). A message keeps its exact arrow operator, an authored wrap flag,
-// centralStart / centralEnd and activate / deactivate. Notes, activate lines, critical,
-// break and rect blocks, title, box, create, destroy and properties lines are kept only as
-// opaque-block source lines, which a view does not read. accTitle and accDescr are fields.
+// fragment, opaque-block). Messages keep exact arrows, authored wrapping, central
+// connections and activations. HEAD also types notes, activations and lifecycles,
+// and indexes nested statements beside each branch's own messages. Older opaque
+// source lines remain unread; accTitle and accDescr are semantic fields.
 const AGENTIC_ARROW = {
   '->>': 'SOLID', '-->>': 'DOTTED', '->': 'SOLID_OPEN', '-->': 'DOTTED_OPEN', '-x': 'SOLID_CROSS', '--x': 'DOTTED_CROSS', '-)': 'SOLID_POINT', '--)': 'DOTTED_POINT', '<<->>': 'BIDIRECTIONAL_SOLID', '<<-->>': 'BIDIRECTIONAL_DOTTED',
   '-|\\': 'SOLID_TOP', '-|/': 'SOLID_BOTTOM', '-\\\\': 'STICK_TOP', '-//': 'STICK_BOTTOM', '/|-': 'SOLID_ARROW_TOP_REVERSE', '\\|-': 'SOLID_ARROW_BOTTOM_REVERSE', '//-': 'STICK_ARROW_TOP_REVERSE', '\\\\-': 'STICK_ARROW_BOTTOM_REVERSE',
   '--|\\': 'SOLID_TOP_DOTTED', '--|/': 'SOLID_BOTTOM_DOTTED', '--\\\\': 'STICK_TOP_DOTTED', '--//': 'STICK_BOTTOM_DOTTED', '/|--': 'SOLID_ARROW_TOP_REVERSE_DOTTED', '\\|--': 'SOLID_ARROW_BOTTOM_REVERSE_DOTTED', '//--': 'STICK_ARROW_TOP_REVERSE_DOTTED', '\\\\--': 'STICK_ARROW_BOTTOM_REVERSE_DOTTED',
 }
-function agentic(raw, hooks) {
+const agenticCommentBlock = (statement, comments) => statement.kind === 'opaque-block' && statement.lines.length > 0 && statement.lines.every(line => comments.has(line))
+function agentic(raw, hooks, editingComments = []) {
   if (raw.nativeParser === 'parseSequenceDiagram') return agenticSource(raw, hooks)
+  const comments = new Set(editingComments)
   const name = 'agentic-mermaid', LINETYPE = views.MERMAID_CONSTANTS.sequence.LINETYPE
-  const noWrap = { wrap: `${name} keeps a wrap flag only on messages; Mermaid reads its configuration here` }
+  const noWrap = { wrap: `${name} keeps no authored wrapping on this statement; Mermaid reads its configuration here` }
   const message = m => {
     // An operator Mermaid has no word for keeps agentic-mermaid's own spelling.
     const type = m.arrow === undefined ? undefined : LINETYPE[AGENTIC_ARROW[m.arrow]] ?? m.arrow
@@ -491,22 +493,35 @@ function agentic(raw, hooks) {
       ...(m.centralStart ? [withAbsent(marker(CENTRAL.from, '', m.from), noWrap)] : []),
     ]
   }
-  const entries = () =>
-    raw.statements.flatMap(statement => {
-      if (statement.kind === 'participant' || statement.kind === 'actor-links') return []
-      if (statement.kind === 'message') return message(raw.messages[statement.ref])
-      if (statement.kind === 'opaque-block') return hooks.unsupported(`${name} keeps these statements only as unparsed source lines: ${statement.lines.map(line => JSON.stringify(line)).join(', ').slice(0, 160)}`)
-      if (statement.kind === 'fragment') {
-        const fragment = statement.fragment
-        const block = blockTypes(fragment.fragmentKind, fragment.branches.length > 1, hooks, name)
-        return [
-          withAbsent(marker(block[0], fragment.label ?? ''), noWrap),
-          ...fragment.branches.flatMap((branch, index) => [...(index ? [withAbsent(marker(block[1], branch.label ?? ''), noWrap)] : []), ...branch.messages.flatMap(message)]),
-          withAbsent(marker(block[2]), noWrap),
-        ]
-      }
-      return hooks.unavailable(`${name} sequence statement ${statement.kind}`)
-    })
+  const branchEntries = branch => {
+    const at = index => (branch.statements ?? []).filter(entry => entry.before === index).flatMap(entry => statementEntries(entry.statement))
+    return [...branch.messages.flatMap((item, index) => [...at(index), ...message(item)]), ...at(branch.messages.length)]
+  }
+  const statementEntries = statement => {
+    if (['participant', 'actor-links', 'create', 'destroy'].includes(statement.kind)) return []
+    if (statement.kind === 'message') return message(raw.messages[statement.ref])
+    if (statement.kind === 'note') {
+      const [from, to] = noteEnds(statement.actorIds)
+      const entry = { from, to, message: statement.text, type: LINETYPE.NOTE, placement: placementOf(statement.position), ...(typeof statement.wrap === 'boolean' ? { wrap: statement.wrap } : {}) }
+      return [typeof statement.wrap === 'boolean' ? entry : withAbsent(entry, noWrap)]
+    }
+    if (statement.kind === 'activation') return [withAbsent(marker(statement.activate ? views.SEQ.ACTIVE_START : views.SEQ.ACTIVE_END, '', statement.actorId), noWrap)]
+    if (statement.kind === 'opaque-block') {
+      if (agenticCommentBlock(statement, comments)) return []
+      return hooks.unsupported(`${name} keeps these statements only as unparsed source lines: ${statement.lines.map(line => JSON.stringify(line)).join(', ').slice(0, 160)}`)
+    }
+    if (statement.kind === 'fragment') {
+      const fragment = statement.fragment
+      const block = blockTypes(fragment.fragmentKind, fragment.branches.length > 1, hooks, name)
+      return [
+        withAbsent(marker(block[0], fragment.label ?? ''), noWrap),
+        ...fragment.branches.flatMap((branch, index) => [...(index ? [withAbsent(marker(block[1], branch.label ?? ''), noWrap)] : []), ...branchEntries(branch)]),
+        withAbsent(marker(block[2]), noWrap),
+      ]
+    }
+    return hooks.unavailable(`${name} sequence statement ${statement.kind}`)
+  }
+  const entries = () => raw.statements.flatMap(statementEntries)
   const opaque = what => `${name} keeps ${what} only as unparsed source lines`
   return {
     ...messageView(entries, {}, hooks),
@@ -564,7 +579,11 @@ function agenticSource(raw, hooks) {
       return [a.id, messageAt[a[field]]]
     }))
   }
-  const ordered = raw.editingModel && !raw.editingModel.statements.some(s => s.kind === 'opaque-block') ? agentic(raw.editingModel, hooks) : undefined
+  // Native-classified comments and successful strict-parser ignored statements
+  // have no list entry. Other opaque records need the indexed render fallback.
+  const comments = new Set([...(raw.editingComments ?? []), ...(raw.editingIgnoredStatements ?? [])])
+  const modeled = statements => statements.every(statement => (statement.kind !== 'opaque-block' || agenticCommentBlock(statement, comments)) && (statement.kind !== 'fragment' || statement.fragment.branches.every(branch => modeled((branch.statements ?? []).map(entry => entry.statement)))))
+  const ordered = raw.editingModel && modeled(raw.editingModel.statements) ? agentic(raw.editingModel, hooks, [...comments]) : undefined
   return {
     ...messageView(() => layout().list, noWrap, hooks),
     ...(ordered ? { getMessages: ordered.getMessages } : {}),
@@ -665,7 +684,8 @@ function beautifulFamily(project) {
 // written there; destroy is a DestroyEvent; a `create` prefix is accepted and discarded.
 // Participants keep their kind (participant, actor, database, queue, boundary, control,
 // entity, collections). Title, accTitle, accDescr, box, link, links and properties lines
-// are unrecognized and dropped with a warning; autonumber is one flag.
+// are unrecognized and dropped with a warning; autonumber is global state (newer
+// versions also retain start/step), without its position in the event stream.
 const TERMAID_ARROW = { solid: { arrow: 'SOLID', open: 'SOLID_OPEN', cross: 'SOLID_CROSS', async: 'SOLID_POINT', bidirectional: 'BIDIRECTIONAL_SOLID' }, dotted: { arrow: 'DOTTED', open: 'DOTTED_OPEN', cross: 'DOTTED_CROSS', async: 'DOTTED_POINT', bidirectional: 'BIDIRECTIONAL_DOTTED' } }
 function termaid(raw, hooks) {
   const name = 'termaid'
@@ -697,7 +717,7 @@ function termaid(raw, hooks) {
     return out
   }
   const walk = () => {
-    if (raw.autonumber) return hooks.unsupported('termaid keeps autonumber as one flag, not where it was written or its start and step')
+    if (raw.autonumber) return hooks.unsupported('termaid does not record the position of autonumber directives')
     const destroyed = new Map()
     return { list: flatten(raw.events, [], destroyed), destroyed }
   }

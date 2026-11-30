@@ -1,0 +1,10 @@
+bun test v1.4.5 (a7733435c)
+
+tests/fidelity-environments.test.ts:
+(pass) the actual Vitest runner loads a public native package from a separate artifact cache [3350.07ms]
+
+ 1 pass
+ 2 filtered out
+ 0 fail
+ 2 expect() calls
+Ran 1 test across 1 file. [3.39s]

@@ -1,0 +1,2375 @@
+{
+  "protocol": "native-parser-observation-extended-targeted-verification-v1",
+  "pin": "2086904e76c692331e34a45d7cc3bc30860d040e",
+  "controlIdentity": "9d0d8a2fbbf4c0943a7a3cd1c40f660984247741e40d52b983ec13ecfe08aac2",
+  "recordedTridentHeadAtPreflight": "90a668e20c1a1cffd6cc4bc45dcc037b9cde409a",
+  "nodeVersion": "v24.22.3",
+  "expectedPerArtifact": 84,
+  "targetPopulationNote": "84distinct selected feature/regression callbacks (39prior targets plus45early guard regressions); this is NOT the original84binding-gap population.",
+  "allTargetsPassed": true,
+  "allPriorScoredPassesRetained": true,
+  "artifacts": [
+    {
+      "label": "frozen927",
+      "project": "adewale/agentic-mermaid",
+      "version": "0.5.7",
+      "revision": "927b907d79325d8db5b6b892f51fd7b3fd7c94d6",
+      "archiveSha256": "98a0cc422976e479c25010ac3ebfe8b1c08a70ac26470050c6a6f92f8ce984bb",
+      "actualPublicRoot": {
+        "export": ".",
+        "packageRelativePath": "dist/index.js"
+      },
+      "sourceControlRawCounts": {
+        "passed": 440,
+        "failed": 0,
+        "unsupported": 0,
+        "trident-blocked": 0,
+        "reference-unqualified": 0,
+        "upstream-skipped": 0,
+        "upstream-expected-failure": 0
+      },
+      "candidateRawCounts": {
+        "passed": 338,
+        "failed": 8,
+        "unsupported": 42,
+        "trident-blocked": 52,
+        "reference-unqualified": 0,
+        "upstream-skipped": 0,
+        "upstream-expected-failure": 0
+      },
+      "targetCounts": {
+        "passed": 84
+      },
+      "groupCounts": {
+        "class-order": {
+          "passed": 2
+        },
+        "eventmodeling-prior-pass": {
+          "passed": 1
+        },
+        "gantt-calendar": {
+          "passed": 8
+        },
+        "radar": {
+          "passed": 9
+        },
+        "radar-prior-pass": {
+          "passed": 44
+        },
+        "railroad-ast": {
+          "passed": 4
+        },
+        "sequence-hash": {
+          "passed": 3
+        },
+        "state-doc": {
+          "passed": 7
+        },
+        "treemap": {
+          "passed": 2
+        },
+        "treeview-box": {
+          "passed": 4
+        }
+      },
+      "priorPassGuard": {
+        "scoredChecked": 298,
+        "rawChecked": 299,
+        "scoredLosses": [],
+        "rawLosses": []
+      },
+      "targets": [
+        {
+          "group": "treeview-box",
+          "key": "packages/mermaid/src/diagrams/treeView/parser.spec.ts\u000029",
+          "file": "packages/mermaid/src/diagrams/treeView/parser.spec.ts",
+          "ordinal": 29,
+          "name": "box-drawing ↔ indent equivalence flat list",
+          "status": "passed",
+          "calls": 4,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/treeView/parser.spec.ts\u000029"
+        },
+        {
+          "group": "treeview-box",
+          "key": "packages/mermaid/src/diagrams/treeView/parser.spec.ts\u000030",
+          "file": "packages/mermaid/src/diagrams/treeView/parser.spec.ts",
+          "ordinal": 30,
+          "name": "box-drawing ↔ indent equivalence nested directories",
+          "status": "passed",
+          "calls": 4,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/treeView/parser.spec.ts\u000030"
+        },
+        {
+          "group": "treeview-box",
+          "key": "packages/mermaid/src/diagrams/treeView/parser.spec.ts\u000031",
+          "file": "packages/mermaid/src/diagrams/treeView/parser.spec.ts",
+          "ordinal": 31,
+          "name": "box-drawing ↔ indent equivalence with annotations",
+          "status": "passed",
+          "calls": 4,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/treeView/parser.spec.ts\u000031"
+        },
+        {
+          "group": "treeview-box",
+          "key": "packages/mermaid/src/diagrams/treeView/parser.spec.ts\u000032",
+          "file": "packages/mermaid/src/diagrams/treeView/parser.spec.ts",
+          "ordinal": 32,
+          "name": "box-drawing ↔ indent equivalence deeply nested (4 levels)",
+          "status": "passed",
+          "calls": 4,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/treeView/parser.spec.ts\u000032"
+        },
+        {
+          "group": "railroad-ast",
+          "key": "packages/parser/tests/railroad.test.ts\u00001",
+          "file": "packages/parser/tests/railroad.test.ts",
+          "ordinal": 1,
+          "name": "Railroad parser should parse IR function expressions",
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/railroad.test.ts\u00001"
+        },
+        {
+          "group": "railroad-ast",
+          "key": "packages/parser/tests/railroad.test.ts\u00002",
+          "file": "packages/parser/tests/railroad.test.ts",
+          "ordinal": 2,
+          "name": "Railroad parser should parse choice expressions",
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/railroad.test.ts\u00002"
+        },
+        {
+          "group": "railroad-ast",
+          "key": "packages/parser/tests/railroad.test.ts\u00003",
+          "file": "packages/parser/tests/railroad.test.ts",
+          "ordinal": 3,
+          "name": "Railroad parser should parse optional, oneOrMore, and zeroOrMore",
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/railroad.test.ts\u00003"
+        },
+        {
+          "group": "railroad-ast",
+          "key": "packages/parser/tests/railroad.test.ts\u00004",
+          "file": "packages/parser/tests/railroad.test.ts",
+          "ordinal": 4,
+          "name": "Railroad parser should parse special expressions",
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/railroad.test.ts\u00004"
+        },
+        {
+          "group": "class-order",
+          "key": "packages/mermaid/src/diagrams/class/classDiagram-styles.spec.js\u00008",
+          "file": "packages/mermaid/src/diagrams/class/classDiagram-styles.spec.js",
+          "ordinal": 8,
+          "name": "class diagram,  when parsing data from a classDiagram it should properly assign styles from a class defined inside the diagram",
+          "status": "passed",
+          "calls": 2,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/class/classDiagram-styles.spec.js\u00008"
+        },
+        {
+          "group": "class-order",
+          "key": "packages/mermaid/src/diagrams/class/classDiagram-styles.spec.js\u00009",
+          "file": "packages/mermaid/src/diagrams/class/classDiagram-styles.spec.js",
+          "ordinal": 9,
+          "name": "class diagram,  when parsing data from a classDiagram it should properly assign multiple classes and styles from classes defined inside the diagram",
+          "status": "passed",
+          "calls": 3,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/class/classDiagram-styles.spec.js\u00009"
+        },
+        {
+          "group": "gantt-calendar",
+          "key": "packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js\u00004",
+          "file": "packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js",
+          "ordinal": 4,
+          "name": "when parsing a gantt diagram it should concatenate tokens across multiple excludes lines (issue #6270)",
+          "status": "passed",
+          "calls": 2,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js\u00004"
+        },
+        {
+          "group": "gantt-calendar",
+          "key": "packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js\u000019",
+          "file": "packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js",
+          "ordinal": 19,
+          "name": "when parsing a gantt diagram it should allow for setting the starting weekday to monday for tick interval",
+          "status": "passed",
+          "calls": 2,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js\u000019"
+        },
+        {
+          "group": "gantt-calendar",
+          "key": "packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js\u000020",
+          "file": "packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js",
+          "ordinal": 20,
+          "name": "when parsing a gantt diagram it should allow for setting the starting weekday to tuesday for tick interval",
+          "status": "passed",
+          "calls": 2,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js\u000020"
+        },
+        {
+          "group": "gantt-calendar",
+          "key": "packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js\u000021",
+          "file": "packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js",
+          "ordinal": 21,
+          "name": "when parsing a gantt diagram it should allow for setting the starting weekday to wednesday for tick interval",
+          "status": "passed",
+          "calls": 2,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js\u000021"
+        },
+        {
+          "group": "gantt-calendar",
+          "key": "packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js\u000022",
+          "file": "packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js",
+          "ordinal": 22,
+          "name": "when parsing a gantt diagram it should allow for setting the starting weekday to thursday for tick interval",
+          "status": "passed",
+          "calls": 2,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js\u000022"
+        },
+        {
+          "group": "gantt-calendar",
+          "key": "packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js\u000023",
+          "file": "packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js",
+          "ordinal": 23,
+          "name": "when parsing a gantt diagram it should allow for setting the starting weekday to friday for tick interval",
+          "status": "passed",
+          "calls": 2,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js\u000023"
+        },
+        {
+          "group": "gantt-calendar",
+          "key": "packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js\u000024",
+          "file": "packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js",
+          "ordinal": 24,
+          "name": "when parsing a gantt diagram it should allow for setting the starting weekday to saturday for tick interval",
+          "status": "passed",
+          "calls": 2,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js\u000024"
+        },
+        {
+          "group": "gantt-calendar",
+          "key": "packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js\u000025",
+          "file": "packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js",
+          "ordinal": 25,
+          "name": "when parsing a gantt diagram it should allow for setting the starting weekday to sunday for tick interval",
+          "status": "passed",
+          "calls": 2,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js\u000025"
+        },
+        {
+          "group": "radar",
+          "key": "packages/parser/tests/radar.test.ts\u000058",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 58,
+          "name": "radar should handle curves should handle one curve with one entry",
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000058"
+        },
+        {
+          "group": "radar",
+          "key": "packages/parser/tests/radar.test.ts\u000059",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 59,
+          "name": "radar should handle curves should handle one curve with one entry",
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000059"
+        },
+        {
+          "group": "radar",
+          "key": "packages/parser/tests/radar.test.ts\u000060",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 60,
+          "name": "radar should handle curves should handle one curve with one entry",
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000060"
+        },
+        {
+          "group": "radar",
+          "key": "packages/parser/tests/radar.test.ts\u000073",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 73,
+          "name": "radar should handle options should handle number option ticks 5",
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000073"
+        },
+        {
+          "group": "radar",
+          "key": "packages/parser/tests/radar.test.ts\u000075",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 75,
+          "name": "radar should handle options should handle number option max 50",
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000075"
+        },
+        {
+          "group": "radar",
+          "key": "packages/parser/tests/radar.test.ts\u000076",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 76,
+          "name": "radar should handle options should handle string option graticule circle",
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000076"
+        },
+        {
+          "group": "radar",
+          "key": "packages/parser/tests/radar.test.ts\u000077",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 77,
+          "name": "radar should handle options should handle string option graticule polygon",
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000077"
+        },
+        {
+          "group": "radar",
+          "key": "packages/parser/tests/radar.test.ts\u000078",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 78,
+          "name": "radar should handle options should handle boolean option showLegend true",
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000078"
+        },
+        {
+          "group": "radar",
+          "key": "packages/parser/tests/radar.test.ts\u000079",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 79,
+          "name": "radar should handle options should handle boolean option showLegend false",
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000079"
+        },
+        {
+          "group": "treemap",
+          "key": "packages/parser/tests/treemap.test.ts\u000010",
+          "file": "packages/parser/tests/treemap.test.ts",
+          "ordinal": 10,
+          "name": "Treemap Parser ClassDef and Class Statements should parse a classDef statement",
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/treemap.test.ts\u000010"
+        },
+        {
+          "group": "treemap",
+          "key": "packages/parser/tests/treemap.test.ts\u000011",
+          "file": "packages/parser/tests/treemap.test.ts",
+          "ordinal": 11,
+          "name": "Treemap Parser ClassDef and Class Statements should parse a classDef statement without semicolon",
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/treemap.test.ts\u000011"
+        },
+        {
+          "group": "sequence-hash",
+          "key": "packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js\u000064",
+          "file": "packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js",
+          "ordinal": 64,
+          "name": "when parsing a sequenceDiagram should handle special characters in loop",
+          "status": "passed",
+          "calls": 3,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js\u000064"
+        },
+        {
+          "group": "sequence-hash",
+          "key": "packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js\u000065",
+          "file": "packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js",
+          "ordinal": 65,
+          "name": "when parsing a sequenceDiagram should handle special characters in opt",
+          "status": "passed",
+          "calls": 3,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js\u000065"
+        },
+        {
+          "group": "sequence-hash",
+          "key": "packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js\u000069",
+          "file": "packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js",
+          "ordinal": 69,
+          "name": "when parsing a sequenceDiagram should handle no-label opt",
+          "status": "passed",
+          "calls": 3,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js\u000069"
+        },
+        {
+          "group": "state-doc",
+          "key": "packages/mermaid/src/diagrams/state/stateDiagram-v2.spec.js\u000028",
+          "file": "packages/mermaid/src/diagrams/state/stateDiagram-v2.spec.js",
+          "ordinal": 28,
+          "name": "state diagram V2,  when parsing an info graph it A composite state should be able to link to itself",
+          "status": "passed",
+          "calls": 3,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/state/stateDiagram-v2.spec.js\u000028"
+        },
+        {
+          "group": "state-doc",
+          "key": "packages/mermaid/src/diagrams/state/parser/state-parser.spec.js\u00008",
+          "file": "packages/mermaid/src/diagrams/state/parser/state-parser.spec.js",
+          "ordinal": 8,
+          "name": "state parser can parse... groups (clusters/containers) state \"Group Name\" as stateIdentifier",
+          "status": "passed",
+          "calls": 3,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/state/parser/state-parser.spec.js\u00008"
+        },
+        {
+          "group": "state-doc",
+          "key": "packages/mermaid/src/diagrams/state/parser/state-parser.spec.js\u00009",
+          "file": "packages/mermaid/src/diagrams/state/parser/state-parser.spec.js",
+          "ordinal": 9,
+          "name": "state parser can parse... groups (clusters/containers) group has a state with stateID AS \"state name\" and state2ID: \"another state name\"",
+          "status": "passed",
+          "calls": 2,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/state/parser/state-parser.spec.js\u00009"
+        },
+        {
+          "group": "state-doc",
+          "key": "packages/mermaid/src/diagrams/state/parser/state-style.spec.js\u000011",
+          "file": "packages/mermaid/src/diagrams/state/parser/state-style.spec.js",
+          "ordinal": 11,
+          "name": "ClassDefs and classes when parsing a State diagram class for a state (classDef) applying to states in the diagram ::: syntax inside composite states can be applied to a state inside a composite state",
+          "status": "passed",
+          "calls": 2,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/state/parser/state-style.spec.js\u000011"
+        },
+        {
+          "group": "state-doc",
+          "key": "packages/mermaid/src/diagrams/state/parser/state-style.spec.js\u000012",
+          "file": "packages/mermaid/src/diagrams/state/parser/state-style.spec.js",
+          "ordinal": 12,
+          "name": "ClassDefs and classes when parsing a State diagram class for a state (classDef) applying to states in the diagram ::: syntax inside composite states can be applied to a [*] state inside a composite state",
+          "status": "passed",
+          "calls": 2,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/state/parser/state-style.spec.js\u000012"
+        },
+        {
+          "group": "state-doc",
+          "key": "packages/mermaid/src/diagrams/state/parser/state-style.spec.js\u000013",
+          "file": "packages/mermaid/src/diagrams/state/parser/state-style.spec.js",
+          "ordinal": 13,
+          "name": "ClassDefs and classes when parsing a State diagram class for a state (classDef) applying to states in the diagram comments parsing working inside states",
+          "status": "passed",
+          "calls": 2,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/state/parser/state-style.spec.js\u000013"
+        },
+        {
+          "group": "state-doc",
+          "key": "packages/mermaid/src/diagrams/state/parser/state-style.spec.js\u000015",
+          "file": "packages/mermaid/src/diagrams/state/parser/state-style.spec.js",
+          "ordinal": 15,
+          "name": "ClassDefs and classes when parsing a State diagram class for a state (classDef) applying to states in the diagram comments parsing should handle comments correctly inside states",
+          "status": "passed",
+          "calls": 2,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/state/parser/state-style.spec.js\u000015"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u00000",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 0,
+          "name": "radar should handle regular radar",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u00000"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u00001",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 1,
+          "name": "radar should handle regular radar",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u00001"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u00002",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 2,
+          "name": "radar should handle regular radar",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u00002"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u00003",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 3,
+          "name": "radar should handle regular radar",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u00003"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u00004",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 4,
+          "name": "radar should handle regular radar",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u00004"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u00005",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 5,
+          "name": "radar should handle regular radar",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u00005"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u00006",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 6,
+          "name": "radar should handle regular radar",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u00006"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u00007",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 7,
+          "name": "radar should handle regular radar",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u00007"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u00008",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 8,
+          "name": "radar should handle regular radar",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u00008"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u00009",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 9,
+          "name": "radar should handle regular radar",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u00009"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000010",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 10,
+          "name": "radar should handle regular radar",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000010"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000011",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 11,
+          "name": "radar should handle regular radar",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000011"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000012",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 12,
+          "name": "radar should handle title, accDescr, and accTitle should handle title",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000012"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000013",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 13,
+          "name": "radar should handle title, accDescr, and accTitle should handle title",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000013"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000014",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 14,
+          "name": "radar should handle title, accDescr, and accTitle should handle title",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000014"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000015",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 15,
+          "name": "radar should handle title, accDescr, and accTitle should handle title",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000015"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000016",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 16,
+          "name": "radar should handle title, accDescr, and accTitle should handle title",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000016"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000017",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 17,
+          "name": "radar should handle title, accDescr, and accTitle should handle title",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000017"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000018",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 18,
+          "name": "radar should handle title, accDescr, and accTitle should handle title",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000018"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000019",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 19,
+          "name": "radar should handle title, accDescr, and accTitle should handle title",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000019"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000020",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 20,
+          "name": "radar should handle title, accDescr, and accTitle should handle accDescr",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000020"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000021",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 21,
+          "name": "radar should handle title, accDescr, and accTitle should handle accDescr",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000021"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000022",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 22,
+          "name": "radar should handle title, accDescr, and accTitle should handle accDescr",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000022"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000023",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 23,
+          "name": "radar should handle title, accDescr, and accTitle should handle accDescr",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000023"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000024",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 24,
+          "name": "radar should handle title, accDescr, and accTitle should handle accDescr",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000024"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000025",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 25,
+          "name": "radar should handle title, accDescr, and accTitle should handle accDescr",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000025"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000026",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 26,
+          "name": "radar should handle title, accDescr, and accTitle should handle accDescr",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000026"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000027",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 27,
+          "name": "radar should handle title, accDescr, and accTitle should handle accDescr",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000027"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000028",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 28,
+          "name": "radar should handle title, accDescr, and accTitle should handle accTitle",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000028"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000029",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 29,
+          "name": "radar should handle title, accDescr, and accTitle should handle accTitle",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000029"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000030",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 30,
+          "name": "radar should handle title, accDescr, and accTitle should handle accTitle",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000030"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000031",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 31,
+          "name": "radar should handle title, accDescr, and accTitle should handle accTitle",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000031"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000032",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 32,
+          "name": "radar should handle title, accDescr, and accTitle should handle accTitle",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000032"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000033",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 33,
+          "name": "radar should handle title, accDescr, and accTitle should handle accTitle",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000033"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000034",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 34,
+          "name": "radar should handle title, accDescr, and accTitle should handle accTitle",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000034"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000035",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 35,
+          "name": "radar should handle title, accDescr, and accTitle should handle accTitle",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000035"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000036",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 36,
+          "name": "radar should handle title, accDescr, and accTitle should handle title + accDescr + accTitle",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000036"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000037",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 37,
+          "name": "radar should handle title, accDescr, and accTitle should handle title + accDescr + accTitle",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000037"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000038",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 38,
+          "name": "radar should handle title, accDescr, and accTitle should handle title + accDescr + accTitle",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000038"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000039",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 39,
+          "name": "radar should handle title, accDescr, and accTitle should handle title + accDescr + accTitle",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000039"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000040",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 40,
+          "name": "radar should handle title, accDescr, and accTitle should handle title + accDescr + accTitle",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000040"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000041",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 41,
+          "name": "radar should handle title, accDescr, and accTitle should handle title + accDescr + accTitle",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000041"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000042",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 42,
+          "name": "radar should handle title, accDescr, and accTitle should handle title + accDescr + accTitle",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000042"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000043",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 43,
+          "name": "radar should handle title, accDescr, and accTitle should handle title + accDescr + accTitle",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000043"
+        },
+        {
+          "group": "eventmodeling-prior-pass",
+          "key": "packages/mermaid/src/diagrams/eventmodeling/eventmodeling.spec.ts\u00008",
+          "file": "packages/mermaid/src/diagrams/eventmodeling/eventmodeling.spec.ts",
+          "ordinal": 8,
+          "name": "eventmodeling diagrams should keep explicit sources on a reset frame without inferring the previous frame",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Eventmodeling relations require its public layoutMermaid API"
+          },
+          "status": "passed",
+          "calls": 2,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/eventmodeling/eventmodeling.spec.ts\u00008"
+        }
+      ],
+      "suiteFailures": []
+    },
+    {
+      "label": "locale78",
+      "project": "adewale/agentic-mermaid",
+      "version": "0.5.7",
+      "revision": "e78e68a7448b13ff54668578e9b29ca8b59f4b6c",
+      "archiveSha256": "3931cbb2e33af62364028ce06ac6e1e68301f53918e4b4a3952f3059df651d54",
+      "actualPublicRoot": {
+        "export": ".",
+        "packageRelativePath": "dist/index.js"
+      },
+      "sourceControlRawCounts": {
+        "passed": 440,
+        "failed": 0,
+        "unsupported": 0,
+        "trident-blocked": 0,
+        "reference-unqualified": 0,
+        "upstream-skipped": 0,
+        "upstream-expected-failure": 0
+      },
+      "candidateRawCounts": {
+        "passed": 338,
+        "failed": 8,
+        "unsupported": 42,
+        "trident-blocked": 52,
+        "reference-unqualified": 0,
+        "upstream-skipped": 0,
+        "upstream-expected-failure": 0
+      },
+      "targetCounts": {
+        "passed": 84
+      },
+      "groupCounts": {
+        "class-order": {
+          "passed": 2
+        },
+        "eventmodeling-prior-pass": {
+          "passed": 1
+        },
+        "gantt-calendar": {
+          "passed": 8
+        },
+        "radar": {
+          "passed": 9
+        },
+        "radar-prior-pass": {
+          "passed": 44
+        },
+        "railroad-ast": {
+          "passed": 4
+        },
+        "sequence-hash": {
+          "passed": 3
+        },
+        "state-doc": {
+          "passed": 7
+        },
+        "treemap": {
+          "passed": 2
+        },
+        "treeview-box": {
+          "passed": 4
+        }
+      },
+      "priorPassGuard": {
+        "scoredChecked": 298,
+        "rawChecked": 299,
+        "scoredLosses": [],
+        "rawLosses": []
+      },
+      "targets": [
+        {
+          "group": "treeview-box",
+          "key": "packages/mermaid/src/diagrams/treeView/parser.spec.ts\u000029",
+          "file": "packages/mermaid/src/diagrams/treeView/parser.spec.ts",
+          "ordinal": 29,
+          "name": "box-drawing ↔ indent equivalence flat list",
+          "status": "passed",
+          "calls": 4,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/treeView/parser.spec.ts\u000029"
+        },
+        {
+          "group": "treeview-box",
+          "key": "packages/mermaid/src/diagrams/treeView/parser.spec.ts\u000030",
+          "file": "packages/mermaid/src/diagrams/treeView/parser.spec.ts",
+          "ordinal": 30,
+          "name": "box-drawing ↔ indent equivalence nested directories",
+          "status": "passed",
+          "calls": 4,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/treeView/parser.spec.ts\u000030"
+        },
+        {
+          "group": "treeview-box",
+          "key": "packages/mermaid/src/diagrams/treeView/parser.spec.ts\u000031",
+          "file": "packages/mermaid/src/diagrams/treeView/parser.spec.ts",
+          "ordinal": 31,
+          "name": "box-drawing ↔ indent equivalence with annotations",
+          "status": "passed",
+          "calls": 4,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/treeView/parser.spec.ts\u000031"
+        },
+        {
+          "group": "treeview-box",
+          "key": "packages/mermaid/src/diagrams/treeView/parser.spec.ts\u000032",
+          "file": "packages/mermaid/src/diagrams/treeView/parser.spec.ts",
+          "ordinal": 32,
+          "name": "box-drawing ↔ indent equivalence deeply nested (4 levels)",
+          "status": "passed",
+          "calls": 4,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/treeView/parser.spec.ts\u000032"
+        },
+        {
+          "group": "railroad-ast",
+          "key": "packages/parser/tests/railroad.test.ts\u00001",
+          "file": "packages/parser/tests/railroad.test.ts",
+          "ordinal": 1,
+          "name": "Railroad parser should parse IR function expressions",
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/railroad.test.ts\u00001"
+        },
+        {
+          "group": "railroad-ast",
+          "key": "packages/parser/tests/railroad.test.ts\u00002",
+          "file": "packages/parser/tests/railroad.test.ts",
+          "ordinal": 2,
+          "name": "Railroad parser should parse choice expressions",
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/railroad.test.ts\u00002"
+        },
+        {
+          "group": "railroad-ast",
+          "key": "packages/parser/tests/railroad.test.ts\u00003",
+          "file": "packages/parser/tests/railroad.test.ts",
+          "ordinal": 3,
+          "name": "Railroad parser should parse optional, oneOrMore, and zeroOrMore",
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/railroad.test.ts\u00003"
+        },
+        {
+          "group": "railroad-ast",
+          "key": "packages/parser/tests/railroad.test.ts\u00004",
+          "file": "packages/parser/tests/railroad.test.ts",
+          "ordinal": 4,
+          "name": "Railroad parser should parse special expressions",
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/railroad.test.ts\u00004"
+        },
+        {
+          "group": "class-order",
+          "key": "packages/mermaid/src/diagrams/class/classDiagram-styles.spec.js\u00008",
+          "file": "packages/mermaid/src/diagrams/class/classDiagram-styles.spec.js",
+          "ordinal": 8,
+          "name": "class diagram,  when parsing data from a classDiagram it should properly assign styles from a class defined inside the diagram",
+          "status": "passed",
+          "calls": 2,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/class/classDiagram-styles.spec.js\u00008"
+        },
+        {
+          "group": "class-order",
+          "key": "packages/mermaid/src/diagrams/class/classDiagram-styles.spec.js\u00009",
+          "file": "packages/mermaid/src/diagrams/class/classDiagram-styles.spec.js",
+          "ordinal": 9,
+          "name": "class diagram,  when parsing data from a classDiagram it should properly assign multiple classes and styles from classes defined inside the diagram",
+          "status": "passed",
+          "calls": 3,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/class/classDiagram-styles.spec.js\u00009"
+        },
+        {
+          "group": "gantt-calendar",
+          "key": "packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js\u00004",
+          "file": "packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js",
+          "ordinal": 4,
+          "name": "when parsing a gantt diagram it should concatenate tokens across multiple excludes lines (issue #6270)",
+          "status": "passed",
+          "calls": 2,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js\u00004"
+        },
+        {
+          "group": "gantt-calendar",
+          "key": "packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js\u000019",
+          "file": "packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js",
+          "ordinal": 19,
+          "name": "when parsing a gantt diagram it should allow for setting the starting weekday to monday for tick interval",
+          "status": "passed",
+          "calls": 2,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js\u000019"
+        },
+        {
+          "group": "gantt-calendar",
+          "key": "packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js\u000020",
+          "file": "packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js",
+          "ordinal": 20,
+          "name": "when parsing a gantt diagram it should allow for setting the starting weekday to tuesday for tick interval",
+          "status": "passed",
+          "calls": 2,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js\u000020"
+        },
+        {
+          "group": "gantt-calendar",
+          "key": "packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js\u000021",
+          "file": "packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js",
+          "ordinal": 21,
+          "name": "when parsing a gantt diagram it should allow for setting the starting weekday to wednesday for tick interval",
+          "status": "passed",
+          "calls": 2,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js\u000021"
+        },
+        {
+          "group": "gantt-calendar",
+          "key": "packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js\u000022",
+          "file": "packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js",
+          "ordinal": 22,
+          "name": "when parsing a gantt diagram it should allow for setting the starting weekday to thursday for tick interval",
+          "status": "passed",
+          "calls": 2,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js\u000022"
+        },
+        {
+          "group": "gantt-calendar",
+          "key": "packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js\u000023",
+          "file": "packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js",
+          "ordinal": 23,
+          "name": "when parsing a gantt diagram it should allow for setting the starting weekday to friday for tick interval",
+          "status": "passed",
+          "calls": 2,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js\u000023"
+        },
+        {
+          "group": "gantt-calendar",
+          "key": "packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js\u000024",
+          "file": "packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js",
+          "ordinal": 24,
+          "name": "when parsing a gantt diagram it should allow for setting the starting weekday to saturday for tick interval",
+          "status": "passed",
+          "calls": 2,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js\u000024"
+        },
+        {
+          "group": "gantt-calendar",
+          "key": "packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js\u000025",
+          "file": "packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js",
+          "ordinal": 25,
+          "name": "when parsing a gantt diagram it should allow for setting the starting weekday to sunday for tick interval",
+          "status": "passed",
+          "calls": 2,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js\u000025"
+        },
+        {
+          "group": "radar",
+          "key": "packages/parser/tests/radar.test.ts\u000058",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 58,
+          "name": "radar should handle curves should handle one curve with one entry",
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000058"
+        },
+        {
+          "group": "radar",
+          "key": "packages/parser/tests/radar.test.ts\u000059",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 59,
+          "name": "radar should handle curves should handle one curve with one entry",
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000059"
+        },
+        {
+          "group": "radar",
+          "key": "packages/parser/tests/radar.test.ts\u000060",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 60,
+          "name": "radar should handle curves should handle one curve with one entry",
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000060"
+        },
+        {
+          "group": "radar",
+          "key": "packages/parser/tests/radar.test.ts\u000073",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 73,
+          "name": "radar should handle options should handle number option ticks 5",
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000073"
+        },
+        {
+          "group": "radar",
+          "key": "packages/parser/tests/radar.test.ts\u000075",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 75,
+          "name": "radar should handle options should handle number option max 50",
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000075"
+        },
+        {
+          "group": "radar",
+          "key": "packages/parser/tests/radar.test.ts\u000076",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 76,
+          "name": "radar should handle options should handle string option graticule circle",
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000076"
+        },
+        {
+          "group": "radar",
+          "key": "packages/parser/tests/radar.test.ts\u000077",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 77,
+          "name": "radar should handle options should handle string option graticule polygon",
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000077"
+        },
+        {
+          "group": "radar",
+          "key": "packages/parser/tests/radar.test.ts\u000078",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 78,
+          "name": "radar should handle options should handle boolean option showLegend true",
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000078"
+        },
+        {
+          "group": "radar",
+          "key": "packages/parser/tests/radar.test.ts\u000079",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 79,
+          "name": "radar should handle options should handle boolean option showLegend false",
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000079"
+        },
+        {
+          "group": "treemap",
+          "key": "packages/parser/tests/treemap.test.ts\u000010",
+          "file": "packages/parser/tests/treemap.test.ts",
+          "ordinal": 10,
+          "name": "Treemap Parser ClassDef and Class Statements should parse a classDef statement",
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/treemap.test.ts\u000010"
+        },
+        {
+          "group": "treemap",
+          "key": "packages/parser/tests/treemap.test.ts\u000011",
+          "file": "packages/parser/tests/treemap.test.ts",
+          "ordinal": 11,
+          "name": "Treemap Parser ClassDef and Class Statements should parse a classDef statement without semicolon",
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/treemap.test.ts\u000011"
+        },
+        {
+          "group": "sequence-hash",
+          "key": "packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js\u000064",
+          "file": "packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js",
+          "ordinal": 64,
+          "name": "when parsing a sequenceDiagram should handle special characters in loop",
+          "status": "passed",
+          "calls": 3,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js\u000064"
+        },
+        {
+          "group": "sequence-hash",
+          "key": "packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js\u000065",
+          "file": "packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js",
+          "ordinal": 65,
+          "name": "when parsing a sequenceDiagram should handle special characters in opt",
+          "status": "passed",
+          "calls": 3,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js\u000065"
+        },
+        {
+          "group": "sequence-hash",
+          "key": "packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js\u000069",
+          "file": "packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js",
+          "ordinal": 69,
+          "name": "when parsing a sequenceDiagram should handle no-label opt",
+          "status": "passed",
+          "calls": 3,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js\u000069"
+        },
+        {
+          "group": "state-doc",
+          "key": "packages/mermaid/src/diagrams/state/stateDiagram-v2.spec.js\u000028",
+          "file": "packages/mermaid/src/diagrams/state/stateDiagram-v2.spec.js",
+          "ordinal": 28,
+          "name": "state diagram V2,  when parsing an info graph it A composite state should be able to link to itself",
+          "status": "passed",
+          "calls": 3,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/state/stateDiagram-v2.spec.js\u000028"
+        },
+        {
+          "group": "state-doc",
+          "key": "packages/mermaid/src/diagrams/state/parser/state-parser.spec.js\u00008",
+          "file": "packages/mermaid/src/diagrams/state/parser/state-parser.spec.js",
+          "ordinal": 8,
+          "name": "state parser can parse... groups (clusters/containers) state \"Group Name\" as stateIdentifier",
+          "status": "passed",
+          "calls": 3,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/state/parser/state-parser.spec.js\u00008"
+        },
+        {
+          "group": "state-doc",
+          "key": "packages/mermaid/src/diagrams/state/parser/state-parser.spec.js\u00009",
+          "file": "packages/mermaid/src/diagrams/state/parser/state-parser.spec.js",
+          "ordinal": 9,
+          "name": "state parser can parse... groups (clusters/containers) group has a state with stateID AS \"state name\" and state2ID: \"another state name\"",
+          "status": "passed",
+          "calls": 2,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/state/parser/state-parser.spec.js\u00009"
+        },
+        {
+          "group": "state-doc",
+          "key": "packages/mermaid/src/diagrams/state/parser/state-style.spec.js\u000011",
+          "file": "packages/mermaid/src/diagrams/state/parser/state-style.spec.js",
+          "ordinal": 11,
+          "name": "ClassDefs and classes when parsing a State diagram class for a state (classDef) applying to states in the diagram ::: syntax inside composite states can be applied to a state inside a composite state",
+          "status": "passed",
+          "calls": 2,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/state/parser/state-style.spec.js\u000011"
+        },
+        {
+          "group": "state-doc",
+          "key": "packages/mermaid/src/diagrams/state/parser/state-style.spec.js\u000012",
+          "file": "packages/mermaid/src/diagrams/state/parser/state-style.spec.js",
+          "ordinal": 12,
+          "name": "ClassDefs and classes when parsing a State diagram class for a state (classDef) applying to states in the diagram ::: syntax inside composite states can be applied to a [*] state inside a composite state",
+          "status": "passed",
+          "calls": 2,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/state/parser/state-style.spec.js\u000012"
+        },
+        {
+          "group": "state-doc",
+          "key": "packages/mermaid/src/diagrams/state/parser/state-style.spec.js\u000013",
+          "file": "packages/mermaid/src/diagrams/state/parser/state-style.spec.js",
+          "ordinal": 13,
+          "name": "ClassDefs and classes when parsing a State diagram class for a state (classDef) applying to states in the diagram comments parsing working inside states",
+          "status": "passed",
+          "calls": 2,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/state/parser/state-style.spec.js\u000013"
+        },
+        {
+          "group": "state-doc",
+          "key": "packages/mermaid/src/diagrams/state/parser/state-style.spec.js\u000015",
+          "file": "packages/mermaid/src/diagrams/state/parser/state-style.spec.js",
+          "ordinal": 15,
+          "name": "ClassDefs and classes when parsing a State diagram class for a state (classDef) applying to states in the diagram comments parsing should handle comments correctly inside states",
+          "status": "passed",
+          "calls": 2,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/state/parser/state-style.spec.js\u000015"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u00000",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 0,
+          "name": "radar should handle regular radar",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u00000"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u00001",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 1,
+          "name": "radar should handle regular radar",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u00001"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u00002",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 2,
+          "name": "radar should handle regular radar",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u00002"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u00003",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 3,
+          "name": "radar should handle regular radar",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u00003"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u00004",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 4,
+          "name": "radar should handle regular radar",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u00004"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u00005",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 5,
+          "name": "radar should handle regular radar",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u00005"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u00006",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 6,
+          "name": "radar should handle regular radar",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u00006"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u00007",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 7,
+          "name": "radar should handle regular radar",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u00007"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u00008",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 8,
+          "name": "radar should handle regular radar",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u00008"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u00009",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 9,
+          "name": "radar should handle regular radar",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u00009"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000010",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 10,
+          "name": "radar should handle regular radar",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000010"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000011",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 11,
+          "name": "radar should handle regular radar",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000011"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000012",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 12,
+          "name": "radar should handle title, accDescr, and accTitle should handle title",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000012"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000013",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 13,
+          "name": "radar should handle title, accDescr, and accTitle should handle title",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000013"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000014",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 14,
+          "name": "radar should handle title, accDescr, and accTitle should handle title",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000014"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000015",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 15,
+          "name": "radar should handle title, accDescr, and accTitle should handle title",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000015"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000016",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 16,
+          "name": "radar should handle title, accDescr, and accTitle should handle title",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000016"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000017",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 17,
+          "name": "radar should handle title, accDescr, and accTitle should handle title",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000017"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000018",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 18,
+          "name": "radar should handle title, accDescr, and accTitle should handle title",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000018"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000019",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 19,
+          "name": "radar should handle title, accDescr, and accTitle should handle title",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000019"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000020",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 20,
+          "name": "radar should handle title, accDescr, and accTitle should handle accDescr",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000020"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000021",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 21,
+          "name": "radar should handle title, accDescr, and accTitle should handle accDescr",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000021"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000022",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 22,
+          "name": "radar should handle title, accDescr, and accTitle should handle accDescr",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000022"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000023",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 23,
+          "name": "radar should handle title, accDescr, and accTitle should handle accDescr",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000023"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000024",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 24,
+          "name": "radar should handle title, accDescr, and accTitle should handle accDescr",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000024"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000025",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 25,
+          "name": "radar should handle title, accDescr, and accTitle should handle accDescr",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000025"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000026",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 26,
+          "name": "radar should handle title, accDescr, and accTitle should handle accDescr",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000026"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000027",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 27,
+          "name": "radar should handle title, accDescr, and accTitle should handle accDescr",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000027"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000028",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 28,
+          "name": "radar should handle title, accDescr, and accTitle should handle accTitle",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000028"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000029",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 29,
+          "name": "radar should handle title, accDescr, and accTitle should handle accTitle",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000029"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000030",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 30,
+          "name": "radar should handle title, accDescr, and accTitle should handle accTitle",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000030"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000031",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 31,
+          "name": "radar should handle title, accDescr, and accTitle should handle accTitle",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000031"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000032",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 32,
+          "name": "radar should handle title, accDescr, and accTitle should handle accTitle",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000032"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000033",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 33,
+          "name": "radar should handle title, accDescr, and accTitle should handle accTitle",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000033"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000034",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 34,
+          "name": "radar should handle title, accDescr, and accTitle should handle accTitle",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000034"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000035",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 35,
+          "name": "radar should handle title, accDescr, and accTitle should handle accTitle",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000035"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000036",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 36,
+          "name": "radar should handle title, accDescr, and accTitle should handle title + accDescr + accTitle",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000036"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000037",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 37,
+          "name": "radar should handle title, accDescr, and accTitle should handle title + accDescr + accTitle",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000037"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000038",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 38,
+          "name": "radar should handle title, accDescr, and accTitle should handle title + accDescr + accTitle",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000038"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000039",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 39,
+          "name": "radar should handle title, accDescr, and accTitle should handle title + accDescr + accTitle",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000039"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000040",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 40,
+          "name": "radar should handle title, accDescr, and accTitle should handle title + accDescr + accTitle",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000040"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000041",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 41,
+          "name": "radar should handle title, accDescr, and accTitle should handle title + accDescr + accTitle",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000041"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000042",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 42,
+          "name": "radar should handle title, accDescr, and accTitle should handle title + accDescr + accTitle",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000042"
+        },
+        {
+          "group": "radar-prior-pass",
+          "key": "packages/parser/tests/radar.test.ts\u000043",
+          "file": "packages/parser/tests/radar.test.ts",
+          "ordinal": 43,
+          "name": "radar should handle title, accDescr, and accTitle should handle title + accDescr + accTitle",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Radar observations do not cover the returned native axes, curves and options"
+          },
+          "status": "passed",
+          "calls": 1,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000043"
+        },
+        {
+          "group": "eventmodeling-prior-pass",
+          "key": "packages/mermaid/src/diagrams/eventmodeling/eventmodeling.spec.ts\u00008",
+          "file": "packages/mermaid/src/diagrams/eventmodeling/eventmodeling.spec.ts",
+          "ordinal": 8,
+          "name": "eventmodeling diagrams should keep explicit sources on a reset frame without inferring the previous frame",
+          "regressionDiagnostic": {
+            "status": "trident-blocked",
+            "reason": "Agentic Eventmodeling relations require its public layoutMermaid API"
+          },
+          "status": "passed",
+          "calls": 2,
+          "controlStatus": "passed",
+          "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/eventmodeling/eventmodeling.spec.ts\u00008"
+        }
+      ],
+      "suiteFailures": []
+    }
+  ],
+  "targetNonpasses": [],
+  "priorScoredLosses": [],
+  "priorRawLosses": [],
+  "limits": [
+    "This is a focused12-file diagnostic after repairing45early full-run pass regressions; the new full cohort remains a separate collection.",
+    "Per artifact:84/84targets pass,298/298prior scored passes and299/299prior raw passes retained. The84target set is distinct from the original84binding gaps.",
+    "Raw selected counts are338passed,8failed,42unsupported,52Trident-blocked out of440. They are not the published parse-and-read scored population."
+  ]
+}

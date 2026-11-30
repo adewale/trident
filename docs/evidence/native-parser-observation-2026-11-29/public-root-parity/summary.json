@@ -1,0 +1,343 @@
+{
+  "corpus": {
+    "path": "corpus/community-corpus.json",
+    "sha256": "aa50de1e73f619c872e92b4a32716f8cec4ea24fb56d10406f462fd0275cb71a",
+    "occurrences": 1087,
+    "distinctSources": 1084,
+    "families": [
+      "flowchart",
+      "sequence",
+      "class",
+      "er",
+      "state",
+      "timeline",
+      "journey",
+      "architecture",
+      "xychart",
+      "pie",
+      "quadrant",
+      "gantt",
+      "mindmap",
+      "gitgraph",
+      "radar",
+      "sankey",
+      "c4",
+      "packet",
+      "kanban",
+      "requirement",
+      "treemap",
+      "ishikawa",
+      "block",
+      "venn",
+      "treeview",
+      "wardley",
+      "eventmodeling",
+      "cynefin",
+      "railroad",
+      "swimlane",
+      "agentflow",
+      "usecase",
+      "zenuml"
+    ]
+  },
+  "snapshotStats": {
+    "maps": 41577,
+    "sets": 193,
+    "dates": 1,
+    "errors": 0,
+    "undefined": 20670,
+    "accessors": 0,
+    "functions": 0,
+    "symbols": 0,
+    "cycles": 0
+  },
+  "snapshotControls": 6,
+  "artifacts": [
+    {
+      "artifact": {
+        "label": "frozen927",
+        "version": "0.5.7",
+        "revision": "927b907d79325d8db5b6b892f51fd7b3fd7c94d6",
+        "archiveSha256": "98a0cc422976e479c25010ac3ebfe8b1c08a70ac26470050c6a6f92f8ce984bb",
+        "installedClosureSha256": "3348d79414640f30d4715f3f403782ad38a1cba7d4ad9478930f8bb6142f36a9",
+        "verifiedInstalledClosure": true,
+        "rootEntry": "./dist/index.js",
+        "leanEntry": "./dist/agent-core.js"
+      },
+      "exported": {
+        "parseRegisteredMermaid": {
+          "root": "function",
+          "lean": "function"
+        },
+        "parseClassDiagram": {
+          "root": "function",
+          "lean": "function"
+        },
+        "parseSequenceDiagram": {
+          "root": "function",
+          "lean": "function"
+        },
+        "parseErDiagram": {
+          "root": "function",
+          "lean": "function"
+        },
+        "parseUsecaseModel": {
+          "root": "function",
+          "lean": "function"
+        },
+        "parseAgentflowModel": {
+          "root": "function",
+          "lean": "function"
+        }
+      },
+      "counts": {
+        "parseRegisteredMermaid": {
+          "compared": 1087,
+          "equal": 1087,
+          "different": 0,
+          "rootStatuses": {
+            "ok:true": 1086,
+            "ok:false": 1,
+            "model": 0,
+            "threw": 0
+          },
+          "leanStatuses": {
+            "ok:true": 1086,
+            "ok:false": 1,
+            "model": 0,
+            "threw": 0
+          }
+        },
+        "parseClassDiagram": {
+          "compared": 43,
+          "equal": 43,
+          "different": 0,
+          "rootStatuses": {
+            "ok:true": 0,
+            "ok:false": 0,
+            "model": 43,
+            "threw": 0
+          },
+          "leanStatuses": {
+            "ok:true": 0,
+            "ok:false": 0,
+            "model": 43,
+            "threw": 0
+          }
+        },
+        "parseSequenceDiagram": {
+          "compared": 130,
+          "equal": 130,
+          "different": 0,
+          "rootStatuses": {
+            "ok:true": 0,
+            "ok:false": 0,
+            "model": 130,
+            "threw": 0
+          },
+          "leanStatuses": {
+            "ok:true": 0,
+            "ok:false": 0,
+            "model": 130,
+            "threw": 0
+          }
+        },
+        "parseErDiagram": {
+          "compared": 69,
+          "equal": 69,
+          "different": 0,
+          "rootStatuses": {
+            "ok:true": 0,
+            "ok:false": 0,
+            "model": 69,
+            "threw": 0
+          },
+          "leanStatuses": {
+            "ok:true": 0,
+            "ok:false": 0,
+            "model": 69,
+            "threw": 0
+          }
+        },
+        "parseUsecaseModel": {
+          "compared": 24,
+          "equal": 24,
+          "different": 0,
+          "rootStatuses": {
+            "ok:true": 0,
+            "ok:false": 0,
+            "model": 24,
+            "threw": 0
+          },
+          "leanStatuses": {
+            "ok:true": 0,
+            "ok:false": 0,
+            "model": 24,
+            "threw": 0
+          }
+        },
+        "parseAgentflowModel": {
+          "compared": 12,
+          "equal": 12,
+          "different": 0,
+          "rootStatuses": {
+            "ok:true": 0,
+            "ok:false": 0,
+            "model": 12,
+            "threw": 0
+          },
+          "leanStatuses": {
+            "ok:true": 0,
+            "ok:false": 0,
+            "model": 12,
+            "threw": 0
+          }
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "artifact": {
+        "label": "locale78",
+        "version": "0.5.7",
+        "revision": "e78e68a7448b13ff54668578e9b29ca8b59f4b6c",
+        "archiveSha256": "3931cbb2e33af62364028ce06ac6e1e68301f53918e4b4a3952f3059df651d54",
+        "installedClosureSha256": "4a21ec6ffb0c7a799509758e7580e7ee8c4c9fae52be66ce13d53bbcf0ef9d77",
+        "verifiedInstalledClosure": true,
+        "rootEntry": "./dist/index.js",
+        "leanEntry": "./dist/agent-core.js"
+      },
+      "exported": {
+        "parseRegisteredMermaid": {
+          "root": "function",
+          "lean": "function"
+        },
+        "parseClassDiagram": {
+          "root": "function",
+          "lean": "function"
+        },
+        "parseSequenceDiagram": {
+          "root": "function",
+          "lean": "function"
+        },
+        "parseErDiagram": {
+          "root": "function",
+          "lean": "function"
+        },
+        "parseUsecaseModel": {
+          "root": "function",
+          "lean": "function"
+        },
+        "parseAgentflowModel": {
+          "root": "function",
+          "lean": "function"
+        }
+      },
+      "counts": {
+        "parseRegisteredMermaid": {
+          "compared": 1087,
+          "equal": 1087,
+          "different": 0,
+          "rootStatuses": {
+            "ok:true": 1086,
+            "ok:false": 1,
+            "model": 0,
+            "threw": 0
+          },
+          "leanStatuses": {
+            "ok:true": 1086,
+            "ok:false": 1,
+            "model": 0,
+            "threw": 0
+          }
+        },
+        "parseClassDiagram": {
+          "compared": 43,
+          "equal": 43,
+          "different": 0,
+          "rootStatuses": {
+            "ok:true": 0,
+            "ok:false": 0,
+            "model": 43,
+            "threw": 0
+          },
+          "leanStatuses": {
+            "ok:true": 0,
+            "ok:false": 0,
+            "model": 43,
+            "threw": 0
+          }
+        },
+        "parseSequenceDiagram": {
+          "compared": 130,
+          "equal": 130,
+          "different": 0,
+          "rootStatuses": {
+            "ok:true": 0,
+            "ok:false": 0,
+            "model": 130,
+            "threw": 0
+          },
+          "leanStatuses": {
+            "ok:true": 0,
+            "ok:false": 0,
+            "model": 130,
+            "threw": 0
+          }
+        },
+        "parseErDiagram": {
+          "compared": 69,
+          "equal": 69,
+          "different": 0,
+          "rootStatuses": {
+            "ok:true": 0,
+            "ok:false": 0,
+            "model": 69,
+            "threw": 0
+          },
+          "leanStatuses": {
+            "ok:true": 0,
+            "ok:false": 0,
+            "model": 69,
+            "threw": 0
+          }
+        },
+        "parseUsecaseModel": {
+          "compared": 24,
+          "equal": 24,
+          "different": 0,
+          "rootStatuses": {
+            "ok:true": 0,
+            "ok:false": 0,
+            "model": 24,
+            "threw": 0
+          },
+          "leanStatuses": {
+            "ok:true": 0,
+            "ok:false": 0,
+            "model": 24,
+            "threw": 0
+          }
+        },
+        "parseAgentflowModel": {
+          "compared": 12,
+          "equal": 12,
+          "different": 0,
+          "rootStatuses": {
+            "ok:true": 0,
+            "ok:false": 0,
+            "model": 12,
+            "threw": 0
+          },
+          "leanStatuses": {
+            "ok:true": 0,
+            "ok:false": 0,
+            "model": 12,
+            "threw": 0
+          }
+        }
+      },
+      "mismatches": []
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "directory": "/workspace/trident-audit/artifacts/reproduction-LkRUs5",
+  "provenance": {
+    "requestedRevision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "actualRevision": "927b907d79325d8db5b6b892f51fd7b3fd7c94d6",
+    "admitted": true,
+    "error": null
+  },
+  "race": {
+    "pin": "38f98fb08d3398e4041048c94f602082d0fe3dbf",
+    "sequential": true,
+    "concurrent": [
+      {
+        "status": "fulfilled",
+        "reviewed": true
+      },
+      {
+        "status": "rejected",
+        "error": "Error: git failed (128); /workspace/trident-audit/artifacts/reproduction-LkRUs5/concurrent-cache/extra-source/orbiter-python@38f98fb08d3398e4041048c94f602082d0fe3dbf/acquisition.log\nfatal: cannot copy '/usr/local/share/git-core/templates/hooks/pre-receive.sample' to '/workspace/trident-audit/artifacts/reproduction-LkRUs5/concurrent-cache/extra-source/orbiter-python@38f98fb08d3398e4041048c94f602082d0fe3dbf/source/.git/hooks/pre-receive.sample': File exists\n"
+      }
+    ]
+  }
+}

@@ -1,0 +1,95 @@
+Historical local verification; not a benchmark collection or CI result.
+Command: bun test tests/fidelity-agentic-state-documents.test.ts --test-name-pattern 'original StateDoc'
+
+bun test v1.4.5 (a7733435c)
+
+tests/fidelity-agentic-state-documents.test.ts:
+ 6 | function projected(key: string, change?: (raw: any, observation: any) => void) {
+ 7 |   const raw = structuredClone(records[key]!.body), observation = structuredClone(records[key]!.observation)
+ 8 |   change?.(raw, observation)
+ 9 |   let calls = 0
+10 |   raw.readNativeParserObservation = () => { calls++; return observation }
+11 |   const hooks = { unavailable: (reason: string) => { throw Error('gap: ' + reason) }, unsupported: (reason: string) => { throw Error('unsupported: ' + reason) } }
+                                                                                                                                                                  ^
+error: unsupported: agentic-mermaid keeps a composite's states and transitions as separate lists, not Mermaid's statement document
+      at unsupported (tests/fidelity-agentic-state-documents.test.ts:11:158)
+      at get (unified/mermaid-fidelity/view-core.mjs:41:46)
+      at read (tests/fidelity-agentic-state-documents.test.ts:18:31)
+(fail) original StateDoc reads retained by public native values: self-link [1.68ms]
+ 6 | function projected(key: string, change?: (raw: any, observation: any) => void) {
+ 7 |   const raw = structuredClone(records[key]!.body), observation = structuredClone(records[key]!.observation)
+ 8 |   change?.(raw, observation)
+ 9 |   let calls = 0
+10 |   raw.readNativeParserObservation = () => { calls++; return observation }
+11 |   const hooks = { unavailable: (reason: string) => { throw Error('gap: ' + reason) }, unsupported: (reason: string) => { throw Error('unsupported: ' + reason) } }
+                                                                                                                                                                  ^
+error: unsupported: agentic-mermaid keeps a composite's states and transitions as separate lists, not Mermaid's statement document
+      at unsupported (tests/fidelity-agentic-state-documents.test.ts:11:158)
+      at get (unified/mermaid-fidelity/view-core.mjs:41:46)
+      at read (tests/fidelity-agentic-state-documents.test.ts:22:34)
+(fail) original StateDoc reads retained by public native values: group-names [0.36ms]
+ 6 | function projected(key: string, change?: (raw: any, observation: any) => void) {
+ 7 |   const raw = structuredClone(records[key]!.body), observation = structuredClone(records[key]!.observation)
+ 8 |   change?.(raw, observation)
+ 9 |   let calls = 0
+10 |   raw.readNativeParserObservation = () => { calls++; return observation }
+11 |   const hooks = { unavailable: (reason: string) => { throw Error('gap: ' + reason) }, unsupported: (reason: string) => { throw Error('unsupported: ' + reason) } }
+                                                                                                                                                                  ^
+error: unsupported: agentic-mermaid keeps a composite's states and transitions as separate lists, not Mermaid's statement document
+      at unsupported (tests/fidelity-agentic-state-documents.test.ts:11:158)
+      at get (unified/mermaid-fidelity/view-core.mjs:41:46)
+      at read (tests/fidelity-agentic-state-documents.test.ts:26:39)
+(fail) original StateDoc reads retained by public native values: group-descriptions [0.20ms]
+ 6 | function projected(key: string, change?: (raw: any, observation: any) => void) {
+ 7 |   const raw = structuredClone(records[key]!.body), observation = structuredClone(records[key]!.observation)
+ 8 |   change?.(raw, observation)
+ 9 |   let calls = 0
+10 |   raw.readNativeParserObservation = () => { calls++; return observation }
+11 |   const hooks = { unavailable: (reason: string) => { throw Error('gap: ' + reason) }, unsupported: (reason: string) => { throw Error('unsupported: ' + reason) } }
+                                                                                                                                                                  ^
+error: unsupported: agentic-mermaid keeps a composite's states and transitions as separate lists, not Mermaid's statement document
+      at unsupported (tests/fidelity-agentic-state-documents.test.ts:11:158)
+      at get (unified/mermaid-fidelity/view-core.mjs:41:46)
+      at read (tests/fidelity-agentic-state-documents.test.ts:31:26)
+(fail) original StateDoc reads retained by public native values: class-node [0.29ms]
+ 6 | function projected(key: string, change?: (raw: any, observation: any) => void) {
+ 7 |   const raw = structuredClone(records[key]!.body), observation = structuredClone(records[key]!.observation)
+ 8 |   change?.(raw, observation)
+ 9 |   let calls = 0
+10 |   raw.readNativeParserObservation = () => { calls++; return observation }
+11 |   const hooks = { unavailable: (reason: string) => { throw Error('gap: ' + reason) }, unsupported: (reason: string) => { throw Error('unsupported: ' + reason) } }
+                                                                                                                                                                  ^
+error: unsupported: agentic-mermaid keeps a composite's states and transitions as separate lists, not Mermaid's statement document
+      at unsupported (tests/fidelity-agentic-state-documents.test.ts:11:158)
+      at get (unified/mermaid-fidelity/view-core.mjs:41:46)
+      at read (tests/fidelity-agentic-state-documents.test.ts:35:36)
+(fail) original StateDoc reads retained by public native values: class-start [0.24ms]
+ 6 | function projected(key: string, change?: (raw: any, observation: any) => void) {
+ 7 |   const raw = structuredClone(records[key]!.body), observation = structuredClone(records[key]!.observation)
+ 8 |   change?.(raw, observation)
+ 9 |   let calls = 0
+10 |   raw.readNativeParserObservation = () => { calls++; return observation }
+11 |   const hooks = { unavailable: (reason: string) => { throw Error('gap: ' + reason) }, unsupported: (reason: string) => { throw Error('unsupported: ' + reason) } }
+                                                                                                                                                                  ^
+error: unsupported: agentic-mermaid keeps a composite's states and transitions as separate lists, not Mermaid's statement document
+      at unsupported (tests/fidelity-agentic-state-documents.test.ts:11:158)
+      at get (unified/mermaid-fidelity/view-core.mjs:41:46)
+      at read (tests/fidelity-agentic-state-documents.test.ts:38:72)
+(fail) original StateDoc reads retained by public native values: comments-count [0.25ms]
+ 6 | function projected(key: string, change?: (raw: any, observation: any) => void) {
+ 7 |   const raw = structuredClone(records[key]!.body), observation = structuredClone(records[key]!.observation)
+ 8 |   change?.(raw, observation)
+ 9 |   let calls = 0
+10 |   raw.readNativeParserObservation = () => { calls++; return observation }
+11 |   const hooks = { unavailable: (reason: string) => { throw Error('gap: ' + reason) }, unsupported: (reason: string) => { throw Error('unsupported: ' + reason) } }
+                                                                                                                                                                  ^
+error: unsupported: agentic-mermaid keeps a composite's states and transitions as separate lists, not Mermaid's statement document
+      at unsupported (tests/fidelity-agentic-state-documents.test.ts:11:158)
+      at get (unified/mermaid-fidelity/view-core.mjs:41:46)
+      at read (tests/fidelity-agentic-state-documents.test.ts:40:36)
+(fail) original StateDoc reads retained by public native values: comments-find [0.31ms]
+
+ 0 pass
+ 10 filtered out
+ 7 fail
+Ran 7 tests across 1 file. [30.00ms]

@@ -1,0 +1,52 @@
+bun test v1.4.5 (a7733435c)
+
+tests/extra-source-concurrency.test.ts:
+64 |   const f = fixture(), pin = f.revisions[0]!, owner = f.prepare(pin, 'fixture/first', { EXTRA_TEST_HOLD: '1' })
+65 |   try {
+66 |     await until(f.ready)
+67 |     // A different project label still resolves to this exact physical checkout.
+68 |     const contender = await f.prepare(pin, 'fixture/alias').result
+69 |     expect(contender.artifact).toBeUndefined()
+                                    ^
+error: expect(received).toBeUndefined()
+
+Received: {
+  kind: "cli",
+  root: "/tmp/trident-extra-source-ownership-WETcMZ/cache/extra-source/orbiter-python@1bbb9a8e1c4238fd42d9ab2b8a672eaf3e880338/source",
+  executable: "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+  args: [ "/tmp/trident-extra-source-ownership-WETcMZ/cache/extra-source/orbiter-python@1bbb9a8e1c4238fd42d9ab2b8a672eaf3e880338/source/beautiful_mermaid.py",
+    "{input}"
+  ],
+  input: "file",
+  format: "terminal",
+  version: "git-1bbb9a8e1c42",
+  revision: "1bbb9a8e1c4238fd42d9ab2b8a672eaf3e880338",
+  runtime: "Python 3.12.14",
+  sha256: "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7",
+  sourceFiles: [
+    {
+      root: "/tmp/trident-extra-source-ownership-WETcMZ/cache/extra-source/orbiter-python@1bbb9a8e1c4238fd42d9ab2b8a672eaf3e880338/source",
+      revision: "1bbb9a8e1c4238fd42d9ab2b8a672eaf3e880338",
+      gitPath: "beautiful_mermaid.py",
+      blob: "9f33ac9cf13ed5c547e5272e257fccd92f5f3bb4",
+    }
+  ],
+  sourceRevision: "1bbb9a8e1c4238fd42d9ab2b8a672eaf3e880338",
+  acquisitionOrigin: "/tmp/trident-extra-source-ownership-WETcMZ/remote",
+  buildRecipeId: "extra-source-v1:orbiter-python:documented-single-file-cli",
+  runtimeCommandId: "public-python-cli:file:default-unicode:v1",
+  runtimeVersion: "Python 3.12.14",
+  reviewed: true,
+  artifactClass: "git-interpreted-source",
+  apiAdmission: "public-protocol",
+  detail: "Public protocol admission completed outside clocks. Exact source revision 1bbb9a8e1c4238fd42d9ab2b8a672eaf3e880338.",
+}
+
+      at <anonymous> (/workspace/trident/tests/extra-source-concurrency.test.ts:69:32)
+(fail) extra-source acquisition excludes another process sharing its checkout while independent sources proceed [310.31ms]
+(pass) extra-source normal admission errors release ownership and allow a clean retry [292.45ms]
+
+ 1 pass
+ 1 fail
+ 7 expect() calls
+Ran 2 tests across 1 file. [617.00ms]

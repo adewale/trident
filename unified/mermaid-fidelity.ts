@@ -10,7 +10,7 @@ import { createRequire } from 'node:module'
 import { verifyBenchmarkArtifact, latestBenchmarkRenderingArtifact } from './benchmark-versions.ts'
 import { inventoryOriginalDeclarations } from './upstream-fidelity-census.ts'
 import { assertBenchmarkExecutionAllowed } from '../ci-policy.ts'
-import { parserBridge, parserBridgeDirectory, bindParserBridge } from './mermaid-fidelity/bridges.ts'
+import { parserBridge, parserBridgeDirectory, bindParserBridge, parserBridgeRelationship } from './mermaid-fidelity/bridges.ts'
 import './mermaid-fidelity/bridge-registry.ts'
 import { currentReferencePin } from '../reference/source.ts'
 import { environmentSummary } from './mermaid-fidelity/environments.ts'
@@ -237,7 +237,18 @@ export async function main(args = process.argv.slice(2)) {
         const entry = candidates.find(p => existsSync(p))
         if (entry) parserEntries[family] = entry
       }
-    targets.push({ project, version: artifact.version, tool, root, peer: { ...peer, artifact }, bun: process.execPath, bunSha256, parserEntries, entry: tool === 'agentic' ? join(root, 'dist/agent-core.js') : tool === 'pele' ? join(root, 'dist/pele.js') : artifact.module })
+    // Observation is an explicitly published package-root API. Do not guess a
+    // private implementation file when a package does not expose that entry.
+    let observationEntry: string | undefined
+    if (tool === 'agentic') {
+      const exposed = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).exports?.['.']
+      const entry = typeof exposed === 'string' ? exposed : exposed?.import ?? exposed?.default
+      if (typeof entry === 'string' && entry.startsWith('./')) {
+        const candidate = resolve(root, entry), rel = relative(root, candidate)
+        if (rel && !rel.startsWith('..') && existsSync(candidate)) observationEntry = candidate
+      }
+    }
+    targets.push({ project, version: artifact.version, tool, root, peer: { ...peer, artifact }, bun: process.execPath, bunSha256, parserEntries, ...(observationEntry ? { observationEntry, observationEntrySha256: byteDigest(observationEntry) } : {}), entry: tool === 'agentic' ? join(root, 'dist/agent-core.js') : tool === 'pele' ? join(root, 'dist/pele.js') : artifact.module })
   }
   const require = createRequire(join(runtime, 'package.json')),
     cli = join(dirname(require.resolve('vitest/package.json')), 'vitest.mjs')
@@ -274,12 +285,12 @@ export async function main(args = process.argv.slice(2)) {
     indexedReference ??= compileFidelityReference(referenceRun.native, referenceRun.audit)
     // A source distribution can be rebuilt under one version: the artifact's revision is reviewed too.
     const revision = candidate.target.peer?.artifact?.revision
-    const rows = fidelityOutcomes(indexedReference, candidate.native, candidate.audit, undefined, { viewGap: candidate.target.tool === 'mermaid' ? undefined : unreviewedViewGap(candidate.target.project, candidate.target.version, revision) })
+    const rows = fidelityOutcomes(indexedReference, candidate.native, candidate.audit, undefined, { viewGap: candidate.target.tool === 'mermaid' ? undefined : unreviewedViewGap(candidate.target.project, candidate.target.version, revision, undefined, candidate.target.peer?.artifact?.candidate?.sha256) })
     const counts = Object.fromEntries(['passed', 'failed', 'unsupported', 'trident-blocked', 'reference-unqualified', 'upstream-skipped', 'upstream-expected-failure'].map(status => [status, rows.filter((row: any) => row.status === status).length]))
     const byFile = new Map<string, any>((candidate.native?.testResults ?? []).map((row: any) => [row.name, row]))
     const missingFiles = files.filter(file => !byFile.get(file.absolute)?.assertionResults.length).map(file => ({ path: file.path, declaredTests: file.declarations.length, reason: byFile.get(file.absolute)?.message ?? 'No expanded test callbacks collected' }))
     const cases = rows.map((row: any) => ({ ...row, file: relative(upstream, row.file) }))
-    const shared = candidate.target.bridge?.sharedParserWith ? { sharedParserWith: candidate.target.bridge.sharedParserWith, parserVersion: candidate.target.bridge.parserVersion } : {}
+    const shared = parserBridgeRelationship(candidate.target.bridge)
     results.push({ project: candidate.target.project, version: candidate.target.version, ...(revision ? { revision } : {}), ...shared, counts, scored: scoredFidelityCounts(cases), environments: candidate.environments, missingFiles, cases })
   }
   const timeout = 60_000 * Number(opts.get('--timeout-minutes') ?? 60)

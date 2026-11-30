@@ -1,0 +1,14 @@
+{
+  "protocol": "fidelity-scored-callback-vectors-v1",
+  "file": "scored-callback-vectors.json.gz",
+  "sha256": "7c462fa21ce36b2776a4fd1dc9513ea14133e95932d412784830eb6a914da854",
+  "uncompressedSha256": "a2edcd0525daf7996245ade04293231dda63f3ed219243755fbfea10463ca628",
+  "bytes": 889745,
+  "uncompressedBytes": 14147363,
+  "population": 3327,
+  "tablePopulation": 3327,
+  "targets": 28,
+  "coverageProjects": 27,
+  "workerCommit": "313feabeb361a2ecfa6932c9c9fc2bdd3353dca1",
+  "controlIdentity": "973e582dee79075c065fd6c491017aee394d3c24f9dafa686a1dacb4272585f7"
+}

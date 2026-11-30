@@ -1,0 +1,3 @@
+Original Vitest tests: mermaid-js/mermaid 1 files
+Original Vitest tests: adewale/agentic-mermaid 1 files
+[{"project":"mermaid-js/mermaid","passed":10,"failed":0,"unsupported":0,"trident-blocked":0,"reference-unqualified":0,"upstream-skipped":0,"upstream-expected-failure":0,"missingFiles":0},{"project":"adewale/agentic-mermaid","passed":9,"failed":1,"unsupported":0,"trident-blocked":0,"reference-unqualified":0,"upstream-skipped":0,"upstream-expected-failure":0,"missingFiles":0}]

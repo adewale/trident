@@ -1,0 +1,1695 @@
+bun test v1.4.5 (a7733435c)
+
+tests/adapter-companion-identity.test.ts:
+(pass) changing an executed companion invalidates the owning public artifact [5.68ms]
+(pass) an unchanged entry cannot hide a changed imported module or installed dependency [22.89ms]
+(pass) bundled nested modules are sealed even without a dependency declaration [6.91ms]
+(pass) hoisted dependencies cannot hide executable bundled payload behind unchanged entry bytes [5.68ms]
+(pass) npm command links bind their target and reject targets outside the sealed packages [3.24ms]
+
+tests/artifact-dependencies.test.ts:
+(pass) actual installed dependency closure > retains empty legacy dependencies arrays as no edges but rejects nonempty arrays [1.21ms]
+(pass) actual installed dependency closure > retains empty legacy optionalDependencies arrays as no edges but rejects nonempty arrays [0.58ms]
+(pass) actual installed dependency closure > retains empty legacy peerDependencies arrays as no edges but rejects nonempty arrays [0.66ms]
+(pass) actual installed dependency closure > captures same-version implementation changes without relying on a lockfile or hashing the candidate [0.85ms]
+(pass) actual installed dependency closure > resolves symlinked packages and their actual nested dependencies and file targets [1.13ms]
+(pass) actual installed dependency closure > terminates dependency cycles and excludes nested node_modules and Git storage from file scans [1.33ms]
+(pass) actual installed dependency closure > records missing optional and peer packages and invalidates when an optional package appears [0.67ms]
+(pass) actual installed dependency closure > captures linked directories without following cycles or aliases into Git storage [1.28ms]
+(pass) actual installed dependency closure > fails closed for a missing required package and prevents dependency paths from hashing candidate source [0.63ms]
+(pass) actual installed dependency closure > rejects a dependency file symlink into candidate-owned source [0.49ms]
+
+tests/benchmark-context.test.ts:
+(pass) the shared browser selector honors the configured Chromium executable [1.32ms]
+(pass) private transport dependency byte changes invalidate context without a package-version change [832.50ms]
+
+tests/benchmark-skip.test.ts:
+(pass) a release pause skips before acquisition, survives descendant overrides, and permits a separately selected candidate [4.81ms]
+
+tests/benchmark-versions.test.ts:
+(pass) collector admission verifies the actual module and browser bytes even when versions still match [1.20ms]
+(pass) version changes include native releases, unchanged-version distribution revisions and companions [0.28ms]
+(pass) fresh selection replaces old pins, keeps Mermaid at the oracle pin, freezes companions and leaves historical catalog untouched [1.26ms]
+(pass) release selection dereferences annotated stable tags rather than selecting a prerelease [0.27ms]
+(pass) a repository-hosted distribution follows current shipped files even when its version number has not changed [0.21ms]
+(pass) registry errors and newly published unbound CLIs block selection rather than silently reusing old releases [0.21ms]
+(pass) cached packages, source revisions and pipeline companions must match newly selected artifacts [0.14ms]
+(pass) source-only projects resolve current HEAD without inventing a release version [0.10ms]
+(pass) the Crafter preparation installs selected companion versions rather than historical recipe constants [0.10ms]
+(pass) a newer native rendering release replaces an older SDK and an unavailable new CLI cannot fall back to the old SDK [0.11ms]
+(pass) versions --since lists only the selected projects whose frozen artifact changed [0.08ms]
+(pass) Mermaid's row stays at the oracle pin and its newest release is only reported [0.19ms]
+(pass) a distribution whose default branch carries an untagged version follows the CLI release instead [0.17ms]
+(pass) a packed candidate is admitted at its own version while measured bytes and source identity remain checked [1.87ms]
+
+tests/campaign-native-png-merge.test.ts:
+(pass) native PNG merge rebuilds summaries and rankings and removes the measured project from blocked rows [0.83ms]
+(pass) a native PNG collection over another corpus, an incomplete one or a duplicate is refused [0.15ms]
+
+tests/campaign-plan.test.ts:
+(pass) a missing lane cannot disappear from an otherwise complete campaign [0.64ms]
+(pass) empty envelopes cannot claim measurement, and complete all-blocked plans stay unmeasured [0.50ms]
+(pass) reviewed expectations and admission inputs are part of the plan identity [0.10ms]
+
+tests/ci-commands.test.ts:
+(pass) CI runs help, the results check and command help without an oracle [698.06ms]
+(pass) CI still rejects measurement, artifact acquisition and the local full suite before creating output [333.93ms]
+(pass) removed legacy commands are unknown rather than silently admitted [113.70ms]
+Trident — three benchmarks of Mermaid implementations
+
+Setup:
+  node commands.ts mermaid:install [--dir DIRECTORY]
+  bun commands.ts upstream:prepare --source PINNED_CHECKOUT --runtime FRESH_DIRECTORY
+  bun commands.ts versions --out FRESH_DIRECTORY [--projects IDS]
+  bun commands.ts prepare --catalog FROZEN_CATALOG --out FRESH_DIRECTORY [--projects IDS]
+
+Benchmarks:
+  bun commands.ts davebench --out FRESH_DIRECTORY [--prepared FILE] [--projects IDS]
+  bun commands.ts davebench:terminal --prepared FILE --out FRESH_DIRECTORY
+  bun commands.ts davebench:native-png --help
+  bun commands.ts drawing:correctness --help
+  bun commands.ts drawing:structure --help
+  bun commands.ts mermaid:fidelity --help
+
+Results (read existing numbers; launch no renderers):
+  bun commands.ts campaign:results --help
+  bun commands.ts results:snapshot [--check]
+  bun commands.ts fidelity:coverage --help
+  bun commands.ts layout:observe --run RAW_DRAWING_DIRECTORY --out FRESH_DIRECTORY
+
+Version: node commands.ts --version
+
+Maintainer checks (Bun): test (local full suite), test:ci (CI suite), typecheck, lint
+
+See README.md for the benchmarks and docs/benchmark-results-details.md for methods.
+--help starts no benchmark and needs no oracle. Use COMMAND --help for options.
+Benchmarks are local operations; Trident refuses to run them in CI.
+
+(pass) test:ci runs every test file except the reviewed exclusions, each with a reason [3.68ms]
+
+tests/ci-policy.test.ts:
+(pass) CI execution is rejected even when the generic indicator is explicitly false [0.22ms]
+(pass) a benchmark run refuses without exactly the pinned Mermaid oracle, and runs with it [1.23ms]
+
+tests/commands.test.ts:
+(pass) public help and command help require no product checkout or oracle [1809.44ms]
+(pass) project-specific source commands are rejected by the public CLI [48.26ms]
+(pass) a product source environment cannot relocate Trident oracle defaults [0.26ms]
+(pass) release version needs no renderer, oracle or compiled kit [12.29ms]
+(pass) reading a campaign in CI needs neither an oracle nor execution configuration [120.11ms]
+
+tests/community-declared-output.test.ts:
+(pass) collectors take a project only for the outputs its catalog binding declares [0.27ms]
+
+tests/comparison-report.test.ts:
+(pass) a Drawing comparison uses only cases every member has a verdict for [0.24ms]
+(pass) a Fidelity comparison keeps only scored files with no unassessed callback for any member [2.00ms]
+(pass) older Fidelity results and an empty common population produce no ranking claim [0.11ms]
+
+tests/compiled-artifact-version.test.ts:
+(pass) an explicit dart release cutoff survives a newer registry latest and ambient latest policy [2.81ms]
+(pass) an explicit bezel release cutoff survives a newer registry latest and ambient latest policy [0.49ms]
+(pass) an explicit termaid release cutoff survives a newer registry latest and ambient latest policy [0.71ms]
+
+tests/configuration-expectation.test.ts:
+(pass) implementation identifiers become exact advisories while every concrete setting remains required [6.78ms]
+(pass) timeline uses requested palette tokens and monochrome equality without a renderer brightness constant [1.30ms]
+(pass) git colors obey source-defined branch order and keep special glyph requests required [2.56ms]
+(pass) unsupported named themes and concrete variables fail closed rather than disappearing [4.36ms]
+(pass) redux role and rotation policies bind real node/group/route owners [1.22ms]
+(pass) canonical forest treemap requires named palette tokens without unrequested alpha or width [3.51ms]
+(pass) layout algorithm metadata is advisory while enclosure, members and shape stay required [0.31ms]
+(pass) documented mindmap depth policy binds root, child bodies and child-owned edges [0.85ms]
+(pass) radar explicit source colors and zero opacity become owned curve paint, retaining curve geometry settings [0.57ms]
+(pass) default skin has no inherited palette and explicit active tokens remain required individually [1.32ms]
+(pass) default disableMulticolor requires owned equality without selecting any fixed color [0.35ms]
+(pass) explicit owned style overrides win over palette defaults and retain authored widths [0.84ms]
+(pass) monochrome equality excludes fully lowered owner overrides and fails closed on unqualified styles [0.47ms]
+
+tests/davebench-admission.test.ts:
+(pass) SVG that a browser displays embedded in HTML is admitted outside the browser, and its strict-XML failure is reported separately [22.41ms]
+(pass) an output that draws nothing is admitted only for an input whose reviewed source draws nothing [2.56ms]
+(pass) the reviewed draws-nothing inputs map to the two DaveBench Gantt examples [185.51ms]
+(pass) the browser admits what it displays, reports strict XML separately, converts it to PNG and applies the empty-output rule [400.40ms]
+(pass) a CLI SVG that is not strict XML completes and carries the strict-XML reason [15.89ms]
+(pass) every failed input is recorded per run by reason while counts keep their rules [0.52ms]
+(pass) equal completion with overlapping three-run time ranges shares a rank; separated ranges order by median [0.48ms]
+(pass) PNG rows record whether the PNG came from the project or from Trident conversion [0.27ms]
+
+tests/davebench-report.test.ts:
+(pass) reference-rejected inputs are those every reference SVG run failed with a parser or detection error [0.81ms]
+(pass) a candidate that renders a reference-rejected input gets no completion credit for it [2.12ms]
+(pass) failures split into execution, output admission and Trident PNG conversion [0.32ms]
+(pass) the renderer lists reference-rejected inputs and tabulates each format by failure kind [0.51ms]
+(pass) the published 0.4.0 report: Mermaid rejects four inputs and no project is credited for them [24.88ms]
+(pass) the pinned Mermaid oracle rejects those sources and accepts the external-image source the reference failed to render [596.99ms]
+(pass) spot-checks can read a CLI output through the measured call path; measurement passes no hook [31.79ms]
+
+tests/davebench-reporting.test.ts:
+(pass) a documentation example is grouped by the diagram type its first statement declares [0.21ms]
+(pass) family completion uses the run the league count comes from and its recorded failures [0.53ms]
+(pass) collections without case families or per-case failures produce no family page [0.06ms]
+(pass) Trident's PNG conversion of a project's SVG does not count again in the synthesis [0.61ms]
+(pass) league tables label PNG origin, report strict-XML invalidity and name rows with identical outcomes [1.71ms]
+(pass) matching outcomes need every shared lane, DaveBench per-case outcomes included [0.83ms]
+
+tests/davebench-terminal.test.ts:
+(pass) persistent terminal calls await the actual API, return only timing and outcome, and do not admit empty returns [95.58ms]
+(pass) a missing public terminal API blocks initialization rather than counting every input as a renderer failure [38.25ms]
+(pass) MermaidTUI uses its exported pipeline so caught error strings cannot receive render-completion credit [33.69ms]
+(pass) native counter invocations use the same awaited transport without requiring a JavaScript renderer module [51.36ms]
+(pass) native terminal calls count exit status, admit only usable text, and kill a timed-out process [77.06ms]
+(pass) terminal rankings retain their own completion-first comparison independently of image formats [0.27ms]
+
+tests/davebench-validity.test.ts:
+(pass) PNG evidence purposes retain full mechanical validation without unused content or identity [103.57ms]
+(pass) PNG ancillary chunk work is bounded independently of encoded bytes [50.02ms]
+(pass) terminal admission rejects empty, error and echoed output but keeps real drawings [0.38ms]
+(pass) source printed back inside a frame or fence is an echo, not a drawing [0.20ms]
+(pass) an error phrase that the source itself contains is an authored label, not a failure [1.05ms]
+(pass) serialized SVG admission needs a sized svg root and no error placeholder; an empty drawing is not an error [1.85ms]
+(pass) PNG admission decodes complete image data instead of trusting a plausible header [16.15ms]
+(pass) APNG format admission decodes its default image without certifying animation content [1.10ms]
+(pass) a fallback render drawn from the source text is not a completion [1.06ms]
+(pass) raw statements leave out authored labels, accessibility prose and class members [0.10ms]
+(pass) terminal output that boxes each body line of the source is a fallback, not a drawing [0.77ms]
+
+tests/davebench.test.ts:
+(pass) CLI deadlines kill descendants that retain the process pipes [609.78ms]
+(pass) native PNG stdout bindings write to a regular scratch file that is admitted after the clock and then removed [82.51ms]
+(pass) completion wins before speed, speed breaks equal completion, exact ties share ranks and incomplete runs remain unranked [0.66ms]
+(pass) time breaks equal completion only between rows with the same boundary kind [0.39ms]
+(pass) documentation extraction retains duplicate blocks and excludes a Mermaid fence inside a Markdown example [15.73ms]
+(pass) missing API durations cannot win a time tie, and typed boundaries govern new measurements [0.38ms]
+(pass) documentation extraction names the missing Mermaid checkout or commit [5.47ms]
+(pass) browser delivery is limited to the verified main and ZenUML asset bytes [570.47ms]
+(pass) the browser runner awaits completion, includes failed-call time and admits only usable outputs [647.29ms]
+
+tests/docs-drawings.test.ts:
+(pass) successful SVG return without source review never supplies a correctness pass; stale reviews fail admission [0.56ms]
+(pass) drawing correctness requires all planned content checks, with wrong arrows and missing evidence kept distinct [3.53ms]
+(pass) a configuration-only example has no nonblank-image requirement or correctness credit [0.03ms]
+(pass) a source-bound checker receipt cannot be reused after changing documentation expectations [0.30ms]
+
+tests/docs-source-admission.test.ts:
+(pass) all548 canonical source roles and exact semantic contracts match registered scoring data [38.42ms]
+(pass) edited canonical intent cannot manufacture a configuration exclusion or shrink its registered profile [0.39ms]
+(pass) self-consistent invented canonical facts receive unknown even with every declared synthetic check passed [0.49ms]
+(pass) editorial provenance edits and fixture source controls do not require a new canonical semantic identity [0.79ms]
+(pass) native Agentflow metadata profiles remain source-bound after static visual projection [0.27ms]
+
+tests/docs-source-review.test.ts:
+(pass) duplicate Git IDs hold drawing identity semantics without forcing event count, overwrite or invalid-source rejection [1.22ms]
+(pass) Venn title uses the raw TITLE terminal while quoted set/union labels use delimiters [0.42ms]
+(pass) literal IDs and labels do not inherit JavaScript object properties or unintended Markdown [7.23ms]
+(pass) written endpoints, reversed markers, multiplicity, hidden edges and grouping remain separate obligations [0.43ms]
+(pass) edge attribute updates never invent a visible node for the edge identifier [6.40ms]
+(pass) state triple-colon classes are neither labels nor transition captions [0.43ms]
+(pass) class declarations and members do not get consumed as CSS class directives [0.51ms]
+(pass) inline class assignments survive source style lowering for ordinary and block declarations [0.72ms]
+(pass) entity cardinality aliases, attributes, groups and layout remain explicit [0.60ms]
+(pass) sequence order, aliases, notes and activation retain more than common labels [0.34ms]
+(pass) numeric chart contracts preserve exact source quantities and authored axes [0.27ms]
+(pass) ordered chart and hierarchy controls preserve values and ancestry [0.36ms]
+(pass) new dialects retain domain obligations rather than masquerading as simple flowcharts [1.49ms]
+(pass) railroad contracts retain expression structure and grammar dialect [0.56ms]
+(pass) accessibility title and description are metadata obligations, distinct from painted title [0.14ms]
+(pass) unknown syntax and stale or contradictory review contracts cannot qualify; malformed CSS never invents a property [0.64ms]
+(pass) a source quantity mutation changes its independent expected answer and bound obligations [0.10ms]
+(pass) sequence box colors are separate from labels, while ordinary multiword labels remain intact [0.24ms]
+(pass) ordered JSON tables keep integer-key source order, nested paths and last duplicate values [0.63ms]
+(pass) JSON scalar-array grouping follows actual AST structure, never bracket-shaped ordinary object keys [0.50ms]
+(pass) point styles, Venn region membership and Wardley annotation coordinates stay in expected facts [0.39ms]
+(pass) ZenUML sync nesting, explicit async senders, returns and control regions preserve order [0.49ms]
+(pass) shared agentflow nodes stay at top level when referenced inside multiple flows [0.32ms]
+(pass) Agentflow uses its shipped rounded default for unshaped nodes and connectors without overwriting explicit domain shapes [1.78ms]
+(pass) Agentflow carried metadata stays in the native profile and literal provenance without manufacturing static drawing obligations [3.61ms]
+(pass) fontawesome glyph references are resource obligations rather than literal visible words [0.19ms]
+(pass) usecase label delimiters do not replace actor geometry or default ellipse semantics [1.86ms]
+(pass) ABNF prefix repetition cannot be consumed as postfix repetition on the preceding item [0.15ms]
+(pass) inline classes and compact edge tokens are grammar boundaries rather than node IDs [0.23ms]
+(pass) sequence fragments and branches bind their exact message ranges [0.23ms]
+(pass) ZenUML source-first explicit callers, bare returns and painted message comments remain explicit [0.14ms]
+(pass) a sequence box with only a color does not invent a visible caption [0.07ms]
+(pass) logging and navigation configuration is frozen provenance rather than a pixel obligation [0.39ms]
+(pass) authored radar legend intent and event fields after read dependencies remain explicit facts [0.19ms]
+(pass) visual contracts project unprinted ratios once while raw literal contracts preserve source quantities [0.15ms]
+(pass) class block colon members retain their owning class instead of inventing nodes [0.27ms]
+(pass) sequence arrow kinds follow the literal documentation table without invented arrowheads [0.19ms]
+(pass) sequence defaults, effective aliases and source-owned line breaks remain explicit [0.61ms]
+(pass) Mermaid named entities decode into their independently documented display characters [0.22ms]
+(pass) dialect-owned Markdown binds exact note and mindmap occurrences before flow adaptation [0.40ms]
+(pass) flowchart edge length requests use the right caption delimiter and stay advisory [0.41ms]
+(pass) flowchart Markdown facts bind exact node, group and edge owners despite duplicate text [0.22ms]
+(pass) Ishikawa distinguishes the problem from same-indent causes and nested causes [0.09ms]
+(pass) empty Cynefin and Wardley sources retain their diagram frameworks as mandatory domain facts [0.20ms]
+(pass) C4 named navigation and tag metadata never becomes a required painted label [0.36ms]
+(pass) class namespace paths preserve intermediate and syntactically nested containment while explicit flat mode stays flat [0.43ms]
+(pass) same-named lollipop interfaces remain separate occurrences owned by their classes [0.18ms]
+(pass) ER and requirement quoted Markdown separates raw IDs from owned displayed names and field text [0.30ms]
+(pass) state composite reopening preserves captions, special pseudostates omit ID paint, and concurrent region membership stays scoped [0.33ms]
+(pass) usecase generalization keeps its triangle without rewriting dashed include or extend arrows [0.36ms]
+(pass) duplicate Kanban task IDs are documented invalid-source controls and repair does not happen implicitly [0.17ms]
+(pass) the exact malformed animation fence keeps its edge owner, literal comma recovery and every active CSS property [0.74ms]
+(pass) Gantt frontmatter uses the declared YAML dialect without changing literal bytes, title precedence or fallback ticks [3.07ms]
+(pass) printed XY values are separately owned by bar, index, category and placement; line magnitudes are not invented bar labels [0.26ms]
+(pass) Git hidden labels have negative and owned visibility obligations without forbidding a same-text visible tag [0.15ms]
+
+tests/dom-free-qualification.test.ts:
+(pass) DOM-free qualification requires complete callback and audit equality, including faults hidden by equal pass counts [9.42ms]
+(pass) DOM-free qualification cannot cross an artifact, runner, or cohort change [0.89ms]
+(pass) a Node claim without the actual Node globals cannot qualify [2.57ms]
+(pass) an explicit upstream JSDOM directive is a complete constraint, without pretending Node executed it [1.67ms]
+(pass) identical completed collection failures can use Node without claiming callbacks or semantic credit [3.04ms]
+(pass) published DOM-free selections require complete equal observations for the recorded cohort [7.45ms]
+(pass) stack locations and editorial target metadata do not alter behavioural equality [2.36ms]
+(pass) an indented at line in an assertion payload retains its actual and expected values [2.10ms]
+(pass) programming-error origins remain distinct after stack position normalization [1.48ms]
+(pass) unclassified failures retain their operation context instead of matching by headline alone [3.44ms]
+
+tests/drawing-capture.test.ts:
+(pass) committed capture owns every returned output and reproduces terminal assessments [2516.78ms]
+
+tests/drawing-correctness.test.ts:
+(pass) the shared corpus retains the reviewed seed, adds real regression sources, and deduplicates repeated reproducers [61.92ms]
+(pass) a whole drawing requires every planned observation; source and representation gaps cannot earn passes [0.17ms]
+(pass) regression route checks detect a path through an unrelated node and a bad terminal tangent [138.49ms]
+(pass) full SVG assessment rejects wrong labels and missing connectors on independently drawn node controls [439.42ms]
+(pass) PNG evidence accepts an exact checked witness and withholds judgment for changed ink or dimensions [256.64ms]
+(pass) independent PNG observer reads actual pixels and cannot pass blank or dot-headed substitutes [1120.55ms]
+(pass) terminal regression geometry needs observed frames and orthogonal owned routes [62.97ms]
+(pass) shared PNG export serializes HTML labels and normalizes percentage SVG dimensions [106.88ms]
+(pass) reviewed contracts close lexical source gaps without changing renderer inputs [46.06ms]
+(pass) empty drawings need no differentiated ink; extra visible ink fails SVG and canonical PNG [514.38ms]
+(pass) normalized percentage SVG witnesses are freshly assessed before PNG gets correctness credit [219.86ms]
+(pass) a narrow raster pass cannot erase an exactly witnessed missing relationship [584.34ms]
+(pass) compound state glyphs use the shared reinspection chain and missing glyphs cannot pass [459.93ms]
+(pass) shared flowchart groups own external stems and only tiny qualified endpoint contacts [700.24ms]
+
+tests/drawing-environment-scope.test.ts:
+(pass) an edge label wrapped across rows outside a walled box is unknown, not missing [0.84ms]
+(pass) a wrapped label with an absent word, leaked syntax or scattered words stays incorrect [3.07ms]
+(pass) single-word labels never earn the wrapped-words downgrade [0.43ms]
+(pass) clipping measured in a fallback for an absent declared font is unavailable; installed fonts still fail [876.50ms]
+(pass) assessment fonts are the sorted, deduplicated fontconfig family list and its digest [99.25ms]
+
+tests/drawing-labels.test.ts:
+(pass) expected labels come from reviewed nodes, edges and named facts, not configuration [0.21ms]
+(pass) reviewed group labels are obligations and unreviewed families or source gaps stay unknown [0.29ms]
+(pass) SVG text includes HTML labels and excludes styles and accessibility metadata [0.08ms]
+(pass) terminal labels wrapped inside boxes are still found [0.51ms]
+(pass) overlapping terminal frames exhaust an observation budget instead of expanding in the controller [34.88ms]
+(pass) sparse wide terminal frames are observed within the unchanged work budget [45.36ms]
+(pass) raw source syntax in the output is a failure even when labels are present [0.30ms]
+(pass) label matching is exact apart from whitespace and wrapping [0.03ms]
+(pass) SVG label verdicts require visible, unclipped text rather than hidden DOM contents [874.08ms]
+(pass) SVG emergency wrapping preserves letters only at observed line boundaries [679.09ms]
+(pass) unresolved raw SVG syntax cannot earn credit through fragments or hidden exact matches [418.62ms]
+(pass) an empty diagram passes only without text; a case without labels is judged on raw syntax alone [0.45ms]
+(pass) a label written with an escape sequence is found in its visible forms [0.05ms]
+(pass) the static primitive label path preserves global unresolved-paint and visibility guards [470.30ms]
+(pass) sanitized SVG control labels use complete visible paint evidence and keep wrong or hidden labels failing [483.48ms]
+
+tests/drawing-obligations.test.ts:
+(pass) applicable obligations come from the reviewed source contract and are the same for every format [46.85ms]
+(pass) classification projects observer checks without inventing passes or failures [1.16ms]
+(pass) obligation summaries count applicable cases per lane and require the full case population [0.33ms]
+(pass) terminal regression geometry keeps the full drawing verdict and exposes per-criterion results [54.94ms]
+(pass) production obligation qualification and SVG controls separate clear, obstructed, steep, overlapping and mis-weighted drawings [5531.50ms]
+
+tests/drawing-observer-contract.test.ts:
+(pass) capture storage failure blocks collection without blaming a successful renderer [42.30ms]
+(pass) terminal observer exercises independent positive and negative controls [0.96ms]
+(pass) partial replay publishes the current policy only on reassessed formats [90.00ms]
+(pass) reassessment observes retained output bytes, preserves collection time and detects tampering [135.16ms]
+
+tests/drawing-png.test.ts:
+(pass) PNG lane credits only labels read whole in confident words; unread labels stay unknown [1.21ms]
+(pass) PNG lane fails only on positive pixel evidence [0.28ms]
+(pass) the PNG lane applies only where no SVG or terminal lane assesses the same drawing [1.26ms]
+(pass) PNG profile is named and bound to its reader, judge and controls [0.50ms]
+(pass) PNG controls pass through the real reader and judge [2204.43ms]
+(pass) retained PNG outputs keep their bytes and are never read as text [1.10ms]
+(pass) PNG obligations are unassessed except a missing drawing [43.62ms]
+(pass) a merged PNG lane joins the published formats and gives a PNG-only project its Drawing component [0.55ms]
+(pass) the Drawing bundle binds its own target without disturbing the DaveBench receipt [28.19ms]
+(pass) a Drawing run that would block Mermaid Flutter for want of its drawing bundle is refused [1.39ms]
+(pass) reassessing retained PNGs runs the reader and judge again and keeps admission refusals [2623.62ms]
+
+tests/drawing-report.test.ts:
+(pass) the obligation axis is added beside unchanged label verdicts with explicit coverage [0.83ms]
+(pass) obligation evidence from another corpus, lane set or missing-drawing record is rejected [0.34ms]
+(pass) reviews sit beside mechanical counts, never change them, and flag contradicted failures as candidate defects [0.64ms]
+(pass) review files must state the published mechanical verdict and evidence any contradiction [0.31ms]
+(pass) committed obligation and review evidence matches the published Drawing result and its capture [65.41ms]
+
+tests/drawing-structure.test.ts:
+(pass) structural checks distinguish edge direction, missing heads, multiplicity and source order from intact labels [615.20ms]
+(pass) production structure qualification covers graph families and real quadrant marker/caption clearance [2893.97ms]
+(pass) terminal structure needs actual routes and arrow direction; labels alone earn no credit [2.69ms]
+(pass) layout diagnostics require qualified owners and reject measured overlap and contradictory source orders [0.22ms]
+
+tests/edge-pattern-expectation.test.ts:
+(pass) enabled animation leaves its unspecified dash skin advisory while preserving every temporal and marker request [4.22ms]
+(pass) explicit class dash supersedes base solidity, while thick weight and disabled animation remain required [1.04ms]
+(pass) shared source lowering contains no default animation dash constants and handles exact authored patterns [0.08ms]
+(pass) unqualified multiple-class priority or CSS values cannot invent an effective dash pattern [0.49ms]
+
+tests/event-data-expectation.test.ts:
+(pass) unused data-record changes cannot change the visible field contract, while every used field is owned and required [0.72ms]
+(pass) reference-ID renaming with identical records is not a printed ID obligation [0.12ms]
+(pass) resolved reference replaces inline body, retaining superseded values and native alias data exactly [0.39ms]
+(pass) unresolved or ambiguous definitions remain fail-closed and cannot invent empty/default field values [0.14ms]
+
+tests/evidence-contract.test.ts:
+(pass) a correct verdict is constructed only from the complete bound observation set [0.47ms]
+(pass) stale source/expectations, duplicate or unplanned checks cannot earn passing credit [0.40ms]
+(pass) admitted evidence is immutable and cannot be upgraded after validation [0.08ms]
+(pass) recovered output can retain unknown clocks without inventing zero or a measurement window [0.36ms]
+
+tests/fidelity-agentic-source.test.ts:
+(pass) no jison-style location is added to Agentic parse errors, as none is added for any other candidate [0.02ms]
+(pass) Agentic source parser capability selection preserves the full input and never retries a rejection through the editing parser [0.11ms]
+(pass) Agentic source classes expose native attributes, methods, annotations, styles and nested namespace declarations [1.98ms]
+(pass) Agentic class mapping retains unknown declaration and classifier information instead of inventing it [0.47ms]
+(pass) Agentic source sequence can observe notes, boxes and actors independently of ambiguous statement order [1.06ms]
+(pass) Agentic source sequence interleaves unambiguous notes and activation markers with native arrow ends [0.26ms]
+(pass) Agentic source sequence preserves exact editing-model order where semantic records exist [0.27ms]
+(pass) Agentic public ER model exposes typed attributes, cardinalities and class definitions [0.50ms]
+(pass) Agentic public UseCase model retains declaration order and source spans without claiming absent AST tables [0.74ms]
+(pass) Agentic public AgentFlow model uses its existing reviewed graph and metadata view [0.40ms]
+(pass) Agentic HEAD typed notes and activation statements retain their source order without reading raw lines [0.67ms]
+
+tests/fidelity-bridge-binding.test.ts:
+(pass) qualification binds bridge executables, scripts and generated WASM at unchanged paths [0.97ms]
+(pass) Python bridge qualification binds installed package bytes as well as retained wheels [0.57ms]
+(pass) a completed generated-parser cache cannot hide altered glue or WASM [3.98ms]
+(pass) Python parser execution ignores stale bytecode even when its timestamp still matches [44.49ms]
+
+tests/fidelity-bridges.test.ts:
+(pass) a project-reported diagram type matches only its own family [0.14ms]
+(pass) every project without an importable synchronous parser per family has a registered parser bridge [0.04ms]
+
+tests/fidelity-chart-facts.test.ts:
+(pass) retained real XY, quadrant and radar drawings pass their owned chart value checks [1038.23ms]
+(pass) changed XY bar, line and source category order cannot retain correct fact credit [528.29ms]
+(pass) extra XY series and invisible or ambiguously owned chart content are not correct [581.44ms]
+(pass) actual quadrant points, exact inventory and axis roles are independently checked [603.55ms]
+(pass) radar detects altered radial values, swapped labels, extra curves and hidden geometry [1098.44ms]
+(pass) renderer IDs, metadata and CSS class names cannot supply ownership [845.88ms]
+(pass) multiple named lines use legend ownership; swapping names cannot preserve credit [330.48ms]
+(pass) later opaque rectangles cannot leave hidden chart semantics qualified [476.64ms]
+(pass) an extra partial line cannot disappear from the XY series inventory [177.48ms]
+(pass) numeric range and category labels must own actual ticks rather than borrow other text [530.77ms]
+(pass) a named unique curve cannot borrow its label from unrelated text [231.91ms]
+(pass) flat background camouflage and subpixel effective opacity cannot qualify chart values [540.75ms]
+
+tests/fidelity-class-namespaces.test.ts:
+(pass) mermaid_core: Mermaid's namespace hierarchy from the recorded dotted ids; a brace-nested block keeps its bare id [1.76ms]
+(pass) zombie-mermaid, beautiful-mermaid, ascii-mermaid, vitepress and XMermaid derive the same hierarchy from their written names [1.42ms]
+(pass) Frankenmermaid: dotted keys follow the shared rule; a brace-nested child keeps its bare key and stays unmapped [0.87ms]
+(pass) agentic-mermaid's view builds its qualified paths with the same shared rule [0.39ms]
+
+tests/fidelity-control.test.ts:
+(pass) the executing import rewriter belongs to the sealed runtime dependency closure [64.99ms]
+(pass) control reuse binds selected source and installed bytes while allowing relocation [1717.28ms]
+(pass) a reuse receipt cannot bless altered or missing native/audit evidence [2.58ms]
+(pass) release labels and notes preserve Node qualification; dependency bytes and assertions revoke it [994.85ms]
+(pass) worker identity follows transitive imports and reexports without including inactive sources [13.69ms]
+(pass) a changed bridge invalidates only its own candidate qualification [240.11ms]
+(pass) package scope affects execution even though the release label does not [1.26ms]
+
+tests/fidelity-coverage.test.ts:
+(pass) source slices keep a fixed denominator, repeated callback titles and missing work [0.75ms]
+
+tests/fidelity-document-rails.test.ts:
+(pass) retained full-height wave document rails 3 [694.42ms]
+(pass) retained full-height wave document rails 6 [601.67ms]
+(pass) retained full-height wave document rails 199 [506.97ms]
+(pass) a document owns its actual complete rails across curved and polygonal wave representations [2522.37ms]
+(pass) an inset line cannot borrow a missing wall, short rail, absent divider or wrong silhouette [5194.53ms]
+
+tests/fidelity-domain-completion.test.ts:
+(pass) retained completion witnesses preserve actual source and owning public return provenance [8.89ms]
+(pass) neutral brightness preserves exposed timeline paint and cannot hide text or excuse arbitrary filters [1117.15ms]
+(pass) brightness is evaluated after filtering when foreground and backdrop become identical [171.87ms]
+(pass) multiline timeline captions retain exact text and measured period and section ownership [1976.47ms]
+(pass) duplicate event basenames require their actual type-owned namespace rows [974.85ms]
+(pass) treemap currency and percent formats require every actual owned amount [1032.70ms]
+(pass) a Kanban priority is a card-owned category stripe, not a literal or arbitrary accent [607.05ms]
+(pass) packet byte-color overrides bind the actual field-owned start endpoints [724.50ms]
+(pass) XY explicit ranges use independently calibrated axis gutters and preserve wrong-scale controls [1759.43ms]
+(pass) radar polygon vertices and exposed curve tokens remain independently required [5108.33ms]
+(pass) absolute Gantt calendars also prove excluded-day durations and clock milestone midpoints [1304.34ms]
+(pass) C4 actual route-midpoint caption offsets: 48 [11156.31ms]
+(pass) C4 actual route-midpoint caption offsets: 49 [11008.77ms]
+(pass) a moved C4 caption cannot retain its source offset [10916.46ms]
+(pass) unsupported C4 caption anchors remain unqualified [11109.46ms]
+(pass) Wardley empty inventories, scoped captions, inertia and cumulative stage boundaries are physical facts [2054.95ms]
+(pass) Wardley force arrows preserve physical direction and source anchor without fitted positions [920.91ms]
+(pass) treemap requested minimum outer padding binds all actual ink geometry [474.66ms]
+(pass) curved multiply ribbons require bound ports, resolved alpha and actual contrast through overlays [4462.41ms]
+(pass) transparent HTML space cannot be mistaken for paint over Venn captions [5716.23ms]
+(pass) treemap class definitions bind every exact hierarchy attachment, including own value rows [823.71ms]
+
+tests/fidelity-domain-facts.test.ts:
+(pass) retained public outputs and exact source bytes retain immutable provenance [42.55ms]
+(pass) retained physical domain facts: requirement-mermaid.svg [160.32ms]
+(pass) retained physical domain facts: timeline-mermaid.svg [152.43ms]
+(pass) retained physical domain facts: timeline-pele.svg [148.16ms]
+(pass) retained physical domain facts: journey-mermaid.svg [189.74ms]
+(pass) retained physical domain facts: journey-authored-agentic.svg [153.83ms]
+(pass) retained physical domain facts: mindmap-shaped-mermaid.svg [228.08ms]
+(pass) retained physical domain facts: gantt-mermaid.svg [279.27ms]
+(pass) retained physical domain facts: packet-mermaid.svg [243.47ms]
+(pass) retained physical domain facts: packet-pele.svg [203.04ms]
+(pass) retained physical domain facts: kanban-mermaid.svg [133.49ms]
+(pass) retained physical domain facts: treeview-mermaid.svg [129.12ms]
+(pass) retained physical domain facts: venn-mermaid.svg [863.25ms]
+(pass) retained physical domain facts: venn-pele.svg [627.77ms]
+(pass) retained physical domain facts: wardley-mermaid.svg [162.36ms]
+(pass) retained physical domain facts: railroad-mermaid.svg [276.95ms]
+(pass) retained physical domain facts: railroad-abnf-mermaid.svg [177.83ms]
+(pass) retained physical domain facts: railroad-ebnf-mermaid.svg [187.43ms]
+(pass) retained physical domain facts: railroad-peg-mermaid.svg [271.55ms]
+(pass) retained physical domain facts: eventmodeling-mermaid.svg [157.59ms]
+(pass) retained physical domain facts: zenuml-mermaid.svg [177.12ms]
+(pass) requirement fields have body owners and an exact inventory [277.01ms]
+(pass) timeline events cannot borrow another period column or gain extra captions [279.86ms]
+(pass) journey absolute scores do not fit an expected relative ordering [734.52ms]
+(pass) radar legend requests bind every exact curve label and color swatch to actual curve paint [1486.71ms]
+(pass) a structural actor heading is bound to the visible legend and score ticks remain absolute [287.67ms]
+(pass) mindmap endpoint covers allow only the actual exposed owned route [686.05ms]
+(pass) Gantt uses independent printed calendar ticks for absolute starts and dependencies [893.01ms]
+(pass) packet endpoints, extra rectangles and wrapped rows cannot reduce to relative width agreement [587.67ms]
+(pass) Kanban cards must remain in their owned source column [155.28ms]
+(pass) tree hierarchy requires indentation and physical parent connectors [286.64ms]
+(pass) Venn set and intersection membership derive from physical circles [1108.98ms]
+(pass) Wardley components, dependencies and evolution targets use the painted map frame [494.49ms]
+(pass) railroad grammar uses actual alternatives, terminal/reference shapes and wires [926.53ms]
+(pass) event frames require their kind, exact route inventory and source chronology [289.89ms]
+(pass) ZenUML events bind actual captions, arrows, stroke and chronology [585.24ms]
+(pass) qualified ZenUML creation and external-call events retain complete inventories and unknown event kinds stay required [544.39ms]
+(pass) opaque alternatives and later paint cannot gain domain credit from metadata or labels [2118.20ms]
+(pass) arbitrary renderer classes and generated IDs supply no domain facts [859.25ms]
+(pass) retained Wardley evolution arrows expose their real shortened painted tips [305.21ms]
+(pass) source-reviewed Wardley pipeline groups preserve shared visibility and every member evolution [1395.23ms]
+(pass) Wardley label offsets bind the actual painted first-glyph baseline to its owned component [600.23ms]
+(pass) empty Git branches retain owned names and documented lane order without invented native head dots [1483.05ms]
+(pass) qualified event identity and data bind the measured caption and enclosing typed namespace lane [1421.77ms]
+
+tests/fidelity-domain-integration.test.ts:
+(pass) the full SVG observer binds requirement enum formatting and relationship captions to their owners [869.38ms]
+(pass) event lane headings require their enclosing row geometry and cannot hide an extra authored-looking body [511.27ms]
+(pass) optional pie percentages are independently quantitative and cannot replace requested absolute data [680.51ms]
+(pass) fishbone nodes and logical edges are owned by complete rooted branch geometry [543.90ms]
+(pass) qualified event identities require their own typed namespace rows and complete owned scalar data [549.42ms]
+(pass) the full observer binds qualified ZenUML creation and external caller routes independently [596.05ms]
+(pass) packet MSB-first rows obey declared descending order and retain contradictory spans [1078.52ms]
+
+tests/fidelity-environments.test.ts:
+(pass) environment receipts reject wrong globals, duplicate files and receipts outside the plan [0.24ms]
+(skip) the actual Vitest configuration routes separate files to Node and JSDOM
+(skip) the actual Vitest runner loads a public native package from a separate artifact cache
+
+tests/fidelity-final-domain-fixes.test.ts:
+(pass) retained public output and authored source identities are exact [2.55ms]
+(pass) an exposed title uses already qualified actual glyph ink: 330 [5150.40ms]
+(pass) an exposed title uses already qualified actual glyph ink: 497 [2187.93ms]
+(pass) an exposed title uses already qualified actual glyph ink: 498 [2134.31ms]
+(pass) an exposed title uses already qualified actual glyph ink: 499 [1445.83ms]
+(pass) Doc Ref heading presentation preserves complete owned reference values [1764.09ms]
+(pass) C4 complete bracket rows are presentations owned by actual header stacks: 48 [10925.04ms]
+(pass) C4 complete bracket rows are presentations owned by actual header stacks: 49 [10869.96ms]
+(pass) C4 complete bracket rows are presentations owned by actual header stacks: 52 [1170.10ms]
+(pass) C4 complete bracket rows are presentations owned by actual header stacks: 53 [1304.58ms]
+(pass) a known C4 badge cannot exempt a separate undeclared body [10787.06ms]
+(pass) a C4 badge cannot borrow an unrequested kind [10900.95ms]
+
+tests/fidelity-git-facts.test.ts:
+(pass) retained Git outputs bind original project bytes and literal source hashes [4.61ms]
+(pass) complete retained Git commit/parent/lane facts 270 [253.53ms]
+(pass) complete retained Git commit/parent/lane facts 271 [226.51ms]
+(pass) complete retained Git commit/parent/lane facts 272 [173.85ms]
+(pass) complete retained Git commit/parent/lane facts 274 [222.75ms]
+(pass) complete retained Git commit/parent/lane facts 275 [304.84ms]
+(pass) complete retained Git commit/parent/lane facts 280 [363.94ms]
+(pass) complete retained Git commit/parent/lane facts 287 [240.01ms]
+(pass) complete retained Git commit/parent/lane facts 294 [336.58ms]
+(pass) missing and duplicated actual parent routes fail, while independent heads remain proven [634.74ms]
+(pass) reverse X and highlight bodies require their actual complete primitive geometry [777.29ms]
+(pass) foreign interior covers and unrelated text cannot borrow endpoint-caption ownership [717.77ms]
+(pass) unprojected images and uses, and primitive strokes, cannot hide an owned Git parent route [1532.76ms]
+(pass) actual authored label/tag ownership and generated-ID independence [937.95ms]
+(pass) parallel generation alignment is measured independently against both retained outputs [834.46ms]
+(pass) source-suppressed headings and captions never remove topology or tag obligations [1345.30ms]
+(pass) authored tag paint rejects contrary values and unsupported cherry semantics remain unknown [1293.95ms]
+(pass) cherry-pick preserves visible copy origin and provenance while selected diff-base captions remain advisory [1366.44ms]
+(pass) independent retained Pele lane and commit geometry uses the same source contract [361.19ms]
+(pass) ordinary independent-branch commits retain global chronology even with all parents adapted [320.93ms]
+(pass) parent strokes cannot gain visibility from geometry when matching the painted background [395.12ms]
+
+tests/fidelity-graph-completion.test.ts:
+(pass) retained graph contours and topology under owned font bytes: 0 [504.28ms]
+(pass) retained graph contours and topology under owned font bytes: 151 [605.77ms]
+(pass) retained graph contours and topology under owned font bytes: 155 [351.99ms]
+(pass) retained graph contours and topology under owned font bytes: 166 [585.18ms]
+(pass) retained graph contours and topology under owned font bytes: 170 [330.36ms]
+(pass) retained graph contours and topology under owned font bytes: 26 [521.02ms]
+(pass) retained graph contours and topology under owned font bytes: 424 [595.88ms]
+(pass) retained graph contours and topology under owned font bytes: 30 [363.70ms]
+(pass) retained graph contours and topology under owned font bytes: 308 [331.51ms]
+(pass) retained graph contours and topology under owned font bytes: 182 [337.79ms]
+(pass) retained graph contours and topology under owned font bytes: 183 [2849.24ms]
+(pass) retained graph contours and topology under owned font bytes: 184 [405.11ms]
+(pass) retained graph contours and topology under owned font bytes: 185 [393.47ms]
+(pass) retained graph contours and topology under owned font bytes: 189 [430.14ms]
+(pass) retained graph contours and topology under owned font bytes: 198 [1505.95ms]
+(pass) retained graph contours and topology under owned font bytes: 207 [2714.56ms]
+(pass) retained graph contours and topology under owned font bytes: 54 [622.00ms]
+(pass) graph family admission requires all actual endpoints, markers and exact multiplicity [3353.52ms]
+(pass) straight cubic polygons preserve shape while bowed or wrong silhouettes cannot borrow it [615.07ms]
+(pass) stadium contours and separate coincident borders supply measured visible ink [1439.70ms]
+(pass) unprinted glyph ownership is unique before its independently measured shape is compared [2183.05ms]
+(pass) marker approach uses its measured direction and extent with scale-invariant unique ownership [1623.72ms]
+
+tests/fidelity-graph-families.test.ts:
+(pass) group membership has its own planned obligation, including declared empty inventories [0.16ms]
+(pass) new polygon and compound outlines require actual silhouette and internal strokes [765.05ms]
+(pass) curved document and cylinder silhouettes require their real waves and cap topology [1655.86ms]
+(pass) nested containers prove exact immediate members and reject borrowed descendant membership [555.96ms]
+(pass) a source node may be included by both its ancestor group and its nested subgroup [354.20ms]
+(pass) usecase stereotypes own actual glyph rows outside bare bodies and within combined text elements [400.17ms]
+(pass) a JSON title header cannot prove its data rows absent from an unowned table body [513.54ms]
+(pass) mermaid retained sequence headers and complete loop interval use physical ownership [1026.59ms]
+(pass) pele retained sequence headers and complete loop interval use physical ownership [1118.68ms]
+(pass) class annotations and cardinalities cannot borrow a matching label from the wrong endpoint or class [510.19ms]
+(pass) actual inline ER bars, optional circle and crow-foot topology prove endpoint cardinality [714.79ms]
+(pass) architecture side ports and alignment bind actual endpoints and service centers [603.14ms]
+(pass) block grid order and spans use one measured column lattice [545.49ms]
+(pass) anonymous block boundaries bind exact descendant ink before receiving a source identity [366.41ms]
+(pass) state parallel regions require real dashed partitions and exact member ownership [585.47ms]
+(pass) unlabelled state roles are assigned only after unique actual glyph adjacency and scope [1138.78ms]
+(pass) a hidden intermediate connector cannot pass because both visible endpoints and captions are correct [565.65ms]
+(pass) decorated class rows need actual generic text, italic abstract methods and underlined static members [1044.68ms]
+(pass) source style selections compile to owned body and text paint without matching class names [458.01ms]
+(pass) C4 elements own all visible properties, including a separate type and exact description [535.62ms]
+(pass) C4 type technology and description values cannot swap their visible field roles [333.93ms]
+(pass) an external usecase actor label needs a real connected head, spine, arms and legs [574.54ms]
+(pass) C4 explicit row limits are falsifiable even when another requested style offset is unknown [556.84ms]
+(pass) note line breaks need the actual owned note body and separate physical glyph rows [389.88ms]
+(pass) stroke-only outline exposure rejects full and partial opaque stroke overpaint [673.94ms]
+(pass) a white fill cover cannot replace an erased node outline on the white canvas [1709.71ms]
+
+tests/fidelity-graph-fragments.test.ts:
+(pass) a real alt frame owns both branches; an internal separator is not an outer frame border [743.87ms]
+
+tests/fidelity-graph-integration.test.ts:
+(pass) retained graph integration bytes and their independent literal source remain immutable [124.13ms]
+(pass) owned node silhouettes cannot earn correctness beneath an opaque cover painted before the label [1419.95ms]
+(pass) an unowned camouflaged cover over a connector stem withholds the integrated route pass [577.39ms]
+(pass) mermaid retained state discs and multi-layer final rings survive the integrated route reinspection [2449.25ms]
+(pass) mermaid retained C4 person owns its actual head and torso across different SVG classes [858.67ms]
+(pass) pele retained state discs and multi-layer final rings survive the integrated route reinspection [769.85ms]
+(pass) pele retained C4 person owns its actual head and torso across different SVG classes [926.89ms]
+(pass) C4 endpoint contact cannot be borrowed by a foreign stroke, image or unbound relationship [908.89ms]
+(pass) native retained UML field notation preserves actual name, type and access without requiring source spelling [601.16ms]
+(pass) native composite header panels remain body ink when every renderer-specific class is removed [849.15ms]
+(pass) mermaid retained composite span calibration uses differing actual widths at the same column [764.12ms]
+(pass) pele retained composite span calibration uses differing actual widths at the same column [751.05ms]
+
+tests/fidelity-graph-retained-contradictions.test.ts:
+(pass) retained nested class generic types preserve every angle depth and type token [1126.15ms]
+(pass) retained class cardinalities belong to the uniquely nearest actual route endpoint [1751.07ms]
+(pass) retained filled concave sequence chevron 364 has a source-consistent open V contour independent of SVG fill syntax [3107.63ms]
+(pass) retained filled concave sequence chevron 400 has a source-consistent open V contour independent of SVG fill syntax [3058.80ms]
+(pass) retained filled concave sequence chevron 401 has a source-consistent open V contour independent of SVG fill syntax [3113.16ms]
+(pass) retained sequence condition 394 has a complete bracketed soft-wrapped caption [572.96ms]
+(pass) retained sequence condition 395 has a complete bracketed soft-wrapped caption [889.26ms]
+
+tests/fidelity-graph-retained-shapes.test.ts:
+(pass) retained actual compound shape 180 owns its real corners and divider/ridge paint [285.36ms]
+(pass) retained actual compound shape 181 owns its real corners and divider/ridge paint [277.37ms]
+(pass) retained actual compound shape 193 owns its real corners and divider/ridge paint [1404.72ms]
+(pass) retained actual compound shape 195 owns its real corners and divider/ridge paint [273.75ms]
+(pass) retained actual compound shape 197 owns its real corners and divider/ridge paint [294.14ms]
+
+tests/fidelity-import-boundary.test.ts:
+(pass) unused imports permit native observations while unavailable uses, faults and wrong results keep their verdicts [40.47ms]
+
+tests/fidelity-ledger.test.ts:
+(pass) a reference render failure keeps planned ink evidence in the denominator and prevents a complete case claim [1.03ms]
+(pass) an omitted peer criterion cannot disappear from a common baseline-qualified comparison [1.98ms]
+(pass) failed workflow setup withholds qualified postcondition credit while preserving the observed fact [0.30ms]
+(pass) capability-specific serializers remain visible without creating a fictitious Mermaid API denominator [0.36ms]
+(pass) authored nodes, relationships and font configuration declare checks before observation [0.52ms]
+
+tests/fidelity-line-breaks.test.ts:
+(pass) owned glyph rows, not DOM newlines, prove explicit source breaks [1451.00ms]
+(pass) mermaid real sibling text/tspan actor lines qualify the same owned source contract [577.23ms]
+(pass) pele real sibling text/tspan actor lines qualify the same owned source contract [512.20ms]
+(pass) a route caption equal to a node title remains a separate physically owned text occurrence [141.98ms]
+
+tests/fidelity-model-concept-review-2026-11-15.test.ts:
+(pass) the 2026-11-15 review is well formed: one verdict per concept, every probe has its source [0.20ms]
+(pass) the views give exactly the reasons the 2026-11-15 review confirmed for the probed models [3.97ms]
+
+tests/fidelity-model-concept-review.test.ts:
+(pass) agentic-mermaid 0.5.6 keeps the accessibility description its parse result records (flowchart, ER, gantt, class, radar) [1.01ms]
+(pass) agentic-mermaid 0.5.6 keeps a class's style statements and an edge's written animate [0.69ms]
+(pass) a class statement on a subgraph is read from the native model that records it [1.33ms]
+(pass) zombie-mermaid 5.17.0 keeps a sequence title; beautiful-mermaid's parser skips it [0.32ms]
+(pass) zombie-mermaid 5.17.0 class relations: 'link', 'dashed-link' and a dashed lollipop carry their line [0.17ms]
+(pass) an entity alias is read where the native model keeps it, and Mermaid labels the entity by its name [0.91ms]
+(pass) zombie-mermaid's state note side is its note edge's direction in the versions that write it [0.92ms]
+(pass) Bezel's agentflow view leaves emitWarning and emitError to the bridged database [0.33ms]
+(pass) the termaid bridge reports termaid.parse()'s own dispatch for a family it has no parser for [94.19ms]
+(pass) the mmdr bridge reports parse_mermaid's own result for a family its DiagramKind has no variant for [10.39ms]
+
+tests/fidelity-namespace.test.ts:
+(pass) cross-family imports bind each parser and database to its own diagram family [0.12ms]
+(pass) unused unknown imports survive loader reflection; observing or invoking them remains a gap [0.33ms]
+
+tests/fidelity-native-bindings.test.ts:
+(pass) a test's own jison database sees the calls a candidate's parser makes on its database class [32.06ms]
+(pass) a database member or callback protocol the capability review found in the public API is an adapter limitation [29.73ms]
+(pass) a stateful bridge runs a test's database calls on the candidate's own model [137.01ms]
+(pass) a stateful bridge replays the whole history of one database [61.26ms]
+(pass) Bezel's bridge runs its own public database methods on its own model [12.65ms]
+
+tests/fidelity-outcome-kinds.test.ts:
+(pass) an unsupported verdict is native only when the candidate's own code reported it [1.20ms]
+(pass) every capability assessment names its basis [0.34ms]
+(pass) case rows carry the kind of an unsupported verdict from the audit, else from its reason [0.91ms]
+(pass) merged results count each outcome kind per project; unverified verdicts stay unassessed [14.45ms]
+(pass) a withdrawn assessment is listed as a native capability Trident has not bound yet [0.26ms]
+(pass) a family parse reported against the shared request is Trident's mismatch, not a native refusal [0.36ms]
+
+tests/fidelity-paint-values.test.ts:
+(pass) pie weights bind actual wedge areas to authored legend labels instead of trusting correct native numbers [1802.38ms]
+(pass) bar positions must encode independently authored values even when every expected label and bar remains [403.68ms]
+(pass) packet fields preserve actual owned width and bit order, not just field names [233.16ms]
+(pass) quadrant coordinates come from uniquely owned dots in four distinct actual regions [350.95ms]
+(pass) treemap sibling areas and gantt durations reject wrong geometry even with retained labels [707.50ms]
+(pass) weighted Sankey edges require bounded owned endpoints and distinct weighted paint [361.44ms]
+(pass) journey relative scores observe actual task-owned glyph order [313.89ms]
+(pass) radar values measure drawn curve intersections rather than retained legend or model values [329.06ms]
+
+tests/fidelity-paint.test.ts:
+(pass) actual Mermaid drop shadow preserves source ink without granting arbitrary filters paint credit [1008.30ms]
+(pass) actual painted endpoints and multiplicity are independent of correct labels and model expectations [1180.91ms]
+(pass) positive-alpha labels cannot earn visible credit when their opaque node backdrop has the same colour [783.34ms]
+(pass) an extra explicitly identified but unbound route cannot earn exact multiplicity credit [136.80ms]
+(pass) one missing node body cannot borrow a surrounding cluster while another body remains distinct [136.85ms]
+(pass) group labels bind their own containers without letting nodes borrow the same group outline [500.37ms]
+(pass) collapsed or hidden source content cannot pass merely because the requested outer labels are present [606.44ms]
+(pass) unprojected marker grammar cannot invent an arrow: L0 0 L6 3 L0 6 Z [124.37ms]
+(pass) unprojected marker grammar cannot invent an arrow: M0 0 L6 3 M0 6 [125.85ms]
+(pass) unprojected marker grammar cannot invent an arrow: M0 0 L6,,3 L0 6 Z [149.82ms]
+(pass) browser paint rejects hidden and clipped authored labels, not just missing SVG text [986.35ms]
+(pass) image representation/prerequisite gaps stay unknown while exact decoded nonvisible geometry fails [1600.92ms]
+(pass) every relationship label belongs to its actual owned route, even when all endpoints and text counts are correct [333.79ms]
+(pass) marker ownership distinguishes inheritance, composition and inline arrowheads without classifying decorations as directed arrows [593.49ms]
+(pass) requested font size is checked on every authored text run rather than one convenient element [285.44ms]
+(pass) owned node fill and edge stroke effects cannot be satisfied by unrelated matching decorations [558.45ms]
+(pass) barbed four-vertex arrows are concave directional heads rather than convex cardinality diamonds [283.28ms]
+(pass) actual sequence messages exclude painted actor lifelines and nested outlines retain node ownership [441.13ms]
+(pass) rich foreignObject leaves remain actual authored text and logical tree groups do not imply enclosure [333.33ms]
+(pass) C4 person relationships can attach to the actual compound head rather than an unrelated body rectangle [284.14ms]
+(pass) actual Mermaid open-arrow legs retain direction across a repeated moveto apex [642.24ms]
+(pass) actual ZenUML inline SVG heads and reflected arrows determine reciprocal physical direction [322.65ms]
+(pass) actual ZenUML activations, self calls, and return polylines stay owned by their drawn actors [694.99ms]
+(pass) actual Pele external labels bind distinct service bodies without borrowing their common cluster [529.63ms]
+(pass) inline arrows use the same geometry for every renderer prefix and reject missing, reversed and detached heads [741.76ms]
+(pass) an additional visible node cannot earn a complete ownership pass by preserving expected labels [129.72ms]
+(pass) unclassed inline triangle geometry is observed without an implementation-specific selector [274.26ms]
+(pass) unwrapped public SVG binds labels to individual real outlines without borrowing a canvas background [1135.80ms]
+(pass) a later opaque cover cannot preserve passing visible-label evidence through positive text bounds [475.68ms]
+
+tests/fidelity-quadrant-canvas.test.ts:
+(pass) retained documentation328 owns a400canvas and364plot with topX labels [263.18ms]
+(pass) independently authored fullcanvas dimensions include axis gutters and allow unrequested sides [945.40ms]
+(pass) explicit side requests, canvas ownership and four distinct contiguous regions stay required [1056.96ms]
+
+tests/fidelity-radar-tension.test.ts:
+(pass) the named pinned radar coefficient owns exact actual cubic controls on retained source332 [5882.59ms]
+(pass) range and data are proved jointly from independent grid and actual vertices, separately from tension [5628.28ms]
+(pass) hand-authored cubic geometry verifies the coefficient, transformed geometry and exposed carrier without imposing an absent default [2955.59ms]
+
+tests/fidelity-renderer-parity.test.ts:
+(pass) a test that draws through Mermaid's Diagram renderer is a Trident gap for Agentic too, and its renderer is never called [30.01ms]
+
+tests/fidelity-schema-views.test.ts:
+(pass) an index-addressed graph maps identities, markers and strokes into Mermaid vocabulary [0.84ms]
+(pass) a concept the native model does not carry is unsupported; an unmapped expected field is a gap [0.19ms]
+(pass) ER cardinalities follow Mermaid: cardA from the right-hand marker, IDENTIFYING for a solid line [0.28ms]
+(pass) class relations, notes and absent notes [0.57ms]
+(pass) Ondine has no model, and an AST view claims only what a resolved database can tell apart [0.52ms]
+(pass) zombie-mermaid: crow's-foot words map to Mermaid cardinalities; beautiful-mermaid's association is not a recorded marker [0.42ms]
+(pass) XMermaid: exactly_one is ONLY_ONE, and normalized class relations are unsupported [0.25ms]
+(pass) XMermaid flowchart: a null label is the id on a bare node; style words and markers make the edge type [0.44ms]
+(pass) agentic-mermaid class relations: markerAt and kind give each end; notes keep their class [0.26ms]
+(pass) VitePress relations keep no marker side; Merslim ER keeps keys but not cardinalities [0.61ms]
+(pass) Frankenmermaid flowchart IR: arrow words name both ends and the line; subgraphs come out innermost first [0.69ms]
+(pass) C4 views: Mermaid shape types, the global boundary, and what each model keeps [0.85ms]
+(pass) sequence: block events flatten into Mermaid start, section and end markers in source order [1.27ms]
+(pass) ports: kanban sections and getData nodes; treeView root [0.42ms]
+(pass) Pele and Bezel event modeling relations expose only each endpoint's frame id [0.29ms]
+(pass) Pele's XY chart keeps axes and plots; a plot's colour is Mermaid's theme [0.15ms]
+(pass) Pele's requirement edges follow Mermaid's id translation; their styling is the renderer's [0.23ms]
+(pass) a bridged port's requirements are a Map, and its Kanban section keeps its icon [0.19ms]
+(pass) a tree view AST gets a directory's trailing slash back; an ambiguous icon is not guessed [0.10ms]
+(pass) Loom's mindmap maps each node's text and nesting; its ids and shapes stay unmapped [0.15ms]
+
+tests/fidelity-scope-v3.test.ts:
+(pass) a callback that touches a Mermaid internal for any candidate is out of scope for all [0.67ms]
+(pass) verified refusals and confirmed absences are known nonpasses; the rest stay unassessed [1.52ms]
+(pass) refusal verification reads the refused sources of native refusals only [0.15ms]
+(pass) a verdict whose wording contains the separator is one verdict; repeats collapse [0.20ms]
+(pass) an assessment that a field is renderer output or pipeline behaviour scopes the callback out [0.15ms]
+(pass) a reviewed reason recorded with numbers as N confirms the verdict that names the number [0.06ms]
+(pass) a refusal counts when Mermaid recognises the refused source as a diagram, even if it then rejects the content [0.14ms]
+
+tests/fidelity-scoring.test.ts:
+(pass) the scored population is the qualified callbacks under diagrams/ and parser/; the rest are inventory [0.66ms]
+(pass) an unsupported verdict is unassessed in scoring while its raw disposition is kept [2.32ms]
+(pass) results published under the earlier definition are read under it [0.10ms]
+(pass) a project without a public parse interface is n/a: no Fidelity row, rank or synthesis component [1.45ms]
+(pass) Grok, MermaidText and Loom are declared n/a in the catalog; Mermaid Dart and Flutter stay applicable [0.97ms]
+(pass) an unreviewed view version makes every qualified callback unassessed, whatever was observed [0.23ms]
+(pass) every project a view module names declares the versions its views were reviewed against [1.37ms]
+(pass) Mermaid Flutter's row names Mermaid Dart's parser at the versions its app resolves [1.79ms]
+(pass) a partial re-run cannot be merged into a result published under the earlier definition [0.91ms]
+(pass) a source distribution rebuilt under the same version is reviewed per revision [0.07ms]
+(pass) a merged row keeps the source revision its view review was checked against [0.32ms]
+(pass) different frozen Mermaid Dart and Flutter parser versions remain independent measurements [0.39ms]
+
+tests/fidelity-sequence-completion.test.ts:
+(pass) retained actual SVG companions retain their own source and invocation provenance [9.22ms]
+(pass) autonumbers cannot pass after their ink becomes identical to their opaque marker backdrop [1159.62ms]
+(pass) actual sequence 365 has independently owned headers, messages and complete finite source facts [591.77ms]
+(pass) actual sequence 369 has independently owned headers, messages and complete finite source facts [352.34ms]
+(pass) actual sequence 371 has independently owned headers, messages and complete finite source facts [274.99ms]
+(pass) actual sequence 372 has independently owned headers, messages and complete finite source facts [1164.34ms]
+(pass) actual sequence 373 has independently owned headers, messages and complete finite source facts [364.05ms]
+(pass) actual sequence 374 has independently owned headers, messages and complete finite source facts [1065.68ms]
+(pass) actual sequence 380 has independently owned headers, messages and complete finite source facts [312.63ms]
+(pass) actual sequence 381 has independently owned headers, messages and complete finite source facts [260.92ms]
+(pass) actual sequence 382 has independently owned headers, messages and complete finite source facts [277.64ms]
+(pass) actual sequence 384 has independently owned headers, messages and complete finite source facts [325.75ms]
+(pass) actual sequence 385 has independently owned headers, messages and complete finite source facts [216.19ms]
+(pass) actual sequence 387 has independently owned headers, messages and complete finite source facts [242.63ms]
+(pass) actual sequence 389 has independently owned headers, messages and complete finite source facts [268.16ms]
+(pass) actual sequence 392 has independently owned headers, messages and complete finite source facts [431.00ms]
+(pass) actual sequence 393 has independently owned headers, messages and complete finite source facts [327.14ms]
+(pass) actual sequence 394 has independently owned headers, messages and complete finite source facts [249.07ms]
+(pass) actual sequence 395 has independently owned headers, messages and complete finite source facts [372.77ms]
+(pass) actual sequence 396 has independently owned headers, messages and complete finite source facts [354.96ms]
+(pass) actual sequence 399 has independently owned headers, messages and complete finite source facts [413.33ms]
+(pass) actual ZenUML 534 independently binds its full event/control scope [385.36ms]
+(pass) actual ZenUML 536 independently binds its full event/control scope [357.10ms]
+(pass) actual ZenUML 538 independently binds its full event/control scope [315.23ms]
+(pass) actual ZenUML 540 independently binds its full event/control scope [460.44ms]
+(pass) actual ZenUML 541 independently binds its full event/control scope [382.79ms]
+(pass) actual ZenUML 542 independently binds its full event/control scope [289.46ms]
+(pass) actual ZenUML 543 independently binds its full event/control scope [312.43ms]
+(pass) actual ZenUML 544 independently binds its full event/control scope [340.91ms]
+(pass) actual ZenUML 545 independently binds its full event/control scope [343.62ms]
+(pass) actual ZenUML 546 independently binds its full event/control scope [377.09ms]
+(pass) actual ZenUML 547 independently binds its full event/control scope [480.38ms]
+(pass) symbolic sequence participants cannot borrow a missing limb or wrong kind [490.61ms]
+(pass) actual sequence message order, head orientation and activation ownership reject wrong outputs [846.89ms]
+(pass) ZenUML external lane, complete event inventory and actual activation scope cannot be source echoes [1208.18ms]
+(pass) ZenUML control conditions, branch separator intervals and anonymous copies stay strict [1203.29ms]
+(pass) ZenUML independent glyph cover and route/head mutations cannot earn complete event credit [1816.58ms]
+(pass) blank railroad terminals require an actual rounded owned leaf in the exact grammar position [670.57ms]
+(pass) a completely reconstructed railroad cannot hide the absent source title in known connector paths [974.30ms]
+(pass) only a valid missing local filter target is a no-op; a real erasing filter remains unavailable [177.18ms]
+(pass) independent adversarial controls reject mirrored and oval arrowheads and shared railroad entry/exit dots [1058.21ms]
+(pass) intrinsic image paint with fill:none remains a possible title carrier [512.77ms]
+(pass) sequence numbering needs exposed actual numbers on their own contrasting circular markers [1789.85ms]
+(pass) ZenUML symbolic headers and parameter tokens reject swapped kinds and changed identifiers [1185.03ms]
+(pass) a split painted title stays unknown rather than a false missing-title fault [522.66ms]
+(pass) wrapped note/fragment tails and branch boundaries need complete physical ownership [1269.14ms]
+(pass) control participant glyphs need a real visible concave arrow rather than a bare circle or square [958.61ms]
+
+tests/fidelity-session.test.ts:
+(pass) worker startup errors return transport failures and allow another attempt [33.33ms]
+(pass) persistent replies preserve Unicode, own a request identity, and restart after a deadline [1167.15ms]
+(pass) a marked stale reply cannot be attributed to the current request [44.64ms]
+(pass) stopping a bridge reaps its process, after a deadline and on close [1084.98ms]
+
+tests/fidelity-setup-destructure.test.ts:
+(pass) database members destructured at module setup are read at their call, inside the calling test [37.36ms]
+
+tests/fidelity-shared-ownership.test.ts:
+(pass) same-call retained SVGs and source bytes are immutable [4.89ms]
+(pass) actual complete group body owns members: 424 [484.49ms]
+(pass) actual complete group body owns members: 425 [473.07ms]
+(pass) actual complete group body owns members: 426 [485.26ms]
+(pass) actual complete group body owns members: 427 [240.97ms]
+(pass) actual complete group body owns members: 428 [290.72ms]
+(pass) actual complete group body owns members: 429 [570.62ms]
+(pass) actual complete group body owns members: 430 [427.67ms]
+(pass) actual complete group body owns members: 431 [294.70ms]
+(pass) actual complete group body owns members: 432 [472.72ms]
+(pass) actual complete group body owns members: 433 [510.06ms]
+(pass) actual complete group body owns members: 434 [422.64ms]
+(pass) actual complete group body owns members: 435 [295.74ms]
+(pass) actual complete group body owns members: 436 [354.25ms]
+(pass) actual complete group body owns members: 481 [518.71ms]
+(pass) actual complete group body owns members: 482 [428.53ms]
+(pass) a borrowed header cannot manufacture a body and a member outside the actual body fails [898.62ms]
+(pass) package top-right tab whitespace is outside its actual main container [472.86ms]
+(pass) complete note, caption and stereotype blocks own their nested fragments: 477 [328.85ms]
+(pass) complete note, caption and stereotype blocks own their nested fragments: 479 [496.55ms]
+(pass) complete note, caption and stereotype blocks own their nested fragments: 487 [467.80ms]
+(pass) complete note, caption and stereotype blocks own their nested fragments: 494 [984.64ms]
+(pass) a nested word does not exempt a separate undeclared body [462.57ms]
+(pass) only a complete declared caption block owns its bold fragments [512.74ms]
+(pass) unqualified note attachment withholds generic exact-inventory credit [176.26ms]
+(pass) tree annotations belong to the declared inventory without becoming hierarchy nodes [919.16ms]
+
+tests/fidelity-source-contract.test.ts:
+(pass) all100 authored sources enroll complete literal obligations while retaining their original native contracts [37.98ms]
+(pass) source conflicts and absent or stale completeness metadata cannot turn passed profile rows into whole-source correctness [3.53ms]
+(pass) indexed visible link styles use source declaration order while native unordered assertions retain their original order [0.63ms]
+
+tests/fidelity-source-facts.test.ts:
+(pass) every source fact is fixed in the required SVG plan, including facts without a qualified observer [0.40ms]
+(pass) a specialized observer may replace an unavailable projection but cannot hide a contrary check [0.16ms]
+(pass) owned geometry verifies global direction without treating a public model or source echo as layout [670.61ms]
+(pass) primitive shapes and solid/dotted appearance are actual owned geometry rather than source/model echoes [854.68ms]
+(pass) compiled node paint uses exposed RGB tokens and explicit metrics rather than CSS class spelling [599.51ms]
+(pass) unsupported source semantics stay unknown despite matching nodes, labels and direction [165.31ms]
+(pass) source title requires painted text rather than SVG metadata [1018.40ms]
+(pass) transparent source titles and unbound accessibility metadata cannot supply fact credit [663.30ms]
+(pass) a source title cannot borrow an identically named node or survive a proved empty clip [474.58ms]
+(pass) mermaid real ordinary and rounded boxes retain source distinction despite skin corner rounding [634.51ms]
+(pass) pele real ordinary and rounded boxes retain source distinction despite skin corner rounding [689.75ms]
+
+tests/fidelity-structural-facts.test.ts:
+(pass) mermaid retained class members require complete owned signatures, not matching method names [1359.97ms]
+(pass) mermaid retained ER attributes bind types, names and keys to complete entity rows [1093.68ms]
+(pass) mermaid retained sequence order and styles come from owned painted routes [795.05ms]
+(pass) pele retained class members require complete owned signatures, not matching method names [1163.79ms]
+(pass) pele retained ER attributes bind types, names and keys to complete entity rows [1014.53ms]
+(pass) pele retained sequence order and styles come from owned painted routes [877.16ms]
+(pass) a repeated class header cannot conceal an additional member with the same spelling [664.74ms]
+(pass) unheaded sequence routes qualify physical endpoint pairs independently of SVG path-writing direction [373.02ms]
+
+tests/fidelity-style-facts.test.ts:
+(pass) mermaid retained authored node and route styles retain complete owned paint requests [710.21ms]
+(pass) pele retained authored node and route styles retain complete owned paint requests [606.27ms]
+(pass) qualified shadow and endpoint contacts do not excuse clipped filters or foreign route overpaint [1185.73ms]
+
+tests/fidelity-text-inventory.test.ts:
+(pass) mermaid-flowchart-drop-shadow actual plain flowchart rejects an extra caption despite correct labels and topology [868.11ms]
+(pass) pele-owned-styles actual plain flowchart rejects an extra caption despite correct labels and topology [853.95ms]
+(pass) rs-flat-flowchart actual plain flowchart rejects an extra caption despite correct labels and topology [778.28ms]
+(pass) merslim-flat-flowchart actual plain flowchart rejects an extra caption despite correct labels and topology [825.29ms]
+(pass) an extra header or annotation cannot borrow its containing node owner [501.59ms]
+(pass) a source title needs its own occurrence outside an identically named route caption [306.09ms]
+
+tests/fidelity-theme-paint.test.ts:
+(pass) source-owned concrete theme roles: timeline-base-mermaid.svg [306.85ms]
+(pass) source-owned concrete theme roles: timeline-forest-mermaid.svg [335.41ms]
+(pass) source-owned concrete theme roles: treemap-forest-mermaid.svg [251.48ms]
+(pass) source-owned concrete theme roles: usecase-redux-mermaid.svg [607.45ms]
+(pass) source-owned concrete theme roles: git-base-mermaid.svg [846.67ms]
+(pass) source-owned concrete theme roles: mindmap-depth-mermaid.svg [438.44ms]
+(pass) source-owned concrete theme roles: radar-zero-alpha-mermaid.svg [1770.99ms]
+(pass) actual differing palette remains incorrect: timeline-base-pele.svg [251.98ms]
+(pass) actual differing palette remains incorrect: treemap-forest-pele.svg [235.76ms]
+(pass) actual differing palette remains incorrect: usecase-redux-pele.svg [457.89ms]
+(pass) actual differing palette remains incorrect: git-base-pele.svg [910.91ms]
+(pass) actual differing palette remains incorrect: usecase-rotate-mermaid.svg [667.84ms]
+(pass) actual differing palette remains incorrect: mindmap-depth-pele.svg [294.16ms]
+(pass) zero-alpha curve fill compares the composed visible effect and retains stroke color obligations [3986.39ms]
+(pass) unqualified foreground colors cannot reuse a previous canvas paint as evidence [540.93ms]
+(pass) theme role captions cannot lend credit to wrong owned body paint or alpha [507.12ms]
+
+tests/fidelity-theme-token-adversarial.test.ts:
+(pass) a required stroke cannot borrow its color from a fully overpainted earlier outline [469.43ms]
+(pass) zero and degenerate brightness cannot expose an underlying requested RGB token [749.11ms]
+(pass) monochrome equality requires each owned fill carrier to remain exposed [405.32ms]
+
+tests/fidelity-theme-tokens.test.ts:
+(pass) source paint tokens permit unrequested alpha/neutral brightness while explicit paint remains strict [1609.61ms]
+(pass) same-kind equality has no palette assumption and can exclude an explicitly overridden owner [817.79ms]
+(pass) color-only generic node paint keeps default alpha separate from explicit alpha/width/opacity [2222.33ms]
+(pass) retained source 466 explicit RGB does not demand an opaque default skin [319.98ms]
+(pass) retained source 467 explicit RGB does not demand an opaque default skin [244.96ms]
+
+tests/fidelity-unassessed.test.ts:
+(pass) each unassessed callback has one owner by its outcome kind and reason [0.27ms]
+(pass) the merge breaks every row's unassessed callbacks down by owner and reason, summing to its score [1.71ms]
+(pass) the unassessed page groups every callback by owner, candidate and reason, and needs the breakdown [2.54ms]
+
+tests/fidelity-views-agentic.test.ts:
+(pass) Agentic flowchart classes and default link styles preserve native collection boundaries [1.43ms]
+(pass) Agentic C4 tag arrays retain their native plus-separated encoding [0.51ms]
+(pass) Agentic flowchart views retain explicit borders and independent default, indexed and edge-ID curves [0.37ms]
+(pass) Agentic C4 written boundary types override macro defaults [0.09ms]
+(pass) Agentic qualified namespace paths expose parents, linked children and authored leaves [0.36ms]
+(pass) Agentic railroad retains duplicate rules, nested bounds and explicit native loss of singleton syntax [0.38ms]
+(pass) Agentic tree keeps explicit parent identity and annotations without inventing indentation widths [0.35ms]
+(pass) Agentic usecase preserves record kinds and JSON key order; the absent normalized AST is unsupported [0.44ms]
+(pass) Agentic agentflow translates native roles, markers, metadata and source positions [0.63ms]
+
+tests/fidelity-views-dart.test.ts:
+(pass) mermaid_core railroad: expression kinds translate to Mermaid rule records [0.57ms]
+(pass) mermaid_core wardley: Mermaid node order, pipeline ids, resolved links, trends [0.90ms]
+(pass) mermaid_core venn, cynefin and ishikawa [0.51ms]
+(pass) mermaid_core Treemap AST: class selectors kept; classDefs leave the row list unknown [0.23ms]
+
+tests/fidelity-views-frankenmermaid.test.ts:
+(pass) sequence: the flat message list is rebuilt from the timeline in Mermaid line types [0.62ms]
+(pass) sequence: participants, boxes and the half-arrow vocabulary [0.34ms]
+(pass) sequence: what the IR does not record is unsupported [0.43ms]
+(pass) state: the root document, pseudo-state ids, classes, styles and notes [0.88ms]
+(pass) state: a transition inside one composite cannot be placed in a document [0.10ms]
+(pass) C4: shapes, boundaries and the relations whose direction is recorded [0.55ms]
+(pass) git graph: commits, merges and branch heads; checkouts are not recorded [0.69ms]
+(pass) pie, journey, requirement, ishikawa and mindmap translate their own blocks [1.30ms]
+(pass) ASTs: radar, tree view, architecture and git graph [0.75ms]
+(pass) a family Frankenmermaid does not recognise is unsupported, not read from its fallback IR [0.20ms]
+(pass) ER: classes as written, style statements, classDefs; a labelled entity has no alias that can be told [0.54ms]
+(pass) flowchart: classDefs, accessibility text; a subgraph title does not record markdown [0.40ms]
+(pass) class: members, classes, styles and namespaces; links and a method's parts are not kept [0.68ms]
+(pass) state getData: dataFetcher's nodes and edges from the IR; what it does not keep is not claimed [1.51ms]
+(pass) records list the keys Mermaid always sets: a whole class or relation reads its absent fields [0.29ms]
+(pass) gantt weekday from its day index; block composites answer getBlock with no palette slot [0.37ms]
+(pass) a 0.5.0 gantt task without flags is untagged: fm-core serializes flags only when a tag was written [0.18ms]
+(pass) the radar database from 0.5.0 radar_meta: unwritten labels and options read as Mermaid's defaults; keyed entries keep no values [0.27ms]
+
+tests/fidelity-views-gitgraph.test.ts:
+(pass) termaid: commits, derived branch heads and Mermaid order; merges and cherry-picks are not told apart [0.79ms]
+(pass) termaid: a branch cut before any commit has no head [0.22ms]
+(pass) Loom: parents and heads from lanes, fork points and merged lanes [0.38ms]
+(pass) OpenCode: merges by their two parents, heads as recorded, its own branch order [0.38ms]
+(pass) mermaid-rs-renderer: Mermaid-shaped commits; a commitless branch head is known only without a fork [0.33ms]
+(pass) mermaid_core: merge and cherry-pick flags give Mermaid types; no messages [0.56ms]
+(pass) XMermaid: commits only; unwritten type is NORMAL, two-parent commits have no type [0.25ms]
+(pass) figurehead and merslim keep no commit graph; figurehead keeps its direction [0.11ms]
+(pass) GitGraph AST: agentic-mermaid statements resolve their commits; NORMAL alone is ambiguous [0.26ms]
+(pass) GitGraph AST: merslim ops are statements; a model without one declares statements absent [0.21ms]
+(pass) Radar AST: agentic-mermaid names are its ids; a label equal to its name, entries and options are not written forms [0.24ms]
+(pass) Radar AST: mermaid_core display strings and mermaid-rs-renderer folded nodes claim only counts and title [0.42ms]
+(pass) Treemap AST: agentic-mermaid rows in source order, Leaf only where a value was written [0.37ms]
+(pass) Railroad AST: mermaid_core rules by name; a folded definition is not the written expression [0.16ms]
+(pass) Architecture AST: titles only where written; ambiguous bare nodes are not services [0.74ms]
+
+tests/fidelity-views-misc.test.ts:
+(pass) class members: Mermaid display details from structured fields, or from a member's own display text [0.64ms]
+(pass) class cssClasses: a class with both assigned classes and a click keeps no statement order [0.33ms]
+(pass) ER: class assignments, styles and classDefs where kept; subgraphs from agentic-mermaid groups in closing order [0.54ms]
+(pass) flowchart: reviewed records are refined, not replaced; a model without arrowheads declares edge type absent [0.81ms]
+(pass) flowchart: agentic-mermaid edge ids follow Mermaid (a written id once, generated L_ ids otherwise) [0.21ms]
+(pass) flowchart: Grok keeps a start-only or mixed pair of heads in its own spelling [0.32ms]
+(pass) kanban, gantt, mindmap and architecture translate what each model keeps [1.24ms]
+(pass) requirement and C4: vocabulary words are translated; collapsed forms are unsupported [0.83ms]
+(pass) agentic-mermaid: a shape written as @{ shape: X } is the vertex type X [2.26ms]
+(pass) a native map a bridge prints as a JSON object is the Map a Mermaid getter returns [0.58ms]
+(pass) merslim flowchart: shapes only where its kind names one; no arrowheads, subgraph members or classDefs [0.39ms]
+(pass) merman flowchart (OpenCode, kitlangton): edges from its flags, subgraphs inner first [0.63ms]
+(pass) XMermaid cynefin and wardley [0.65ms]
+(pass) mermaid-rs-renderer requirement relationships: source to destination, typed by the edge word [0.15ms]
+(pass) ishikawa trees: agentic-mermaid parent ids, XMermaid depth and parent label [0.32ms]
+(pass) Latias merman's flowchart classDefs read as Mermaid's classDef records [0.22ms]
+(pass) vitepress-plugin-mermaid-diagram's subgraph members are its nodeIds; layout data never meets a subgraph without members as a Trident error [0.65ms]
+(pass) the radar database's axes, curves and options from each model that keeps them [0.56ms]
+
+tests/fidelity-views-native-coverage.test.ts:
+(pass) the ports answer the block getters from the records getBlock already reads [0.57ms]
+(pass) the ports' timeline periods become Mermaid's task records; the id counter and score are declared absent [0.27ms]
+(pass) without a reviewed view, timeline values pass through only in Mermaid shapes [0.21ms]
+(pass) zombie-mermaid's written edge ids and animation are read; a generated id is absent for that edge [0.42ms]
+(pass) MermaidTUI's one public parser answers every family, so a family it does not parse is its own refusal [30.21ms]
+(pass) Mermaid Flutter's mermaid_core is the copy its native app resolved, never another project's [0.83ms]
+(pass) layout step fields come only from an edge record that keeps a step; otherwise they are unmapped unless the model is reviewed [1.01ms]
+(pass) Latias94/merman keeps a written step and omits an unset one, so its stepless edges have no step, as Mermaid's getData [0.72ms]
+(pass) layout data's other reports dropped subgraph members from a model that records them, and never invents their absence [0.59ms]
+
+tests/fidelity-views-ports.test.ts:
+(pass) Pele and Bezel agentflow views answer AgentFlowDB getters from its own state [2.05ms]
+(pass) Latias94/merman agentflow is the semantic model; what it drops is unsupported [0.73ms]
+(pass) use case views map Pele state directly and translate Latias94/merman node kinds [1.06ms]
+(pass) railroad, wardley, venn, cynefin and packet records map field for field [0.59ms]
+(pass) architecture nodes get their edge lists; Bezel integer-like ids lose their order [0.38ms]
+(pass) state layout data keeps structural fields; renderer fields are unsupported [0.48ms]
+(pass) git graph, mindmap and sequence extras [0.49ms]
+(pass) Langium AST views claim only what the database record keeps [0.13ms]
+(pass) ports class: member display details are Mermaid's computation; namespaces become Maps [0.77ms]
+(pass) ports Treemap AST: class selectors kept; classDefs leave the row list unknown; radar entries keep no axis [0.29ms]
+(pass) Latias94/merman requirement relationships are its relationships list [0.06ms]
+(pass) ports: an unwritten accessibility text or C4 title is Mermaid's '' [0.13ms]
+
+tests/fidelity-views-sequence-audit.test.ts:
+(pass) Crafter maps nested block and note records without repairing malformed native endpoints [0.68ms]
+(pass) OpenCode maps ordered steps, arrow semantics and activations; lost actor kind and box colour stay unsupported [0.53ms]
+(pass) Mermaid RS mindmap resolves flat child IDs and native shapes; missing children are harness gaps [0.27ms]
+(pass) Gantt tags are observed from native fields, while written start specifications cannot supply computed dates [0.20ms]
+
+tests/fidelity-views-sequence.test.ts:
+(pass) Grok family: a cross head is mapped, the shared Arrow head and divider-text blocks are unsupported [0.78ms]
+(pass) MermaidText and Loom share the Grok reading; Loom activations are spans, so they are unsupported [0.28ms]
+(pass) figurehead: six arrows map exactly; activation, links and boxes are not carried [0.34ms]
+(pass) merslim: sync and reply are shared by two arrows each; cross, async, notes and title map [0.29ms]
+(pass) mermaid-ascii: events flatten into Mermaid entries; shorthand activation, central connections and lifelines [1.07ms]
+(pass) mermaid-rs-renderer: index-addressed notes and frames interleave; same-slot statements of two kinds do not [0.85ms]
+(pass) zombie-mermaid: notes are placed by the blocks that hold them; one-message blocks are ambiguous; lifelines map [1.25ms]
+(pass) VitePress: nested blocks flatten; open heads are shared; participant type and alias map [0.51ms]
+(pass) agentic-mermaid: exact operators (half arrows too), central connections and wrap; opaque source lines are unsupported [0.48ms]
+(pass) termaid: destroy events give Mermaid indexes; activate is known unless an activation follows the message [0.28ms]
+(pass) mermaid_core: create and destroy events add no entry and index the message list [0.41ms]
+(pass) XMermaid sequence: one event list in Mermaid line types; what it reformats or folds is not claimed [0.78ms]
+
+tests/fidelity-views-state.test.ts:
+(pass) a flowchart-graph state model answers the root document in Mermaid vocabulary [0.74ms]
+(pass) state layout data follows dataFetcher: shapes, parents, note groups and dashed note edges [0.66ms]
+(pass) a transition between documents in a global edge list has no recorded document [0.45ms]
+(pass) a port keeping Mermaid records is read directly, with Rust None as Mermaid writes it [0.31ms]
+(pass) a concurrency region kept without an id leaves its ids unsupported, not invented [0.68ms]
+(pass) nested documents name each [*] by its document; composite markers are undone only where unambiguous [1.54ms]
+(pass) models that collapse readings declare only those readings unsupported [1.81ms]
+
+tests/fidelity-views-version-review.test.ts:
+(pass) zombie-mermaid 5.16's note -> state edge is a note, never a transition, and its side is not inferred [0.40ms]
+(pass) Frankenmermaid 0.5.0 keeps a later concurrency region's start without Mermaid's divider id [0.47ms]
+(pass) zombie-mermaid 5.16 messages translate a recorded wrap; an unrecorded one stays absent [0.12ms]
+(pass) Agentic requirement direction is read as recorded, with no default filled in by the view [0.12ms]
+(pass) zombie-mermaid 5.17 participants translate a recorded wrap: / nowrap:; an unrecorded one stays absent [0.10ms]
+(pass) mermaid_core LabelText is read as native semantic text without flattening ordinary text records [0.25ms]
+(pass) Frankenmermaid 0.7 kanban reads retained card metadata without inventing fields for older IR [0.31ms]
+(pass) Frankenmermaid central connections come only from recorded message metadata [0.18ms]
+(pass) Agentic unreleased model review admits only the captured HEAD revision [0.06ms]
+
+tests/fidelity-views-zombie.test.ts:
+(pass) the zombie bridge binds the text parsers from 5.17.0 on and keeps sankey a Trident gap [83.18ms]
+(pass) zombie-mermaid git graph: commits, merge fields by omission, drawing order and derived heads [1.03ms]
+(pass) zombie-mermaid git graph: one branch enumerates; no commits leaves every head null; the AST has no statements [0.26ms]
+(pass) zombie-mermaid radar AST: written labels only, entries and options not as written [0.23ms]
+(pass) zombie-mermaid packet: its own rows without Mermaid's bit count; the AST keeps no written blocks [0.30ms]
+(pass) zombie-mermaid kanban: columns and cards; column metadata and icons are not kept [0.30ms]
+(pass) zombie-mermaid mindmap: a bare node is its own id; a delimited one keeps only its label [0.15ms]
+(pass) zombie-mermaid timeline: periods are task records without id or score [0.13ms]
+(pass) zombie-mermaid journey: Mermaid's task records; acc statements are not kept [0.28ms]
+(pass) zombie-mermaid gantt: scheduled UTC wall-clock times are local Dates; weekday and excludes are kept [0.30ms]
+(pass) zombie-mermaid requirement: Mermaid's records, styles in applied order and the default direction [0.41ms]
+
+tests/fidelity-visual-quantities.test.ts:
+(pass) retained Sankey separately proves proportional ribbons and default printed node totals [967.22ms]
+(pass) common rescaling is equivalent when Sankey value printing is explicitly disabled [641.89ms]
+(pass) retained treemap areas and printed values are separate independent obligations [1082.15ms]
+
+tests/franken-diagnostics.test.ts:
+(pass) a public snake-case rejection flag cannot become successful validation [0.18ms]
+
+tests/gantt-calendar-compact.test.ts:
+(pass) authored Friday/Saturday exclusion resolves source dates before comparing actual calibrated bars [806.12ms]
+(pass) compact mode admits nonoverlapping row reuse without disabling calendar or collision checks [978.53ms]
+
+tests/independent-svg-validation.test.ts:
+(pass) independent mechanism witnesses retain exact source and actual public-output ownership [3.24ms]
+(pass) packet absolute offsets and authored color separate valid geometry from a real saved wrong color [1288.35ms]
+(pass) wrapped packet fields keep the required absolute proof without an inapplicable ratio finding [868.20ms]
+(pass) treemap values are owner-bound; equivalent SVG text spans work and borrowed numbers do not [1951.62ms]
+(pass) Wardley source strategy symbols cannot pass through matching labels or circular rings [758.50ms]
+(pass) known incomplete link vocabulary and unresolved filtered paint stay unknown rather than incorrect [811.49ms]
+(pass) intrinsic image overpaint withholds individual packet and radial geometry facts [2319.50ms]
+(pass) explicit requirement layout is independent from relation arrow direction [1105.56ms]
+
+tests/large-files.test.ts:
+(pass) no file over the size limit is committed without a listed reason [13.55ms]
+(pass) every allowlist entry names a large tracked file and gives a reason [6.56ms]
+
+tests/layout-clearance.test.ts:
+(pass) adapted Mermaid regression: edge loops back through its OWN src node interior [0.75ms]
+(pass) adapted Mermaid regression: normal outward first segment [0.11ms]
+(pass) adapted Mermaid regression: long nearby parallel sections from swimlanes/12 [0.18ms]
+(pass) adapted Mermaid regression: parallel sections after separation [0.10ms]
+(pass) adapted Mermaid regression: terminal stubs on a shared node [0.19ms]
+(pass) own endpoint interiors are observed after a bounded terminal allowance, including self-loops [0.48ms]
+(pass) terminal tolerance follows arc length and cannot exempt later re-entry near the same port [2.81ms]
+(pass) parallel route diagnostics preserve direction neutrality and exempt shared-node terminal fans [0.22ms]
+(pass) group containment is allowed; border cuts and routes through actual titles are measured [0.29ms]
+(pass) labels can overlap their own arrowhead even though their own route is exempt [0.11ms]
+(pass) browser measures an actual filled marker and detects its own caption collision [762.60ms]
+(pass) unsupported marker bodies leave marker clearance unassessed without losing route observations [313.76ms]
+(pass) browser binds a source-owned group and detects caption/frame collisions without rejecting containment [856.38ms]
+
+tests/layout-observer.test.ts:
+(pass) crossings count transverse contacts once, including a contact at a sampled vertex [0.39ms]
+(pass) shared endpoints, T junctions, tangencies and collinear routes are not transverse crossings [0.40ms]
+(pass) crossings at two bends use alternating arms rather than one incoming tangent [0.51ms]
+(pass) routes converging onto shared ink do not gain a crossing at their merge point [0.61ms]
+(pass) node contours distinguish overlap, containment, touching, and bounding-box-only overlap [0.32ms]
+(pass) coincident concave contours overlap even when their bounding-box center lies outside [1.18ms]
+(pass) a route through a foreign node or caption is reported with location; owned labels and endpoints are excluded [0.23ms]
+(pass) browser observer measures an independently authored SVG without renderer-specific selectors [347.16ms]
+(pass) browser observes overlapping node bodies independently of an unqualified edge inventory [146.30ms]
+(pass) geometry work and browser sampling have explicit limits [1337.34ms]
+(pass) curved routes and transformed SVGs are measured in screen coordinates [391.04ms]
+(pass) a source-preserving drop shadow is admitted; clipping filter regions stay unassessed [420.16ms]
+(pass) missing edges, unfamiliar bodies, clipping and incomplete source contracts cannot earn zero counts [478.41ms]
+(pass) retained replay binds source/output bytes and reports only common assessed cases [629.34ms]
+
+tests/lineage.test.ts:
+(pass) lineage distinguishes historical versions, exact heads, changed forks, ports and dependencies [0.46ms]
+(pass) invalid ancestry cannot silently vanish from the tree [0.26ms]
+(pass) the complete catalog tree contains every entity once and retains changed comparison projects [4.78ms]
+(pass) branding excludes even changed descendants; explicit investigation override is visible [0.36ms]
+(pass) application workflows stay outside core comparisons even under the descendant override [0.43ms]
+(pass) catalog scope retains discovery while selecting only the 27 requested renderers [3.90ms]
+(pass) maintainer lineage corrections preserve a derivative relationship and the Mermaid Dart brand [2.86ms]
+(pass) Dart and Flutter are distinct eligible brands with separate outputs and shared-core ancestry [4.85ms]
+
+tests/merge-drawing-results.test.ts:
+(pass) a recollected format replaces only that format and recounts totals [2.04ms]
+(pass) a different corpus, operand or incomplete case accounting cannot merge [0.56ms]
+(pass) one complete run publishes every format, dated by its own collection [0.97ms]
+(pass) a partial project rerun preserves other projects in the same format, including blockers [0.57ms]
+(pass) a partial recollection replaces its runtime binding and removes stale bindings when blocked [1.08ms]
+(pass) collection freeze timestamps are provenance; actual frozen versions decide compatibility [0.63ms]
+(pass) same-version artifact substitutions cannot hide behind an unchanged freeze date [2.90ms]
+(pass) partial reassessment preserves each lane's producer instead of claiming one global observer [0.58ms]
+(pass) publication keeps capture counts without duplicating the raw output manifest [0.57ms]
+(pass) a merged format carries the font record of the machine that reassessed it [1.90ms]
+
+tests/merge-fidelity-runs.test.ts:
+(pass) merging derives counts from the shared control population and keeps candidate gaps explicit [3.29ms]
+(pass) a candidate with no assessable callback is unassessed, not a measured zero [1.86ms]
+(pass) an unassessed callback without a diagnostic cannot be published [2.07ms]
+(pass) different controls, selections and incomplete or substituted callbacks cannot merge [1.69ms]
+(pass) independent file completion order preserves callback ordinals and duplicate titles [1.48ms]
+(pass) matching duplicate titles cannot hide a changed reference qualification [0.36ms]
+(pass) a partial re-run cannot swap qualification between repeated callback titles [1.84ms]
+(pass) a partial re-run replaces only its projects, and only against the published control [4.46ms]
+(pass) shared gaps use file-local callback ordinals across file completion orders and repeated titles [2.54ms]
+
+tests/mermaid-fidelity.test.ts:
+(pass) expanded parameter cases with the same title retain separate results [1.52ms]
+(pass) a caught missing-adapter exception, unsupported result, or absent target invocation cannot become a pass [0.98ms]
+(pass) a candidate callback without an audit stays unassessed with its reported disposition [0.16ms]
+(pass) a candidate fault remains a nonpass even if a negative assertion catches the exception [0.22ms]
+(pass) the JavaScript bridge distinguishes a parser crash from a module binding failure [144.50ms]
+(pass) lazy and input-wrapped parser bindings are checked before invoking the candidate [70.20ms]
+(pass) an operation the candidate does not offer outranks a Trident gap in the same test [0.32ms]
+(pass) upstream skips and unqualified control tests stay separate from candidate failures [0.08ms]
+(pass) a passing reference assertion with an adapter gap cannot qualify a candidate [0.06ms]
+(pass) a sealed source control qualifies setup-derived assertions without weakening candidate operation guards [0.20ms]
+(pass) literal greater-than separators in original titles retain their audit identity [0.06ms]
+(pass) native schema views expose observed identities and endpoints, withholding unmapped data [0.61ms]
+(pass) note lookup aliases only observe a native notes Map [0.11ms]
+(pass) native parser transport preserves Maps and separates module errors from parser refusals [38.94ms]
+(pass) a proven unbound private formatter is a schema gap, while a native implementation error stays a nonpass [0.23ms]
+(pass) schema cloning delegates a real native member prototype method rather than replacing it [0.21ms]
+(pass) a candidate file that fails to load on the candidate's own unsupported operation makes its tests unsupported, not gaps [0.25ms]
+(pass) a programming error raised in Trident's own code is unassessed; a candidate's refusal stays a failure [0.28ms]
+
+tests/mermaid-oracle.test.ts:
+(pass) the pinned Mermaid refuses authored expectations it contradicts and types the sources it accepts [1163.70ms]
+
+tests/native-bundle.test.ts:
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/workspace/trident/native-flutter/bundle.py", line 111, in verify
+    raise ValueError("Native bundle changed after build")
+ValueError: Native bundle changed after build
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/workspace/trident/native-flutter/bundle.py", line 103, in verify
+    check_sdk(manifest["sdk"])
+  File "/workspace/trident/native-flutter/bundle.py", line 41, in check_sdk
+    raise ValueError("Pinned Dart SDK mismatch")
+ValueError: Pinned Dart SDK mismatch
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/workspace/trident/native-flutter/bundle.py", line 108, in verify
+    raise ValueError("Native build sources or lockfile changed")
+ValueError: Native build sources or lockfile changed
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/workspace/trident/native-flutter/bundle.py", line 121, in verify
+    check_ready(smoke.get("ready", {}), target)
+  File "/workspace/trident/native-flutter/bundle.py", line 48, in check_ready
+    raise ValueError("Worker identity differs from the pinned release")
+ValueError: Worker identity differs from the pinned release
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/workspace/trident/native-flutter/bundle.py", line 118, in verify
+    check_admission(smoke.get("admissionChecks"))
+  File "/workspace/trident/native-flutter/bundle.py", line 52, in check_admission
+    raise ValueError("Production PNG admission controls did not all pass exactly once")
+ValueError: Production PNG admission controls did not all pass exactly once
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/workspace/trident/native-flutter/bundle.py", line 118, in verify
+    check_admission(smoke.get("admissionChecks"))
+  File "/workspace/trident/native-flutter/bundle.py", line 52, in check_admission
+    raise ValueError("Production PNG admission controls did not all pass exactly once")
+ValueError: Production PNG admission controls did not all pass exactly once
+(pass) native collection accepts a relocated complete receipt and rejects altered assets, source bindings and smoke [237.89ms]
+(pass) verification comments preserve a compiled bundle; compiled input edits still reject it [35.39ms]
+
+tests/newer-families.test.ts:
+(pass) the historical family mark stays fixed while the current portable cohort exercises both required additions [4.30ms]
+(pass) the pinned oracle accepts every newer probe and reads back exactly its labels [1651.64ms]
+(pass) the committed corpus carries every documented example of the newer families at the oracle release [8.96ms]
+(pass) Event Modeling label expectations survive the oracle layout getter failing [571.01ms]
+(pass) the pinned Mermaid baseline accepts every imported documented example before benchmarking [1453.15ms]
+(pass) ZenUML refuses an addon version outside this benchmark set before loading it [0.78ms]
+(pass) the pinned first-party addon admits the authored required ZenUML source [629.10ms]
+
+tests/overall-score.test.ts:
+(pass) overall scoring gives each measured benchmark equal weight [0.13ms]
+(pass) missing or invalid measurements cannot produce an overall score [0.08ms]
+(pass) synthesis gives equal benchmark weight, preserving gaps as bounds rather than zero scores [0.48ms]
+(pass) possible ranks never treat unresolved work as zero [0.28ms]
+(pass) DaveBench contributes an absolute completion rate, independent of other participants [0.32ms]
+(pass) Fidelity scores the reference-qualified population, so the reference can reach 100 [0.35ms]
+(pass) applicable formats cannot disappear from a synthesis when their measurements are missing [0.15ms]
+(pass) complete observations yield a point score while different versions cannot be combined [0.16ms]
+(pass) Drawing is not applicable, not unknown, for a project with none of its formats [0.13ms]
+
+tests/project-records.test.ts:
+(pass) immutable project benchmark records > different benchmark lanes retain independent current records for the same project [5.07ms]
+(pass) immutable project benchmark records > reuses the same full identity and invalidates artifact, protocol and measurement changes [1.38ms]
+(pass) immutable project benchmark records > updates one project without rewriting another project or erasing history [2.32ms]
+(pass) immutable project benchmark records > reactivates an earlier version without rewriting attempts or duplicating history [4.17ms]
+(pass) immutable project benchmark records > retains failed results without treating them as passes [1.04ms]
+(pass) immutable project benchmark records > missing retained evidence cannot be reused or ranked [1.03ms]
+(pass) immutable project benchmark records > reports missing peer evidence while allowing an independent project update [2.70ms]
+(pass) immutable project benchmark records > immutable collisions and a concurrent writer leave the published index unchanged [1.09ms]
+(pass) immutable project benchmark records > project paths are collision free and cannot escape the record store [2.62ms]
+(pass) immutable project benchmark records > a failed index publication retains the previous snapshot and releases the writer lock [2.32ms]
+(pass) immutable project benchmark records > truncated evidence, mismatched identities and duplicate rows are rejected [0.95ms]
+(pass) immutable project benchmark records > new entries reference one compressed canonical record and reject changed payload bytes [2.86ms]
+(pass) immutable project benchmark records > derived documents share the gzip/reference codec without imposing a suite schema or changing legacy JSON [1.73ms]
+
+tests/published-facts.test.ts:
+(pass) a fact marker is filled from the result files and an unknown fact is an error [21.29ms]
+(pass) results:snapshot --check fails when a published number drifts from the results [134.31ms]
+(pass) a leader fact names ties and is marked while an unassessed case could still overtake it [33.44ms]
+(pass) the README's install commands check out the pinned Mermaid reference's tag [0.38ms]
+
+tests/python-renderer.test.ts:
+(pass) public Python rendering ignores environment/bytecode overrides and rejects installed-source changes [374.64ms]
+
+tests/qualification-adversarial-audit.test.ts:
+(pass) pathLength calibration keeps actual round-cap coverage in the same units as dash lengths [452.22ms]
+
+tests/release-cli.test.ts:
+(pass) public CLI archive member tool retains archive ownership, version and binding checks [10.57ms]
+(pass) public CLI archive member ./tool retains archive ownership, version and binding checks [8.69ms]
+(pass) a versionless CLI requires an explicit matching release-tag identity [7.90ms]
+
+tests/release-results-integrity.test.ts:
+(pass) every DaveBench row has three complete runs whose accounting reconciles [1.58ms]
+(pass) native PNG publication retains the verified bundle and actual release worker provenance [0.12ms]
+(pass) the DaveBench report is exactly what its raw runs produce [74.21ms]
+(pass) every Drawing row accounts for each case once and the totals reconcile [1.45ms]
+(pass) every Fidelity project is scored over exactly the tests the control passes, file by file [17.06ms]
+(pass) declared ports and shared parsers score identically [0.30ms]
+(pass) all three benchmarks measured the same version of each project [0.25ms]
+
+tests/sequence-note-scope.test.ts:
+(pass) a note before the first message retains explicit colored-fragment ownership [0.30ms]
+(pass) nested notes retain both container and active branch ownership at a shared message boundary [0.27ms]
+(pass) pinned sequenceDiagram661 binds Alice note to the outer colored rectangle [6.03ms]
+
+tests/source-metadata-expectation.test.ts:
+(pass) source-only redundant-checkout twins retain identical visible ordered commits/parents/branches without requiring raw history [0.42ms]
+(pass) constructor and EBNF same-terminal twins retain the complete recursive AST independent of unprinted grammar dialect [0.48ms]
+(pass) selected cherry-pick diff base stays native while source provenance, type and drawn parent structure remain required [0.67ms]
+(pass) pure-space terminals require a positioned blank leaf while exact whitespace bytes remain native [0.47ms]
+(pass) only mindmap tree-order is metadata; rooted hierarchy and unrelated ordering keys remain required [0.14ms]
+(pass) event namespaces require owned basename plus correct typed row while qualified native identities remain intact [0.36ms]
+
+tests/source-standalone-visual-policy.test.ts:
+(pass) layout spacing inputs do not invent fixed pixel anchors; explicit fonts, padding and other families retain their metrics [2.35ms]
+(pass) mindmap host class names without a stylesheet stay native; icons and supplied concrete CSS remain required [0.53ms]
+(pass) bare invalid CSS colour is retained without inserting #; valid authored paint and chart dimensions stay required [0.59ms]
+(pass) Kanban priority remains an exact task-owned enum without demanding duplicate text; real captions and wrong priorities remain distinct [1.33ms]
+(pass) quadrant point styles lower class then direct overrides and require border colour only with an effective width [1.13ms]
+
+tests/style-expectation.test.ts:
+(pass) source class selectors compile independently to owned paint, and inline styles override class rules [0.16ms]
+(pass) default applies to unassigned nodes and inline class metadata becomes its visible effect [0.16ms]
+(pass) unknown properties and unbound selectors retain every raw required style fact [0.11ms]
+(pass) source edge defaults and indexed overrides bind endpoints rather than renderer edge order [0.10ms]
+(pass) quadrant source point classes retain every unresolved radius/color/stroke definition [0.08ms]
+(pass) a genuinely unused class definition remains nonvisual without inventing an assignment [0.05ms]
+
+tests/svg-assessment.test.ts:
+(pass) complete SVG evidence survives unavailable public-model APIs; one missing drawing check withholds a rank [2.06ms]
+(pass) an incorrect drawing cannot hide behind unknown observations, and explicit unsupported admission stays distinct [0.97ms]
+(pass) status rows cannot construct a correct verdict without actual output and observer identities [0.83ms]
+(pass) unplanned adverse findings withhold the certificate itself as well as the displayed disposition [0.64ms]
+(pass) old checks cannot be relabelled with changed source or expectations [0.64ms]
+
+tests/svg-dash-paint.test.ts:
+(pass) zero-gap reveal masks and gaps beyond the actual route remain solid paint [463.43ms]
+(pass) visible dash gaps are distinct from a zero-ink butt-capped path [244.41ms]
+(pass) unresolved percentage dash lengths cannot certify relationships [172.93ms]
+(pass) a possible actual marker mask makes only terminal dash gaps unknown, preserving exposed gap negatives [227.54ms]
+(pass) an omitted marker orient cannot borrow automatic rotation on a vertical edge [185.76ms]
+
+tests/svg-exposed-borders.test.ts:
+(pass) actual stroke-only border does not claim inherited fill area: 55 [993.20ms]
+(pass) actual stroke-only border does not claim inherited fill area: 64 [659.65ms]
+(pass) actual stroke-only border does not claim inherited fill area: 104 [572.80ms]
+(pass) collinear cubic borders need exposed nonzero stroke and do not excuse foreign covers [1816.58ms]
+(pass) retained delay border has collinear and zero-length subpaths, while a bowed fill cannot borrow it [481.28ms]
+
+tests/svg-glyph-witness.test.ts:
+(pass) observer faults and failed cleanup cannot become a glyph proof [0.56ms]
+(pass) glyph pixels prove text survives complex backdrops and clips, without trusting font boxes [6134.31ms]
+
+tests/svg-gradient-labels.test.ts:
+(pass) opaque gradient backdrops qualify only with a separating label colour channel [468.96ms]
+
+tests/svg-html-label-ink.test.ts:
+(pass) plain HTML ink distinguishes unused font-box overflow from clipped glyphs [417.15ms]
+
+tests/svg-opaque-labels.test.ts:
+(pass) all outlined labels need a qualified glyph observer rather than a missing-label renderer fault [339.50ms]
+(pass) mixed DOM and outlined labels need a qualified glyph observer rather than a missing-label renderer fault [315.11ms]
+(pass) image-only labels also stay unknown; recognized wrong and hidden DOM text still fail [454.79ms]
+
+tests/svg-text-ink-clipping.test.ts:
+(pass) three retained actual title images prove ink fits despite their overflowing SVG font line boxes [164.10ms]
+(pass) top and bottom clipping of actual glyph ink still fail, independently confirmed by missing raster ink [45.14ms]
+(pass) Latin-1 glyph bounds distinguish fitting accents from actual raster clipping [38.49ms]
+(pass) plain HTML ink qualifies while unsupported typography and stretched text keep overflowing font boxes unassessed [34.91ms]
+
+tests/terminal-caption-loss.test.ts:
+(pass) missing literal glyph is a necessary negative; global presence never proves caption or ownership [4.75ms]
+(pass) ordered left-point outline is an independently closed asymmetric primitive [2.94ms]
+(pass) retained HTML captions lose authored lines and ASCII Hebrew caption loses its final w [5.37ms]
+(pass) missing retry6 is a caption loss even while the shared self-loop routes are ambiguous [8.47ms]
+(pass) flat state identity remains inspectable when crossings prevent transition attribution [22.10ms]
+(pass) group endpoint ambiguity cannot hide a completely absent directional head [7.38ms]
+(pass) separate complete ER cards cannot obtain missing relationship ink from their own source fragments [2.16ms]
+(pass) an ambiguous component cannot hide a separate dangling arrowhead [2.48ms]
+(pass) literal rectangular shape cannot be supplied by shifted caption-row walls [2.84ms]
+(pass) state identity and actual top/bottom routes do not require an unrequested rectangle skin [6.43ms]
+(pass) ordinary-state credit preserves qualified marker-role faults without counting decorative corners as states [2.51ms]
+
+tests/terminal-completion.test.ts:
+(pass) one-target merge observes every actual source without choosing from expected edges [1.58ms]
+(pass) multi-source multi-target crossings retain ambiguous ownership [0.30ms]
+(pass) hard node breaks retain their own display rows while wrapping can add rows [0.39ms]
+(pass) closed disjoint extra nodes fail the exact inventory, while nested ownership remains unknown [1.72ms]
+(pass) node order is observed independently when caption ink or routes remain unknown [1.92ms]
+(pass) authenticated retained merge and invented-node outputs exercise whole source obligations [38.50ms]
+
+tests/terminal-corpus.test.ts:
+(pass) literal Mermaid source and golden input sections preserve bytes and exclude output [5.56ms]
+(pass) static source extraction rejects test titles, type names, interpolation and dynamic fragments [4.62ms]
+(pass) source metadata describes feature strata without becoming drawing expectations [0.67ms]
+(pass) committed real corpus has authenticated source bytes, research snapshots and explicit missing correctness evidence [18.73ms]
+(pass) independent reviews bind exact source facts and unobserved facts withhold whole-drawing credit [23.17ms]
+(pass) a plausible hash string cannot replace the actual authenticated origin body [22.11ms]
+
+tests/terminal-display.test.ts:
+(pass) display cells distinguish graphemes, CJK width, variation and combining marks [0.11ms]
+(pass) cursor moves, carriage return, erasure and saved positions change the actual display [0.32ms]
+(pass) concealed and matching-colour ink cannot supply visible labels [0.36ms]
+(pass) style and hyperlink metadata do not become drawing text; unsupported state remains unknown [0.18ms]
+(pass) wide cells overwritten through either half cannot leave an orphan glyph [0.10ms]
+(pass) an exited alternate screen cannot supply ink that is no longer displayed [0.13ms]
+(pass) explicit empty-drawing contracts admit real blank strings, reject extra ink and preserve unknown controls [0.22ms]
+
+tests/terminal-entities.test.ts:
+(pass) entity/state controls retain exact source, output, artifact and collection identities [2.20ms]
+(pass) documented attribute stars preserve primary-key semantics; all three public output layouts preserve the isolated ER table [11.80ms]
+(pass) column and prefix keys retain field roles; missing or changed keys cannot receive body credit [11.04ms]
+(pass) ambiguous unlabelled inline key placement stays unknown instead of borrowing source field roles [0.31ms]
+(pass) ordinary state cycles need exact states and real directed transitions; global direction remains advisory [17.59ms]
+(pass) numeric cardinalities, relationship identity and complete captions belong to their actual straight links [9.13ms]
+(pass) pseudostates require observed initial and final marker roles and connected owned routes [11.74ms]
+
+tests/terminal-family-facts.test.ts:
+(pass) nineteen finite family cases retain original source, artifact, output and clock provenance [11.99ms]
+(pass) fifteen authenticated positive drawings establish every required family fact [32.65ms]
+(pass) source echoes, label inventories, empty strings and concealed drawings never establish whole drawing meaning [36.99ms]
+(pass) C4 role, description, enclosure, primitive and route direction have independent controls [8.65ms]
+(pass) Git operations require chronological IDs, owned tags, continuous branches and provenance stems [38.86ms]
+(pass) mindmap elbows and continuing ancestor stems bind exact parentage, order and the root shape [0.57ms]
+(pass) quadrant legends must independently agree with uniquely positioned plot dots and directed axis endpoints [8.45ms]
+(pass) block literal capacities project occupied rows and shared boundaries without inventing unused tail cells [3.23ms]
+(pass) architecture roles, enclosures and exact requested ports are separately observed [2.95ms]
+(pass) packet numbers belong to continuous field walls with proportional widths [3.34ms]
+(pass) Gantt dates, status and bar continuity are observed; invisible after-links remain required [1.51ms]
+(pass) XY values require calibrated bar geometry, orientation and owned categories [3.44ms]
+(pass) synthetic UML control exercises role, call direction, activation, arguments and stack depth without claiming a real renderer positive [7.94ms]
+(pass) synthetic treemap control separates exact weights, containment and proportional regions from the real truncated output [2.33ms]
+(pass) synthetic schedule annotations retain provenance and milestone instant without inventing renderer output [2.09ms]
+(pass) independent block grid controls reject wrong relative boundaries, rows, spans and containment [3.50ms]
+(pass) block projection rejects conflicting IDs, duplicate scopes and cyclic parentage [0.14ms]
+
+tests/terminal-graph-observers.test.ts:
+(pass) retained graph controls authenticate source, artifact, original output bytes and collection interval [3.16ms]
+(pass) dotted, thick, undirected, circle and cross markers require the actual route stroke and endpoint role [10.16ms]
+(pass) multiline edge captions own contiguous route cells; HTML and collapsed or detached captions earn no line-break credit [3.15ms]
+(pass) hexagon boundaries and 100-node identities remain inspectable while ambiguous routes retain unknown [92.85ms]
+(pass) a literal source escape cannot execute as terminal state; only explicit visible escapes can retain its label [1.82ms]
+(pass) class members retain generic parameters, field roles, visibility, stereotypes and method signatures [21.63ms]
+(pass) ER inline cardinalities own their actual route endpoints; ambiguous branch crossings cannot borrow source topology [11.73ms]
+(pass) self transitions need the same real state at both ends, and composite frames retain scope-qualified identities [8.51ms]
+(pass) source-only observer availability retains every graph/class/ER/state obligation without shrinking the corpus [1.13ms]
+(pass) independent closed scope control verifies scoped transitions, beyond retained nested-frame failure evidence [2.52ms]
+(pass) independent crossing-free ER branch control observes every port, identifying stroke and cardinality pair [5.07ms]
+(pass) independent concentric 100-node drawing verifies the complete large-source relation multiset [1205.98ms]
+(pass) unsupported textual or unqualified representations remain unknown instead of becoming node faults [0.74ms]
+(pass) plain undirected endpoint order is independent of left/right placement [1.18ms]
+
+tests/terminal-groups.test.ts:
+(pass) group controls preserve literal retained bytes, source and artifact identity [5.84ms]
+(pass) real module, CLI and Python group contours establish containment and pass-through routes [33.73ms]
+(pass) group labels and direct membership cannot be replaced by text presence [5.58ms]
+(pass) a source group is an actual route endpoint, while a crossed wall cannot supply source identity [3.61ms]
+(pass) nested parentage is independent of routes; group-to-group edges retain real boundary ownership [5.75ms]
+(pass) overlapping non-nested group frames cannot assign their shared member by expected ownership or area ties [1.30ms]
+
+tests/terminal-independent-validation.test.ts:
+(pass) independent point/boxed final styles and translated horizontal/vertical chains retain the same source meaning [3.44ms]
+(pass) circle likeness, text occurrences and hidden or ambiguous contact cannot establish a final endpoint [1.83ms]
+
+tests/terminal-integration-audit.test.ts:
+(pass) disputed nested-state interpretation retains every original obligation as unknown [25.08ms]
+(pass) independent block audit distinguishes wrong rows, columns, missing walls and extra owners [1.35ms]
+
+tests/terminal-known-encoding.test.ts:
+(pass) glyph dictionaries require independently exercised controls and source/output ownership [124.88ms]
+(pass) changed installed renderer code revokes a proof even when interpreter and wheel are unchanged [574.38ms]
+(pass) owned native faces, actor legends and section spans reject independent score/actor/task/timeline perturbations [115.03ms]
+(pass) day-axis calibration is output-owned, source intervals project forward and status codes need their exact dialect [194.27ms]
+(pass) native Git lanes project all source operations to independently visible parent history [135.56ms]
+(pass) independent unoccluded lane drawing qualifies all fork/current-head history, while occluded paths stay unknown [93.08ms]
+
+tests/terminal-meaning.test.ts:
+(pass) complete inline captions can join two observed contacts at a route bend [4.48ms]
+(pass) real terminal boxes, continuous routes and arrowheads establish directed relationships across layouts [2.64ms]
+(pass) correct labels cannot conceal wrong direction, disconnected stems, missing nodes or incorrect topology [1.85ms]
+(pass) a relationship label belongs to its traced route, not an unrelated text occurrence [2.23ms]
+(pass) terminal-state interpretation observes cleared and concealed ink instead of stripping controls [0.75ms]
+(pass) equal explicit SGR foreground/background cannot supply a complete graph or a hidden authored label [1.57ms]
+(pass) shared stems require one actual source and cannot borrow expected topology [1.75ms]
+(pass) floating captions containing arrow-like letters retain owned-label and layout requirements [1.72ms]
+(pass) actual vertical captions belong to a continuous route and missing captions cannot pass [2.02ms]
+(pass) caption spaces painted over by route ink stay unknown while a reversed arrow still fails [0.50ms]
+(pass) a caption beside one vertical route is owned, while an absent or detached caption cannot pass [0.79ms]
+
+tests/terminal-observation.test.ts:
+(pass) output-scoped terminal facts are reused, profile-specific, and independent of source identities [0.24ms]
+(pass) exhaustion supplies unknown rather than a missing-node finding [0.10ms]
+
+tests/terminal-primitives.test.ts:
+(pass) primitive controls preserve retained source, artifact, output and collection identities [1.13ms]
+(pass) explicit break boundaries survive multiline CLI and module output; printed HTML does not stand for a line break [5.58ms]
+(pass) diamond shape annotations have matching ownership across corner and midpoint conventions [8.55ms]
+(pass) circle and double-circle primitives keep distinct glyphs and authored lines [3.47ms]
+(pass) arrowheads painted on node boundaries retain their actual source and target [0.46ms]
+(pass) global direction does not invent mandatory precedence for a branched DAG [0.19ms]
+(pass) isolated parentheses, disconnected nested curves and misaligned inner walls cannot supply a primitive [1.62ms]
+
+tests/terminal-remaining.test.ts:
+(pass) remaining controls bind actual sources, frozen artifacts and original returned bytes [1.66ms]
+(pass) corner source port owns a closed self-loop and its complete route [3.13ms]
+(pass) a corner-port candidate cannot truncate an ordinary compartmented container [0.19ms]
+(pass) stacked plot, legend bars, labels and percentages jointly retain weights [2.08ms]
+(pass) retained pie strip permits full owned plot caption with abbreviated legend and rejects wrong weights [3.36ms]
+(pass) fully owned strip grammar detects missing title without confusing percentages for titles [0.50ms]
+(pass) timeline tree grammar observes explicit period versus following event rows [0.81ms]
+(pass) unique closed note detects merged authored breaks despite unresolved overlapping ownership [2.80ms]
+(pass) unframed quadrant extents own coordinates and all authored axis labels [2.53ms]
+(pass) complete wrong shape inventory can fail before labels resolve, but matching counts cannot pass identities [3.04ms]
+(pass) qualified entity bodies allow a clipped literal-caption negative without inventing route ports [3.45ms]
+
+tests/terminal-sequence.test.ts:
+(pass) retained public sequence controls retain original bytes, artifacts, source identities and measurement clocks [1.46ms]
+(pass) independent source obligations retain fragment spans and note chronology [0.26ms]
+(pass) participant boxes, lifelines and owned routes qualify across CLI, module and Python sequence layouts [8.74ms]
+(pass) matching participant and message words cannot hide wrong direction, broken stems or wrong stroke [7.82ms]
+(pass) missing or duplicated messages, swapped order and detached captions receive no correctness credit [3.21ms]
+(pass) fragment labels, branch boundaries and enclosure own the exact messages [7.68ms]
+(pass) notes require their actual actor span, authored lines, text and chronological owner [2.69ms]
+(pass) over-notes cannot include extra actors and side notes cannot borrow a more distant actor [6.72ms]
+(pass) cleared, concealed, discontinuous and unknown display state cannot supply sequence facts [1.86ms]
+(pass) open or ambiguous heads and nested frame profiles remain unknown rather than inventing style or enclosure evidence [1.48ms]
+
+tests/terminal-source-admission.test.ts:
+(pass) canonical source admission preserves all inputs when a full read is missing [43.39ms]
+(pass) a generator review string cannot admit changed values, removed checks or downgraded requirements [149.26ms]
+(pass) changed source, family and intent cannot inherit an existing source review [217.69ms]
+(pass) review wording, scope prose and provenance annotations do not invalidate unchanged semantics [56.02ms]
+(pass) a second observer graph cannot replace the reviewed contract meaning [40.99ms]
+(pass) duplicate receipts and unresolved expectation findings cannot confer source admission [21.47ms]
+
+tests/terminal-source-contracts.test.ts:
+(pass) all120 immutable source inputs have complete explicit obligations, with no renderer-output facts or silently omitted families [39.71ms]
+(pass) source ampersands inside labels do not become graph operators; real fan-in expands independently [0.37ms]
+(pass) cyclic and grouped sources retain literal direction advisories without inventing node ordering [0.18ms]
+(pass) every explicit rectangle has a primitive obligation and generic parameters do not become class identity [0.21ms]
+(pass) source contracts retain chart values, ER cardinality, packet bit ranges and hierarchy ownership [1.00ms]
+(pass) empty valid source is not subject to a nonblank drawing requirement [1.52ms]
+(pass) zero-node title drawings stay meaningful and unsupported group ink is not misclassified as an empty-source defect [0.78ms]
+(pass) raw invalid UTF-8 stays unknown and binds actual bytes instead of replacement-decoded label evidence [0.55ms]
+(pass) unimplemented family facts remain unknown even when every source label and number is echoed [0.51ms]
+(pass) actual pie bar values need owned weights, percentages and complete output, not a source echo [2.13ms]
+(pass) pie proportions use an order-independent feasible scale and cannot pass uninformative equal bars [2.32ms]
+(pass) journey and timeline summaries retain section, actor, score, event and chronology ownership without orphan ink [4.09ms]
+(pass) invalid source rejection is separate and requires typed public evidence [2.28ms]
+(pass) canonical drawing and rejection verdicts require the exact independently audited source contract [1.55ms]
+
+tests/terminal-state-adaptation.test.ts:
+(pass) fresh state adaptation independently binds exact source, aliases, scope, parent provenance and complete facts [35.39ms]
+(pass) independent nine-state display owns repeated labels, both nested groups, and all four aliased routes [55.59ms]
+(pass) two aliases with indistinguishable labels in one lexical scope remain unknown [0.19ms]
+(pass) three new-only frozen public invocations retain authentic containment counterexamples and unsupported receipt [70.89ms]
+
+tests/terminal-structured.test.ts:
+(pass) class cardinalities outside the ownership radius stay unknown; absent or uniquely owned wrong values fail [9.36ms]
+(pass) structured controls bind exact retained bytes, source cases, artifacts and original measurement clocks [0.73ms]
+(pass) board column and nested-card geometry establish exact membership and card order [7.37ms]
+(pass) empty isolated class bodies need exact drawn containers and no members or relationships [4.99ms]
+
+tests/theme-source-policy.test.ts:
+(pass) independent CSS arithmetic preserves literal primaries and alpha composition [0.11ms]
+(pass) source palette formulae retain literal neutral/dark and algebraic forest constraints [0.58ms]
+(pass) explicit source overrides win after derived theme arithmetic [0.17ms]
+(pass) redux role color semantics differ from the independent rotation cycle [0.04ms]
+(pass) git special glyph colors preserve source first-pass inverse initialization [0.36ms]
+(pass) unqualified arithmetic color syntaxes never produce invented NaN palette colors [0.47ms]
+
+tests/three-benchmark-report.test.ts:
+(pass) report measured formats directly without requiring another catalog or synthesizing missing benchmark scores [0.76ms]
+(pass) incomplete or mismatched workloads cannot be published [0.16ms]
+(pass) the landing page names timing boundaries, label scope and uncertainty alongside its leagues [0.99ms]
+(pass) observed zero and wholly unassessed drawing outputs remain different [0.50ms]
+(pass) snapshot regeneration reads all three current results [2.54ms]
+(pass) Fidelity scores the reference-qualified population; callbacks the control cannot pass are not everyone's unknowns [0.35ms]
+(pass) shared Fidelity gaps remain distinct from additional gaps and unsupported operations [0.49ms]
+(pass) with no shared Fidelity gap the unassessed column is one number, and the owner page is linked when recorded [0.44ms]
+(pass) a v3 Fidelity result with an owner breakdown links the unassessed page and keeps the split only for shared gaps [0.89ms]
+(pass) current result files carry no hand-chosen collection date in their names [0.06ms]
+(pass) a labelled functional subset cannot silently become the current league [0.22ms]
+(pass) a collection that recorded reference rejections ranks completion over accepted inputs only [0.80ms]
+
+tests/unified-extra-adapter-qualification.test.ts:
+(pass) native React Flow edge labels retain authored edge text without source sidecars [0.88ms]
+(pass) the Rusty public qualifier receives the independently valid core workload [0.17ms]
+
+tests/unified-label-rules.test.ts:
+(pass) retained mermaid-js/mermaid output passes once markdown labels are read as drawn: corpus:mermaid-upstream-suite-bench:flowchart-upstream-markdown-formatting-in-nodes-and-labels [3.31ms]
+(pass) retained mermaid-js/mermaid output passes once markdown labels are read as drawn: corpus:mermaid-requirement-bench:requirement-docs-4 [1.36ms]
+(pass) retained mermaid-js/mermaid output passes once markdown labels are read as drawn: editor:mindmap [6.05ms]
+(pass) retained mermaid-js/mermaid output passes once wrapped labels are read as drawn: corpus:mermaid-upstream-suite-bench:sequence-upstream-should-draw-two-actors-notes-to-the-left-with-text-wrapped-inline [1.53ms]
+(pass) retained mermaid-js/mermaid output passes once wrapped labels are read as drawn: corpus:mermaid-upstream-suite-bench:sequence-upstream-should-handle-different-line-breaks [1.63ms]
+(pass) retained obsidianmd/pele output passes once wrapped labels are read as drawn: corpus:mermaid-kanban-bench:kanban-render-2 [0.70ms]
+(pass) retained adewale/agentic-mermaid output passes once wrapped labels are read as drawn: corpus:mermaid-gantt-bench:db-end-on-31st [0.85ms]
+(pass) markdown strong and emphasis markers are optional, never the words they wrap [0.60ms]
+(pass) marker syntax that markdown leaves alone is still required literally [0.66ms]
+(pass) combining marks remain part of a complete authored token [0.94ms]
+(pass) terminal output reads markdown labels the same way [0.29ms]
+(pass) stacked <text> rows of one wrapped label join in reading order [0.47ms]
+(pass) rows that are not one wrapped label stay separate [0.81ms]
+(pass) wrapped rows do not ignore inherited font size [0.06ms]
+(pass) wrapped rows do not ignore nested positioned spans [0.04ms]
+(pass) wrapped rows do not ignore first span font size [0.04ms]
+(pass) inherited and first-span font sizes allow adjacent rows at their own scale [0.23ms]
+(pass) a source echo stacked as rows is still not a diagram [0.49ms]
+(pass) literal punctuation is required in SVG and terminal labels, including pie __proto__ [1.39ms]
+(pass) the pinned oracle distinguishes literal labels from actual Markdown before measurement [601.71ms]
+
+tests/unified-output-qualification.test.ts:
+(pass) benchmark output admission at reader-facing text > admits literal authored labels inside decorated visible text runs [0.69ms]
+(pass) benchmark output admission at reader-facing text > does not infer an authored identity from a longer identifier [0.26ms]
+(pass) benchmark output admission at reader-facing text > metadata, source echoes and attributes do not substitute for visible labels [0.45ms]
+(pass) benchmark output admission at reader-facing text > keeps interleaved values and separate text runs outside generic matching [0.71ms]
+(pass) benchmark output admission at reader-facing text > reads escaped literal angle brackets and positioned line breaks [0.27ms]
+(pass) benchmark output admission at reader-facing text > accepts a declared empty SVG envelope but never supplies a missing label [0.14ms]
+(pass) benchmark output admission at reader-facing text > rejects malformed XML, unescaped CSS URLs and foreign or absent SVG namespaces [0.25ms]
+(pass) benchmark output admission at reader-facing text > requires a positive finite viewBox or explicit dimensions [0.21ms]
+(pass) source code fallbacks never qualify as rendered SVG or terminal diagrams [0.48ms]
+(pass) community labels refuse to load without the pinned Mermaid oracle, instead of passing cases unchecked [0.28ms]
+(pass) wide terminal gutters cannot stall source-echo admission [15.10ms]
+(pass) PNG admission requires complete decodable pixels and content, not an invented IHDR envelope [3.36ms]
+
+tests/unified-svg-text-qualification.test.ts:
+(pass) inert metadata and unused definitions do not satisfy authored labels [0.25ms]
+(pass) actual SVG namespaces admit prefixed text and reject foreign lookalikes [0.12ms]
+(pass) decorations retain whole authored tokens without admitting prefix collisions [0.43ms]
+(pass) line-positioned tspans preserve words without joining unrelated text elements [0.11ms]
+(pass) namespace support never admits a prefixed source-echo fallback [0.07ms]
+(pass) reads XHTML foreign-object lines and literal CDATA without another entity decoding pass [0.65ms]
+(pass) source echoes remain a known failure despite an additional missing label and opaque path [0.24ms]
+
+tests/upstream-runtime-dependencies.test.ts:
+(pass) the original runner uses the locked ZenUML engine rather than its semver minimum [1.71ms]
+(pass) direct source operands select the actual locked uuid override, not a declared range minimum or another importer [0.09ms]
+(pass) receipt keeps peer/patch-qualified operands and source overrides while npm receives only a registry version [0.11ms]
+(pass) jsdom requires the Canvas adapter selected by its actual locked peer snapshot [0.16ms]
+(pass) installed versions and tarball integrity must agree with selected operands, not merely the requested manifest [2.01ms]
+(pass) original runner records the installed Vitest version and refuses another tool version for a pinned runner [0.66ms]
+(pass) a symlink ancestor cannot route a supposedly external runtime into the pinned source [0.73ms]
+(pass) renaming a runtime never bypasses the sealed original baseline dependency or byte checks [3.62ms]
+(pass) the external runtime link stays outside source changes without hiding new or modified source [24.22ms]
+(pass) generated runtime links preserve their operand and survive moving the source/runtime pair [1.75ms]
+
+tests/visual-expectation.test.ts:
+(pass) only zero-owned-commit Git branch head pointers become native metadata; actual parents and committed heads stay required [0.30ms]
+(pass) scalar-array JSON rows bind one displayed key and ordered continuation values without dropping logical indices [0.35ms]
+(pass) symbol-only shapes preserve authored captions natively while requiring unique owned visible glyphs [0.77ms]
+(pass) Git commit message metadata never substitutes for displayed ID/tag text and remains complete native data [0.13ms]
+(pass) Wardley pipeline parent projects to shared visibility and exact member range while preserving original point data [0.25ms]
+(pass) global layout hints become normative order only for a defensible simple chain [0.23ms]
+(pass) complete class signature facts replace brittle literal signature display labels [0.16ms]
+(pass) unprinted pie totals project to fractions; showData retains explicit absolute values [0.15ms]
+(pass) unheaded sequence messages preserve endpoints and chronology without claiming an invisible sender [0.08ms]
+(pass) Sankey geometry permits common rescaling only when printed values are disabled [0.20ms]
+(pass) treemap sibling areas include aggregate subtree weights; default printed values remain absolute [0.34ms]
+(pass) explicit owned source breaks become obligations independently of family text representation [0.17ms]
+(pass) explicit requirement direction remains a visual obligation independently of relationship arrows [0.34ms]
+
+tests/worker-session.test.ts:
+(pass) concurrent calls are refused, while the owned request still settles and close is idempotent [91.20ms]
+(pass) idle shutdown permits EOF cleanup and still kills an unresponsive worker [1075.91ms]
+(pass) unexpected identities and oversized frames retire the session and drain pending calls [62.75ms]
+(pass) invalid or absent API durations cannot become zero or controller API timing [142.60ms]
+(pass) invalid resource limits fail before collection [0.17ms]
+(pass) memory guard includes the renderer behind a small wrapper [1119.62ms]
+(pass) a final protocol reply is drained before worker exit and Unicode remains one request [83.79ms]
+
+2 tests skipped:
+(skip) the actual Vitest configuration routes separate files to Node and JSDOM
+(skip) the actual Vitest runner loads a public native package from a separate artifact cache
+
+ 1296 pass
+ 2 skip
+ 0 fail
+ 65497 expect() calls
+Ran 1298 tests across 159 files. [472.21s]

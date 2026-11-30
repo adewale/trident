@@ -1,0 +1,64 @@
+{
+  "protocol": "agentic-public-output-byte-parity-v1",
+  "method": "One untimed public-root invocation per frozen reference-accepted documentation occurrence per format/artifact. No oracle recollection, timing benchmark, Trident output observer, rasterization or Drawing score.",
+  "corpus": {
+    "commit": "370c4af57f43cb0bda05f4a9fe2d99c912ba16dd",
+    "totalOccurrences": 1342,
+    "acceptedOccurrences": 1338,
+    "excludedOccurrences": 4,
+    "sourceIdentitiesSha256": "3d4fa7117105c7f921d19804ac1f76c6da05613d7b513ff21d0d51b1598f88b2",
+    "frozenReportSha256": "b24c31d7d550dfed4442e61eb67b2c0d780bbff1d627d68711a3a3bc796a4292"
+  },
+  "artifacts": {
+    "base": {
+      "version": "0.5.7",
+      "revision": "9069a4a54702e2a6e22d24f622bd7fc567eccaf2",
+      "archiveSha256": "69334b2ab5c432658546a161d81e0a5e4017812b7c49439c49cac7b5710a5985",
+      "installedClosureSha256": "cb71897096eac5cafa6b87400f257ad064e5344ea9a5aabf989015df22aa0a60",
+      "publicRootEntry": "./dist/index.js",
+      "publicRootSha256": "f0c7dbf632cb16709e2fe6b10046642f6ec3c045d7fb9505dd1bcba276d10e23",
+      "verifiedInstalledClosure": true
+    },
+    "candidate": {
+      "version": "0.5.7",
+      "revision": "a651db1b977fa48e5053cdb392d5f824c0f19eef",
+      "archiveSha256": "efd4e57c8f6f21c87f6597203f07eba5572eff2fd58c4bea0acc2223edb62fbf",
+      "installedClosureSha256": "47702d2ca85f3d2bf4388d899a0c88665b7363446052bfa137754205764780e5",
+      "publicRootEntry": "./dist/index.js",
+      "publicRootSha256": "c2f4d717853fa45321cae7ca62225725fe71f70941faa315eac9b4bc193510e7",
+      "verifiedInstalledClosure": true
+    }
+  },
+  "options": {
+    "svg": {
+      "embedFontImport": false
+    },
+    "ascii": {
+      "useAscii": true,
+      "colorMode": "none"
+    }
+  },
+  "stats": {
+    "svg": {
+      "inputs": 1338,
+      "identicalSuccessfulOutputs": 1332,
+      "identicalRefusals": 6,
+      "refusalClassChanges": 0,
+      "changedOutputs": 0,
+      "changedRefusals": 0,
+      "newSuccesses": 0,
+      "lostSuccesses": 0
+    },
+    "ascii": {
+      "inputs": 1338,
+      "identicalSuccessfulOutputs": 1332,
+      "identicalRefusals": 6,
+      "refusalClassChanges": 0,
+      "changedOutputs": 0,
+      "changedRefusals": 0,
+      "newSuccesses": 0,
+      "lostSuccesses": 0
+    }
+  },
+  "changes": []
+}

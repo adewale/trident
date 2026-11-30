@@ -1,0 +1,79 @@
+{
+  "method": "Actual frozen SDK parse; workspace-only observer transport mutations challenge the isolated copied Trident helper. Retained-witness-only case documents boundary, not a candidate-produced trace.",
+  "results": [
+    {
+      "name": "complete",
+      "ignored": [
+        "# comment"
+      ],
+      "modelGetterSucceeded": true,
+      "messages": [
+        {
+          "type": 5,
+          "message": "Hello Bob, how are you?"
+        },
+        {
+          "type": 10,
+          "message": "-:<>,"
+        },
+        {
+          "type": 6,
+          "message": "I am good thanks!"
+        },
+        {
+          "type": 11,
+          "message": ""
+        }
+      ]
+    },
+    {
+      "name": "missingIgnoredWitness",
+      "ignored": [],
+      "modelGetterSucceeded": false,
+      "error": "unsupported: Agentic records an empty block and a block holding one message the same way"
+    },
+    {
+      "name": "duplicateIgnoredWitness",
+      "ignored": [],
+      "modelGetterSucceeded": false,
+      "error": "unsupported: Agentic records an empty block and a block holding one message the same way"
+    },
+    {
+      "name": "mutateAfterIgnored",
+      "ignored": [],
+      "modelGetterSucceeded": false,
+      "error": "unsupported: Agentic records an empty block and a block holding one message the same way"
+    },
+    {
+      "name": "invalidWitnessCoordinates",
+      "ignored": [],
+      "modelGetterSucceeded": false,
+      "error": "unsupported: Agentic records an empty block and a block holding one message the same way"
+    },
+    {
+      "name": "retainedIgnoredWitnessOnly",
+      "ignored": [
+        "# comment"
+      ],
+      "modelGetterSucceeded": true,
+      "messages": [
+        {
+          "type": 5,
+          "message": "Hello Bob, how are you?"
+        },
+        {
+          "type": 10,
+          "message": "-:<>,"
+        },
+        {
+          "type": 6,
+          "message": "I am good thanks!"
+        },
+        {
+          "type": 11,
+          "message": ""
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2450 @@
+{
+  "artifact": {
+    "version": "0.5.7",
+    "revision": "927b907d79325d8db5b6b892f51fd7b3fd7c94d6",
+    "archiveSha256": "98a0cc422976e479c25010ac3ebfe8b1c08a70ac26470050c6a6f92f8ce984bb"
+  },
+  "capture": "Actual verified SDK root withParserObservation wrapping parseRegisteredMermaid; only native body and observation events selected from retained full replies.",
+  "probes": {
+    "radar-exact-p1": {
+      "source": "radar-beta\naxis my-axis\ncurve my-curve { 1 }",
+      "operation": "parseRegisteredMermaid",
+      "raw": {
+        "kind": "radar",
+        "axes": [
+          {
+            "id": "my-axis",
+            "label": "my-axis"
+          }
+        ],
+        "curves": [
+          {
+            "id": "my-curve",
+            "label": "my-curve",
+            "values": [
+              1
+            ]
+          }
+        ],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "axis",
+              "text": "axis my-axis",
+              "source": {
+                "offset": 11,
+                "endOffset": 23,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "curve",
+              "text": "curve my-curve { 1 }",
+              "source": {
+                "offset": 24,
+                "endOffset": 44,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "appendAxis",
+              "value": {
+                "id": "my-axis",
+                "label": "my-axis"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "appendPendingCurve",
+              "value": "my-curve { 1 }"
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "resolveCurve",
+              "value": {
+                "id": "my-curve",
+                "label": "my-curve",
+                "values": [
+                  1
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "radar-exact-p2": {
+      "source": "radar-beta\naxis my-axis\ncurve my-curve {1}",
+      "operation": "parseRegisteredMermaid",
+      "raw": {
+        "kind": "radar",
+        "axes": [
+          {
+            "id": "my-axis",
+            "label": "my-axis"
+          }
+        ],
+        "curves": [
+          {
+            "id": "my-curve",
+            "label": "my-curve",
+            "values": [
+              1
+            ]
+          }
+        ],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "axis",
+              "text": "axis my-axis",
+              "source": {
+                "offset": 11,
+                "endOffset": 23,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "curve",
+              "text": "curve my-curve {1}",
+              "source": {
+                "offset": 24,
+                "endOffset": 42,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "appendAxis",
+              "value": {
+                "id": "my-axis",
+                "label": "my-axis"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "appendPendingCurve",
+              "value": "my-curve {1}"
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "resolveCurve",
+              "value": {
+                "id": "my-curve",
+                "label": "my-curve",
+                "values": [
+                  1
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "radar-exact-p3": {
+      "source": "radar-beta\naxis my-axis\ncurve my-curve {\n1\n}",
+      "operation": "parseRegisteredMermaid",
+      "raw": {
+        "kind": "radar",
+        "axes": [
+          {
+            "id": "my-axis",
+            "label": "my-axis"
+          }
+        ],
+        "curves": [
+          {
+            "id": "my-curve",
+            "label": "my-curve",
+            "values": [
+              1
+            ]
+          }
+        ],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "axis",
+              "text": "axis my-axis",
+              "source": {
+                "offset": 11,
+                "endOffset": 23,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "curve",
+              "text": "curve my-curve {\n1\n}",
+              "source": {
+                "offset": 24,
+                "endOffset": 44,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "appendAxis",
+              "value": {
+                "id": "my-axis",
+                "label": "my-axis"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "appendPendingCurve",
+              "value": "my-curve {\n1\n}"
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "resolveCurve",
+              "value": {
+                "id": "my-curve",
+                "label": "my-curve",
+                "values": [
+                  1
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "radar-exact-k1": {
+      "source": "radar-beta\naxis my-axis\ncurve my-curve { my-axis 1 }",
+      "operation": "parseRegisteredMermaid",
+      "raw": {
+        "kind": "radar",
+        "axes": [
+          {
+            "id": "my-axis",
+            "label": "my-axis"
+          }
+        ],
+        "curves": [
+          {
+            "id": "my-curve",
+            "label": "my-curve",
+            "values": [
+              1
+            ]
+          }
+        ],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "axis",
+              "text": "axis my-axis",
+              "source": {
+                "offset": 11,
+                "endOffset": 23,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "curve",
+              "text": "curve my-curve { my-axis 1 }",
+              "source": {
+                "offset": 24,
+                "endOffset": 52,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "appendAxis",
+              "value": {
+                "id": "my-axis",
+                "label": "my-axis"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "appendPendingCurve",
+              "value": "my-curve { my-axis 1 }"
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "setCurveAxisValue",
+              "value": {
+                "curve": "my-curve",
+                "axis": "my-axis",
+                "value": 1
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "resolveCurveAxisValue",
+              "value": {
+                "curve": "my-curve",
+                "axis": "my-axis",
+                "value": 1
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "resolveCurve",
+              "value": {
+                "id": "my-curve",
+                "label": "my-curve",
+                "values": [
+                  1
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "radar-exact-k2": {
+      "source": "radar-beta\naxis my-axis\ncurve my-curve { my-axis : 1 }",
+      "operation": "parseRegisteredMermaid",
+      "raw": {
+        "kind": "radar",
+        "axes": [
+          {
+            "id": "my-axis",
+            "label": "my-axis"
+          }
+        ],
+        "curves": [
+          {
+            "id": "my-curve",
+            "label": "my-curve",
+            "values": [
+              1
+            ]
+          }
+        ],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "axis",
+              "text": "axis my-axis",
+              "source": {
+                "offset": 11,
+                "endOffset": 23,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "curve",
+              "text": "curve my-curve { my-axis : 1 }",
+              "source": {
+                "offset": 24,
+                "endOffset": 54,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "appendAxis",
+              "value": {
+                "id": "my-axis",
+                "label": "my-axis"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "appendPendingCurve",
+              "value": "my-curve { my-axis : 1 }"
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "setCurveAxisValue",
+              "value": {
+                "curve": "my-curve",
+                "axis": "my-axis",
+                "value": 1
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "resolveCurveAxisValue",
+              "value": {
+                "curve": "my-curve",
+                "axis": "my-axis",
+                "value": 1
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "resolveCurve",
+              "value": {
+                "id": "my-curve",
+                "label": "my-curve",
+                "values": [
+                  1
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "radar-exact-k3": {
+      "source": "radar-beta\naxis my-axis\ncurve my-curve {\nmy-axis: 1\n}",
+      "operation": "parseRegisteredMermaid",
+      "raw": {
+        "kind": "radar",
+        "axes": [
+          {
+            "id": "my-axis",
+            "label": "my-axis"
+          }
+        ],
+        "curves": [
+          {
+            "id": "my-curve",
+            "label": "my-curve",
+            "values": [
+              1
+            ]
+          }
+        ],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "axis",
+              "text": "axis my-axis",
+              "source": {
+                "offset": 11,
+                "endOffset": 23,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "curve",
+              "text": "curve my-curve {\nmy-axis: 1\n}",
+              "source": {
+                "offset": 24,
+                "endOffset": 53,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "appendAxis",
+              "value": {
+                "id": "my-axis",
+                "label": "my-axis"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "appendPendingCurve",
+              "value": "my-curve {\nmy-axis: 1\n}"
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "setCurveAxisValue",
+              "value": {
+                "curve": "my-curve",
+                "axis": "my-axis",
+                "value": 1
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "resolveCurveAxisValue",
+              "value": {
+                "curve": "my-curve",
+                "axis": "my-axis",
+                "value": 1
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "resolveCurve",
+              "value": {
+                "id": "my-curve",
+                "label": "my-curve",
+                "values": [
+                  1
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "radar-option-ticks 5": {
+      "source": "radar-beta\naxis ax1, ax2\ncurve c1 { ax1 1, ax2 2 }\nticks 5",
+      "operation": "parseRegisteredMermaid",
+      "raw": {
+        "kind": "radar",
+        "axes": [
+          {
+            "id": "ax1",
+            "label": "ax1"
+          },
+          {
+            "id": "ax2",
+            "label": "ax2"
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "label": "c1",
+            "values": [
+              1,
+              2
+            ]
+          }
+        ],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "axis",
+              "text": "axis ax1, ax2",
+              "source": {
+                "offset": 11,
+                "endOffset": 24,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "curve",
+              "text": "curve c1 { ax1 1, ax2 2 }",
+              "source": {
+                "offset": 25,
+                "endOffset": 50,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "ticks",
+              "text": "ticks 5",
+              "source": {
+                "offset": 51,
+                "endOffset": 58,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "appendAxis",
+              "value": {
+                "id": "ax1",
+                "label": "ax1"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "appendAxis",
+              "value": {
+                "id": "ax2",
+                "label": "ax2"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "appendPendingCurve",
+              "value": "c1 { ax1 1, ax2 2 }"
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "setTicks",
+              "value": 5
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "setCurveAxisValue",
+              "value": {
+                "curve": "c1",
+                "axis": "ax1",
+                "value": 1
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "setCurveAxisValue",
+              "value": {
+                "curve": "c1",
+                "axis": "ax2",
+                "value": 2
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "resolveCurveAxisValue",
+              "value": {
+                "curve": "c1",
+                "axis": "ax1",
+                "value": 1
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "resolveCurveAxisValue",
+              "value": {
+                "curve": "c1",
+                "axis": "ax2",
+                "value": 2
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "resolveCurve",
+              "value": {
+                "id": "c1",
+                "label": "c1",
+                "values": [
+                  1,
+                  2
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "radar-option-max 50": {
+      "source": "radar-beta\naxis ax1, ax2\ncurve c1 { ax1 1, ax2 2 }\nmax 50",
+      "operation": "parseRegisteredMermaid",
+      "raw": {
+        "kind": "radar",
+        "axes": [
+          {
+            "id": "ax1",
+            "label": "ax1"
+          },
+          {
+            "id": "ax2",
+            "label": "ax2"
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "label": "c1",
+            "values": [
+              1,
+              2
+            ]
+          }
+        ],
+        "min": 0,
+        "max": 50,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "axis",
+              "text": "axis ax1, ax2",
+              "source": {
+                "offset": 11,
+                "endOffset": 24,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "curve",
+              "text": "curve c1 { ax1 1, ax2 2 }",
+              "source": {
+                "offset": 25,
+                "endOffset": 50,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "max",
+              "text": "max 50",
+              "source": {
+                "offset": 51,
+                "endOffset": 57,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "appendAxis",
+              "value": {
+                "id": "ax1",
+                "label": "ax1"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "appendAxis",
+              "value": {
+                "id": "ax2",
+                "label": "ax2"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "appendPendingCurve",
+              "value": "c1 { ax1 1, ax2 2 }"
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "setMax",
+              "value": 50
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "setCurveAxisValue",
+              "value": {
+                "curve": "c1",
+                "axis": "ax1",
+                "value": 1
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "setCurveAxisValue",
+              "value": {
+                "curve": "c1",
+                "axis": "ax2",
+                "value": 2
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "resolveCurveAxisValue",
+              "value": {
+                "curve": "c1",
+                "axis": "ax1",
+                "value": 1
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "resolveCurveAxisValue",
+              "value": {
+                "curve": "c1",
+                "axis": "ax2",
+                "value": 2
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "resolveCurve",
+              "value": {
+                "id": "c1",
+                "label": "c1",
+                "values": [
+                  1,
+                  2
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "radar-option-graticule circle": {
+      "source": "radar-beta\naxis ax1, ax2\ncurve c1 { ax1 1, ax2 2 }\ngraticule circle",
+      "operation": "parseRegisteredMermaid",
+      "raw": {
+        "kind": "radar",
+        "axes": [
+          {
+            "id": "ax1",
+            "label": "ax1"
+          },
+          {
+            "id": "ax2",
+            "label": "ax2"
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "label": "c1",
+            "values": [
+              1,
+              2
+            ]
+          }
+        ],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "axis",
+              "text": "axis ax1, ax2",
+              "source": {
+                "offset": 11,
+                "endOffset": 24,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "curve",
+              "text": "curve c1 { ax1 1, ax2 2 }",
+              "source": {
+                "offset": 25,
+                "endOffset": 50,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "graticule",
+              "text": "graticule circle",
+              "source": {
+                "offset": 51,
+                "endOffset": 67,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "appendAxis",
+              "value": {
+                "id": "ax1",
+                "label": "ax1"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "appendAxis",
+              "value": {
+                "id": "ax2",
+                "label": "ax2"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "appendPendingCurve",
+              "value": "c1 { ax1 1, ax2 2 }"
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "setGraticule",
+              "value": "circle"
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "setCurveAxisValue",
+              "value": {
+                "curve": "c1",
+                "axis": "ax1",
+                "value": 1
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "setCurveAxisValue",
+              "value": {
+                "curve": "c1",
+                "axis": "ax2",
+                "value": 2
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "resolveCurveAxisValue",
+              "value": {
+                "curve": "c1",
+                "axis": "ax1",
+                "value": 1
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "resolveCurveAxisValue",
+              "value": {
+                "curve": "c1",
+                "axis": "ax2",
+                "value": 2
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "resolveCurve",
+              "value": {
+                "id": "c1",
+                "label": "c1",
+                "values": [
+                  1,
+                  2
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "radar-option-graticule polygon": {
+      "source": "radar-beta\naxis ax1, ax2\ncurve c1 { ax1 1, ax2 2 }\ngraticule polygon",
+      "operation": "parseRegisteredMermaid",
+      "raw": {
+        "kind": "radar",
+        "axes": [
+          {
+            "id": "ax1",
+            "label": "ax1"
+          },
+          {
+            "id": "ax2",
+            "label": "ax2"
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "label": "c1",
+            "values": [
+              1,
+              2
+            ]
+          }
+        ],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "polygon",
+        "showLegend": true,
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "axis",
+              "text": "axis ax1, ax2",
+              "source": {
+                "offset": 11,
+                "endOffset": 24,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "curve",
+              "text": "curve c1 { ax1 1, ax2 2 }",
+              "source": {
+                "offset": 25,
+                "endOffset": 50,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "graticule",
+              "text": "graticule polygon",
+              "source": {
+                "offset": 51,
+                "endOffset": 68,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "appendAxis",
+              "value": {
+                "id": "ax1",
+                "label": "ax1"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "appendAxis",
+              "value": {
+                "id": "ax2",
+                "label": "ax2"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "appendPendingCurve",
+              "value": "c1 { ax1 1, ax2 2 }"
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "setGraticule",
+              "value": "polygon"
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "setCurveAxisValue",
+              "value": {
+                "curve": "c1",
+                "axis": "ax1",
+                "value": 1
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "setCurveAxisValue",
+              "value": {
+                "curve": "c1",
+                "axis": "ax2",
+                "value": 2
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "resolveCurveAxisValue",
+              "value": {
+                "curve": "c1",
+                "axis": "ax1",
+                "value": 1
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "resolveCurveAxisValue",
+              "value": {
+                "curve": "c1",
+                "axis": "ax2",
+                "value": 2
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "resolveCurve",
+              "value": {
+                "id": "c1",
+                "label": "c1",
+                "values": [
+                  1,
+                  2
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "radar-option-showLegend true": {
+      "source": "radar-beta\naxis ax1, ax2\ncurve c1 { ax1 1, ax2 2 }\nshowLegend true",
+      "operation": "parseRegisteredMermaid",
+      "raw": {
+        "kind": "radar",
+        "axes": [
+          {
+            "id": "ax1",
+            "label": "ax1"
+          },
+          {
+            "id": "ax2",
+            "label": "ax2"
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "label": "c1",
+            "values": [
+              1,
+              2
+            ]
+          }
+        ],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "axis",
+              "text": "axis ax1, ax2",
+              "source": {
+                "offset": 11,
+                "endOffset": 24,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "curve",
+              "text": "curve c1 { ax1 1, ax2 2 }",
+              "source": {
+                "offset": 25,
+                "endOffset": 50,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "showLegend",
+              "text": "showLegend true",
+              "source": {
+                "offset": 51,
+                "endOffset": 66,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "appendAxis",
+              "value": {
+                "id": "ax1",
+                "label": "ax1"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "appendAxis",
+              "value": {
+                "id": "ax2",
+                "label": "ax2"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "appendPendingCurve",
+              "value": "c1 { ax1 1, ax2 2 }"
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "setShowLegend",
+              "value": true
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "setCurveAxisValue",
+              "value": {
+                "curve": "c1",
+                "axis": "ax1",
+                "value": 1
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "setCurveAxisValue",
+              "value": {
+                "curve": "c1",
+                "axis": "ax2",
+                "value": 2
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "resolveCurveAxisValue",
+              "value": {
+                "curve": "c1",
+                "axis": "ax1",
+                "value": 1
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "resolveCurveAxisValue",
+              "value": {
+                "curve": "c1",
+                "axis": "ax2",
+                "value": 2
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "resolveCurve",
+              "value": {
+                "id": "c1",
+                "label": "c1",
+                "values": [
+                  1,
+                  2
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "radar-option-showLegend false": {
+      "source": "radar-beta\naxis ax1, ax2\ncurve c1 { ax1 1, ax2 2 }\nshowLegend false",
+      "operation": "parseRegisteredMermaid",
+      "raw": {
+        "kind": "radar",
+        "axes": [
+          {
+            "id": "ax1",
+            "label": "ax1"
+          },
+          {
+            "id": "ax2",
+            "label": "ax2"
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "label": "c1",
+            "values": [
+              1,
+              2
+            ]
+          }
+        ],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": false,
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "axis",
+              "text": "axis ax1, ax2",
+              "source": {
+                "offset": 11,
+                "endOffset": 24,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "curve",
+              "text": "curve c1 { ax1 1, ax2 2 }",
+              "source": {
+                "offset": 25,
+                "endOffset": 50,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "showLegend",
+              "text": "showLegend false",
+              "source": {
+                "offset": 51,
+                "endOffset": 67,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "appendAxis",
+              "value": {
+                "id": "ax1",
+                "label": "ax1"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "appendAxis",
+              "value": {
+                "id": "ax2",
+                "label": "ax2"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "appendPendingCurve",
+              "value": "c1 { ax1 1, ax2 2 }"
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "setShowLegend",
+              "value": false
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "setCurveAxisValue",
+              "value": {
+                "curve": "c1",
+                "axis": "ax1",
+                "value": 1
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "setCurveAxisValue",
+              "value": {
+                "curve": "c1",
+                "axis": "ax2",
+                "value": 2
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "resolveCurveAxisValue",
+              "value": {
+                "curve": "c1",
+                "axis": "ax1",
+                "value": 1
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "resolveCurveAxisValue",
+              "value": {
+                "curve": "c1",
+                "axis": "ax2",
+                "value": 2
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "resolveCurve",
+              "value": {
+                "id": "c1",
+                "label": "c1",
+                "values": [
+                  1,
+                  2
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "radar-defaults": {
+      "source": "radar-beta\naxis A, B\ncurve X{1,2}",
+      "operation": "parseRegisteredMermaid",
+      "raw": {
+        "kind": "radar",
+        "axes": [
+          {
+            "id": "A",
+            "label": "A"
+          },
+          {
+            "id": "B",
+            "label": "B"
+          }
+        ],
+        "curves": [
+          {
+            "id": "X",
+            "label": "X",
+            "values": [
+              1,
+              2
+            ]
+          }
+        ],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "axis",
+              "text": "axis A, B",
+              "source": {
+                "offset": 11,
+                "endOffset": 20,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "curve",
+              "text": "curve X{1,2}",
+              "source": {
+                "offset": 21,
+                "endOffset": 33,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "appendAxis",
+              "value": {
+                "id": "A",
+                "label": "A"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "appendAxis",
+              "value": {
+                "id": "B",
+                "label": "B"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "appendPendingCurve",
+              "value": "X{1,2}"
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "resolveCurve",
+              "value": {
+                "id": "X",
+                "label": "X",
+                "values": [
+                  1,
+                  2
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "radar-options-written": {
+      "source": "radar-beta\naxis A, B\ncurve X{1,2}\nshowLegend true\nticks 5\nmin 0\ngraticule circle",
+      "operation": "parseRegisteredMermaid",
+      "raw": {
+        "kind": "radar",
+        "axes": [
+          {
+            "id": "A",
+            "label": "A"
+          },
+          {
+            "id": "B",
+            "label": "B"
+          }
+        ],
+        "curves": [
+          {
+            "id": "X",
+            "label": "X",
+            "values": [
+              1,
+              2
+            ]
+          }
+        ],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "axis",
+              "text": "axis A, B",
+              "source": {
+                "offset": 11,
+                "endOffset": 20,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "curve",
+              "text": "curve X{1,2}",
+              "source": {
+                "offset": 21,
+                "endOffset": 33,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "showLegend",
+              "text": "showLegend true",
+              "source": {
+                "offset": 34,
+                "endOffset": 49,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "ticks",
+              "text": "ticks 5",
+              "source": {
+                "offset": 50,
+                "endOffset": 57,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "min",
+              "text": "min 0",
+              "source": {
+                "offset": 58,
+                "endOffset": 63,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "graticule",
+              "text": "graticule circle",
+              "source": {
+                "offset": 64,
+                "endOffset": 80,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "appendAxis",
+              "value": {
+                "id": "A",
+                "label": "A"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "appendAxis",
+              "value": {
+                "id": "B",
+                "label": "B"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "appendPendingCurve",
+              "value": "X{1,2}"
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "setShowLegend",
+              "value": true
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "setTicks",
+              "value": 5
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "setMin",
+              "value": 0
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "setGraticule",
+              "value": "circle"
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "resolveCurve",
+              "value": {
+                "id": "X",
+                "label": "X",
+                "values": [
+                  1,
+                  2
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "radar-duplicate-key": {
+      "source": "radar-beta\naxis A\ncurve X{A:1,A:2}",
+      "operation": "parseRegisteredMermaid",
+      "raw": {
+        "kind": "radar",
+        "axes": [
+          {
+            "id": "A",
+            "label": "A"
+          }
+        ],
+        "curves": [
+          {
+            "id": "X",
+            "label": "X",
+            "values": [
+              1
+            ]
+          }
+        ],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "axis",
+              "text": "axis A",
+              "source": {
+                "offset": 11,
+                "endOffset": 17,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "curve",
+              "text": "curve X{A:1,A:2}",
+              "source": {
+                "offset": 18,
+                "endOffset": 34,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "appendAxis",
+              "value": {
+                "id": "A",
+                "label": "A"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "appendPendingCurve",
+              "value": "X{A:1,A:2}"
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "setCurveAxisValue",
+              "value": {
+                "curve": "X",
+                "axis": "A",
+                "value": 1
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "resolveCurveAxisValue",
+              "value": {
+                "curve": "X",
+                "axis": "A",
+                "value": 1
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "resolveCurve",
+              "value": {
+                "id": "X",
+                "label": "X",
+                "values": [
+                  1
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "radar-reordered": {
+      "source": "radar-beta\naxis A, B\ncurve X{B:2,A:1}",
+      "operation": "parseRegisteredMermaid",
+      "raw": {
+        "kind": "radar",
+        "axes": [
+          {
+            "id": "A",
+            "label": "A"
+          },
+          {
+            "id": "B",
+            "label": "B"
+          }
+        ],
+        "curves": [
+          {
+            "id": "X",
+            "label": "X",
+            "values": [
+              1,
+              2
+            ]
+          }
+        ],
+        "min": 0,
+        "ticks": 5,
+        "graticule": "circle",
+        "showLegend": true,
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "radar",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "header",
+              "text": "radar-beta",
+              "source": {
+                "offset": 0,
+                "endOffset": 10,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "axis",
+              "text": "axis A, B",
+              "source": {
+                "offset": 11,
+                "endOffset": 20,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "statement",
+              "kind": "curve",
+              "text": "curve X{B:2,A:1}",
+              "source": {
+                "offset": 21,
+                "endOffset": 37,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "appendAxis",
+              "value": {
+                "id": "A",
+                "label": "A"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "appendAxis",
+              "value": {
+                "id": "B",
+                "label": "B"
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "appendPendingCurve",
+              "value": "X{B:2,A:1}"
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "setCurveAxisValue",
+              "value": {
+                "curve": "X",
+                "axis": "B",
+                "value": 2
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "setCurveAxisValue",
+              "value": {
+                "curve": "X",
+                "axis": "A",
+                "value": 1
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "resolveCurveAxisValue",
+              "value": {
+                "curve": "X",
+                "axis": "A",
+                "value": 1
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "resolveCurveAxisValue",
+              "value": {
+                "curve": "X",
+                "axis": "B",
+                "value": 2
+              }
+            },
+            {
+              "family": "radar",
+              "unit": "mutation",
+              "kind": "resolveCurve",
+              "value": {
+                "id": "X",
+                "label": "X",
+                "values": [
+                  1,
+                  2
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "treemap-class-before": {
+      "source": "treemap\nclassDef blue fill:blue;\n\"Root\"\n  \"Leaf\": 10",
+      "operation": "parseRegisteredMermaid",
+      "raw": {
+        "kind": "treemap",
+        "nodes": [
+          {
+            "id": "treemap-0",
+            "label": "Root"
+          },
+          {
+            "id": "treemap-1",
+            "label": "Leaf",
+            "parentId": "treemap-0",
+            "value": 10
+          }
+        ],
+        "classDefs": {
+          "blue": {
+            "fill": "blue"
+          }
+        },
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "treemap",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "treemap",
+              "unit": "statement",
+              "kind": "statement",
+              "text": "classDef blue fill:blue;",
+              "source": {
+                "line": 2,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "treemap",
+              "unit": "mutation",
+              "kind": "define-class",
+              "value": {
+                "name": "blue",
+                "style": {
+                  "fill": "blue"
+                }
+              }
+            },
+            {
+              "family": "treemap",
+              "unit": "statement",
+              "kind": "statement",
+              "text": "\"Root\"",
+              "source": {
+                "line": 3,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "treemap",
+              "unit": "mutation",
+              "kind": "add-node",
+              "value": {
+                "id": "treemap-0",
+                "label": "Root"
+              },
+              "source": {
+                "line": 3,
+                "column": 1,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "treemap",
+              "unit": "statement",
+              "kind": "statement",
+              "text": "  \"Leaf\": 10",
+              "source": {
+                "line": 4,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "treemap",
+              "unit": "mutation",
+              "kind": "add-node",
+              "value": {
+                "id": "treemap-1",
+                "label": "Leaf",
+                "parentId": "treemap-0",
+                "value": 10
+              },
+              "source": {
+                "line": 4,
+                "column": 3,
+                "unit": "normalized"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "treemap-class-after": {
+      "source": "treemap\n\"Root\"\nclassDef blue fill:blue;\n  \"Leaf\": 10",
+      "operation": "parseRegisteredMermaid",
+      "raw": {
+        "kind": "treemap",
+        "nodes": [
+          {
+            "id": "treemap-0",
+            "label": "Root"
+          },
+          {
+            "id": "treemap-1",
+            "label": "Leaf",
+            "parentId": "treemap-0",
+            "value": 10
+          }
+        ],
+        "classDefs": {
+          "blue": {
+            "fill": "blue"
+          }
+        },
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "treemap",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "treemap",
+              "unit": "statement",
+              "kind": "statement",
+              "text": "\"Root\"",
+              "source": {
+                "line": 2,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "treemap",
+              "unit": "mutation",
+              "kind": "add-node",
+              "value": {
+                "id": "treemap-0",
+                "label": "Root"
+              },
+              "source": {
+                "line": 2,
+                "column": 1,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "treemap",
+              "unit": "statement",
+              "kind": "statement",
+              "text": "classDef blue fill:blue;",
+              "source": {
+                "line": 3,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "treemap",
+              "unit": "mutation",
+              "kind": "define-class",
+              "value": {
+                "name": "blue",
+                "style": {
+                  "fill": "blue"
+                }
+              }
+            },
+            {
+              "family": "treemap",
+              "unit": "statement",
+              "kind": "statement",
+              "text": "  \"Leaf\": 10",
+              "source": {
+                "line": 4,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "treemap",
+              "unit": "mutation",
+              "kind": "add-node",
+              "value": {
+                "id": "treemap-1",
+                "label": "Leaf",
+                "parentId": "treemap-0",
+                "value": 10
+              },
+              "source": {
+                "line": 4,
+                "column": 3,
+                "unit": "normalized"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "treemap-exact-semicolon": {
+      "source": "treemap\nclassDef myClass fill:red;",
+      "operation": "parseRegisteredMermaid",
+      "raw": {
+        "kind": "treemap",
+        "nodes": [],
+        "classDefs": {
+          "myClass": {
+            "fill": "red"
+          }
+        },
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "treemap",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "treemap",
+              "unit": "statement",
+              "kind": "statement",
+              "text": "classDef myClass fill:red;",
+              "source": {
+                "line": 2,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "treemap",
+              "unit": "mutation",
+              "kind": "define-class",
+              "value": {
+                "name": "myClass",
+                "style": {
+                  "fill": "red"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "treemap-exact-no-semicolon": {
+      "source": "treemap\nclassDef myClass fill:red",
+      "operation": "parseRegisteredMermaid",
+      "raw": {
+        "kind": "treemap",
+        "nodes": [],
+        "classDefs": {
+          "myClass": {
+            "fill": "red"
+          }
+        },
+        "nativeParserObservation": {
+          "protocol": "agentic-parser-observation-v1",
+          "family": "treemap",
+          "operation": "parseRegisteredMermaid",
+          "events": [
+            {
+              "family": "treemap",
+              "unit": "statement",
+              "kind": "statement",
+              "text": "classDef myClass fill:red",
+              "source": {
+                "line": 2,
+                "unit": "normalized"
+              }
+            },
+            {
+              "family": "treemap",
+              "unit": "mutation",
+              "kind": "define-class",
+              "value": {
+                "name": "myClass",
+                "style": {
+                  "fill": "red"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

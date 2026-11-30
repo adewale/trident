@@ -1,0 +1,130 @@
+[
+  {
+    "path": "unified/mermaid-fidelity/agentic-observation.mjs",
+    "sha256": "0355f8d0f1a690c2977433e3a0bfc388034331a203e732fa01a0e086e5e2de79"
+  },
+  {
+    "path": "unified/mermaid-fidelity/agentic-parser.mjs",
+    "sha256": "b8defa3c0bd31842d984c2ed2e2147fb6554f8cd93592b62967c39fd11a61a53"
+  },
+  {
+    "path": "unified/mermaid-fidelity/bridge-client.mjs",
+    "sha256": "430cdaae2afd67862cef3fa1d28fac88ec2eb3654e9f856823fb0182ca8bf0ce"
+  },
+  {
+    "path": "unified/mermaid-fidelity/bridge-supervisor.mjs",
+    "sha256": "36c85f8cb5aa0d9679caaf282a26c45c415e2f4fd6a7344e6eb08471246606c7"
+  },
+  {
+    "path": "unified/mermaid-fidelity/bridges/common.mjs",
+    "sha256": "85467cb64f6a11d3900d5bc4f6c8d27adb91d0ad97e373f81a17100302f9e425"
+  },
+  {
+    "path": "unified/mermaid-fidelity/bridges/crafter.mjs",
+    "sha256": "60a5cf4ef0a6242b37e5e75fc41d3ad056ec1cf39d51ead9a950eda712db2ea9"
+  },
+  {
+    "path": "unified/mermaid-fidelity/bridges/javascript.mjs",
+    "sha256": "a7fdf975789269cc97f031029fda9fed3c14bddcbe8786d782336085f8d61d4d"
+  },
+  {
+    "path": "unified/mermaid-fidelity/bridges/merman.mjs",
+    "sha256": "f06761ad88017500d4c5147997b9a3159b53c373ec27368854e8a5fea72593aa"
+  },
+  {
+    "path": "unified/mermaid-fidelity/bridges/ondine.mjs",
+    "sha256": "9154f2224a73df50d4ca2b58fca85a7a048e942d2bef9c976e56ac8c0b96b843"
+  },
+  {
+    "path": "unified/mermaid-fidelity/bridges/xmermaid/bridge.mjs",
+    "sha256": "482a84388721dfc357ecae8c987ca6a4908c3761a3e6ea84b08210f8adac933d"
+  },
+  {
+    "path": "unified/mermaid-fidelity/gantt-observation.mjs",
+    "sha256": "8aea430945a453655624f451c80e0b6166a164374d7a222b737f705c2b59c6c6"
+  },
+  {
+    "path": "unified/mermaid-fidelity/namespace.mjs",
+    "sha256": "bcc8d102207ecdebdb1028fe28bb73332344771636dbc94b3abdf3c37ce74b38"
+  },
+  {
+    "path": "unified/mermaid-fidelity/native-call.mjs",
+    "sha256": "cdb2290afbf98e2bd48edd99ad6d75f30f3f6d08b95832fa64e9201a10298946"
+  },
+  {
+    "path": "unified/mermaid-fidelity/native-capabilities.mjs",
+    "sha256": "2ce9e88f3de8c384e0545386e8a3ad3ecea7697ca7deb9e0fd36a76037d28661"
+  },
+  {
+    "path": "unified/mermaid-fidelity/radar-treemap-observation.mjs",
+    "sha256": "12882be97e8b6c19e795bf727891e4d1fc078bac5c56a1a8a4e6699cef0a891a"
+  },
+  {
+    "path": "unified/mermaid-fidelity/railroad-observation.mjs",
+    "sha256": "84b167ff975e7ffc25b95632f4b3d9eab741b31d3d462de38af52ee790c23ccf"
+  },
+  {
+    "path": "unified/mermaid-fidelity/schema-views.mjs",
+    "sha256": "c221be96ea23ba4225c8792964eb6f197cb2cc6620c958d9b2dbb3a51faae4e3"
+  },
+  {
+    "path": "unified/mermaid-fidelity/treeview-observation.mjs",
+    "sha256": "70ee908b6ba9867753f1c4d569a9015d4023368e5b7f83060484a0a446c7b072"
+  },
+  {
+    "path": "unified/mermaid-fidelity/view-core.mjs",
+    "sha256": "cdc50b4f78a760a64e9667d3ce9551a69b06f3d7f38e8bacc00803d6bb266257"
+  },
+  {
+    "path": "unified/mermaid-fidelity/views/agentic-class-order.mjs",
+    "sha256": "7831c3e6e9b9b806f6599438951af81a91e820984347f3dc8f5822b1be50d9d2"
+  },
+  {
+    "path": "unified/mermaid-fidelity/views/agentic.mjs",
+    "sha256": "2adba0a46d5863ecc2aa943c289deadb1c42a75d54b8404d9ddd7701c0456def"
+  },
+  {
+    "path": "unified/mermaid-fidelity/views/dart.mjs",
+    "sha256": "aa460dab6d1b9bc41036805596eda2f467c7dcd2c2ae89443c067ca062c19692"
+  },
+  {
+    "path": "unified/mermaid-fidelity/views/frankenmermaid.mjs",
+    "sha256": "e79303cd4a61663b26e1d510b295d01d3a242ca63c3a778998fed9fda57d7b0e"
+  },
+  {
+    "path": "unified/mermaid-fidelity/views/gantt.mjs",
+    "sha256": "306ab19e332fba816a203e87fda86a7df802e50b5cbc25194025b0cfd03e256a"
+  },
+  {
+    "path": "unified/mermaid-fidelity/views/gitgraph.mjs",
+    "sha256": "7fd578c5701ac3af2bd8a55b88d685d06df6b6d17dd83deaafc69ea880747604"
+  },
+  {
+    "path": "unified/mermaid-fidelity/views/index.mjs",
+    "sha256": "ed34ded51560e0e2f47618a3982aa39f1c13151853ceeae77625a2136332f966"
+  },
+  {
+    "path": "unified/mermaid-fidelity/views/misc.mjs",
+    "sha256": "0ad293743ca7621a9c82494d416ea0ba2e7b97588668ffc122c88dc5b3528bb9"
+  },
+  {
+    "path": "unified/mermaid-fidelity/views/ports.mjs",
+    "sha256": "f57e62acbbd563d5a9fbce35a5454fb263c900e18b09d8aa46816ca0dd94fa31"
+  },
+  {
+    "path": "unified/mermaid-fidelity/views/reviewed-versions.mjs",
+    "sha256": "1edefb55d179805d15fb158db5d83e3ecb04afc9fa257ac9491f9202e405304d"
+  },
+  {
+    "path": "unified/mermaid-fidelity/views/sequence.mjs",
+    "sha256": "a978eca87ad7742a160aa2eada810bc3c47ed8c88f83ebb0ff514109f306b873"
+  },
+  {
+    "path": "unified/mermaid-fidelity/views/state.mjs",
+    "sha256": "d0edf1158f34c1fb5d22bdf66dc3dfefd8bd6cec0394460a1558a0cd4072639f"
+  },
+  {
+    "path": "unified/mermaid-fidelity/views/xmermaid.mjs",
+    "sha256": "7a4b370686df9f22b2e01c8cbcddea1003b886d69def613230b5ecd02d606a1b"
+  }
+]

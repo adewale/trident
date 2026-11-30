@@ -1,0 +1,13 @@
+import { parseRailroad, type RailroadNotation, type RailroadBody, type RadarCurveEntryObservation } from 'agentic-mermaid'
+import { parseRailroad as parseCoreRailroad, type RailroadNotation as CoreNotation, type RailroadBody as CoreBody, type RadarCurveEntryObservation as CoreRadarEntry } from 'agentic-mermaid/agent/core'
+const notation: RailroadNotation = 'ebnf'
+const coreNotation: CoreNotation = notation
+const body: RailroadBody = parseRailroad('r = "a";', notation)
+const coreBody: CoreBody = parseCoreRailroad('r = "a";', coreNotation)
+const entry: RadarCurveEntryObservation = { curve: 'm', index: 0, mode: 'keyed', axis: 'B', value: 2 }
+const coreEntry: CoreRadarEntry = entry
+// @ts-expect-error the public keyed-entry variant requires its decoded axis
+const malformedEntry: RadarCurveEntryObservation = { curve: 'm', index: 0, mode: 'keyed', value: 2 }
+// @ts-expect-error unsupported notations must not type-check as a native grammar
+parseCoreRailroad('r = "a";', 'other')
+void [body, coreBody, coreEntry, malformedEntry]

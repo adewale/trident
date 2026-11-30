@@ -11,8 +11,9 @@ import misc from './misc.mjs'
 import dart from './dart.mjs'
 import xmermaid from './xmermaid.mjs'
 import agentic from './agentic.mjs'
+import gantt from './gantt.mjs'
 
-const modules = () => [ports, frankenmermaid, sequence, state, gitgraph, misc, dart, xmermaid, agentic]
+const modules = () => [ports, frankenmermaid, sequence, state, gitgraph, misc, dart, xmermaid, agentic, gantt]
 
 /** The getters every registered module offers for this project and family, merged. */
 export function extraSchemaView(project, family, raw, hooks) {

@@ -17,6 +17,7 @@ import { callbackKeys, fidelityNotApplicableReason, fidelityPopulationSizes, fid
 import { assessmentBasis, OUTCOME_KINDS, outcomeKind, type OutcomeCounts } from '../unified/mermaid-fidelity/outcome-kinds.ts'
 import { assessmentConfirmations, checkRefusalVerification, confirmedAbsence, verifiedRefusal, type AssessmentConfirmations, type RefusalVerification } from '../unified/mermaid-fidelity/verification.ts'
 import { emptyUnassessedBreakdown, normaliseReason, unassessedOwner, unassessedTotals } from '../unified/mermaid-fidelity/unassessed.ts'
+import { measuredParserRelationships } from '../unified/mermaid-fidelity/bridges.ts'
 
 /** Identity of one control run: every reference callback and its outcome. */
 export function referenceDigest(reference: any) {
@@ -59,7 +60,7 @@ export function mergeIntoPublished(published: any, runs: any[], extras: { catalo
     ...prior,
     blocked: [...published.blocked.filter(keep), ...fresh.blocked],
     notApplicable: [...(published.notApplicable ?? []).filter(keep), ...fresh.notApplicable],
-    results,
+    results: measuredParserRelationships(results),
     updatedAt: [published.updatedAt, fresh.updatedAt].sort().at(-1),
     collectedThrough: [published.collectedThrough, fresh.collectedThrough].sort().at(-1),
     partialReruns: [...(published.partialReruns ?? []), { projects: [...replaced].sort(), collectedThrough: fresh.collectedThrough }],
@@ -124,7 +125,7 @@ export function mergeFidelityRuns(runs: any[], extras: { catalog?: any; blocked?
       if (inScope && kind) {
         outcomeKinds.scored[kind]++
         scored[c.status as keyof typeof scored]++
-        const refusal = verifiedRefusal(c, extras.refusals), absence = confirmedAbsence(row.project, c, extras.reviews)
+        const refusal = verifiedRefusal(c, extras.refusals), absence = confirmedAbsence(row.project, c, extras.reviews, row)
         if (refusal) known.verifiedRefusals++
         if (absence) known.confirmedAbsences++
         const file = scoredPerFile.get(c.file) ?? { passed: 0, nonpass: 0, unassessed: 0 }
@@ -158,22 +159,19 @@ export function mergeFidelityRuns(runs: any[], extras: { catalog?: any; blocked?
       }
     }
     if (Object.values(scored).reduce((sum, n) => sum + n, 0) !== scoredPopulation) throw Error(row.project + ' does not account for the scored population')
-    const shared = row.sharedParserWith ? { sharedParserWith: row.sharedParserWith, parserVersion: row.parserVersion } : {}
+    const parserProject = row.parserProject ?? row.sharedParserWith
+    const shared = { ...(parserProject ? { parserProject } : {}), ...(row.parserVersion ? { parserVersion: row.parserVersion } : {}) }
     // Outcome kinds over the scored population and all qualified callbacks: what the
     // candidate's own code decided against what Trident assessed or could not bind.
     return { project: row.project, version: row.version, ...(row.revision ? { revision: row.revision } : {}), ...shared, counts, scored, known, outcomeKinds, environments: row.environments, missingFiles: row.missingFiles, perFile: [...perFile].map(([path, counts]) => ({ path, counts, ...(scoredPerFile.has(path) ? { scored: scoredPerFile.get(path) } : {}) })), gapReasons, unsupportedReasons, nativeUnsupportedReasons, assessmentReasons, assessmentBases, unassessed: unassessedReasons }
   })
-  for (const row of results) if (row.sharedParserWith) {
-    const owner = results.find(other => other.project === row.sharedParserWith)
-    if (owner && owner.version !== row.parserVersion) throw Error(`${row.project} records ${row.sharedParserWith}'s parser ${row.parserVersion}, but that row measured ${owner.version}`)
-  }
   // A candidate with no assessed callback in the scored population has no working
   // operation binding: report it as unassessed with its dominant gap, not a measured zero.
   const unbound = results.filter(r => r.project !== 'mermaid-js/mermaid' && r.scored.passed + r.scored.failed === 0)
-  const scored = results.filter(r => !unbound.includes(r))
+  const scored = measuredParserRelationships(results.filter(r => !unbound.includes(r)))
   const candidates = [...byProject.values()].map(value => value.row).filter(row => row.project !== 'mermaid-js/mermaid')
   // Callbacks of the scored population that no candidate's observation assessed.
-  const unassessed = (project: string, c: any) => (c.status === 'unsupported' || c.status === 'trident-blocked') && !verifiedRefusal(c, extras.refusals) && !confirmedAbsence(project, c, extras.reviews)
+  const unassessed = (project: string, c: any) => (c.status === 'unsupported' || c.status === 'trident-blocked') && !verifiedRefusal(c, extras.refusals) && !confirmedAbsence(project, c, extras.reviews, byProject.get(project)?.row)
   const sharedByFile = new Map<string, { path: string; unassessed: number; uncollected: number }>()
   const candidateFiles = candidates.map(row => ({ project: row.project, files: callbacksByFile(row.cases) }))
   for (const [path, callbacks] of callbacksByFile(reference.cases)) for (const [ordinal, callback] of callbacks.entries()) {

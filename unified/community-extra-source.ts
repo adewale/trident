@@ -11,6 +11,7 @@ import { parse as parseYaml } from 'yaml'
 import { runCommunityAcquisitionCommand } from './community-source-prepare.ts'
 import type { CommunityArtifact, CommunityNode } from './community-types.ts'
 import { qualifyOutput } from './qualification.ts'
+import { exclusiveFile } from './result-storage.ts'
 
 interface ExtraSourceNode extends CommunityNode {
   parent?: string
@@ -389,6 +390,10 @@ export async function prepareExtraCommunitySource(node: ExtraSourceNode, cacheRo
     log = join(directory, 'acquisition.log'),
     env: NodeJS.ProcessEnv = { ...process.env, NO_COLOR: '1', TERM: 'dumb', CARGO_BUILD_JOBS: '2', CARGO_PROFILE_RELEASE_DEBUG: '0' }
   mkdirSync(directory, { recursive: true })
+  // Variants and project labels can resolve to the same physical checkout.
+  // Own that source through receipt validation, checkout, build and admission;
+  // even a cache hit must not inspect files while another preparation mutates them.
+  using preparation = exclusiveFile(source + '.preparation.lock')
   if (existsSync(manifest)) {
     const previous = json(manifest) as ExtraSourceArtifact,
       interpretedBeautiful = adapter === 'beautiful-source' && /\.[cm]?tsx?$/.test(previous.module ?? ''),

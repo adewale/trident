@@ -1,0 +1,548 @@
+{
+  "protocol": "fidelity-model-concept-review-v2",
+  "reviewed": "2026-11-29",
+  "subject": "Fresh public-model qualification for Agentic parser API base and candidate",
+  "artifacts": [
+    {
+      "project": "adewale/agentic-mermaid",
+      "version": "0.5.7",
+      "revision": "9069a4a54702e2a6e22d24f622bd7fc567eccaf2",
+      "archiveSha256": "69334b2ab5c432658546a161d81e0a5e4017812b7c49439c49cac7b5710a5985",
+      "moduleSha256": "e5b1ab750bd77d20da59cb1d26c993947bd7225640f0a949b9f57fabb41cdf5c",
+      "installedClosureSha256": "cb71897096eac5cafa6b87400f257ad064e5344ea9a5aabf989015df22aa0a60"
+    },
+    {
+      "project": "adewale/agentic-mermaid",
+      "version": "0.5.7",
+      "revision": "a651db1b977fa48e5053cdb392d5f824c0f19eef",
+      "archiveSha256": "efd4e57c8f6f21c87f6597203f07eba5572eff2fd58c4bea0acc2223edb62fbf",
+      "moduleSha256": "19353728db9c205ab3b5db71c52daed32b51712040173f19feb66dda3d3102bc",
+      "installedClosureSha256": "47702d2ca85f3d2bf4388d899a0c88665b7363446052bfa137754205764780e5"
+    }
+  ],
+  "method": "Verified archive SHA256 + provided artifact receipts; installed manifest and ROOT/core entry bytes equal archive members; actual public parse/observation/analyze/layout/verify/receipt probes; revision-pinned typed source inspection. Verdicts concern exact reasons, not automatic callback passes.",
+  "concepts": [
+    {
+      "basis": "model-concept",
+      "concept": "parser-api-agentic-public-observer-retraction-1",
+      "verdict": "disproved",
+      "projects": {
+        "adewale/agentic-mermaid": {
+          "Agentic RailroadBody retains normalized expressions, not whether a singleton sequence or choice was written": 4
+        }
+      },
+      "observedCallbacks": 4,
+      "sourceReferences": [
+        "src/railroad/common.ts:151-158,201-210"
+      ],
+      "evidence": "Fresh installed ROOT/core probes for BOTH declared archives: railroad-* append-rule.value is the pre-normalization native grammar AST, including exact singleton sequence/choice tags, unlike normalized add-rule.value. No authored source parsing is needed.",
+      "action": "Revoke this exact historical absence confirmation only for the declared artifact pairs. A remaining unsupported callback is unassessed unless a different exact reason has independent evidence."
+    },
+    {
+      "basis": "model-concept",
+      "concept": "parser-api-agentic-public-observer-retraction-2",
+      "verdict": "disproved",
+      "projects": {
+        "adewale/agentic-mermaid": {
+          "Agentic renders assigned classDefs separately without retaining Mermaid's classDef/assignment mutation order": 2,
+          "agentic-mermaid keeps a class's style statements, its class and the classDefs apart, not the styles list Mermaid merges from them in statement order": 2
+        }
+      },
+      "observedCallbacks": 2,
+      "sourceReferences": [
+        "src/class/parser.ts:1116,1195-1215"
+      ],
+      "evidence": "Fresh installed ROOT/core probes for BOTH declared archives: class-order-*-public-parser and class-exact-*-public-parser expose ordered define-class {name,props}, declare-class snapshots with className, and final native className/classDefs. The two exact sources are captured. No source statement grammar is implemented.",
+      "action": "Revoke this exact historical absence confirmation only for the declared artifact pairs. A remaining unsupported callback is unassessed unless a different exact reason has independent evidence."
+    },
+    {
+      "basis": "model-concept",
+      "concept": "parser-api-agentic-public-observer-retraction-3",
+      "verdict": "disproved",
+      "projects": {
+        "adewale/agentic-mermaid": {
+          "agentic-mermaid resolves a curve's entries to one value per axis in axis order; the written entries are not kept": 6
+        }
+      },
+      "observedCallbacks": 6,
+      "sourceReferences": [
+        "src/radar/parser.ts:265-295"
+      ],
+      "evidence": "Fresh installed ROOT/core probes for BOTH declared archives: Public structured events distinguish keyed from positional entries and retain positional values. The historical universal claim is false. Duplicate keyed occurrence multiplicity remains unresolved under a new narrower reason; this disproof does not confirm that new reason or make keyed callbacks pass.",
+      "action": "Revoke this exact historical absence confirmation only for the declared artifact pairs. A remaining unsupported callback is unassessed unless a different exact reason has independent evidence."
+    },
+    {
+      "basis": "model-concept",
+      "concept": "parser-api-agentic-public-observer-retraction-4",
+      "verdict": "disproved",
+      "projects": {
+        "adewale/agentic-mermaid": {
+          "agentic-mermaid merges radar option defaults, so the written options are not kept": 6
+        }
+      },
+      "observedCallbacks": 6,
+      "sourceReferences": [
+        "src/radar/parser.ts:379-412"
+      ],
+      "evidence": "Fresh installed ROOT/core probes for BOTH declared archives: Six exact radar-option probes have ordered typed setTicks / setMax / setGraticule / setShowLegend events; omitted defaults produce no such writes. Values and write order are public.",
+      "action": "Revoke this exact historical absence confirmation only for the declared artifact pairs. A remaining unsupported callback is unassessed unless a different exact reason has independent evidence."
+    },
+    {
+      "basis": "model-concept",
+      "concept": "parser-api-agentic-public-observer-retraction-5",
+      "verdict": "disproved",
+      "projects": {
+        "adewale/agentic-mermaid": {
+          "agentic-mermaid keeps classDef statements in a map, so their position among the treemap rows is not kept": 2
+        }
+      },
+      "observedCallbacks": 2,
+      "sourceReferences": [
+        "src/treemap/parser.ts:22-33,52"
+      ],
+      "evidence": "Fresh installed ROOT/core probes for BOTH declared archives: treemap-class-before / treemap-class-after emit ordered define-class {name,style} and add-node {id,...} values; class definition position among rows is public.",
+      "action": "Revoke this exact historical absence confirmation only for the declared artifact pairs. A remaining unsupported callback is unassessed unless a different exact reason has independent evidence."
+    },
+    {
+      "basis": "model-concept",
+      "concept": "parser-api-agentic-public-observer-retraction-6",
+      "verdict": "disproved",
+      "projects": {
+        "adewale/agentic-mermaid": {
+          "agentic-mermaid's gantt model keeps no weekday setting": 7
+        }
+      },
+      "observedCallbacks": 7,
+      "sourceReferences": [
+        "src/gantt/parser.ts:375-379"
+      ],
+      "evidence": "Fresh installed ROOT/core probes for BOTH declared archives: All seven gantt-day-*-public-renderer probes emit set:weekStart with the exact weekday scalar. Public native initialize also retains default weekStart. This is the public renderer parse boundary, not the editing parse entry.",
+      "action": "Revoke this exact historical absence confirmation only for the declared artifact pairs. A remaining unsupported callback is unassessed unless a different exact reason has independent evidence."
+    },
+    {
+      "basis": "model-concept",
+      "concept": "parser-api-agentic-public-observer-retraction-7",
+      "verdict": "disproved",
+      "projects": {
+        "adewale/agentic-mermaid": {
+          "agentic-mermaid's gantt model keeps no excludes tokens as written": 1
+        }
+      },
+      "observedCallbacks": 1,
+      "sourceReferences": [
+        "src/gantt/parser.ts:125-133,360-363"
+      ],
+      "evidence": "Fresh installed ROOT/core probes for BOTH declared archives: gantt-excludes-public-renderer emits ordered appendExcludes typed tokens, e.g weekday/sunday and weekday/monday. This is a public renderer parse boundary, not the editing parse entry; no raw calendar syntax decoding is needed for the current callback.",
+      "action": "Revoke this exact historical absence confirmation only for the declared artifact pairs. A remaining unsupported callback is unassessed unless a different exact reason has independent evidence."
+    },
+    {
+      "basis": "model-concept",
+      "concept": "parser-api-agentic-public-observer-retraction-8",
+      "verdict": "disproved",
+      "projects": {
+        "adewale/agentic-mermaid": {
+          "agentic-mermaid keeps a composite's states and transitions as separate lists, not Mermaid's statement document": 7
+        }
+      },
+      "observedCallbacks": 7,
+      "sourceReferences": [
+        "src/parser.ts:882,1075-1155,1942-1953"
+      ],
+      "evidence": "Fresh installed ROOT/core probes for BOTH declared archives: Public native parser mutations retain ordered group, node, member, and transition events. The historical universal claim that only separate unordered lists are public is false. This retraction does not assert complete Mermaid document fidelity for every callback; unmatched or missing fields stay unassessed.",
+      "action": "Revoke this exact historical absence confirmation only for the declared artifact pairs. A remaining unsupported callback is unassessed unless a different exact reason has independent evidence."
+    },
+    {
+      "basis": "model-concept",
+      "concept": "parser-api-agentic-public-observer-retraction-treeview",
+      "verdict": "disproved",
+      "projects": {
+        "adewale/agentic-mermaid": {
+          "Agentic TreeviewBody keeps parent references, not authored indentation widths": 8
+        }
+      },
+      "observedCallbacks": 8,
+      "sourceReferences": [
+        "src/agent/treeview-body.ts:186-204",
+        "src/agent/types.ts:984-996",
+        "src/treeview/parser.ts:12-35",
+        "packages/parser/src/language/treeView/valueConverter.ts:10-11 (upstream)"
+      ],
+      "evidence": "Fresh installed ROOT/core probes for BOTH declared archives: Previously retracted: public value.source node positions retain plain authored indentation, and public normalized Treeview observations retain native preprocessed indentation. The former body-only absence claim is false. No source parser or depth reconstruction is authorized by this retraction.",
+      "action": "Revoke only for the declared artifact pairs; preserve other artifacts and historical reviews."
+    },
+    {
+      "basis": "model-concept",
+      "concept": "parser-api-class-callback-presence",
+      "verdict": "disproved",
+      "projects": {
+        "adewale/agentic-mermaid": {
+          "Agentic's render class model keeps no click callbacks": 0
+        }
+      },
+      "evidence": "Public core collectActionRecords(parsedDiagram) distinguishes no action [] from call/callback records with native target C1 for C1~T~. analyzeMermaidSource agrees. Safe/unsafe href controls are retained separately. executable is always false: this proves callback PRESENCE, never execution, CSS, callable function payload or linkTarget.",
+      "probes": [
+        "class-callback-exact",
+        "class-callback-absent",
+        "class-callback-keyword"
+      ],
+      "sourceReferences": [
+        "src/agent/analyze.ts:28-42,82-188",
+        "src/agent/core.ts:29",
+        "src/agent/types.ts:997-1020"
+      ],
+      "action": "Apply only to the two declared verified artifact identities. Never reconstruct missing concepts by parsing preserved source or arbitrary statement text."
+    },
+    {
+      "basis": "model-concept",
+      "concept": "parser-api-class-members",
+      "verdict": "disproved",
+      "projects": {
+        "adewale/agentic-mermaid": {
+          "agentic-mermaid keeps a class body as raw rows, not split into annotations, attributes and methods": 0
+        }
+      },
+      "evidence": "Public parseClassDiagram returns annotations and split attributes/methods (visibility, name, type and flags), rather than only raw member rows.",
+      "probes": [
+        "legacy-c-body-public-parser",
+        "legacy-c-member-lines-public-parser",
+        "legacy-c-attr-forms-public-parser"
+      ],
+      "sourceReferences": [
+        "src/class/parser.ts",
+        "src/class/types.ts"
+      ],
+      "action": "Apply only to the two declared verified artifact identities. Never reconstruct missing concepts by parsing preserved source or arbitrary statement text."
+    },
+    {
+      "basis": "model-concept",
+      "concept": "parser-api-er-attrs",
+      "verdict": "disproved",
+      "projects": {
+        "adewale/agentic-mermaid": {
+          "agentic-mermaid keeps ER attributes as raw text rows, not typed fields": 0
+        }
+      },
+      "evidence": "Public parseErDiagram returns typed attribute type/name/keys/comment.",
+      "probes": [
+        "legacy-e-attrs-public-parser"
+      ],
+      "sourceReferences": [
+        "src/er/parser.ts",
+        "src/er/types.ts"
+      ],
+      "action": "Apply only to the two declared verified artifact identities. Never reconstruct missing concepts by parsing preserved source or arbitrary statement text."
+    },
+    {
+      "basis": "model-concept",
+      "concept": "parser-api-seq-title",
+      "verdict": "disproved",
+      "projects": {
+        "adewale/agentic-mermaid": {
+          "agentic-mermaid keeps a title line only as unparsed source lines": 0
+        }
+      },
+      "evidence": "Public parseSequenceDiagram returns title; statement values carry kind title and decoded text.",
+      "probes": [
+        "legacy-s-title-public-parser",
+        "legacy-s-title-colon-public-parser"
+      ],
+      "sourceReferences": [
+        "src/sequence/parser.ts:624-632,725-751"
+      ],
+      "action": "Apply only to the two declared verified artifact identities. Never reconstruct missing concepts by parsing preserved source or arbitrary statement text."
+    },
+    {
+      "basis": "model-concept",
+      "concept": "parser-api-seq-box",
+      "verdict": "disproved",
+      "projects": {
+        "adewale/agentic-mermaid": {
+          "agentic-mermaid keeps box blocks only as unparsed source lines": 0
+        }
+      },
+      "evidence": "Public parseSequenceDiagram returns boxes with actor ownership; native statement kind box and end retain structure.",
+      "probes": [
+        "legacy-s-box-public-parser"
+      ],
+      "sourceReferences": [
+        "src/sequence/parser.ts:450-457,624-632"
+      ],
+      "action": "Apply only to the two declared verified artifact identities. Never reconstruct missing concepts by parsing preserved source or arbitrary statement text."
+    },
+    {
+      "basis": "model-concept",
+      "concept": "parser-api-seq-create",
+      "verdict": "disproved",
+      "projects": {
+        "adewale/agentic-mermaid": {
+          "agentic-mermaid keeps create statements only as unparsed source lines": 0,
+          "agentic-mermaid keeps destroy statements only as unparsed source lines": 0
+        }
+      },
+      "evidence": "Public actors retain createMessageIndex/destroyMessageIndex, and structured native create/destroy statements retain target and order.",
+      "probes": [
+        "legacy-s-create-public-parser"
+      ],
+      "sourceReferences": [
+        "src/sequence/parser.ts:584-600,624-632"
+      ],
+      "action": "Apply only to the two declared verified artifact identities. Never reconstruct missing concepts by parsing preserved source or arbitrary statement text."
+    },
+    {
+      "basis": "model-concept",
+      "concept": "parser-api-seq-wrap",
+      "verdict": "disproved",
+      "projects": {
+        "adewale/agentic-mermaid": {
+          "agentic-mermaid keeps no wrap flag unless one was written; Mermaid then reads its configuration": 0
+        }
+      },
+      "evidence": "The universal old absence reason is too broad: authored native sequence configuration produces explicit false/true wrap on plain messages without per-message controls. Plain source still leaves wrap omitted; whether to project an external Mermaid configuration default is not established by this counterexample. Those callbacks can remain unassessed until bound honestly.",
+      "probes": [
+        "sequence-wrap-config-false",
+        "sequence-wrap-config-true",
+        "legacy-s-wrap-public-parser"
+      ],
+      "sourceReferences": [
+        "src/diagram-parsers.ts:100-105",
+        "src/sequence/parser.ts:340,477,593-597"
+      ],
+      "action": "Apply only to the two declared verified artifact identities. Never reconstruct missing concepts by parsing preserved source or arbitrary statement text."
+    },
+    {
+      "basis": "model-concept",
+      "concept": "parser-api-subgraph-markdown",
+      "verdict": "confirmed",
+      "projects": {
+        "adewale/agentic-mermaid": {
+          "agentic-mermaid keeps a subgraph title's text without recording whether it was written as markdown": 0
+        }
+      },
+      "evidence": "Plain Hello and markdown-looking `Hello` have equal public layout groups/geometry; label kind is not retained in the public group model or structured open/close-subgraph values. Preserved canonical source is raw text, not a native markdown discriminator. Rich markdown may change HTML label text; HTML is not invertible provenance.",
+      "probes": [
+        "flow-md-plain-looking",
+        "flow-plain-same-label"
+      ],
+      "sourceReferences": [
+        "src/agent/flowchart-body.ts",
+        "src/parser.ts",
+        "src/agent/layout.ts"
+      ],
+      "action": "Apply only to the two declared verified artifact identities. Never reconstruct missing concepts by parsing preserved source or arbitrary statement text."
+    },
+    {
+      "basis": "model-concept",
+      "concept": "parser-api-git-commit-fields",
+      "verdict": "confirmed",
+      "projects": {
+        "adewale/agentic-mermaid": {
+          "agentic-mermaid stores a commit without type: as NORMAL": 0
+        }
+      },
+      "evidence": "Both public direct parseGitGraph and editing body/structured mutation values collapse implicit and explicit NORMAL on ordinary commits. Merge customType exists for a different production and does not restore ordinary-commit provenance. Statement text is retained but not decoded attributes.",
+      "probes": [
+        "git-implicit-normal",
+        "git-explicit-normal",
+        "git-direct-implicit",
+        "git-direct-explicit"
+      ],
+      "sourceReferences": [
+        "src/gitgraph/parser.ts:95-118,186-191",
+        "src/gitgraph/types.ts"
+      ],
+      "action": "Apply only to the two declared verified artifact identities. Never reconstruct missing concepts by parsing preserved source or arbitrary statement text."
+    },
+    {
+      "basis": "model-concept",
+      "concept": "parser-api-gantt-start",
+      "verdict": "confirmed",
+      "projects": {
+        "adewale/agentic-mermaid": {
+          "agentic-mermaid keeps a task's start as written, not resolved to a date": 0
+        }
+      },
+      "evidence": "Native task data retains authored date/after/duration expressions. Public analysis DOES expose projectStart/projectEnd dates and slackByTaskId; public layout returns geometry, not per-task resolved start dates. The typed contracts and scheduler projection retain no public per-task schedule carrier. Do not reconstruct dates from authored expressions, geometry or scheduling rules.",
+      "probes": [
+        "legacy-g-start",
+        "gantt-shifted",
+        "legacy-g-start-analysis",
+        "legacy-g-start-layout"
+      ],
+      "sourceReferences": [
+        "src/agent/analyze.ts",
+        "src/gantt/types.ts",
+        "src/gantt/schedule.ts",
+        "src/gantt/parser.ts",
+        "src/agent/types.ts"
+      ],
+      "action": "Apply only to the two declared verified artifact identities. Never reconstruct missing concepts by parsing preserved source or arbitrary statement text."
+    },
+    {
+      "basis": "model-concept",
+      "concept": "parser-api-c4-wrap",
+      "verdict": "confirmed",
+      "projects": {
+        "adewale/agentic-mermaid": {
+          "agentic-mermaid keeps text wrapping as a renderer setting, not per CN element": 0
+        }
+      },
+      "evidence": "Native C4 uses global renderer wrapWidth from c4.wrap; its element/relation/boundary types and parsed records have no per-element authored wrap control. Prefix wrap: is literal label content. Public render receipts retain resolved-config digests/selection, not a per-element wrap field. This is a distinct concept from renderer line breaking; global wrap support is present.",
+      "probes": [
+        "c4-plain",
+        "c4-prefix-wrap",
+        "c4-config-wrap-false",
+        "c4-config-wrap-true",
+        "legacy-c43-wrap"
+      ],
+      "sourceReferences": [
+        "src/c4/config.ts:24-45",
+        "src/c4/layout.ts",
+        "src/c4/types.ts",
+        "src/render-contract.ts:592-650"
+      ],
+      "action": "Apply only to the two declared verified artifact identities. Never reconstruct missing concepts by parsing preserved source or arbitrary statement text."
+    },
+    {
+      "basis": "model-concept",
+      "concept": "parser-api-agentic-head-4",
+      "verdict": "confirmed",
+      "projects": {
+        "adewale/agentic-mermaid": {
+          "Agentic normalizes empty icon() and icon(none) to the same value": 0
+        }
+      },
+      "evidence": "Empty icon() and icon(none) have equal native body and add-node mutation values: icon none. The native parser explicitly defaults an empty annotation to none. Source text/length differs, but no structured decoded annotation-presence/empty-token value is retained; this does not revoke the separately available native indentation observations.",
+      "probes": [
+        "tree-emptyicon",
+        "tree-noneicon"
+      ],
+      "sourceReferences": [
+        "src/treeview/parser.ts:66-82",
+        "src/treeview/types.ts"
+      ],
+      "action": "Apply only to the two declared verified artifact identities. Never reconstruct missing concepts by parsing preserved source or arbitrary statement text."
+    },
+    {
+      "basis": "model-concept",
+      "concept": "parser-api-agentic-head-5",
+      "verdict": "confirmed",
+      "projects": {
+        "adewale/agentic-mermaid": {
+          "Agentic keeps no actor properties in its render model": 0
+        }
+      },
+      "evidence": "Changing properties payload bar to different leaves the entire public render model and all structured statement/mutation values equal. actor-data syntax records actorId only and mentions the actor; Actor has no properties payload. Preserved statement text is not decoded native actor data. Actor links are a different supported concept.",
+      "probes": [
+        "sequence-properties-public-parser",
+        "sequence-properties-other-public-parser",
+        "sequence-details-public-parser"
+      ],
+      "sourceReferences": [
+        "src/sequence/parser.ts:408-410,624-626,721-722,780",
+        "src/sequence/types.ts"
+      ],
+      "action": "Apply only to the two declared verified artifact identities. Never reconstruct missing concepts by parsing preserved source or arbitrary statement text."
+    },
+    {
+      "basis": "model-concept",
+      "concept": "parser-api-agentic-head-8",
+      "verdict": "confirmed",
+      "projects": {
+        "adewale/agentic-mermaid": {
+          "a class's domId is Mermaid's renderer identity (with a running counter)": 0
+        }
+      },
+      "evidence": "The callback asks for Mermaid renderer domId with its running counter. Native public class/model/layout IDs denote semantic classes and contain no Mermaid renderer counter identity. Native semantic C1 and inert action target C1 are not that renderer-owned identity.",
+      "probes": [
+        "class-callback-exact-public-parser"
+      ],
+      "sourceReferences": [
+        "src/class/types.ts",
+        "src/class/parser.ts",
+        "src/agent/graph-labels.ts"
+      ],
+      "action": "Apply only to the two declared verified artifact identities. Never reconstruct missing concepts by parsing preserved source or arbitrary statement text."
+    },
+    {
+      "basis": "model-concept",
+      "concept": "parser-api-explicit-false-animation",
+      "verdict": "confirmed",
+      "projects": {
+        "adewale/agentic-mermaid": {
+          "agentic-mermaid records a written animate: false and an unwritten animate the same way": 0
+        }
+      },
+      "evidence": "For absent/explicit false, native edge records and all structured mutation values omit animation. The metadata fold only writes animate=true for recognized true/speed values; generic metadata mutation values are already-folded edges. Source statement text is retained but is not a decoded false/provenance value. This confirmation does not endorse true-to-false behavior.",
+      "probes": [
+        "flow-animate-absent",
+        "flow-animate-false",
+        "legacy-f5-animate-false",
+        "legacy-f5-animate-none"
+      ],
+      "sourceReferences": [
+        "src/parser.ts:298-310"
+      ],
+      "action": "Apply only to the two declared verified artifact identities. Never reconstruct missing concepts by parsing preserved source or arbitrary statement text."
+    },
+    {
+      "basis": "model-concept",
+      "concept": "parser-api-seq-properties",
+      "verdict": "confirmed",
+      "projects": {
+        "adewale/agentic-mermaid": {
+          "agentic-mermaid keeps properties statements only as unparsed source lines": 0
+        }
+      },
+      "evidence": "Structured actor-data retains actorId only; changed JSON payload yields equal native models and structured observation values. Raw text preservation does not supply native decoded properties.",
+      "probes": [
+        "sequence-properties-public-parser",
+        "sequence-properties-other-public-parser",
+        "legacy-s-props-public-parser"
+      ],
+      "sourceReferences": [
+        "src/sequence/parser.ts:624-626,721-722"
+      ],
+      "action": "Apply only to the two declared verified artifact identities. Never reconstruct missing concepts by parsing preserved source or arbitrary statement text."
+    },
+    {
+      "basis": "model-concept",
+      "concept": "parser-api-agentflow-diagnostic-scope",
+      "verdict": "disproved",
+      "projects": {
+        "adewale/agentic-mermaid": {
+          "Agentic AgentflowBody does not retain a diagnostic list": 0
+        }
+      },
+      "evidence": "The old body-only absence statement is insufficient as an API-wide absence claim: public verifyMermaid returns typed warnings for clean/unsupported/removed controls. This revokes confirmation, NOT establishes parser diagnostic equivalence. Native warnings have UNSUPPORTED_SYNTAX/agentflow_shape_substitution rather than Mermaid diagnostic IDs/severity and run a broader layout/verification phase. All 26 prior callbacks remain UNCONFIRMED pending a faithful public parse/lifecycle binding.",
+      "probes": [
+        "agentflow-shape-clean-verify",
+        "agentflow-shape-unsupported-verify",
+        "agentflow-shape-removed-verify"
+      ],
+      "sourceReferences": [
+        "src/agent/agentflow-body.ts:82-97",
+        "src/agent/verify.ts",
+        "src/agentflow/types.ts:16-24"
+      ],
+      "action": "Apply only to the two declared verified artifact identities. Never reconstruct missing concepts by parsing preserved source or arbitrary statement text."
+    }
+  ],
+  "unconfirmed": [
+    {
+      "reason": "Agentic AgentflowBody does not retain a diagnostic list",
+      "priorCallbacks": 26,
+      "probes": [
+        "agentflow-shape-clean-verify",
+        "agentflow-shape-unsupported-verify",
+        "agentflow-shape-removed-verify"
+      ],
+      "evidence": "Public verifyMermaid DOES return typed warning lists, including UNSUPPORTED_SYNTAX/agentflow_shape_substitution. Those warnings do not promise Mermaid SHAPE_UNSUPPORTED/SHAPE_REMOVED IDs, warning/error severity or parse/getData lifecycle. Body-only absence is insufficient to establish absence across the public API; no new confirmation is granted, and no projection of severity/code/lifecycle is invented."
+    }
+  ],
+  "scope": "Prior111 mapping: 81 callbacks with reconfirmed reasons, one callback-presence reason disproved, three plain-wrap default callbacks lose overbroad confirmation, 26 Agentflow diagnostic callbacks remain unconfirmed pending public semantic/lifecycle binding review. These are prior-population dispositions, NOT new benchmark scores. All old reviews remain unchanged.",
+  "evidenceFiles": [
+    "parser-gap-closure-2026-11-29/reviews/README.md",
+    "parser-gap-closure-2026-11-29/reviews/base9069-public-probes.json.gz",
+    "parser-gap-closure-2026-11-29/reviews/candidatea651-public-probes.json.gz"
+  ]
+}

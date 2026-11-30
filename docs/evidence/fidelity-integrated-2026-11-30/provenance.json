@@ -1,0 +1,99 @@
+{
+  "workerCommit": "313feabeb361a2ecfa6932c9c9fc2bdd3353dca1",
+  "upstreamPin": "2086904e76c692331e34a45d7cc3bc30860d040e",
+  "controlIdentity": "973e582dee79075c065fd6c491017aee394d3c24f9dafa686a1dacb4272585f7",
+  "collectorRoots": {
+    "candidate": "/workspace/trident-next/integrated-full-final/candidate",
+    "base9069": "/workspace/trident-next/integrated-full-final/base9069",
+    "frozen927": "/workspace/trident-next/integrated-full-final/frozen927",
+    "locale78": "/workspace/trident-next/integrated-full-final/locale78",
+    "stable": "/workspace/trident-next/integrated-full-final/stable"
+  },
+  "fullRawSha256": {
+    "candidate": "53a0ee7148bc6f7c34508529cbe6228539ad7edabefc17d2d7f0bf95b7909176",
+    "base9069": "738f4f0225cf7e7590fea073c9d6aed62ccd1f02fe34dc8c01df0c9d1d53d04a",
+    "frozen927": "7bafcdfd9fbd6a7044509c114e7e8d5d5946d51fdbbfe9def31efabb8a01c89f",
+    "locale78": "07897d2d608e10ab5532785be7529451a618775abacac69403df95b9d5b81601",
+    "stable": "8ae325e2f2957237ed30d7bc6ff18d4f3f943b546ee7120604dcd4ce213a540b"
+  },
+  "fullRawAnalysisSha256": "ff6ea9ccd884660d9e0af23b0c6a4a14f086a3ff5ffa5aaac18e12fb9d3b8290",
+  "officialReductionSha256": {
+    "candidate": "e74407920f59a5f779adb0e35da2dd23b191fbd0d9de24fd508b1718a15baa0e",
+    "base9069": "6214b17eea52c25955ed69c7e02bd79e4ab6d0d0f83ff08cb291641da13e31d6",
+    "frozen927": "5c16ec9403cc6160e53ba0721d61af2483ddaeed0013e4a20aaf91ec2bc9d2d9",
+    "locale78": "0ae352a2fc1235210a983b13f1a561e56232de17a5ec567dcb6406dc2d740e37",
+    "stable": "18cd681e07d7acbf3059090a3531167b5aed165c3d455cc5720d1ce27d7f0d26"
+  },
+  "preparedPreservation": {
+    "projects": 27,
+    "nonAgenticEntriesUnchanged": 26,
+    "measuredNonAgenticCandidateRows": 22,
+    "referenceRows": 1,
+    "notApplicable": 3
+  },
+  "artifacts": {
+    "base9069": {
+      "prepared": "/workspace/trident-next/base-prepared/community-prepared.json",
+      "preparedSha256": "1bf87eb80f84b4a4f7a097f62131fc0a8cc048cbb3561b9e4eeb6eef20921b70",
+      "version": "0.5.7",
+      "revision": "9069a4a54702e2a6e22d24f622bd7fc567eccaf2",
+      "archiveSha256": "69334b2ab5c432658546a161d81e0a5e4017812b7c49439c49cac7b5710a5985",
+      "moduleSha256": "e5b1ab750bd77d20da59cb1d26c993947bd7225640f0a949b9f57fabb41cdf5c",
+      "installedClosureSha256": "cb71897096eac5cafa6b87400f257ad064e5344ea9a5aabf989015df22aa0a60"
+    },
+    "frozen927": {
+      "prepared": "/workspace/trident-follow-up/frozen-head-community-prepared.json",
+      "preparedSha256": "bb6b513d7e6ffa63e78de3b1439d8a8d828fc45efd8c795627668e076a6f8675",
+      "version": "0.5.7",
+      "revision": "927b907d79325d8db5b6b892f51fd7b3fd7c94d6",
+      "archiveSha256": "98a0cc422976e479c25010ac3ebfe8b1c08a70ac26470050c6a6f92f8ce984bb",
+      "moduleSha256": "b78c45b54574d941d4ad360c5ca17382006f455a545b96f0eab39e31e18a15f6",
+      "installedClosureSha256": "3348d79414640f30d4715f3f403782ad38a1cba7d4ad9478930f8bb6142f36a9"
+    },
+    "stable": {
+      "prepared": "/workspace/trident-follow-up/stable-community-prepared.json",
+      "preparedSha256": "02fde02bd964694943a15c9531ae8dc8c914bfd99f2ac91b896f43da649540e3",
+      "version": "0.5.6",
+      "revision": null,
+      "archiveSha256": null,
+      "moduleSha256": "01c277a6b3e55bf99d313e9ce0aea0860f46f80f5a09f74913007d0915028fdf",
+      "installedClosureSha256": "6f991b2cefdc2f4bafd3f40c7b25281d1e2dc64ac50ab37b5336613f51fd286d"
+    },
+    "locale78": {
+      "prepared": "/workspace/trident-next/integrated-plan/locale78-prepared.json",
+      "preparedSha256": "2c651cfc98b7ffdcb09d87aaf602790de96968e2ecaec847c64f0ab5ef124610",
+      "version": "0.5.7",
+      "revision": "e78e68a7448b13ff54668578e9b29ca8b59f4b6c",
+      "archiveSha256": "3931cbb2e33af62364028ce06ac6e1e68301f53918e4b4a3952f3059df651d54",
+      "moduleSha256": "f2eabdf0ec4b0b1b6faf8846dba3e728427f3367c0789a6193786f43c5c3ea76",
+      "installedClosureSha256": "4a21ec6ffb0c7a799509758e7580e7ee8c4c9fae52be66ce13d53bbcf0ef9d77"
+    },
+    "candidate": {
+      "prepared": "/workspace/trident-next/integrated-plan/candidate-prepared.json",
+      "preparedSha256": "3632b0ba89d9968d07e98e3e7215a9d07a40216463220c64bcfe20c15ffe27d8",
+      "version": "0.5.7",
+      "revision": "a651db1b977fa48e5053cdb392d5f824c0f19eef",
+      "archiveSha256": "efd4e57c8f6f21c87f6597203f07eba5572eff2fd58c4bea0acc2223edb62fbf",
+      "moduleSha256": "19353728db9c205ab3b5db71c52daed32b51712040173f19feb66dda3d3102bc",
+      "installedClosureSha256": "47702d2ca85f3d2bf4388d899a0c88665b7363446052bfa137754205764780e5"
+    }
+  },
+  "orchestrationSha256": {
+    "seal.ts": "94afa1047d86ea6c13827b450f3724b22ce883a22baa05c34e808c231dff9600",
+    "run-full.sh": "247fa25da2b4e11718466dd2a0292129cc8a45ccfd9d0bb4d72523eba85277e0",
+    "run-qualification.sh": "58b424d4198f3e1c0f5bbc745f921d3d58ba701de20d15bd70a056b629cd9b3a",
+    "package-evidence.py": "49cc953d86dee585d405117d8f442518e404b45f5a6bcceec9a905423bb15029",
+    "prepare.py": "10cbcf1a439bbb773236d040339c9f9b950616249b21fa54e9b4ccfe991b62f6",
+    "seal-reviews.py": "d324d697a7bff70a70fa1b2df444f500047292d4b66fffcd0f7493f31cb76a55",
+    "recount-fidelity-vectors.py": "a5795d73cc2da3313fb78ecef5b459970d9329e87db8b8b5d33aa7ffa28b6a72",
+    "reduce-full.sh": "8d439c7ddc6b1fc4f82b77f69e2c1e42b6234f44e4a6cc052b288e5869fe3178",
+    "verify-qualification.py": "a14958e438af6961c25452b41bd8afd8560ff435574c4e7b173d1d5df8ac6ba5",
+    "independent-reduce.py": "0dac778c44955e32f70ad92ae120b87b16e2212136af89607976c3c994bf9f4c",
+    "check-freeze.ts": "3dec5a6c8ed3749da259842d46e02a2efb37aaad3b776798bf6db7a7356712a9"
+  },
+  "limitations": [
+    "Portable vectors coverallscoredcases. They do not carryallinventoryrawoutcomes or allowrecollection withoutinstalledartifacts.",
+    "Independentfullrawscope/classification wascheckedinworkspace and recordeddigests; portable stdlibrecount rechecks classifiedscoredvectors/reviews/oracle.",
+    "NativeSDK outputs and timings notremeasuredhere; historical174timings and Drawing remainattributedtotheir campaigns."
+  ]
+}

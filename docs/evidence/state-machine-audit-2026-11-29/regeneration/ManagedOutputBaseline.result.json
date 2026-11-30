@@ -1,0 +1,1 @@
+{"status":"invariant","name":"NoObsoleteOutput","generated":2,"distinct":2,"queue":0,"depth":2,"trace":[{"action":null,"state":{"pc":"\"ready\"","present":"TRUE"}},{"action":"Regenerate","state":{"pc":"\"done\"","present":"TRUE"}}]}

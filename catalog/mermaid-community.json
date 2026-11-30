@@ -343,11 +343,10 @@
         "kind": "github-directory",
         "path": "pkg/",
         "name": "@frankenmermaid/core",
-        "version": "0.4.0",
-        "revision": "3d338ff26022e448a26e6a9d5a4127a315d27fe7",
-        "lastUpdatedCommit": "f85cf30d16918b5819f27e5eb1f962b324390c13"
+        "version": "0.7.0",
+        "revision": "8008746f7164fb5aa79a0eb259bfc488915d5b40"
       },
-      "notes": "Separate git root; README describes a ground-up implementation. Checked-in pkg/ 0.4.0 distribution is pinned and individually hash-verified for Node/browser benchmarks. The advertised @frankenmermaid/core npm name returns 404. Distributed WASM predates current Rust source changes and differs from live-site JS/WASM bytes; no build-from-current-source or deployment parity is claimed. Public WASM exposes SVG, Canvas2D, parse/diagnostics, source-lens edits and deck manifests; native terminal rendering has no exported WASM terminal function. License includes the named restrictive rider and is not recorded as plain MIT. Published native v0.4.0 CLI was benchmarked separately, including startup; its release predates the measured WASM. Parser recovery returned SVG for the full browser inventory, with warnings/partial detections recorded separately from acceptance.",
+      "notes": "Separate git root; README describes a ground-up implementation. The 29 November benchmark binding uses the checked-in pkg/ 0.7.0 distribution at 8008746f7164fb5aa79a0eb259bfc488915d5b40 and the verified v0.7.0 native CLI archive. The advertised @frankenmermaid/core npm name is not used. WASM and CLI are distinct public output interfaces; no deployment parity is claimed. Parser recovery and diagnostics are recorded separately from acceptance. License includes the named restrictive rider and is not recorded as plain MIT.",
       "nativeRelease": {
         "tag": "v0.4.0",
         "commit": "d5ade10ac414a8c9eb07bd42b3df6a62c6474f6f",
@@ -371,9 +370,9 @@
         ],
         "cliRelease": {
           "repository": "Dicklesworthstone/frankenmermaid",
-          "tag": "v0.5.0",
-          "version": "0.5.0",
-          "revision": "834665dd11b8365481958dd3ef5ac2276c072246",
+          "tag": "v0.7.0",
+          "version": "0.7.0",
+          "revision": "8008746f7164fb5aa79a0eb259bfc488915d5b40",
           "outputs": {
             "terminal": {
               "args": [
@@ -391,7 +390,7 @@
           "platforms": {
             "linux-x64": {
               "asset": "frankenmermaid-linux-amd64.tar.xz",
-              "sha256": "d7ced2d8be37576e3f3fff6c81c95fb26125e34bea5dc9b67d69141d0d98380d",
+              "sha256": "b76bf10a9b35b7f39f1a9087e42919ce6c59a7aee34a72bab5d9b9b6f96d13dd",
               "executable": "frankenmermaid"
             }
           }
@@ -498,7 +497,7 @@
         {
           "registry": "pub.dev",
           "name": "mermaid_core",
-          "version": "0.3.2",
+          "version": "0.5.0",
           "license": "MIT"
         }
       ],
@@ -511,7 +510,7 @@
         "outputs": [
           "svg"
         ],
-        "version": "0.3.2",
+        "version": "0.5.0",
         "versionPolicy": "recorded"
       },
       "benchmarkEligibility": {
@@ -546,7 +545,7 @@
         {
           "registry": "pub.dev",
           "name": "mermaid_flutter",
-          "version": "0.3.2",
+          "version": "0.5.0",
           "license": "MIT"
         }
       ],
@@ -559,7 +558,7 @@
         "outputs": [
           "png"
         ],
-        "version": "0.3.2",
+        "version": "0.5.0",
         "runtime": "native Linux Flutter release",
         "apiBoundary": "mermaid_flutter.renderToPng(source,pixelRatio:1)",
         "versionPolicy": "recorded"
@@ -1276,7 +1275,7 @@
         {
           "registry": "npm",
           "name": "zombie-mermaid",
-          "version": "5.14.1",
+          "version": "5.18.0",
           "license": "MIT"
         }
       ],
@@ -1293,7 +1292,7 @@
           "svg",
           "terminal"
         ],
-        "version": "5.14.1",
+        "version": "5.18.0",
         "versionPolicy": "recorded"
       },
       "benchmarkEligibility": {
@@ -3198,8 +3197,8 @@
       ],
       "license": "MIT",
       "release": {
-        "tag": "1.6.1",
-        "commit": "5f00e3d9ac9fc96a19859d502333e35b87d2ffea"
+        "tag": "1.6.2",
+        "commit": "e7a2d2f81cdb71e7db47db63f8317dd2aba86284"
       },
       "runtime": "Go",
       "outputs": [
@@ -3217,10 +3216,10 @@
         ],
         "cliRelease": {
           "repository": "AlexanderGrooff/mermaid-ascii",
-          "tag": "1.6.1",
-          "version": "1.6.1",
+          "tag": "1.6.2",
+          "version": "1.6.2",
           "versionSource": "release-tag",
-          "revision": "5f00e3d9ac9fc96a19859d502333e35b87d2ffea",
+          "revision": "e7a2d2f81cdb71e7db47db63f8317dd2aba86284",
           "outputs": {
             "terminal": {
               "args": [],
@@ -3230,7 +3229,7 @@
           "platforms": {
             "linux-x64": {
               "asset": "mermaid-ascii_Linux_x86_64.tar.gz",
-              "sha256": "9c2844824635415982a8d34be301a0abb1f64599f019892f7d844c4620ce8d41",
+              "sha256": "e85222d5cedb39cfc346af02a0b68d2c90663e47d6512cc042fa7eb866bf2a30",
               "executable": "mermaid-ascii"
             }
           }
@@ -3266,7 +3265,7 @@
       "benchmark": {
         "adapter": "extra-source",
         "sourceAdapter": "opencode-source",
-        "sourcePin": "67139d6827af3a337c80472c33f9cb7c6c2ce500",
+        "sourcePin": "d1d46b906865e626e0371c26d9d9d0917a65c847",
         "outputs": [
           "terminal"
         ]
@@ -3548,7 +3547,7 @@
         {
           "registry": "pypi",
           "name": "termaid",
-          "version": "0.10.0",
+          "version": "0.14.1",
           "license": "MIT"
         }
       ],
@@ -3561,7 +3560,7 @@
         "outputs": [
           "terminal"
         ],
-        "version": "0.10.0",
+        "version": "0.14.1",
         "versionPolicy": "recorded"
       },
       "benchmarkEligibility": {
@@ -3850,13 +3849,13 @@
         {
           "registry": "npm",
           "name": "@mermanjs/node",
-          "version": "0.9.2",
+          "version": "0.11.0",
           "license": "MIT OR Apache-2.0"
         },
         {
           "registry": "npm",
           "name": "@mermanjs/web",
-          "version": "0.9.2",
+          "version": "0.11.0",
           "license": "MIT OR Apache-2.0"
         },
         {
@@ -3891,9 +3890,9 @@
         ],
         "cliRelease": {
           "repository": "Latias94/merman",
-          "tag": "v0.10.0",
-          "version": "0.10.0",
-          "revision": "e0e75bcab2fa8e39dd7a09465b7f2e035eda82ef",
+          "tag": "v0.11.0",
+          "version": "0.11.0",
+          "revision": "2ce0fa4589f13c6c80c4e0be9d3292eedfbc4471",
           "outputs": {
             "terminal": {
               "args": [
@@ -3938,12 +3937,12 @@
           "platforms": {
             "linux-x64": {
               "asset": "merman-cli-x86_64-unknown-linux-gnu.tar.xz",
-              "sha256": "f0273090f6c0973793139365bbe496035d1e89cd5bd514663ceaffb3d4f00926",
+              "sha256": "cb51eae6818fb1e6f14ef469ea0b2a67b560c345bf3065513d24f640fa3334b2",
               "executable": "merman-cli-x86_64-unknown-linux-gnu/merman-cli"
             }
           }
         },
-        "version": "0.9.2",
+        "version": "0.11.0",
         "versionPolicy": "recorded"
       },
       "benchmarkEligibility": {
@@ -4815,7 +4814,7 @@
         {
           "registry": "crates.io",
           "name": "bezel-mermaid",
-          "version": "0.2.24",
+          "version": "0.2.32",
           "license": "MIT"
         }
       ],
@@ -4829,7 +4828,7 @@
         "outputs": [
           "svg"
         ],
-        "version": "0.2.24",
+        "version": "0.2.32",
         "versionPolicy": "recorded"
       },
       "benchmarkEligibility": {

@@ -1,0 +1,18 @@
+[
+  {
+    "id": "docs/config/accessibility.md:222",
+    "family": "gantt",
+    "before": "completed",
+    "after": "invalid: fallback render",
+    "source": "   gantt\n      accTitle: My Gantt Chart Accessibility Title\n      accDescr: My Gantt Chart Accessibility Description\n\n    title A Gantt Diagram\n    dateFormat  YYYY-MM-DD\n    section Section\n    A task           :a1, 2014-01-01, 30d\n    Another task     :after a1  , 20d\n    section Another\n    Task in sec      :2014-01-12  , 12d\n    another task      : 24d\n\n",
+    "sourceSha256": "006aea225143762cdfd2a560c3a420f444cc50924cbdacd43afa9abb58e05ca3"
+  },
+  {
+    "id": "docs/syntax/gantt.md:25",
+    "family": "gantt",
+    "before": "completed",
+    "after": "invalid: fallback render",
+    "source": "gantt\n    title A Gantt Diagram\n    dateFormat YYYY-MM-DD\n    section Section\n        A task          :a1, 2014-01-01, 30d\n        Another task    :after a1, 20d\n    section Another\n        Task in Another :2014-01-12, 12d\n        another task    :24d\n",
+    "sourceSha256": "9994b276372df6ec8dece5afd5a93326bf86e01f4e6574ed3e6c1fb052805144"
+  }
+]

@@ -1,0 +1,39 @@
+bun test v1.4.5 (a7733435c)
+
+tests/published-facts.test.ts:
+(pass) a fact marker is filled from the result files and an unknown fact is an error [40.47ms]
+(pass) results:snapshot --check fails when a published number drifts from the results [426.64ms]
+(pass) a leader fact names ties and is marked while an unassessed case could still overtake it [38.77ms]
+(pass) the README's install commands check out the pinned Mermaid reference's tag [5.71ms]
+
+tests/results-snapshot-concurrency.test.ts:
+(pass) snapshot replacement detects a separate editor save immediately before committing a fact document [58.87ms]
+(pass) snapshot conflict detection preserves a separately deleted fact document [51.73ms]
+(pass) snapshot ownership excludes a concurrent write generation before publication [71.35ms]
+(pass) snapshot ownership excludes a concurrent check generation before publication [72.28ms]
+(pass) snapshot ownership excludes a concurrent alias generation before publication [72.28ms]
+(pass) snapshot ownership excludes a concurrent temp generation before publication [89.21ms]
+(pass) a changed benchmark input aborts generation and a subsequent stable retry recovers [84.35ms]
+(pass) the reproduced mixed-generation schedule cannot complete either overlapping generation against changed inputs [75.07ms]
+
+tests/three-benchmark-report.test.ts:
+(pass) report measured formats directly without requiring another catalog or synthesizing missing benchmark scores [2.58ms]
+(pass) incomplete or mismatched workloads cannot be published [0.16ms]
+(pass) the landing page names timing boundaries, label scope and uncertainty alongside its leagues [0.70ms]
+(pass) observed zero and wholly unassessed drawing outputs remain different [0.32ms]
+(pass) snapshot regeneration reads all three current results [2.78ms]
+(pass) snapshot regeneration removes obsolete managed output docs/davebench-families.md [3.21ms]
+(pass) snapshot regeneration removes obsolete managed output docs/davebench-completion.md [2.91ms]
+(pass) snapshot regeneration removes obsolete managed output docs/fidelity-unassessed.md [2.89ms]
+(pass) Fidelity scores the reference-qualified population; callbacks the control cannot pass are not everyone's unknowns [0.32ms]
+(pass) shared Fidelity gaps remain distinct from additional gaps and unsupported operations [0.65ms]
+(pass) with no shared Fidelity gap the unassessed column is one number, and the owner page is linked when recorded [0.37ms]
+(pass) a v3 Fidelity result with an owner breakdown links the unassessed page and keeps the split only for shared gaps [0.73ms]
+(pass) current result files carry no hand-chosen collection date in their names [0.06ms]
+(pass) a labelled functional subset cannot silently become the current league [0.27ms]
+(pass) a collection that recorded reference rejections ranks completion over accepted inputs only [1.69ms]
+
+ 27 pass
+ 0 fail
+ 127 expect() calls
+Ran 27 tests across 3 files. [1134.00ms]

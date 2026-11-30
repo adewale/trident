@@ -1,0 +1,1410 @@
+[
+  {
+    "project": "Dicklesworthstone/frankenmermaid",
+    "cases": 1084,
+    "oldModels": 1084,
+    "newModels": 1084,
+    "identicalModels": 813,
+    "valueDifferences": 271,
+    "changedByFamily": {
+      "radar": 16,
+      "kanban": 47,
+      "treemap": 39,
+      "gitgraph": 3,
+      "block": 9,
+      "class": 15,
+      "er": 1,
+      "flowchart": 12,
+      "gantt": 8,
+      "ishikawa": 14,
+      "packet": 11,
+      "pie": 5,
+      "quadrant": 6,
+      "requirement": 6,
+      "state": 5,
+      "architecture": 1,
+      "journey": 1,
+      "sequence": 33,
+      "sankey": 5,
+      "venn": 1,
+      "treeview": 4,
+      "eventmodeling": 12,
+      "railroad": 1,
+      "swimlanes": 2,
+      "agentflow": 3,
+      "usecase": 11
+    },
+    "becameModel": [],
+    "becameError": [],
+    "removedPaths": {},
+    "addedPaths": {
+      "$.kanban_meta": [
+        "dict"
+      ],
+      "$.kanban_meta.columns": [
+        "list"
+      ],
+      "$.kanban_meta.columns[]": [
+        "dict"
+      ],
+      "$.kanban_meta.columns[].cluster": [
+        "number"
+      ],
+      "$.kanban_meta.cards": [
+        "list"
+      ],
+      "$.kanban_meta.cards[]": [
+        "dict"
+      ],
+      "$.kanban_meta.cards[].node": [
+        "number"
+      ],
+      "$.kanban_meta.cards[].assigned": [
+        "str"
+      ],
+      "$.kanban_meta.cards[].priority": [
+        "str"
+      ],
+      "$.kanban_meta.cards[].ticket": [
+        "str"
+      ],
+      "$.gantt_meta.tasks[].end.DurationMilliseconds": [
+        "number"
+      ],
+      "$.meta.init.config.theme_variables.commitLabelFontSize": [
+        "str"
+      ],
+      "$.meta.theme_overrides.theme_variables.commitLabelFontSize": [
+        "str"
+      ],
+      "$.meta.init.config.theme_variables.pieOuterStrokeWidth": [
+        "str"
+      ],
+      "$.meta.theme_overrides.theme_variables.pieOuterStrokeWidth": [
+        "str"
+      ],
+      "$.meta.init.config.theme_variables.quadrant1TextFill": [
+        "str"
+      ],
+      "$.meta.theme_overrides.theme_variables.quadrant1TextFill": [
+        "str"
+      ],
+      "$.edges[].extras.style_provenance": [
+        "dict"
+      ],
+      "$.edges[].extras.style_provenance.inherited": [
+        "dict"
+      ],
+      "$.edges[].extras.style_provenance.inherited.stroke-width": [
+        "str"
+      ],
+      "$.edges[].extras.sequence_central_connection": [
+        "str"
+      ]
+    },
+    "typeChanges": {},
+    "captures": {
+      "Dicklesworthstone--frankenmermaid-old.jsonl.gz": "c66690f930e9ed1d20ac253bcfdadac7b43949db3ea57557b6de85767b6d8294",
+      "Dicklesworthstone--frankenmermaid-current.jsonl.gz": "459a54c27758b7eac9312db1f43e9c965a53f84cb6eef668f3983152f1cbb84f"
+    }
+  },
+  {
+    "project": "AlexanderGrooff/mermaid-ascii",
+    "cases": 1084,
+    "oldModels": 253,
+    "newModels": 253,
+    "identicalModels": 252,
+    "valueDifferences": 1,
+    "changedByFamily": {
+      "flowchart": 1
+    },
+    "becameModel": [],
+    "becameError": [],
+    "removedPaths": {},
+    "addedPaths": {},
+    "typeChanges": {},
+    "captures": {
+      "AlexanderGrooff--mermaid-ascii-old.jsonl.gz": "abe913607938650968798d35b4cf0b373b3d0631dcaf7dbc484ebcb573bacdd2",
+      "AlexanderGrooff--mermaid-ascii-current.jsonl.gz": "e467884645213289d0a3726695e548cabc0816bb4e30c3f7fe12abeab86fb69f"
+    }
+  },
+  {
+    "project": "Latias94/merman",
+    "cases": 1084,
+    "oldModels": 1076,
+    "newModels": 1076,
+    "identicalModels": 1076,
+    "valueDifferences": 0,
+    "changedByFamily": {},
+    "becameModel": [],
+    "becameError": [],
+    "removedPaths": {},
+    "addedPaths": {},
+    "typeChanges": {},
+    "captures": {
+      "Latias94--merman-old.jsonl.gz": "7900e15013dfa875dc51b5633494895bfe00f93dffee1666d972a99dcb0ca405",
+      "Latias94--merman-current.jsonl.gz": "07e180fd6cdcd9f854e47bb430175475dfd48b314c73bb6d71f2e3b6e5afbffc"
+    }
+  },
+  {
+    "project": "crabtalk/bezel",
+    "cases": 1084,
+    "oldModels": 1074,
+    "newModels": 1074,
+    "identicalModels": 1074,
+    "valueDifferences": 0,
+    "changedByFamily": {},
+    "becameModel": [],
+    "becameError": [],
+    "removedPaths": {},
+    "addedPaths": {},
+    "typeChanges": {},
+    "captures": {
+      "crabtalk--bezel-old.jsonl.gz": "b33995161107385a5014b6a45d2fc7184bc21fd27542d9cf45604dd9eb4fcf57",
+      "crabtalk--bezel-current.jsonl.gz": "b33995161107385a5014b6a45d2fc7184bc21fd27542d9cf45604dd9eb4fcf57"
+    }
+  },
+  {
+    "project": "orestesgaolin/mermaid",
+    "cases": 1084,
+    "oldModels": 689,
+    "newModels": 689,
+    "identicalModels": 331,
+    "valueDifferences": 358,
+    "changedByFamily": {
+      "flowchart": 188,
+      "class": 35,
+      "er": 47,
+      "state": 71,
+      "mindmap": 3,
+      "requirement": 14
+    },
+    "becameModel": [],
+    "becameError": [],
+    "removedPaths": {},
+    "addedPaths": {
+      "$.nodes.__map[][].label.$class": [
+        "str"
+      ],
+      "$.nodes.__map[][].label.text": [
+        "str"
+      ],
+      "$.edges[].label.$class": [
+        "str"
+      ],
+      "$.edges[].label.text": [
+        "str"
+      ],
+      "$.classes.__map[][].label.$class": [
+        "str"
+      ],
+      "$.classes.__map[][].label.text": [
+        "str"
+      ],
+      "$.entities.__map[][].label.$class": [
+        "str"
+      ],
+      "$.entities.__map[][].label.text": [
+        "str"
+      ],
+      "$.relationships[].label.$class": [
+        "str"
+      ],
+      "$.relationships[].label.text": [
+        "str"
+      ],
+      "$.states.__map[][].label.$class": [
+        "str"
+      ],
+      "$.states.__map[][].label.text": [
+        "str"
+      ],
+      "$.transitions[].label.$class": [
+        "str"
+      ],
+      "$.transitions[].label.text": [
+        "str"
+      ],
+      "$.relations[].label.$class": [
+        "str"
+      ],
+      "$.relations[].label.text": [
+        "str"
+      ],
+      "$.relations[].cardFrom.$class": [
+        "str"
+      ],
+      "$.relations[].cardFrom.text": [
+        "str"
+      ],
+      "$.relations[].cardTo.$class": [
+        "str"
+      ],
+      "$.relations[].cardTo.text": [
+        "str"
+      ],
+      "$.root.label.$class": [
+        "str"
+      ],
+      "$.root.label.text": [
+        "str"
+      ],
+      "$.root.children[].label.$class": [
+        "str"
+      ],
+      "$.root.children[].label.text": [
+        "str"
+      ],
+      "$.root.children[].children[].label.$class": [
+        "str"
+      ],
+      "$.root.children[].children[].label.text": [
+        "str"
+      ],
+      "$.nodes.__map[][].fields[][].$class": [
+        "str"
+      ],
+      "$.nodes.__map[][].fields[][].text": [
+        "str"
+      ],
+      "$.notes[].text.$class": [
+        "str"
+      ],
+      "$.notes[].text.text": [
+        "str"
+      ],
+      "$.subgraphs[].title.$class": [
+        "str"
+      ],
+      "$.subgraphs[].title.text": [
+        "str"
+      ],
+      "$.namespaces[].label.$class": [
+        "str"
+      ],
+      "$.namespaces[].label.text": [
+        "str"
+      ]
+    },
+    "typeChanges": {
+      "$.nodes.__map[][].label": [
+        [
+          "str"
+        ],
+        [
+          "dict",
+          "str"
+        ]
+      ],
+      "$.edges[].label": [
+        [
+          "null",
+          "str"
+        ],
+        [
+          "dict",
+          "null"
+        ]
+      ],
+      "$.classes.__map[][].label": [
+        [
+          "str"
+        ],
+        [
+          "dict"
+        ]
+      ],
+      "$.relations[].label": [
+        [
+          "null",
+          "str"
+        ],
+        [
+          "dict",
+          "null",
+          "str"
+        ]
+      ],
+      "$.relations[].cardFrom": [
+        [
+          "null",
+          "str"
+        ],
+        [
+          "dict",
+          "null"
+        ]
+      ],
+      "$.relations[].cardTo": [
+        [
+          "null",
+          "str"
+        ],
+        [
+          "dict",
+          "null"
+        ]
+      ],
+      "$.entities.__map[][].label": [
+        [
+          "str"
+        ],
+        [
+          "dict"
+        ]
+      ],
+      "$.relationships[].label": [
+        [
+          "str"
+        ],
+        [
+          "dict"
+        ]
+      ],
+      "$.states.__map[][].label": [
+        [
+          "str"
+        ],
+        [
+          "dict"
+        ]
+      ],
+      "$.transitions[].label": [
+        [
+          "null",
+          "str"
+        ],
+        [
+          "dict",
+          "null"
+        ]
+      ],
+      "$.root.label": [
+        [
+          "str"
+        ],
+        [
+          "dict"
+        ]
+      ],
+      "$.root.children[].label": [
+        [
+          "str"
+        ],
+        [
+          "dict"
+        ]
+      ],
+      "$.root.children[].children[].label": [
+        [
+          "str"
+        ],
+        [
+          "dict"
+        ]
+      ],
+      "$.nodes.__map[][].fields[][]": [
+        [
+          "str"
+        ],
+        [
+          "dict",
+          "str"
+        ]
+      ],
+      "$.notes[].text": [
+        [
+          "str"
+        ],
+        [
+          "dict"
+        ]
+      ],
+      "$.subgraphs[].title": [
+        [
+          "str"
+        ],
+        [
+          "dict"
+        ]
+      ],
+      "$.namespaces[].label": [
+        [
+          "str"
+        ],
+        [
+          "dict"
+        ]
+      ]
+    },
+    "captures": {
+      "orestesgaolin--mermaid-old.jsonl.gz": "fdfd11b9959ee566975e81dabfe2238f6c550448a292dfa378dbf2463637978c",
+      "orestesgaolin--mermaid-current.jsonl.gz": "ba8df2015c9ebb7663fbcdd133b231734513cf2eb82f697febf271bcbc9d37e5"
+    }
+  },
+  {
+    "project": "dfadler/zombie-mermaid",
+    "cases": 1084,
+    "oldModels": 795,
+    "newModels": 795,
+    "identicalModels": 791,
+    "valueDifferences": 4,
+    "changedByFamily": {
+      "gitgraph": 4
+    },
+    "becameModel": [],
+    "becameError": [],
+    "removedPaths": {},
+    "addedPaths": {
+      "$.config.useMaxWidth": [
+        "bool"
+      ]
+    },
+    "typeChanges": {},
+    "captures": {
+      "dfadler--zombie-mermaid-old.jsonl.gz": "2273c5d22afe0434179513abeb0dba1df9253b5393e6cf7b872996e2c614c618",
+      "dfadler--zombie-mermaid-current.jsonl.gz": "f98fb810a9bfd7757828c1824468a606603db2368af87a7339cce59edadf3aec"
+    }
+  },
+  {
+    "project": "anomalyco/opencode",
+    "cases": 1084,
+    "oldModels": 203,
+    "newModels": 203,
+    "identicalModels": 203,
+    "valueDifferences": 0,
+    "changedByFamily": {},
+    "becameModel": [],
+    "becameError": [],
+    "removedPaths": {},
+    "addedPaths": {},
+    "typeChanges": {},
+    "captures": {
+      "anomalyco--opencode-old.jsonl.gz": "3820c2fb82f252c19ef027d75745cbb095c347da47029f38ff7a66dc38f9cb14",
+      "anomalyco--opencode-current.jsonl.gz": "3820c2fb82f252c19ef027d75745cbb095c347da47029f38ff7a66dc38f9cb14"
+    }
+  },
+  {
+    "project": "fasouto/termaid",
+    "cases": 1084,
+    "oldModels": 898,
+    "newModels": 898,
+    "identicalModels": 708,
+    "valueDifferences": 190,
+    "changedByFamily": {
+      "sequence": 130,
+      "block": 13,
+      "flowchart": 41,
+      "state": 6
+    },
+    "becameModel": [],
+    "becameError": [],
+    "removedPaths": {
+      "$.nodes.a(\"`The **cat**": [
+        "dict"
+      ],
+      "$.nodes.a(\"`The **cat**.id": [
+        "str"
+      ],
+      "$.nodes.a(\"`The **cat**.label": [
+        "str"
+      ],
+      "$.nodes.a(\"`The **cat**.shape": [
+        "str"
+      ],
+      "$.nodes.a(\"`The **cat**.style_class": [
+        "null"
+      ],
+      "$.nodes.a(\"`The **cat**.label_segments": [
+        "null"
+      ],
+      "$.nodes.in the hat`\") -- \"1o\" --> b{{\"`The **dog** in the hog`\"}}": [
+        "dict"
+      ],
+      "$.nodes.in the hat`\") -- \"1o\" --> b{{\"`The **dog** in the hog`\"}}.id": [
+        "str"
+      ],
+      "$.nodes.in the hat`\") -- \"1o\" --> b{{\"`The **dog** in the hog`\"}}.label": [
+        "str"
+      ],
+      "$.nodes.in the hat`\") -- \"1o\" --> b{{\"`The **dog** in the hog`\"}}.shape": [
+        "str"
+      ],
+      "$.nodes.in the hat`\") -- \"1o\" --> b{{\"`The **dog** in the hog`\"}}.style_class": [
+        "null"
+      ],
+      "$.nodes.in the hat`\") -- \"1o\" --> b{{\"`The **dog** in the hog`\"}}.label_segments": [
+        "null"
+      ],
+      "$.nodes.c(\"`The **cat**": [
+        "dict"
+      ],
+      "$.nodes.c(\"`The **cat**.id": [
+        "str"
+      ],
+      "$.nodes.c(\"`The **cat**.label": [
+        "str"
+      ],
+      "$.nodes.c(\"`The **cat**.shape": [
+        "str"
+      ],
+      "$.nodes.c(\"`The **cat**.style_class": [
+        "null"
+      ],
+      "$.nodes.c(\"`The **cat**.label_segments": [
+        "null"
+      ],
+      "$.nodes.in the hat`\") -- \"`1o **ipa**`\" --> d(\"The dog in the hog\")": [
+        "dict"
+      ],
+      "$.nodes.in the hat`\") -- \"`1o **ipa**`\" --> d(\"The dog in the hog\").id": [
+        "str"
+      ],
+      "$.nodes.in the hat`\") -- \"`1o **ipa**`\" --> d(\"The dog in the hog\").label": [
+        "str"
+      ],
+      "$.nodes.in the hat`\") -- \"`1o **ipa**`\" --> d(\"The dog in the hog\").shape": [
+        "str"
+      ],
+      "$.nodes.in the hat`\") -- \"`1o **ipa**`\" --> d(\"The dog in the hog\").style_class": [
+        "null"
+      ],
+      "$.nodes.in the hat`\") -- \"`1o **ipa**`\" --> d(\"The dog in the hog\").label_segments": [
+        "null"
+      ],
+      "$.nodes.accTitle: Big decisions": [
+        "dict"
+      ],
+      "$.nodes.accTitle: Big decisions.id": [
+        "str"
+      ],
+      "$.nodes.accTitle: Big decisions.label": [
+        "str"
+      ],
+      "$.nodes.accTitle: Big decisions.shape": [
+        "str"
+      ],
+      "$.nodes.accTitle: Big decisions.style_class": [
+        "null"
+      ],
+      "$.nodes.accTitle: Big decisions.label_segments": [
+        "null"
+      ],
+      "$.nodes.accDescr {": [
+        "dict"
+      ],
+      "$.nodes.accDescr {.id": [
+        "str"
+      ],
+      "$.nodes.accDescr {.label": [
+        "str"
+      ],
+      "$.nodes.accDescr {.shape": [
+        "str"
+      ],
+      "$.nodes.accDescr {.style_class": [
+        "null"
+      ],
+      "$.nodes.accDescr {.label_segments": [
+        "null"
+      ],
+      "$.nodes.Flow chart of the decision making process": [
+        "dict"
+      ],
+      "$.nodes.Flow chart of the decision making process.id": [
+        "str"
+      ],
+      "$.nodes.Flow chart of the decision making process.label": [
+        "str"
+      ],
+      "$.nodes.Flow chart of the decision making process.shape": [
+        "str"
+      ],
+      "$.nodes.Flow chart of the decision making process.style_class": [
+        "null"
+      ],
+      "$.nodes.Flow chart of the decision making process.label_segments": [
+        "null"
+      ],
+      "$.nodes.with a second line": [
+        "dict"
+      ],
+      "$.nodes.with a second line.id": [
+        "str"
+      ],
+      "$.nodes.with a second line.label": [
+        "str"
+      ],
+      "$.nodes.with a second line.shape": [
+        "str"
+      ],
+      "$.nodes.with a second line.style_class": [
+        "null"
+      ],
+      "$.nodes.with a second line.label_segments": [
+        "null"
+      ],
+      "$.nodes.}": [
+        "dict"
+      ],
+      "$.nodes.}.id": [
+        "str"
+      ],
+      "$.nodes.}.label": [
+        "str"
+      ],
+      "$.nodes.}.shape": [
+        "str"
+      ],
+      "$.nodes.}.style_class": [
+        "null"
+      ],
+      "$.nodes.}.label_segments": [
+        "null"
+      ],
+      "$.nodes.accDescr: Flow chart of the decision making process": [
+        "dict"
+      ],
+      "$.nodes.accDescr: Flow chart of the decision making process.id": [
+        "str"
+      ],
+      "$.nodes.accDescr: Flow chart of the decision making process.label": [
+        "str"
+      ],
+      "$.nodes.accDescr: Flow chart of the decision making process.shape": [
+        "str"
+      ],
+      "$.nodes.accDescr: Flow chart of the decision making process.style_class": [
+        "null"
+      ],
+      "$.nodes.accDescr: Flow chart of the decision making process.label_segments": [
+        "null"
+      ],
+      "$.nodes.D@{": [
+        "dict"
+      ],
+      "$.nodes.D@{.id": [
+        "str"
+      ],
+      "$.nodes.D@{.label": [
+        "str"
+      ],
+      "$.nodes.D@{.shape": [
+        "str"
+      ],
+      "$.nodes.D@{.style_class": [
+        "null"
+      ],
+      "$.nodes.D@{.label_segments": [
+        "null"
+      ],
+      "$.nodes.shape: circle": [
+        "dict"
+      ],
+      "$.nodes.shape: circle.id": [
+        "str"
+      ],
+      "$.nodes.shape: circle.label": [
+        "str"
+      ],
+      "$.nodes.shape: circle.shape": [
+        "str"
+      ],
+      "$.nodes.shape: circle.style_class": [
+        "null"
+      ],
+      "$.nodes.shape: circle.label_segments": [
+        "null"
+      ],
+      "$.nodes.other: \"clock\"": [
+        "dict"
+      ],
+      "$.nodes.other: \"clock\".id": [
+        "str"
+      ],
+      "$.nodes.other: \"clock\".label": [
+        "str"
+      ],
+      "$.nodes.other: \"clock\".shape": [
+        "str"
+      ],
+      "$.nodes.other: \"clock\".style_class": [
+        "null"
+      ],
+      "$.nodes.other: \"clock\".label_segments": [
+        "null"
+      ],
+      "$.nodes.A@{": [
+        "dict"
+      ],
+      "$.nodes.A@{.id": [
+        "str"
+      ],
+      "$.nodes.A@{.label": [
+        "str"
+      ],
+      "$.nodes.A@{.shape": [
+        "str"
+      ],
+      "$.nodes.A@{.style_class": [
+        "null"
+      ],
+      "$.nodes.A@{.label_segments": [
+        "null"
+      ],
+      "$.nodes.label: \"This is a string with @\"": [
+        "dict"
+      ],
+      "$.nodes.label: \"This is a string with @\".id": [
+        "str"
+      ],
+      "$.nodes.label: \"This is a string with @\".label": [
+        "str"
+      ],
+      "$.nodes.label: \"This is a string with @\".shape": [
+        "str"
+      ],
+      "$.nodes.label: \"This is a string with @\".style_class": [
+        "null"
+      ],
+      "$.nodes.label: \"This is a string with @\".label_segments": [
+        "null"
+      ],
+      "$.nodes.label: \"This is a string with}\"": [
+        "dict"
+      ],
+      "$.nodes.label: \"This is a string with}\".id": [
+        "str"
+      ],
+      "$.nodes.label: \"This is a string with}\".label": [
+        "str"
+      ],
+      "$.nodes.label: \"This is a string with}\".shape": [
+        "str"
+      ],
+      "$.nodes.label: \"This is a string with}\".style_class": [
+        "null"
+      ],
+      "$.nodes.label: \"This is a string with}\".label_segments": [
+        "null"
+      ],
+      "$.nodes.A--x|text including `|B": [
+        "dict"
+      ],
+      "$.nodes.A--x|text including `|B.id": [
+        "str"
+      ],
+      "$.nodes.A--x|text including `|B.label": [
+        "str"
+      ],
+      "$.nodes.A--x|text including `|B.shape": [
+        "str"
+      ],
+      "$.nodes.A--x|text including `|B.style_class": [
+        "null"
+      ],
+      "$.nodes.A--x|text including `|B.label_segments": [
+        "null"
+      ],
+      "$.nodes.A<": [
+        "dict"
+      ],
+      "$.nodes.A<.id": [
+        "str"
+      ],
+      "$.nodes.A<.label": [
+        "str"
+      ],
+      "$.nodes.A<.shape": [
+        "str"
+      ],
+      "$.nodes.A<.style_class": [
+        "null"
+      ],
+      "$.nodes.A<.label_segments": [
+        "null"
+      ],
+      "$.nodes.A--x|text including graph space|B": [
+        "dict"
+      ],
+      "$.nodes.A--x|text including graph space|B.id": [
+        "str"
+      ],
+      "$.nodes.A--x|text including graph space|B.label": [
+        "str"
+      ],
+      "$.nodes.A--x|text including graph space|B.shape": [
+        "str"
+      ],
+      "$.nodes.A--x|text including graph space|B.style_class": [
+        "null"
+      ],
+      "$.nodes.A--x|text including graph space|B.label_segments": [
+        "null"
+      ],
+      "$.nodes.A--o|text space|B": [
+        "dict"
+      ],
+      "$.nodes.A--o|text space|B.id": [
+        "str"
+      ],
+      "$.nodes.A--o|text space|B.label": [
+        "str"
+      ],
+      "$.nodes.A--o|text space|B.shape": [
+        "str"
+      ],
+      "$.nodes.A--o|text space|B.style_class": [
+        "null"
+      ],
+      "$.nodes.A--o|text space|B.label_segments": [
+        "null"
+      ],
+      "$.nodes.A id1@": [
+        "dict"
+      ],
+      "$.nodes.A id1@.id": [
+        "str"
+      ],
+      "$.nodes.A id1@.label": [
+        "str"
+      ],
+      "$.nodes.A id1@.shape": [
+        "str"
+      ],
+      "$.nodes.A id1@.style_class": [
+        "null"
+      ],
+      "$.nodes.A id1@.label_segments": [
+        "null"
+      ],
+      "$.nodes.A e1@": [
+        "dict"
+      ],
+      "$.nodes.A e1@.id": [
+        "str"
+      ],
+      "$.nodes.A e1@.label": [
+        "str"
+      ],
+      "$.nodes.A e1@.shape": [
+        "str"
+      ],
+      "$.nodes.A e1@.style_class": [
+        "null"
+      ],
+      "$.nodes.A e1@.label_segments": [
+        "null"
+      ],
+      "$.nodes.C e2@": [
+        "dict"
+      ],
+      "$.nodes.C e2@.id": [
+        "str"
+      ],
+      "$.nodes.C e2@.label": [
+        "str"
+      ],
+      "$.nodes.C e2@.shape": [
+        "str"
+      ],
+      "$.nodes.C e2@.style_class": [
+        "null"
+      ],
+      "$.nodes.C e2@.label_segments": [
+        "null"
+      ],
+      "$.nodes.E e3@": [
+        "dict"
+      ],
+      "$.nodes.E e3@.id": [
+        "str"
+      ],
+      "$.nodes.E e3@.label": [
+        "str"
+      ],
+      "$.nodes.E e3@.shape": [
+        "str"
+      ],
+      "$.nodes.E e3@.style_class": [
+        "null"
+      ],
+      "$.nodes.E e3@.label_segments": [
+        "null"
+      ],
+      "$.nodes.e1": [
+        "dict"
+      ],
+      "$.nodes.e1.id": [
+        "str"
+      ],
+      "$.nodes.e1.label": [
+        "str"
+      ],
+      "$.nodes.e1.shape": [
+        "str"
+      ],
+      "$.nodes.e1.style_class": [
+        "null"
+      ],
+      "$.nodes.e1.label_segments": [
+        "null"
+      ],
+      "$.nodes.e2": [
+        "dict"
+      ],
+      "$.nodes.e2.id": [
+        "str"
+      ],
+      "$.nodes.e2.label": [
+        "str"
+      ],
+      "$.nodes.e2.shape": [
+        "str"
+      ],
+      "$.nodes.e2.style_class": [
+        "null"
+      ],
+      "$.nodes.e2.label_segments": [
+        "null"
+      ],
+      "$.nodes.e3": [
+        "dict"
+      ],
+      "$.nodes.e3.id": [
+        "str"
+      ],
+      "$.nodes.e3.label": [
+        "str"
+      ],
+      "$.nodes.e3.shape": [
+        "str"
+      ],
+      "$.nodes.e3.style_class": [
+        "null"
+      ],
+      "$.nodes.e3.label_segments": [
+        "null"
+      ],
+      "$.nodes.B e1@": [
+        "dict"
+      ],
+      "$.nodes.B e1@.id": [
+        "str"
+      ],
+      "$.nodes.B e1@.label": [
+        "str"
+      ],
+      "$.nodes.B e1@.shape": [
+        "str"
+      ],
+      "$.nodes.B e1@.style_class": [
+        "null"
+      ],
+      "$.nodes.B e1@.label_segments": [
+        "null"
+      ],
+      "$.nodes.A1 e1@": [
+        "dict"
+      ],
+      "$.nodes.A1 e1@.id": [
+        "str"
+      ],
+      "$.nodes.A1 e1@.label": [
+        "str"
+      ],
+      "$.nodes.A1 e1@.shape": [
+        "str"
+      ],
+      "$.nodes.A1 e1@.style_class": [
+        "null"
+      ],
+      "$.nodes.A1 e1@.label_segments": [
+        "null"
+      ],
+      "$.nodes.A--x|text including CAPS space|B": [
+        "dict"
+      ],
+      "$.nodes.A--x|text including CAPS space|B.id": [
+        "str"
+      ],
+      "$.nodes.A--x|text including CAPS space|B.label": [
+        "str"
+      ],
+      "$.nodes.A--x|text including CAPS space|B.shape": [
+        "str"
+      ],
+      "$.nodes.A--x|text including CAPS space|B.style_class": [
+        "null"
+      ],
+      "$.nodes.A--x|text including CAPS space|B.label_segments": [
+        "null"
+      ],
+      "$.nodes.A--x|text including URL space|B": [
+        "dict"
+      ],
+      "$.nodes.A--x|text including URL space|B.id": [
+        "str"
+      ],
+      "$.nodes.A--x|text including URL space|B.label": [
+        "str"
+      ],
+      "$.nodes.A--x|text including URL space|B.shape": [
+        "str"
+      ],
+      "$.nodes.A--x|text including URL space|B.style_class": [
+        "null"
+      ],
+      "$.nodes.A--x|text including URL space|B.label_segments": [
+        "null"
+      ],
+      "$.nodes.A--x|text including R TD space|B": [
+        "dict"
+      ],
+      "$.nodes.A--x|text including R TD space|B.id": [
+        "str"
+      ],
+      "$.nodes.A--x|text including R TD space|B.label": [
+        "str"
+      ],
+      "$.nodes.A--x|text including R TD space|B.shape": [
+        "str"
+      ],
+      "$.nodes.A--x|text including R TD space|B.style_class": [
+        "null"
+      ],
+      "$.nodes.A--x|text including R TD space|B.label_segments": [
+        "null"
+      ],
+      "$.nodes.A--text including URL space and send": [
+        "dict"
+      ],
+      "$.nodes.A--text including URL space and send.id": [
+        "str"
+      ],
+      "$.nodes.A--text including URL space and send.label": [
+        "str"
+      ],
+      "$.nodes.A--text including URL space and send.shape": [
+        "str"
+      ],
+      "$.nodes.A--text including URL space and send.style_class": [
+        "null"
+      ],
+      "$.nodes.A--text including URL space and send.label_segments": [
+        "null"
+      ],
+      "$.nodes.A --x|textNoSpace| B": [
+        "dict"
+      ],
+      "$.nodes.A --x|textNoSpace| B.id": [
+        "str"
+      ],
+      "$.nodes.A --x|textNoSpace| B.label": [
+        "str"
+      ],
+      "$.nodes.A --x|textNoSpace| B.shape": [
+        "str"
+      ],
+      "$.nodes.A --x|textNoSpace| B.style_class": [
+        "null"
+      ],
+      "$.nodes.A --x|textNoSpace| B.label_segments": [
+        "null"
+      ],
+      "$.nodes.A -- textNoSpace": [
+        "dict"
+      ],
+      "$.nodes.A -- textNoSpace.id": [
+        "str"
+      ],
+      "$.nodes.A -- textNoSpace.label": [
+        "str"
+      ],
+      "$.nodes.A -- textNoSpace.shape": [
+        "str"
+      ],
+      "$.nodes.A -- textNoSpace.style_class": [
+        "null"
+      ],
+      "$.nodes.A -- textNoSpace.label_segments": [
+        "null"
+      ],
+      "$.nodes.A--x|text with / should work|B": [
+        "dict"
+      ],
+      "$.nodes.A--x|text with / should work|B.id": [
+        "str"
+      ],
+      "$.nodes.A--x|text with / should work|B.label": [
+        "str"
+      ],
+      "$.nodes.A--x|text with / should work|B.shape": [
+        "str"
+      ],
+      "$.nodes.A--x|text with / should work|B.style_class": [
+        "null"
+      ],
+      "$.nodes.A--x|text with / should work|B.label_segments": [
+        "null"
+      ],
+      "$.nodes.A -- text with / should work": [
+        "dict"
+      ],
+      "$.nodes.A -- text with / should work.id": [
+        "str"
+      ],
+      "$.nodes.A -- text with / should work.label": [
+        "str"
+      ],
+      "$.nodes.A -- text with / should work.shape": [
+        "str"
+      ],
+      "$.nodes.A -- text with / should work.style_class": [
+        "null"
+      ],
+      "$.nodes.A -- text with / should work.label_segments": [
+        "null"
+      ],
+      "$.nodes.A--x|textNoSpace|B": [
+        "dict"
+      ],
+      "$.nodes.A--x|textNoSpace|B.id": [
+        "str"
+      ],
+      "$.nodes.A--x|textNoSpace|B.label": [
+        "str"
+      ],
+      "$.nodes.A--x|textNoSpace|B.shape": [
+        "str"
+      ],
+      "$.nodes.A--x|textNoSpace|B.style_class": [
+        "null"
+      ],
+      "$.nodes.A--x|textNoSpace|B.label_segments": [
+        "null"
+      ],
+      "$.nodes.A1 e2@": [
+        "dict"
+      ],
+      "$.nodes.A1 e2@.id": [
+        "str"
+      ],
+      "$.nodes.A1 e2@.label": [
+        "str"
+      ],
+      "$.nodes.A1 e2@.shape": [
+        "str"
+      ],
+      "$.nodes.A1 e2@.style_class": [
+        "null"
+      ],
+      "$.nodes.A1 e2@.label_segments": [
+        "null"
+      ],
+      "$.nodes.A--x|text including space|B": [
+        "dict"
+      ],
+      "$.nodes.A--x|text including space|B.id": [
+        "str"
+      ],
+      "$.nodes.A--x|text including space|B.label": [
+        "str"
+      ],
+      "$.nodes.A--x|text including space|B.shape": [
+        "str"
+      ],
+      "$.nodes.A--x|text including space|B.style_class": [
+        "null"
+      ],
+      "$.nodes.A--x|text including space|B.label_segments": [
+        "null"
+      ],
+      "$.nodes.B@{": [
+        "dict"
+      ],
+      "$.nodes.B@{.id": [
+        "str"
+      ],
+      "$.nodes.B@{.label": [
+        "str"
+      ],
+      "$.nodes.B@{.shape": [
+        "str"
+      ],
+      "$.nodes.B@{.style_class": [
+        "null"
+      ],
+      "$.nodes.B@{.label_segments": [
+        "null"
+      ],
+      "$.nodes.C[Hello]@{": [
+        "dict"
+      ],
+      "$.nodes.C[Hello]@{.id": [
+        "str"
+      ],
+      "$.nodes.C[Hello]@{.label": [
+        "str"
+      ],
+      "$.nodes.C[Hello]@{.shape": [
+        "str"
+      ],
+      "$.nodes.C[Hello]@{.style_class": [
+        "null"
+      ],
+      "$.nodes.C[Hello]@{.label_segments": [
+        "null"
+      ],
+      "$.nodes.label: \"This is }\"": [
+        "dict"
+      ],
+      "$.nodes.label: \"This is }\".id": [
+        "str"
+      ],
+      "$.nodes.label: \"This is }\".label": [
+        "str"
+      ],
+      "$.nodes.label: \"This is }\".shape": [
+        "str"
+      ],
+      "$.nodes.label: \"This is }\".style_class": [
+        "null"
+      ],
+      "$.nodes.label: \"This is }\".label_segments": [
+        "null"
+      ],
+      "$.nodes.bigState1": [
+        "dict"
+      ],
+      "$.nodes.bigState1.id": [
+        "str"
+      ],
+      "$.nodes.bigState1.label": [
+        "str"
+      ],
+      "$.nodes.bigState1.shape": [
+        "str"
+      ],
+      "$.nodes.bigState1.style_class": [
+        "null"
+      ],
+      "$.nodes.bigState1.label_segments": [
+        "null"
+      ],
+      "$.nodes.NotShooting": [
+        "dict"
+      ],
+      "$.nodes.NotShooting.id": [
+        "str"
+      ],
+      "$.nodes.NotShooting.label": [
+        "str"
+      ],
+      "$.nodes.NotShooting.shape": [
+        "str"
+      ],
+      "$.nodes.NotShooting.style_class": [
+        "null"
+      ],
+      "$.nodes.NotShooting.label_segments": [
+        "null"
+      ]
+    },
+    "addedPaths": {
+      "$.autonumber_start": [
+        "number"
+      ],
+      "$.autonumber_step": [
+        "number"
+      ],
+      "$.nodes.a.label_segments[]": [
+        "dict"
+      ],
+      "$.nodes.a.label_segments[].text": [
+        "str"
+      ],
+      "$.nodes.a.label_segments[].bold": [
+        "bool"
+      ],
+      "$.nodes.a.label_segments[].italic": [
+        "bool"
+      ],
+      "$.nodes.b.label_segments[]": [
+        "dict"
+      ],
+      "$.nodes.b.label_segments[].text": [
+        "str"
+      ],
+      "$.nodes.b.label_segments[].bold": [
+        "bool"
+      ],
+      "$.nodes.b.label_segments[].italic": [
+        "bool"
+      ],
+      "$.nodes.c.label_segments[]": [
+        "dict"
+      ],
+      "$.nodes.c.label_segments[].text": [
+        "str"
+      ],
+      "$.nodes.c.label_segments[].bold": [
+        "bool"
+      ],
+      "$.nodes.c.label_segments[].italic": [
+        "bool"
+      ],
+      "$.nodes.C[Hello]@{, shape: circle, other: \"clock\", }": [
+        "dict"
+      ],
+      "$.nodes.C[Hello]@{, shape: circle, other: \"clock\", }.id": [
+        "str"
+      ],
+      "$.nodes.C[Hello]@{, shape: circle, other: \"clock\", }.label": [
+        "str"
+      ],
+      "$.nodes.C[Hello]@{, shape: circle, other: \"clock\", }.shape": [
+        "str"
+      ],
+      "$.nodes.C[Hello]@{, shape: circle, other: \"clock\", }.style_class": [
+        "null"
+      ],
+      "$.nodes.C[Hello]@{, shape: circle, other: \"clock\", }.label_segments": [
+        "null"
+      ]
+    },
+    "typeChanges": {
+      "$.nodes.a.label_segments": [
+        [
+          "null"
+        ],
+        [
+          "list",
+          "null"
+        ]
+      ],
+      "$.nodes.b.label_segments": [
+        [
+          "null"
+        ],
+        [
+          "list",
+          "null"
+        ]
+      ],
+      "$.nodes.c.label_segments": [
+        [
+          "null"
+        ],
+        [
+          "list",
+          "null"
+        ]
+      ]
+    },
+    "captures": {
+      "fasouto--termaid-old.jsonl.gz": "51d856948f5b999306a57fc4429b42f61065455afd06b26d1c61742d0a3cd3a9",
+      "fasouto--termaid-current.jsonl.gz": "ba6075e48f98568f49ad4bd74e81972b399a86f9314af2a0acb100210d8a90d3"
+    }
+  }
+]

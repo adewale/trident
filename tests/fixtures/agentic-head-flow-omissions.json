@@ -1,0 +1,825 @@
+{
+  "revision": "927b907d79325d8db5b6b892f51fd7b3fd7c94d6",
+  "archiveSha256": "98a0cc422976e479c25010ac3ebfe8b1c08a70ac26470050c6a6f92f8ce984bb",
+  "results": {
+    "flow-edge-unset-step": {
+      "source": "flowchart TB\na e1@--> b",
+      "operation": "parseRegisteredMermaid",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "flowchart",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {},
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "flowchart",
+            "graph": {
+              "direction": "TB",
+              "nodes": {
+                "$map": [
+                  [
+                    "a",
+                    {
+                      "id": "a",
+                      "label": "a",
+                      "shape": "rectangle"
+                    }
+                  ],
+                  [
+                    "b",
+                    {
+                      "id": "b",
+                      "label": "b",
+                      "shape": "rectangle"
+                    }
+                  ]
+                ]
+              },
+              "edges": [
+                {
+                  "source": "a",
+                  "target": "b",
+                  "id": "e1",
+                  "style": "solid",
+                  "hasArrowStart": false,
+                  "hasArrowEnd": true,
+                  "endMarker": "arrow"
+                }
+              ],
+              "subgraphs": [],
+              "classDefs": {
+                "$map": []
+              },
+              "classAssignments": {
+                "$map": []
+              },
+              "nodeStyles": {
+                "$map": []
+              },
+              "linkStyles": {
+                "$map": []
+              }
+            }
+          },
+          "source": {
+            "nodes": {
+              "$map": [
+                [
+                  "a",
+                  {
+                    "line": 2,
+                    "col": 1
+                  }
+                ],
+                [
+                  "b",
+                  {
+                    "line": 2,
+                    "col": 10
+                  }
+                ]
+              ]
+            },
+            "edges": {
+              "$map": [
+                [
+                  "edge#0:a->b",
+                  {
+                    "line": 2,
+                    "col": 1
+                  }
+                ],
+                [
+                  "a->b",
+                  {
+                    "line": 2,
+                    "col": 1
+                  }
+                ]
+              ]
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 23,
+                    "line": 2,
+                    "col": 11
+                  }
+                },
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 12,
+                    "line": 1,
+                    "col": 13
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 13,
+                    "line": 2,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 23,
+                    "line": 2,
+                    "col": 11
+                  }
+                }
+              },
+              "nodes": {
+                "$map": [
+                  [
+                    "a",
+                    {
+                      "start": {
+                        "offset": 13,
+                        "line": 2,
+                        "col": 1
+                      },
+                      "end": {
+                        "offset": 23,
+                        "line": 2,
+                        "col": 11
+                      }
+                    }
+                  ],
+                  [
+                    "b",
+                    {
+                      "start": {
+                        "offset": 13,
+                        "line": 2,
+                        "col": 1
+                      },
+                      "end": {
+                        "offset": 23,
+                        "line": 2,
+                        "col": 11
+                      }
+                    }
+                  ]
+                ]
+              },
+              "edges": {
+                "$map": [
+                  [
+                    "edge#0:a->b",
+                    {
+                      "start": {
+                        "offset": 13,
+                        "line": 2,
+                        "col": 1
+                      },
+                      "end": {
+                        "offset": 23,
+                        "line": 2,
+                        "col": 11
+                      }
+                    }
+                  ],
+                  [
+                    "a->b",
+                    {
+                      "start": {
+                        "offset": 13,
+                        "line": 2,
+                        "col": 1
+                      },
+                      "end": {
+                        "offset": 23,
+                        "line": 2,
+                        "col": 11
+                      }
+                    }
+                  ]
+                ]
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "flowchart TB\na e1@--> b"
+        }
+      }
+    },
+    "flow-edge-step3": {
+      "source": "flowchart TB\na e1@--> b\ne1@{ step: 3 }",
+      "operation": "parseRegisteredMermaid",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "flowchart",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {},
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "opaque",
+            "family": "flowchart",
+            "source": "flowchart TB\na e1@--> b\ne1@{ step: 3 }"
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 38,
+                    "line": 3,
+                    "col": 15
+                  }
+                },
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 12,
+                    "line": 1,
+                    "col": 13
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 13,
+                    "line": 2,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 38,
+                    "line": 3,
+                    "col": 15
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "flowchart TB\na e1@--> b\ne1@{ step: 3 }"
+        }
+      }
+    },
+    "flow-dropped": {
+      "source": "flowchart LR\nsubgraph one\na\nend\nsubgraph two\na\nend",
+      "operation": "parseRegisteredMermaid",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "flowchart",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {},
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "flowchart",
+            "graph": {
+              "direction": "LR",
+              "nodes": {
+                "$map": [
+                  [
+                    "a",
+                    {
+                      "id": "a",
+                      "label": "a",
+                      "shape": "rectangle"
+                    }
+                  ]
+                ]
+              },
+              "edges": [],
+              "subgraphs": [
+                {
+                  "id": "one",
+                  "label": "one",
+                  "nodeIds": [
+                    "a"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "two",
+                  "label": "two",
+                  "nodeIds": [],
+                  "children": []
+                }
+              ],
+              "classDefs": {
+                "$map": []
+              },
+              "classAssignments": {
+                "$map": []
+              },
+              "nodeStyles": {
+                "$map": []
+              },
+              "linkStyles": {
+                "$map": []
+              }
+            }
+          },
+          "source": {
+            "nodes": {
+              "$map": [
+                [
+                  "a",
+                  {
+                    "line": 3,
+                    "col": 1
+                  }
+                ]
+              ]
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": [
+                [
+                  "one",
+                  {
+                    "line": 2,
+                    "col": 10
+                  }
+                ],
+                [
+                  "two",
+                  {
+                    "line": 5,
+                    "col": 10
+                  }
+                ]
+              ]
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 50,
+                    "line": 7,
+                    "col": 4
+                  }
+                },
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 12,
+                    "line": 1,
+                    "col": 13
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 13,
+                    "line": 2,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 50,
+                    "line": 7,
+                    "col": 4
+                  }
+                }
+              },
+              "nodes": {
+                "$map": [
+                  [
+                    "a",
+                    {
+                      "start": {
+                        "offset": 26,
+                        "line": 3,
+                        "col": 1
+                      },
+                      "end": {
+                        "offset": 27,
+                        "line": 3,
+                        "col": 2
+                      }
+                    }
+                  ]
+                ]
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": [
+                  [
+                    "one",
+                    {
+                      "start": {
+                        "offset": 13,
+                        "line": 2,
+                        "col": 1
+                      },
+                      "end": {
+                        "offset": 25,
+                        "line": 2,
+                        "col": 13
+                      }
+                    }
+                  ],
+                  [
+                    "two",
+                    {
+                      "start": {
+                        "offset": 32,
+                        "line": 5,
+                        "col": 1
+                      },
+                      "end": {
+                        "offset": 44,
+                        "line": 5,
+                        "col": 13
+                      }
+                    }
+                  ]
+                ]
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "flowchart LR\nsubgraph one\na\nend\nsubgraph two\na\nend"
+        }
+      }
+    },
+    "flow-no-dropped": {
+      "source": "flowchart LR\nsubgraph one\na\nend\nsubgraph two\nend",
+      "operation": "parseRegisteredMermaid",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "flowchart",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {},
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "flowchart",
+            "graph": {
+              "direction": "LR",
+              "nodes": {
+                "$map": [
+                  [
+                    "a",
+                    {
+                      "id": "a",
+                      "label": "a",
+                      "shape": "rectangle"
+                    }
+                  ]
+                ]
+              },
+              "edges": [],
+              "subgraphs": [
+                {
+                  "id": "one",
+                  "label": "one",
+                  "nodeIds": [
+                    "a"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "two",
+                  "label": "two",
+                  "nodeIds": [],
+                  "children": []
+                }
+              ],
+              "classDefs": {
+                "$map": []
+              },
+              "classAssignments": {
+                "$map": []
+              },
+              "nodeStyles": {
+                "$map": []
+              },
+              "linkStyles": {
+                "$map": []
+              }
+            }
+          },
+          "source": {
+            "nodes": {
+              "$map": [
+                [
+                  "a",
+                  {
+                    "line": 3,
+                    "col": 1
+                  }
+                ]
+              ]
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": [
+                [
+                  "one",
+                  {
+                    "line": 2,
+                    "col": 10
+                  }
+                ],
+                [
+                  "two",
+                  {
+                    "line": 5,
+                    "col": 10
+                  }
+                ]
+              ]
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 48,
+                    "line": 6,
+                    "col": 4
+                  }
+                },
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 12,
+                    "line": 1,
+                    "col": 13
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 13,
+                    "line": 2,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 48,
+                    "line": 6,
+                    "col": 4
+                  }
+                }
+              },
+              "nodes": {
+                "$map": [
+                  [
+                    "a",
+                    {
+                      "start": {
+                        "offset": 26,
+                        "line": 3,
+                        "col": 1
+                      },
+                      "end": {
+                        "offset": 27,
+                        "line": 3,
+                        "col": 2
+                      }
+                    }
+                  ]
+                ]
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": [
+                  [
+                    "one",
+                    {
+                      "start": {
+                        "offset": 13,
+                        "line": 2,
+                        "col": 1
+                      },
+                      "end": {
+                        "offset": 25,
+                        "line": 2,
+                        "col": 13
+                      }
+                    }
+                  ],
+                  [
+                    "two",
+                    {
+                      "start": {
+                        "offset": 32,
+                        "line": 5,
+                        "col": 1
+                      },
+                      "end": {
+                        "offset": 44,
+                        "line": 5,
+                        "col": 13
+                      }
+                    }
+                  ]
+                ]
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "flowchart LR\nsubgraph one\na\nend\nsubgraph two\nend"
+        }
+      }
+    },
+    "flow-empty": {
+      "source": "flowchart TD",
+      "operation": "parseRegisteredMermaid",
+      "native": {
+        "ok": true,
+        "value": {
+          "kind": "flowchart",
+          "meta": {
+            "initDirectives": [],
+            "comments": [],
+            "accessibility": {},
+            "wrapperSource": ""
+          },
+          "body": {
+            "kind": "flowchart",
+            "graph": {
+              "direction": "TD",
+              "nodes": {
+                "$map": []
+              },
+              "edges": [],
+              "subgraphs": [],
+              "classDefs": {
+                "$map": []
+              },
+              "classAssignments": {
+                "$map": []
+              },
+              "nodeStyles": {
+                "$map": []
+              },
+              "linkStyles": {
+                "$map": []
+              }
+            }
+          },
+          "source": {
+            "nodes": {
+              "$map": []
+            },
+            "edges": {
+              "$map": []
+            },
+            "groups": {
+              "$map": []
+            },
+            "labels": {
+              "$map": []
+            },
+            "spans": {
+              "preserved": {
+                "source": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 12,
+                    "line": 1,
+                    "col": 13
+                  }
+                },
+                "header": {
+                  "start": {
+                    "offset": 0,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 12,
+                    "line": 1,
+                    "col": 13
+                  }
+                },
+                "body": {
+                  "start": {
+                    "offset": 12,
+                    "line": 1,
+                    "col": 13
+                  },
+                  "end": {
+                    "offset": 12,
+                    "line": 1,
+                    "col": 13
+                  }
+                }
+              },
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              }
+            }
+          },
+          "canonicalSource": "flowchart TD"
+        }
+      }
+    }
+  }
+}

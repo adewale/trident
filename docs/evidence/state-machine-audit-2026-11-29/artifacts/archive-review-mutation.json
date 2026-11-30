@@ -1,0 +1,1 @@
+{"status":"invariant","name":"OnlyReviewedBytesAdmitted","generated":3,"distinct":3,"queue":0,"depth":3,"trace":[{"action":null,"state":{"archive":"\"reviewed\"","stage":"\"frozen\""}},{"action":"SelectNewBytes","state":{"archive":"\"new\"","stage":"\"requested\""}},{"action":"Validate","state":{"archive":"\"new\"","stage":"\"admitted\""}}]}

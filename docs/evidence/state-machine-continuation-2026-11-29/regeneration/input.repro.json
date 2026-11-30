@@ -1,0 +1,13 @@
+{
+  "mode": "input",
+  "root": "/tmp/trident-regeneration-continuation-OOvDCp",
+  "error": "Error: File changed during results snapshot: /tmp/trident-regeneration-continuation-OOvDCp/results/release/drawing-correctness.json (retry after edits or result updates finish)",
+  "events": [
+    {
+      "event": "generationFailed",
+      "error": "Error: File changed during results snapshot: /tmp/trident-regeneration-continuation-OOvDCp/results/release/drawing-correctness.json (retry after edits or result updates finish)"
+    }
+  ],
+  "document": "Original prose.\n<!-- fact:drawing-correct -->2<!-- /fact -->\n",
+  "recoveredDocument": "Original prose.\n<!-- fact:drawing-correct -->3<!-- /fact -->\n"
+}

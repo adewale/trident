@@ -1,6 +1,6 @@
 # Native Mermaid Flutter
 
-Mermaid Flutter (`pub:mermaid_flutter`, `mermaid_flutter` 0.3.2) renders PNG through
+Mermaid Flutter (`pub:mermaid_flutter`, `mermaid_flutter` 0.5.0) renders PNG through
 its native `renderToPng` API, so Trident measures it with a native Linux release
 application instead of a browser. The app in `app/` builds one release target,
 `lib/davebench_worker.dart`, which `bun commands.ts davebench:native-png` runs for DaveBench

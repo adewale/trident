@@ -1,0 +1,375 @@
+{
+  "protocol": "fidelity-scored-callback-vectors-v1",
+  "controlIdentity": "b744748826487f2063fa68163c9d61e4c6d3ef3ea5e51f2f8c7d0ae676dd793f",
+  "rows": 26,
+  "coverage": {
+    "projects": [
+      "1jehuang/mermaid-rs-renderer",
+      "AlexanderGrooff/mermaid-ascii",
+      "Dicklesworthstone/frankenmermaid",
+      "KlangHaus/vitepress-plugin-diagram",
+      "Latias94/merman",
+      "Mootikins/figurehead-rs",
+      "Yassimba/loom",
+      "adewale/agentic-mermaid",
+      "anomalyco/opencode",
+      "crabtalk/bezel",
+      "crafter-station/mermaid",
+      "dfadler/zombie-mermaid",
+      "emtyty/merslim",
+      "evangwt/xmermaid",
+      "fasouto/termaid",
+      "kais-radwan/ascii-mermaid",
+      "kitlangton/merman",
+      "lukilabs/beautiful-mermaid",
+      "mermaid-js/mermaid",
+      "obsidianmd/pele",
+      "orestesgaolin/mermaid",
+      "pub:mermaid_flutter",
+      "sandyyst/dsh-plugin-mermaid-gb-svg",
+      "spacedock-dev/mermaidtext",
+      "tariqshams/mermaidtui",
+      "wevm/ondine",
+      "xai-org/grok-build"
+    ],
+    "measuredRows": 24,
+    "additionalAgenticVariantRows": 2,
+    "notApplicable": [
+      {
+        "project": "spacedock-dev/mermaidtext",
+        "reason": "No public parse interface: the Go parsers are unexported; Trident could reach them only through an overlay-injected export (SCOPE.md)."
+      },
+      {
+        "project": "xai-org/grok-build",
+        "reason": "No public parse interface: the renderer component's mermaid.rs parsers are private to the grok binary; Trident could reach them only by compiling the private source beside an injected export (SCOPE.md)."
+      },
+      {
+        "project": "Yassimba/loom",
+        "reason": "No public parse interface: the renderer component's parsers are module-private; Trident could reach them only from a source copy with exports appended (SCOPE.md)."
+      }
+    ],
+    "blocked": []
+  },
+  "recount": [
+    {
+      "label": "full-cohort",
+      "project": "mermaid-js/mermaid",
+      "version": "12.3.0",
+      "revision": null,
+      "counts": {
+        "passed": 3327
+      }
+    },
+    {
+      "label": "full-cohort",
+      "project": "adewale/agentic-mermaid",
+      "version": "0.5.7",
+      "revision": "e78e68a7448b13ff54668578e9b29ca8b59f4b6c",
+      "counts": {
+        "confirmed-absence": 111,
+        "passed": 2956,
+        "failed": 137,
+        "verified-refusal": 116,
+        "unassessed": 7
+      }
+    },
+    {
+      "label": "full-cohort",
+      "project": "Dicklesworthstone/frankenmermaid",
+      "version": "0.7.0",
+      "revision": "8008746f7164fb5aa79a0eb259bfc488915d5b40",
+      "counts": {
+        "verified-refusal": 291,
+        "passed": 1771,
+        "failed": 752,
+        "unassessed": 58,
+        "confirmed-absence": 455
+      }
+    },
+    {
+      "label": "full-cohort",
+      "project": "wevm/ondine",
+      "version": "0.0.3",
+      "revision": null,
+      "counts": {
+        "confirmed-absence": 2965,
+        "passed": 303,
+        "failed": 53,
+        "unassessed": 5,
+        "verified-refusal": 1
+      }
+    },
+    {
+      "label": "full-cohort",
+      "project": "orestesgaolin/mermaid",
+      "version": "0.5.0",
+      "revision": null,
+      "counts": {
+        "confirmed-absence": 921,
+        "passed": 1970,
+        "failed": 425,
+        "unassessed": 11
+      }
+    },
+    {
+      "label": "full-cohort",
+      "project": "pub:mermaid_flutter",
+      "version": "0.5.0",
+      "revision": null,
+      "counts": {
+        "confirmed-absence": 921,
+        "passed": 1970,
+        "failed": 425,
+        "unassessed": 11
+      }
+    },
+    {
+      "label": "full-cohort",
+      "project": "dfadler/zombie-mermaid",
+      "version": "5.18.0",
+      "revision": null,
+      "counts": {
+        "confirmed-absence": 729,
+        "passed": 1217,
+        "failed": 1242,
+        "unassessed": 139
+      }
+    },
+    {
+      "label": "full-cohort",
+      "project": "1jehuang/mermaid-rs-renderer",
+      "version": "0.3.1",
+      "revision": "2f993bd79a55235eb59a34d807852276ba25bea7",
+      "counts": {
+        "verified-refusal": 448,
+        "passed": 1482,
+        "failed": 495,
+        "confirmed-absence": 862,
+        "unassessed": 40
+      }
+    },
+    {
+      "label": "full-cohort",
+      "project": "AlexanderGrooff/mermaid-ascii",
+      "version": "1.6.2",
+      "revision": "e7a2d2f81cdb71e7db47db63f8317dd2aba86284",
+      "counts": {
+        "confirmed-absence": 1651,
+        "passed": 717,
+        "failed": 954,
+        "unassessed": 3,
+        "verified-refusal": 2
+      }
+    },
+    {
+      "label": "full-cohort",
+      "project": "anomalyco/opencode",
+      "version": "2.4.1",
+      "revision": "d1d46b906865e626e0371c26d9d9d0917a65c847",
+      "counts": {
+        "confirmed-absence": 2076,
+        "unassessed": 9,
+        "failed": 1115,
+        "passed": 127
+      }
+    },
+    {
+      "label": "full-cohort",
+      "project": "crafter-station/mermaid",
+      "version": "0.0.3",
+      "revision": null,
+      "counts": {
+        "verified-refusal": 1137,
+        "failed": 1663,
+        "confirmed-absence": 290,
+        "passed": 229,
+        "unassessed": 8
+      }
+    },
+    {
+      "label": "full-cohort",
+      "project": "emtyty/merslim",
+      "version": "0.2.3",
+      "revision": null,
+      "counts": {
+        "verified-refusal": 671,
+        "passed": 318,
+        "failed": 1771,
+        "confirmed-absence": 551,
+        "unassessed": 16
+      }
+    },
+    {
+      "label": "full-cohort",
+      "project": "evangwt/xmermaid",
+      "version": "0.4.2",
+      "revision": null,
+      "counts": {
+        "failed": 2068,
+        "passed": 896,
+        "unassessed": 32,
+        "confirmed-absence": 330,
+        "verified-refusal": 1
+      }
+    },
+    {
+      "label": "full-cohort",
+      "project": "fasouto/termaid",
+      "version": "0.14.1",
+      "revision": null,
+      "counts": {
+        "unassessed": 789,
+        "passed": 1304,
+        "failed": 894,
+        "confirmed-absence": 340
+      }
+    },
+    {
+      "label": "full-cohort",
+      "project": "kitlangton/merman",
+      "version": "0.2.1",
+      "revision": null,
+      "counts": {
+        "verified-refusal": 2954,
+        "failed": 281,
+        "confirmed-absence": 29,
+        "passed": 59,
+        "unassessed": 4
+      }
+    },
+    {
+      "label": "full-cohort",
+      "project": "KlangHaus/vitepress-plugin-diagram",
+      "version": "0.3.2",
+      "revision": null,
+      "counts": {
+        "confirmed-absence": 2102,
+        "failed": 1071,
+        "passed": 144,
+        "unassessed": 10
+      }
+    },
+    {
+      "label": "full-cohort",
+      "project": "Latias94/merman",
+      "version": "0.11.0",
+      "revision": null,
+      "counts": {
+        "passed": 3018,
+        "confirmed-absence": 110,
+        "failed": 162,
+        "unassessed": 36,
+        "verified-refusal": 1
+      }
+    },
+    {
+      "label": "full-cohort",
+      "project": "lukilabs/beautiful-mermaid",
+      "version": "1.1.3",
+      "revision": null,
+      "counts": {
+        "confirmed-absence": 1435,
+        "failed": 1654,
+        "passed": 237,
+        "unassessed": 1
+      }
+    },
+    {
+      "label": "full-cohort",
+      "project": "Mootikins/figurehead-rs",
+      "version": "v0.4.3",
+      "revision": "34c47a93cd792f24e06b49b5196a1c876240f03a",
+      "counts": {
+        "confirmed-absence": 1834,
+        "failed": 1131,
+        "passed": 362
+      }
+    },
+    {
+      "label": "full-cohort",
+      "project": "obsidianmd/pele",
+      "version": "1.13.0",
+      "revision": null,
+      "counts": {
+        "passed": 3134,
+        "failed": 80,
+        "confirmed-absence": 95,
+        "unassessed": 18
+      }
+    },
+    {
+      "label": "full-cohort",
+      "project": "sandyyst/dsh-plugin-mermaid-gb-svg",
+      "version": "0.1.5",
+      "revision": null,
+      "counts": {
+        "confirmed-absence": 2533,
+        "unassessed": 1,
+        "failed": 666,
+        "passed": 127
+      }
+    },
+    {
+      "label": "full-cohort",
+      "project": "tariqshams/mermaidtui",
+      "version": "0.0.6",
+      "revision": null,
+      "counts": {
+        "verified-refusal": 3270,
+        "failed": 53,
+        "unassessed": 4
+      }
+    },
+    {
+      "label": "full-cohort",
+      "project": "kais-radwan/ascii-mermaid",
+      "version": "0.1.0",
+      "revision": "a91a0c7baec6392212c59221bc67389bb617feb7",
+      "counts": {
+        "confirmed-absence": 1385,
+        "failed": 1576,
+        "passed": 355,
+        "unassessed": 11
+      }
+    },
+    {
+      "label": "full-cohort",
+      "project": "crabtalk/bezel",
+      "version": "0.2.32",
+      "revision": "2119f5211303e4d586ad4a77c037492fd04e98e5",
+      "counts": {
+        "passed": 3141,
+        "failed": 71,
+        "unassessed": 19,
+        "confirmed-absence": 95,
+        "verified-refusal": 1
+      }
+    },
+    {
+      "label": "frozen-head",
+      "project": "adewale/agentic-mermaid",
+      "version": "0.5.7",
+      "revision": "927b907d79325d8db5b6b892f51fd7b3fd7c94d6",
+      "counts": {
+        "confirmed-absence": 111,
+        "passed": 2956,
+        "failed": 137,
+        "verified-refusal": 116,
+        "unassessed": 7
+      }
+    },
+    {
+      "label": "stable",
+      "project": "adewale/agentic-mermaid",
+      "version": "0.5.6",
+      "revision": null,
+      "counts": {
+        "verified-refusal": 708,
+        "passed": 2335,
+        "confirmed-absence": 166,
+        "unassessed": 9,
+        "failed": 109
+      }
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+{"state": {"requestedRevision": "A", "artifactRevision": "A", "stage": "frozen"}}
+{"action": "SelectDifferentRevision", "state": {"requestedRevision": "B", "artifactRevision": "A", "stage": "requested"}}
+{"action": "Validate", "state": {"requestedRevision": "B", "artifactRevision": "A", "stage": "rejected"}}

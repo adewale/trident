@@ -28,6 +28,7 @@
 // unsupported. Node order in getData follows the model's own order with a composite before
 // its members and notes last; Mermaid's own order is its statement walk.
 import { record, entriesOf, styleStrings, directionOf, deepUnset } from '../view-core.mjs'
+import { observedStateDocuments } from '../state-observation.mjs'
 
 /** A field this project's model does not carry, with the reason. */
 class Absent {
@@ -146,17 +147,20 @@ function stateView(model, hooks) {
   const startOrEnd = state => state.kind === 'start' || state.kind === 'end'
 
   const noteRecord = note => (note === undefined || isAbsent(note) ? note : plain({ position: note.position, text: note.text }, hooks))
-  const stateRecord = state =>
-    build({
+  const stateRecord = state => {
+    const result = build({
       stmt: 'state',
       id: state.id,
       descriptions: startOrEnd(state) ? [] : state.descriptions,
       type: startOrEnd(state) ? 'default' : state.kind,
-      doc: state.composite ? (state.doc !== undefined ? state.doc : absent(model.doc)) : undefined,
+      doc: state.composite && !model.readDocument ? (state.doc !== undefined ? state.doc : absent(model.doc)) : undefined,
       note: noteRecord(noteOf(state.id)),
       classes: state.classes,
       styles: state.styles,
     }, 'state', STATE_FIELDS, {}, hooks)
+    if (state.composite && model.readDocument) Object.defineProperty(result, 'doc', { get: () => model.readDocument(state.native), enumerable: true, configurable: true })
+    return result
+  }
   const rootStates = () => {
     if (crossing) return hooks.unsupported(crossing.doc.reason)
     return new Map([...states.values()].filter(state => !state.region && state.container === null).map(state => [state.id, stateRecord(state)]))
@@ -613,7 +617,7 @@ function mmdrState(raw) {
 // space-separated; style is the state's style map; notes keep their side; classDefs are
 // property maps; direction is kept per composite. Its accessibility title and description
 // are kept outside the body this bridge passes, so they are not read here.
-function agenticState(raw) {
+function agenticState(raw, hooks) {
   const name = 'agentic-mermaid'
   const states = [], transitions = []
   const descriptionsOf = state => (state.label === undefined ? [] : state.label.includes('\n') ? absent('agentic-mermaid joins repeated descriptions into one label with newlines') : [state.label])
@@ -642,6 +646,12 @@ function agenticState(raw) {
   }
   walk(raw.states, raw.transitions, null)
   const SIDE = { left: 'left of', right: 'right of' }
+  let documents
+  const readDocument = typeof raw.readNativeParserObservation === 'function' ? id => {
+    documents ??= observedStateDocuments(raw, hooks)
+    if (!documents.has(id)) return hooks.unavailable('Agentic StateDoc composite has no matching public native observation: ' + id)
+    return documents.get(id)
+  } : undefined
   return {
     name,
     states,
@@ -650,7 +660,8 @@ function agenticState(raw) {
     classDefs: entriesOf(raw.classDefs).map(([id, props]) => [id, styleStrings(props)]),
     direction: raw.direction === undefined ? 'TB' : directionOf(raw.direction),
     compositeDirection: id => directionOf(states.find(state => state.id === id)?.direction ?? 'TB'),
-    doc: "agentic-mermaid keeps a composite's states and transitions as separate lists, not Mermaid's statement document",
+    readDocument,
+    doc: "Agentic's editing body has no exact statement document and its public native parser observations are not bound",
     // Its model's own accessibility fields (probed); Mermaid reads '' when none was written.
     accTitle: raw.accessibilityTitle ?? '',
     accDescr: raw.accessibilityDescription ?? '',

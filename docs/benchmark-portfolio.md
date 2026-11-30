@@ -85,8 +85,8 @@ zero-size SVG is a nonpass. Each whole case earns one pass. This measures whethe
 the specified content is shown, not edges, arrow direction, layout, styling or
 pixel identity with Mermaid.
 
-The collection leaves <!-- fact:drawing-unassessed -->222<!-- /fact --> of
-<!-- fact:drawing-rows -->4,445<!-- /fact --> results unassessed. Unsupported
+The generated facts report [unassessed Drawing observations](current-benchmark-facts.md#fact-drawing-unassessed)
+and [total observations](current-benchmark-facts.md#fact-drawing-rows). Unsupported
 observations receive no correctness credit.
 
 **Formats:** SVG labels must pass the existing browser observer's visibility,
@@ -183,13 +183,18 @@ Adopt their pinned-test execution and explicit accounting, and extend the
 inventory systematically. Do not preserve the 49-case selection as the target.
 
 **Current implementation:** `mermaid:fidelity` inventories the test files at the
-pinned Mermaid reference (Mermaid <!-- fact:mermaid-reference -->12.3.0<!-- /fact -->; the version and commit are in
-`data/upstream-mermaid-policy.json`), attempts the <!-- fact:fidelity-files -->352<!-- /fact --> core-package files in original
-Vitest, and lists the rest outside that runner. The current collection (<!-- fact:fidelity-collected -->15 November 2026<!-- /fact -->) expanded <!-- fact:fidelity-expanded -->7,364<!-- /fact --> callbacks, which Mermaid <!-- fact:mermaid-reference -->12.3.0<!-- /fact -->
-runs through its original production source. Of the callbacks it passes, <!-- fact:fidelity-population -->3,327<!-- /fact --> are the scored
-population and <!-- fact:fidelity-inventory -->4,019<!-- /fact --> are inventory, including
-<!-- fact:fidelity-internals -->1,517<!-- /fact --> diagram and parser callbacks that test Mermaid's
-internals rather than a parser's public contract (source text in, parsed model out). Every applicable candidate attempted all <!-- fact:fidelity-files -->352<!-- /fact --> files against one shared control run
+pinned [Mermaid reference](current-benchmark-facts.md#fact-mermaid-reference); its version and commit are in
+`data/upstream-mermaid-policy.json`. It attempts the selected core-package files in
+original Vitest and lists the rest outside that runner. The generated facts list the
+[collection date](current-benchmark-facts.md#fact-fidelity-collected),
+[expanded callbacks](current-benchmark-facts.md#fact-fidelity-expanded),
+[scored population](current-benchmark-facts.md#fact-fidelity-population),
+[inventory](current-benchmark-facts.md#fact-fidelity-inventory) and
+[internal-callback count](current-benchmark-facts.md#fact-fidelity-internals).
+The reference runs its original production source. Diagram and parser callbacks
+that test Mermaid internals rather than a parser's public contract (source text
+in, parsed model out) are inventory. Every applicable candidate attempted all
+[selected files](current-benchmark-facts.md#fact-fidelity-files) against one shared control run
 (`--reuse-reference`), either in-process through their JavaScript modules or
 through parser bridges, small programs that call each project's own parser
 (registered in `unified/mermaid-fidelity/bridge-registry.ts`), read through

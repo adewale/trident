@@ -1,0 +1,18 @@
+{
+  "referenceVersion": "12.3.0",
+  "sourceCommit": "2086904e76c692331e34a45d7cc3bc30860d040e",
+  "selectedTestFiles": [
+    {
+      "path": "packages/mermaid/src/diagrams/state/parser/state-parser.spec.js",
+      "sha256": "e3d597723499fc35cc8ffb3dccced511d02278262161d8f94eed0a4d642933c5"
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/state/parser/state-style.spec.js",
+      "sha256": "d3cda9a8772129da28679121ddb687a24d132177ef762d80f26d62dca6312e9d"
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/state/stateDiagram-v2.spec.js",
+      "sha256": "d589a371ec3c21d0ce949c86cdc27409878afa2277d54ee8936a9a79098e8229"
+    }
+  ]
+}

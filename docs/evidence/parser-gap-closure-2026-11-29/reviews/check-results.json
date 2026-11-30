@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "verdictChecks": 112,
+  "historyChecks": 84,
+  "nativeChecks": 38,
+  "note": "Targeted proof assertions and review-consumer checks only; no benchmark score or fresh Fidelity collection."
+}

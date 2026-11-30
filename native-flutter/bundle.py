@@ -135,7 +135,7 @@ def main():
         if platform.system() != "Linux" or platform.machine() not in ["x86_64", "amd64"]:
             raise ValueError("The pinned bundle targets Linux x64")
         if any(locked_version(name) != expected["packageVersion"] for name in ["mermaid_flutter", "mermaid_core"]):
-            raise ValueError("Package lock differs from mermaid_flutter/core 0.3.2")
+            raise ValueError("Package lock differs from mermaid_flutter/core " + expected["packageVersion"])
         entries = files(bundle)
         record = {
             "protocol": "native-flutter-release-v1", "sdk": sdk,

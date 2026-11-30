@@ -1,0 +1,18 @@
+{
+  "root": "/tmp/trident-cleanup-audit-DAUVcw",
+  "baselineCheckPassed": true,
+  "baselineObsoletePresent": [
+    true,
+    true,
+    true
+  ],
+  "patchedCheckError": "Error: Results snapshot is stale: obsolete output /tmp/trident-cleanup-audit-DAUVcw/docs/davebench-families.md (run bun commands.ts results:snapshot)",
+  "patchedCheckPreservedObsoleteFiles": true,
+  "patchedObsoletePresent": [
+    false,
+    false,
+    false
+  ],
+  "unmanagedNotes": "Keep unmanaged notes.\n",
+  "handwrittenProseRetained": true
+}

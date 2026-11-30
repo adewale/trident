@@ -1,0 +1,12 @@
+bun test v1.4.5 (a7733435c)
+
+trident/tests/fidelity-session.test.ts:
+(pass) worker startup errors return transport failures and allow another attempt [315.28ms]
+(pass) persistent replies preserve Unicode, own a request identity, and restart after a deadline [1108.37ms]
+(pass) a marked stale reply cannot be attributed to the current request [41.91ms]
+(pass) stopping a bridge reaps its process, after a deadline and on close [1086.73ms]
+
+ 4 pass
+ 0 fail
+ 12 expect() calls
+Ran 4 tests across 1 file. [2.58s]

@@ -1,0 +1,144 @@
+{
+  "reference": "Agentic devDependency Mermaid12.2.0 isolated real DOMPurify helper, public parse",
+  "rows": [
+    {
+      "key": "packages/mermaid/src/diagrams/cynefin/cynefin.integration.spec.ts\u000012",
+      "file": "packages/mermaid/src/diagrams/cynefin/cynefin.integration.spec.ts",
+      "ordinal": 12,
+      "calls": [
+        {
+          "source": "cynefin-beta\n  complex\n    \"A\"\n  complicated\n    \"B\"\n  complex --> complex : \"Self-reflection\"\n  complex --> complicated : \"Pattern found\"\n  complicated --> complicated\n",
+          "sourceAccepted": true,
+          "serialized": "cynefin-beta\ncomplex\n  \"A\"\ncomplicated\n  \"B\"\ncomplex --> complex: \"Self-reflection\"\ncomplex --> complicated: \"Pattern found\"\ncomplicated --> complicated\n",
+          "serializedAccepted": true
+        }
+      ]
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/cynefin/cynefin.integration.spec.ts\u000013",
+      "file": "packages/mermaid/src/diagrams/cynefin/cynefin.integration.spec.ts",
+      "ordinal": 13,
+      "calls": [
+        {
+          "source": "cynefin-beta\n  complex\n    \"A\"\n  complex --> complex\n",
+          "sourceAccepted": true,
+          "serialized": "cynefin-beta\ncomplex\n  \"A\"\ncomplex --> complex\n",
+          "serializedAccepted": true
+        }
+      ]
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/er/parser/erDiagram.spec.js\u00001",
+      "file": "packages/mermaid/src/diagrams/er/parser/erDiagram.spec.js",
+      "ordinal": 1,
+      "calls": [
+        {
+          "source": "erDiagram\n \"\"\n",
+          "sourceAccepted": false,
+          "serialized": "erDiagram\n \"\"\n",
+          "serializedAccepted": false
+        }
+      ]
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/er/parser/erDiagram.spec.js\u0000523",
+      "file": "packages/mermaid/src/diagrams/er/parser/erDiagram.spec.js",
+      "ordinal": 523,
+      "calls": [
+        {
+          "source": "erDiagram\n \"Blo%rf\"\n",
+          "sourceAccepted": false,
+          "serialized": "erDiagram\n \"Blo%rf\"\n",
+          "serializedAccepted": false
+        }
+      ]
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/er/parser/erDiagram.spec.js\u0000524",
+      "file": "packages/mermaid/src/diagrams/er/parser/erDiagram.spec.js",
+      "ordinal": 524,
+      "calls": [
+        {
+          "source": "erDiagram\n \"Blo\\rf\"\n",
+          "sourceAccepted": false,
+          "serialized": "erDiagram\n \"Blo\\rf\"\n",
+          "serializedAccepted": false
+        }
+      ]
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/er/parser/erDiagram.spec.js\u0000525",
+      "file": "packages/mermaid/src/diagrams/er/parser/erDiagram.spec.js",
+      "ordinal": 525,
+      "calls": [
+        {
+          "source": "erDiagram\n \"Blo\nrf\"\n",
+          "sourceAccepted": false,
+          "serialized": "erDiagram\n  \"Blo<br>rf\"\n",
+          "serializedAccepted": true
+        },
+        {
+          "source": "erDiagram\n \"Blo\rrf\"\n",
+          "sourceAccepted": false,
+          "serialized": "erDiagram\n  \"Blo<br>rf\"\n",
+          "serializedAccepted": true
+        },
+        {
+          "source": "erDiagram\n \"Blo\brf\"\n",
+          "sourceAccepted": false,
+          "serialized": "erDiagram\n  \"Blo\brf\"\n",
+          "serializedAccepted": false
+        },
+        {
+          "source": "erDiagram\n \"Blo\u000brf\"\n",
+          "sourceAccepted": false,
+          "serialized": "erDiagram\n  \"Blo\u000brf\"\n",
+          "serializedAccepted": false
+        }
+      ]
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/er/parser/erDiagram.spec.js\u0000536",
+      "file": "packages/mermaid/src/diagrams/er/parser/erDiagram.spec.js",
+      "ordinal": 536,
+      "calls": [
+        {
+          "source": "erDiagram\nBOOK {\nstring 0author\n}",
+          "sourceAccepted": false,
+          "serialized": "erDiagram\n  BOOK {\n    string 0author\n  }\n",
+          "serializedAccepted": false
+        },
+        {
+          "source": "erDiagram\nBOOK {\nstring -author\n}",
+          "sourceAccepted": false,
+          "serialized": "erDiagram\n  BOOK {\n    string -author\n  }\n",
+          "serializedAccepted": false
+        },
+        {
+          "source": "erDiagram\nBOOK {\nstring [author\n}",
+          "sourceAccepted": false,
+          "serialized": "erDiagram\n  BOOK {\n    string [author\n  }\n",
+          "serializedAccepted": false
+        },
+        {
+          "source": "erDiagram\nBOOK {\nstring ]author\n}",
+          "sourceAccepted": false,
+          "serialized": "erDiagram\n  BOOK {\n    string ]author\n  }\n",
+          "serializedAccepted": false
+        },
+        {
+          "source": "erDiagram\nBOOK {\nstring (author\n}",
+          "sourceAccepted": false,
+          "serialized": "erDiagram\n  BOOK {\n    string (author\n  }\n",
+          "serializedAccepted": false
+        },
+        {
+          "source": "erDiagram\nBOOK {\nstring )author\n}",
+          "sourceAccepted": false,
+          "serialized": "erDiagram\n  BOOK {\n    string )author\n  }\n",
+          "serializedAccepted": false
+        }
+      ]
+    }
+  ]
+}

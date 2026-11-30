@@ -1,0 +1,1766 @@
+{
+  "protocol": "agentic-public-class-actions-v1",
+  "operation": "packageCore.collectActionRecords(packageCore.parseRegisteredMermaid(exactSource).value)",
+  "artifacts": [
+    {
+      "label": "stable056",
+      "artifact": {
+        "version": "0.5.6",
+        "registryIntegrity": "sha512-fHA2btF+GZ6s+AInzOJFzQQOCRX1ntFG94fpmu68TECTXg5iTOeDiVvhT6AhyALXtcDCpr51EfJFGipjq642TQ==",
+        "installedClosureSha256": "6f991b2cefdc2f4bafd3f40c7b25281d1e2dc64ac50ab37b5336613f51fd286d"
+      },
+      "entries": {
+        ".": {
+          "entry": "./dist/index.js",
+          "sha256": "5d910ddc4658b2c0423c390e206aa36ce31eb7873f0d0bb558ea609c255499f1"
+        },
+        "./agent/core": {
+          "entry": "./dist/agent-core.js",
+          "sha256": "d82834cee4236177862e54beea4edfdee1f97bd5cdeec87439ed8235a1dfb894"
+        }
+      },
+      "available": {
+        "editingParser": true,
+        "strictParser": false,
+        "actionCollector": true
+      },
+      "cases": {
+        "exact": {
+          "source": "classDiagram\nclass C1~T~\nclick C1~T~ call someFunction()",
+          "editingBody": {
+            "kind": "opaque",
+            "family": "class",
+            "source": "classDiagram\nclass C1~T~\nclick C1~T~ call someFunction()"
+          },
+          "actions": [
+            {
+              "id": "action:class:C1:0",
+              "regionId": "node:C1",
+              "family": "class",
+              "target": "C1",
+              "action": "call",
+              "raw": "someFunction()",
+              "line": 3,
+              "executable": false,
+              "security": "source-only",
+              "message": "Callbacks/calls are recorded for analysis but are never executed."
+            }
+          ]
+        },
+        "absent": {
+          "source": "classDiagram\nclass C1~T~",
+          "editingBody": {
+            "kind": "class",
+            "classes": [
+              {
+                "id": "C1",
+                "generic": "T",
+                "members": []
+              }
+            ],
+            "relations": [],
+            "notes": []
+          },
+          "actions": []
+        },
+        "href": {
+          "source": "classDiagram\nclass C1~T~\nclick C1~T~ \"https://example.test/\"",
+          "editingBody": {
+            "kind": "class",
+            "classes": [
+              {
+                "id": "C1",
+                "generic": "T",
+                "members": [],
+                "href": "https://example.test/"
+              }
+            ],
+            "relations": [],
+            "notes": []
+          },
+          "actions": [
+            {
+              "id": "action:class:C1:0",
+              "regionId": "node:C1",
+              "family": "class",
+              "target": "C1",
+              "action": "href",
+              "raw": "https://example.test/",
+              "line": 3,
+              "href": "https://example.test/",
+              "executable": false,
+              "security": "safe",
+              "message": "Href is an action record; non-SVG renderers keep it as source-only metadata."
+            }
+          ]
+        },
+        "unsafeHref": {
+          "source": "classDiagram\nclass C1~T~\nclick C1~T~ \"javascript:alert(1)\"",
+          "editingBody": {
+            "kind": "opaque",
+            "family": "class",
+            "source": "classDiagram\nclass C1~T~\nclick C1~T~ \"javascript:alert(1)\""
+          },
+          "actions": [
+            {
+              "id": "action:class:C1:0",
+              "regionId": "node:C1",
+              "family": "class",
+              "target": "C1",
+              "action": "href",
+              "raw": "\"javascript:alert(1)\"",
+              "line": 3,
+              "href": "javascript:alert(1)",
+              "executable": false,
+              "security": "unsafe",
+              "message": "Unsafe href is source-only and must be stripped by strict renderers."
+            }
+          ]
+        },
+        "callback": {
+          "source": "classDiagram\nclass C1~T~\ncallback C1~T~ \"someFunction\"",
+          "editingBody": {
+            "kind": "opaque",
+            "family": "class",
+            "source": "classDiagram\nclass C1~T~\ncallback C1~T~ \"someFunction\""
+          },
+          "actions": [
+            {
+              "id": "action:class:C1:0",
+              "regionId": "node:C1",
+              "family": "class",
+              "target": "C1",
+              "action": "callback",
+              "raw": "\"someFunction\"",
+              "line": 3,
+              "executable": false,
+              "security": "source-only",
+              "message": "Callbacks/calls are recorded for analysis but are never executed."
+            }
+          ]
+        },
+        "separateTargets": {
+          "source": "classDiagram\nclass A\nclass B\nclass C\nclick A call someFunction()\nclick B \"https://example.test/\"",
+          "editingBody": {
+            "kind": "opaque",
+            "family": "class",
+            "source": "classDiagram\nclass A\nclass B\nclass C\nclick A call someFunction()\nclick B \"https://example.test/\""
+          },
+          "actions": [
+            {
+              "id": "action:class:A:0",
+              "regionId": "node:A",
+              "family": "class",
+              "target": "A",
+              "action": "call",
+              "raw": "someFunction()",
+              "line": 5,
+              "executable": false,
+              "security": "source-only",
+              "message": "Callbacks/calls are recorded for analysis but are never executed."
+            },
+            {
+              "id": "action:class:B:0",
+              "regionId": "node:B",
+              "family": "class",
+              "target": "B",
+              "action": "href",
+              "raw": "https://example.test/",
+              "line": 6,
+              "href": "https://example.test/",
+              "executable": false,
+              "security": "safe",
+              "message": "Href is an action record; non-SVG renderers keep it as source-only metadata."
+            }
+          ]
+        },
+        "repeated": {
+          "source": "classDiagram\nclass C1~T~\nclick C1~T~ call firstFunction()\nclick C1~T~ call secondFunction()",
+          "editingBody": {
+            "kind": "opaque",
+            "family": "class",
+            "source": "classDiagram\nclass C1~T~\nclick C1~T~ call firstFunction()\nclick C1~T~ call secondFunction()"
+          },
+          "actions": [
+            {
+              "id": "action:class:C1:0",
+              "regionId": "node:C1",
+              "family": "class",
+              "target": "C1",
+              "action": "call",
+              "raw": "firstFunction()",
+              "line": 3,
+              "executable": false,
+              "security": "source-only",
+              "message": "Callbacks/calls are recorded for analysis but are never executed."
+            },
+            {
+              "id": "action:class:C1:1",
+              "regionId": "node:C1",
+              "family": "class",
+              "target": "C1",
+              "action": "call",
+              "raw": "secondFunction()",
+              "line": 4,
+              "executable": false,
+              "security": "source-only",
+              "message": "Callbacks/calls are recorded for analysis but are never executed."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "frozen927",
+      "artifact": {
+        "version": "0.5.7",
+        "revision": "927b907d79325d8db5b6b892f51fd7b3fd7c94d6",
+        "archiveSha256": "98a0cc422976e479c25010ac3ebfe8b1c08a70ac26470050c6a6f92f8ce984bb"
+      },
+      "entries": {
+        ".": {
+          "entry": "./dist/index.js",
+          "sha256": "666fea316cbe97e242102a17895ac52db7b69b42cc66bc5d8bcc9b50ba7c9e52"
+        },
+        "./agent/core": {
+          "entry": "./dist/agent-core.js",
+          "sha256": "7f52c7eef27b3226127ed3ca11f07ba390d7688f655774db0e505716b4bf3aec"
+        }
+      },
+      "available": {
+        "editingParser": true,
+        "strictParser": true,
+        "actionCollector": true
+      },
+      "cases": {
+        "exact": {
+          "source": "classDiagram\nclass C1~T~\nclick C1~T~ call someFunction()",
+          "editingBody": {
+            "kind": "class",
+            "classes": [
+              {
+                "id": "C1",
+                "generic": "T",
+                "members": []
+              }
+            ],
+            "relations": [],
+            "notes": [],
+            "source": "classDiagram\nclass C1~T~\nclick C1~T~ call someFunction()"
+          },
+          "strictModel": {
+            "classes": [
+              {
+                "id": "C1",
+                "label": "C1<T>",
+                "generic": "T",
+                "attributes": [],
+                "methods": []
+              }
+            ],
+            "classDefs": {
+              "__map": []
+            },
+            "relationships": [],
+            "notes": [],
+            "namespaces": []
+          },
+          "actions": [
+            {
+              "id": "action:class:C1:0",
+              "regionId": "node:C1",
+              "family": "class",
+              "target": "C1",
+              "action": "call",
+              "raw": "someFunction()",
+              "line": 3,
+              "executable": false,
+              "security": "source-only",
+              "message": "Callbacks/calls are recorded for analysis but are never executed."
+            }
+          ]
+        },
+        "absent": {
+          "source": "classDiagram\nclass C1~T~",
+          "editingBody": {
+            "kind": "class",
+            "classes": [
+              {
+                "id": "C1",
+                "generic": "T",
+                "members": []
+              }
+            ],
+            "relations": [],
+            "notes": []
+          },
+          "strictModel": {
+            "classes": [
+              {
+                "id": "C1",
+                "label": "C1<T>",
+                "generic": "T",
+                "attributes": [],
+                "methods": []
+              }
+            ],
+            "classDefs": {
+              "__map": []
+            },
+            "relationships": [],
+            "notes": [],
+            "namespaces": []
+          },
+          "actions": []
+        },
+        "href": {
+          "source": "classDiagram\nclass C1~T~\nclick C1~T~ \"https://example.test/\"",
+          "editingBody": {
+            "kind": "class",
+            "classes": [
+              {
+                "id": "C1",
+                "generic": "T",
+                "members": [],
+                "href": "https://example.test/"
+              }
+            ],
+            "relations": [],
+            "notes": []
+          },
+          "strictModel": {
+            "classes": [
+              {
+                "id": "C1",
+                "label": "C1<T>",
+                "generic": "T",
+                "attributes": [],
+                "methods": [],
+                "href": "https://example.test/"
+              }
+            ],
+            "classDefs": {
+              "__map": []
+            },
+            "relationships": [],
+            "notes": [],
+            "namespaces": []
+          },
+          "actions": [
+            {
+              "id": "action:class:C1:0",
+              "regionId": "node:C1",
+              "family": "class",
+              "target": "C1",
+              "action": "href",
+              "raw": "https://example.test/",
+              "line": 3,
+              "href": "https://example.test/",
+              "executable": false,
+              "security": "safe",
+              "message": "Href is an action record; non-SVG renderers keep it as source-only metadata."
+            }
+          ]
+        },
+        "unsafeHref": {
+          "source": "classDiagram\nclass C1~T~\nclick C1~T~ \"javascript:alert(1)\"",
+          "editingBody": {
+            "kind": "class",
+            "classes": [
+              {
+                "id": "C1",
+                "generic": "T",
+                "members": []
+              }
+            ],
+            "relations": [],
+            "notes": [],
+            "source": "classDiagram\nclass C1~T~\nclick C1~T~ \"javascript:alert(1)\""
+          },
+          "strictModel": {
+            "classes": [
+              {
+                "id": "C1",
+                "label": "C1<T>",
+                "generic": "T",
+                "attributes": [],
+                "methods": []
+              }
+            ],
+            "classDefs": {
+              "__map": []
+            },
+            "relationships": [],
+            "notes": [],
+            "namespaces": []
+          },
+          "actions": [
+            {
+              "id": "action:class:C1:0",
+              "regionId": "node:C1",
+              "family": "class",
+              "target": "C1",
+              "action": "href",
+              "raw": "\"javascript:alert(1)\"",
+              "line": 3,
+              "href": "javascript:alert(1)",
+              "executable": false,
+              "security": "unsafe",
+              "message": "Unsafe href is source-only and must be stripped by strict renderers."
+            }
+          ]
+        },
+        "callback": {
+          "source": "classDiagram\nclass C1~T~\ncallback C1~T~ \"someFunction\"",
+          "editingBody": {
+            "kind": "class",
+            "classes": [
+              {
+                "id": "C1",
+                "generic": "T",
+                "members": []
+              }
+            ],
+            "relations": [],
+            "notes": [],
+            "source": "classDiagram\nclass C1~T~\ncallback C1~T~ \"someFunction\""
+          },
+          "strictModel": {
+            "classes": [
+              {
+                "id": "C1",
+                "label": "C1<T>",
+                "generic": "T",
+                "attributes": [],
+                "methods": []
+              }
+            ],
+            "classDefs": {
+              "__map": []
+            },
+            "relationships": [],
+            "notes": [],
+            "namespaces": []
+          },
+          "actions": [
+            {
+              "id": "action:class:C1:0",
+              "regionId": "node:C1",
+              "family": "class",
+              "target": "C1",
+              "action": "callback",
+              "raw": "\"someFunction\"",
+              "line": 3,
+              "executable": false,
+              "security": "source-only",
+              "message": "Callbacks/calls are recorded for analysis but are never executed."
+            }
+          ]
+        },
+        "separateTargets": {
+          "source": "classDiagram\nclass A\nclass B\nclass C\nclick A call someFunction()\nclick B \"https://example.test/\"",
+          "editingBody": {
+            "kind": "class",
+            "classes": [
+              {
+                "id": "A",
+                "members": []
+              },
+              {
+                "id": "B",
+                "members": [],
+                "href": "https://example.test/"
+              },
+              {
+                "id": "C",
+                "members": []
+              }
+            ],
+            "relations": [],
+            "notes": [],
+            "source": "classDiagram\nclass A\nclass B\nclass C\nclick A call someFunction()\nclick B \"https://example.test/\""
+          },
+          "strictModel": {
+            "classes": [
+              {
+                "id": "A",
+                "label": "A",
+                "attributes": [],
+                "methods": []
+              },
+              {
+                "id": "B",
+                "label": "B",
+                "attributes": [],
+                "methods": [],
+                "href": "https://example.test/"
+              },
+              {
+                "id": "C",
+                "label": "C",
+                "attributes": [],
+                "methods": []
+              }
+            ],
+            "classDefs": {
+              "__map": []
+            },
+            "relationships": [],
+            "notes": [],
+            "namespaces": []
+          },
+          "actions": [
+            {
+              "id": "action:class:A:0",
+              "regionId": "node:A",
+              "family": "class",
+              "target": "A",
+              "action": "call",
+              "raw": "someFunction()",
+              "line": 5,
+              "executable": false,
+              "security": "source-only",
+              "message": "Callbacks/calls are recorded for analysis but are never executed."
+            },
+            {
+              "id": "action:class:B:0",
+              "regionId": "node:B",
+              "family": "class",
+              "target": "B",
+              "action": "href",
+              "raw": "https://example.test/",
+              "line": 6,
+              "href": "https://example.test/",
+              "executable": false,
+              "security": "safe",
+              "message": "Href is an action record; non-SVG renderers keep it as source-only metadata."
+            }
+          ]
+        },
+        "repeated": {
+          "source": "classDiagram\nclass C1~T~\nclick C1~T~ call firstFunction()\nclick C1~T~ call secondFunction()",
+          "editingBody": {
+            "kind": "class",
+            "classes": [
+              {
+                "id": "C1",
+                "generic": "T",
+                "members": []
+              }
+            ],
+            "relations": [],
+            "notes": [],
+            "source": "classDiagram\nclass C1~T~\nclick C1~T~ call firstFunction()\nclick C1~T~ call secondFunction()"
+          },
+          "strictModel": {
+            "classes": [
+              {
+                "id": "C1",
+                "label": "C1<T>",
+                "generic": "T",
+                "attributes": [],
+                "methods": []
+              }
+            ],
+            "classDefs": {
+              "__map": []
+            },
+            "relationships": [],
+            "notes": [],
+            "namespaces": []
+          },
+          "actions": [
+            {
+              "id": "action:class:C1:0",
+              "regionId": "node:C1",
+              "family": "class",
+              "target": "C1",
+              "action": "call",
+              "raw": "firstFunction()",
+              "line": 3,
+              "executable": false,
+              "security": "source-only",
+              "message": "Callbacks/calls are recorded for analysis but are never executed."
+            },
+            {
+              "id": "action:class:C1:1",
+              "regionId": "node:C1",
+              "family": "class",
+              "target": "C1",
+              "action": "call",
+              "raw": "secondFunction()",
+              "line": 4,
+              "executable": false,
+              "security": "source-only",
+              "message": "Callbacks/calls are recorded for analysis but are never executed."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "locale78",
+      "artifact": {
+        "version": "0.5.7",
+        "revision": "e78e68a7448b13ff54668578e9b29ca8b59f4b6c",
+        "archiveSha256": "3931cbb2e33af62364028ce06ac6e1e68301f53918e4b4a3952f3059df651d54"
+      },
+      "entries": {
+        ".": {
+          "entry": "./dist/index.js",
+          "sha256": "b8c6cd08c6f280b08db6f782170fc89bb89f954d587b1dece6ca3c03f74c5799"
+        },
+        "./agent/core": {
+          "entry": "./dist/agent-core.js",
+          "sha256": "962da68f74fcbb4dc610bf9d03df7b565f913fc21bf568b186bf2cec5342c79b"
+        }
+      },
+      "available": {
+        "editingParser": true,
+        "strictParser": true,
+        "actionCollector": true
+      },
+      "cases": {
+        "exact": {
+          "source": "classDiagram\nclass C1~T~\nclick C1~T~ call someFunction()",
+          "editingBody": {
+            "kind": "class",
+            "classes": [
+              {
+                "id": "C1",
+                "generic": "T",
+                "members": []
+              }
+            ],
+            "relations": [],
+            "notes": [],
+            "source": "classDiagram\nclass C1~T~\nclick C1~T~ call someFunction()"
+          },
+          "strictModel": {
+            "classes": [
+              {
+                "id": "C1",
+                "label": "C1<T>",
+                "generic": "T",
+                "attributes": [],
+                "methods": []
+              }
+            ],
+            "classDefs": {
+              "__map": []
+            },
+            "relationships": [],
+            "notes": [],
+            "namespaces": []
+          },
+          "actions": [
+            {
+              "id": "action:class:C1:0",
+              "regionId": "node:C1",
+              "family": "class",
+              "target": "C1",
+              "action": "call",
+              "raw": "someFunction()",
+              "line": 3,
+              "executable": false,
+              "security": "source-only",
+              "message": "Callbacks/calls are recorded for analysis but are never executed."
+            }
+          ]
+        },
+        "absent": {
+          "source": "classDiagram\nclass C1~T~",
+          "editingBody": {
+            "kind": "class",
+            "classes": [
+              {
+                "id": "C1",
+                "generic": "T",
+                "members": []
+              }
+            ],
+            "relations": [],
+            "notes": []
+          },
+          "strictModel": {
+            "classes": [
+              {
+                "id": "C1",
+                "label": "C1<T>",
+                "generic": "T",
+                "attributes": [],
+                "methods": []
+              }
+            ],
+            "classDefs": {
+              "__map": []
+            },
+            "relationships": [],
+            "notes": [],
+            "namespaces": []
+          },
+          "actions": []
+        },
+        "href": {
+          "source": "classDiagram\nclass C1~T~\nclick C1~T~ \"https://example.test/\"",
+          "editingBody": {
+            "kind": "class",
+            "classes": [
+              {
+                "id": "C1",
+                "generic": "T",
+                "members": [],
+                "href": "https://example.test/"
+              }
+            ],
+            "relations": [],
+            "notes": []
+          },
+          "strictModel": {
+            "classes": [
+              {
+                "id": "C1",
+                "label": "C1<T>",
+                "generic": "T",
+                "attributes": [],
+                "methods": [],
+                "href": "https://example.test/"
+              }
+            ],
+            "classDefs": {
+              "__map": []
+            },
+            "relationships": [],
+            "notes": [],
+            "namespaces": []
+          },
+          "actions": [
+            {
+              "id": "action:class:C1:0",
+              "regionId": "node:C1",
+              "family": "class",
+              "target": "C1",
+              "action": "href",
+              "raw": "https://example.test/",
+              "line": 3,
+              "href": "https://example.test/",
+              "executable": false,
+              "security": "safe",
+              "message": "Href is an action record; non-SVG renderers keep it as source-only metadata."
+            }
+          ]
+        },
+        "unsafeHref": {
+          "source": "classDiagram\nclass C1~T~\nclick C1~T~ \"javascript:alert(1)\"",
+          "editingBody": {
+            "kind": "class",
+            "classes": [
+              {
+                "id": "C1",
+                "generic": "T",
+                "members": []
+              }
+            ],
+            "relations": [],
+            "notes": [],
+            "source": "classDiagram\nclass C1~T~\nclick C1~T~ \"javascript:alert(1)\""
+          },
+          "strictModel": {
+            "classes": [
+              {
+                "id": "C1",
+                "label": "C1<T>",
+                "generic": "T",
+                "attributes": [],
+                "methods": []
+              }
+            ],
+            "classDefs": {
+              "__map": []
+            },
+            "relationships": [],
+            "notes": [],
+            "namespaces": []
+          },
+          "actions": [
+            {
+              "id": "action:class:C1:0",
+              "regionId": "node:C1",
+              "family": "class",
+              "target": "C1",
+              "action": "href",
+              "raw": "\"javascript:alert(1)\"",
+              "line": 3,
+              "href": "javascript:alert(1)",
+              "executable": false,
+              "security": "unsafe",
+              "message": "Unsafe href is source-only and must be stripped by strict renderers."
+            }
+          ]
+        },
+        "callback": {
+          "source": "classDiagram\nclass C1~T~\ncallback C1~T~ \"someFunction\"",
+          "editingBody": {
+            "kind": "class",
+            "classes": [
+              {
+                "id": "C1",
+                "generic": "T",
+                "members": []
+              }
+            ],
+            "relations": [],
+            "notes": [],
+            "source": "classDiagram\nclass C1~T~\ncallback C1~T~ \"someFunction\""
+          },
+          "strictModel": {
+            "classes": [
+              {
+                "id": "C1",
+                "label": "C1<T>",
+                "generic": "T",
+                "attributes": [],
+                "methods": []
+              }
+            ],
+            "classDefs": {
+              "__map": []
+            },
+            "relationships": [],
+            "notes": [],
+            "namespaces": []
+          },
+          "actions": [
+            {
+              "id": "action:class:C1:0",
+              "regionId": "node:C1",
+              "family": "class",
+              "target": "C1",
+              "action": "callback",
+              "raw": "\"someFunction\"",
+              "line": 3,
+              "executable": false,
+              "security": "source-only",
+              "message": "Callbacks/calls are recorded for analysis but are never executed."
+            }
+          ]
+        },
+        "separateTargets": {
+          "source": "classDiagram\nclass A\nclass B\nclass C\nclick A call someFunction()\nclick B \"https://example.test/\"",
+          "editingBody": {
+            "kind": "class",
+            "classes": [
+              {
+                "id": "A",
+                "members": []
+              },
+              {
+                "id": "B",
+                "members": [],
+                "href": "https://example.test/"
+              },
+              {
+                "id": "C",
+                "members": []
+              }
+            ],
+            "relations": [],
+            "notes": [],
+            "source": "classDiagram\nclass A\nclass B\nclass C\nclick A call someFunction()\nclick B \"https://example.test/\""
+          },
+          "strictModel": {
+            "classes": [
+              {
+                "id": "A",
+                "label": "A",
+                "attributes": [],
+                "methods": []
+              },
+              {
+                "id": "B",
+                "label": "B",
+                "attributes": [],
+                "methods": [],
+                "href": "https://example.test/"
+              },
+              {
+                "id": "C",
+                "label": "C",
+                "attributes": [],
+                "methods": []
+              }
+            ],
+            "classDefs": {
+              "__map": []
+            },
+            "relationships": [],
+            "notes": [],
+            "namespaces": []
+          },
+          "actions": [
+            {
+              "id": "action:class:A:0",
+              "regionId": "node:A",
+              "family": "class",
+              "target": "A",
+              "action": "call",
+              "raw": "someFunction()",
+              "line": 5,
+              "executable": false,
+              "security": "source-only",
+              "message": "Callbacks/calls are recorded for analysis but are never executed."
+            },
+            {
+              "id": "action:class:B:0",
+              "regionId": "node:B",
+              "family": "class",
+              "target": "B",
+              "action": "href",
+              "raw": "https://example.test/",
+              "line": 6,
+              "href": "https://example.test/",
+              "executable": false,
+              "security": "safe",
+              "message": "Href is an action record; non-SVG renderers keep it as source-only metadata."
+            }
+          ]
+        },
+        "repeated": {
+          "source": "classDiagram\nclass C1~T~\nclick C1~T~ call firstFunction()\nclick C1~T~ call secondFunction()",
+          "editingBody": {
+            "kind": "class",
+            "classes": [
+              {
+                "id": "C1",
+                "generic": "T",
+                "members": []
+              }
+            ],
+            "relations": [],
+            "notes": [],
+            "source": "classDiagram\nclass C1~T~\nclick C1~T~ call firstFunction()\nclick C1~T~ call secondFunction()"
+          },
+          "strictModel": {
+            "classes": [
+              {
+                "id": "C1",
+                "label": "C1<T>",
+                "generic": "T",
+                "attributes": [],
+                "methods": []
+              }
+            ],
+            "classDefs": {
+              "__map": []
+            },
+            "relationships": [],
+            "notes": [],
+            "namespaces": []
+          },
+          "actions": [
+            {
+              "id": "action:class:C1:0",
+              "regionId": "node:C1",
+              "family": "class",
+              "target": "C1",
+              "action": "call",
+              "raw": "firstFunction()",
+              "line": 3,
+              "executable": false,
+              "security": "source-only",
+              "message": "Callbacks/calls are recorded for analysis but are never executed."
+            },
+            {
+              "id": "action:class:C1:1",
+              "regionId": "node:C1",
+              "family": "class",
+              "target": "C1",
+              "action": "call",
+              "raw": "secondFunction()",
+              "line": 4,
+              "executable": false,
+              "security": "source-only",
+              "message": "Callbacks/calls are recorded for analysis but are never executed."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "base9069",
+      "artifact": {
+        "version": "0.5.7",
+        "revision": "9069a4a54702e2a6e22d24f622bd7fc567eccaf2",
+        "archiveSha256": "69334b2ab5c432658546a161d81e0a5e4017812b7c49439c49cac7b5710a5985"
+      },
+      "entries": {
+        ".": {
+          "entry": "./dist/index.js",
+          "sha256": "f0c7dbf632cb16709e2fe6b10046642f6ec3c045d7fb9505dd1bcba276d10e23"
+        },
+        "./agent/core": {
+          "entry": "./dist/agent-core.js",
+          "sha256": "1cc0189094acc3236e9d9cfab8dac81b420e67bfffb42e3dbaa2f9ef2611c868"
+        }
+      },
+      "available": {
+        "editingParser": true,
+        "strictParser": true,
+        "actionCollector": true
+      },
+      "cases": {
+        "exact": {
+          "source": "classDiagram\nclass C1~T~\nclick C1~T~ call someFunction()",
+          "editingBody": {
+            "kind": "class",
+            "classes": [
+              {
+                "id": "C1",
+                "generic": "T",
+                "members": []
+              }
+            ],
+            "relations": [],
+            "notes": [],
+            "source": "classDiagram\nclass C1~T~\nclick C1~T~ call someFunction()"
+          },
+          "strictModel": {
+            "classes": [
+              {
+                "id": "C1",
+                "label": "C1<T>",
+                "generic": "T",
+                "attributes": [],
+                "methods": []
+              }
+            ],
+            "classDefs": {
+              "__map": []
+            },
+            "relationships": [],
+            "notes": [],
+            "namespaces": []
+          },
+          "actions": [
+            {
+              "id": "action:class:C1:0",
+              "regionId": "node:C1",
+              "family": "class",
+              "target": "C1",
+              "action": "call",
+              "raw": "someFunction()",
+              "line": 3,
+              "executable": false,
+              "security": "source-only",
+              "message": "Callbacks/calls are recorded for analysis but are never executed."
+            }
+          ]
+        },
+        "absent": {
+          "source": "classDiagram\nclass C1~T~",
+          "editingBody": {
+            "kind": "class",
+            "classes": [
+              {
+                "id": "C1",
+                "generic": "T",
+                "members": []
+              }
+            ],
+            "relations": [],
+            "notes": []
+          },
+          "strictModel": {
+            "classes": [
+              {
+                "id": "C1",
+                "label": "C1<T>",
+                "generic": "T",
+                "attributes": [],
+                "methods": []
+              }
+            ],
+            "classDefs": {
+              "__map": []
+            },
+            "relationships": [],
+            "notes": [],
+            "namespaces": []
+          },
+          "actions": []
+        },
+        "href": {
+          "source": "classDiagram\nclass C1~T~\nclick C1~T~ \"https://example.test/\"",
+          "editingBody": {
+            "kind": "class",
+            "classes": [
+              {
+                "id": "C1",
+                "generic": "T",
+                "members": [],
+                "href": "https://example.test/"
+              }
+            ],
+            "relations": [],
+            "notes": []
+          },
+          "strictModel": {
+            "classes": [
+              {
+                "id": "C1",
+                "label": "C1<T>",
+                "generic": "T",
+                "attributes": [],
+                "methods": [],
+                "href": "https://example.test/"
+              }
+            ],
+            "classDefs": {
+              "__map": []
+            },
+            "relationships": [],
+            "notes": [],
+            "namespaces": []
+          },
+          "actions": [
+            {
+              "id": "action:class:C1:0",
+              "regionId": "node:C1",
+              "family": "class",
+              "target": "C1",
+              "action": "href",
+              "raw": "https://example.test/",
+              "line": 3,
+              "href": "https://example.test/",
+              "executable": false,
+              "security": "safe",
+              "message": "Href is an action record; non-SVG renderers keep it as source-only metadata."
+            }
+          ]
+        },
+        "unsafeHref": {
+          "source": "classDiagram\nclass C1~T~\nclick C1~T~ \"javascript:alert(1)\"",
+          "editingBody": {
+            "kind": "class",
+            "classes": [
+              {
+                "id": "C1",
+                "generic": "T",
+                "members": []
+              }
+            ],
+            "relations": [],
+            "notes": [],
+            "source": "classDiagram\nclass C1~T~\nclick C1~T~ \"javascript:alert(1)\""
+          },
+          "strictModel": {
+            "classes": [
+              {
+                "id": "C1",
+                "label": "C1<T>",
+                "generic": "T",
+                "attributes": [],
+                "methods": []
+              }
+            ],
+            "classDefs": {
+              "__map": []
+            },
+            "relationships": [],
+            "notes": [],
+            "namespaces": []
+          },
+          "actions": [
+            {
+              "id": "action:class:C1:0",
+              "regionId": "node:C1",
+              "family": "class",
+              "target": "C1",
+              "action": "href",
+              "raw": "\"javascript:alert(1)\"",
+              "line": 3,
+              "href": "javascript:alert(1)",
+              "executable": false,
+              "security": "unsafe",
+              "message": "Unsafe href is source-only and must be stripped by strict renderers."
+            }
+          ]
+        },
+        "callback": {
+          "source": "classDiagram\nclass C1~T~\ncallback C1~T~ \"someFunction\"",
+          "editingBody": {
+            "kind": "class",
+            "classes": [
+              {
+                "id": "C1",
+                "generic": "T",
+                "members": []
+              }
+            ],
+            "relations": [],
+            "notes": [],
+            "source": "classDiagram\nclass C1~T~\ncallback C1~T~ \"someFunction\""
+          },
+          "strictModel": {
+            "classes": [
+              {
+                "id": "C1",
+                "label": "C1<T>",
+                "generic": "T",
+                "attributes": [],
+                "methods": []
+              }
+            ],
+            "classDefs": {
+              "__map": []
+            },
+            "relationships": [],
+            "notes": [],
+            "namespaces": []
+          },
+          "actions": [
+            {
+              "id": "action:class:C1:0",
+              "regionId": "node:C1",
+              "family": "class",
+              "target": "C1",
+              "action": "callback",
+              "raw": "\"someFunction\"",
+              "line": 3,
+              "executable": false,
+              "security": "source-only",
+              "message": "Callbacks/calls are recorded for analysis but are never executed."
+            }
+          ]
+        },
+        "separateTargets": {
+          "source": "classDiagram\nclass A\nclass B\nclass C\nclick A call someFunction()\nclick B \"https://example.test/\"",
+          "editingBody": {
+            "kind": "class",
+            "classes": [
+              {
+                "id": "A",
+                "members": []
+              },
+              {
+                "id": "B",
+                "members": [],
+                "href": "https://example.test/"
+              },
+              {
+                "id": "C",
+                "members": []
+              }
+            ],
+            "relations": [],
+            "notes": [],
+            "source": "classDiagram\nclass A\nclass B\nclass C\nclick A call someFunction()\nclick B \"https://example.test/\""
+          },
+          "strictModel": {
+            "classes": [
+              {
+                "id": "A",
+                "label": "A",
+                "attributes": [],
+                "methods": []
+              },
+              {
+                "id": "B",
+                "label": "B",
+                "attributes": [],
+                "methods": [],
+                "href": "https://example.test/"
+              },
+              {
+                "id": "C",
+                "label": "C",
+                "attributes": [],
+                "methods": []
+              }
+            ],
+            "classDefs": {
+              "__map": []
+            },
+            "relationships": [],
+            "notes": [],
+            "namespaces": []
+          },
+          "actions": [
+            {
+              "id": "action:class:A:0",
+              "regionId": "node:A",
+              "family": "class",
+              "target": "A",
+              "action": "call",
+              "raw": "someFunction()",
+              "line": 5,
+              "executable": false,
+              "security": "source-only",
+              "message": "Callbacks/calls are recorded for analysis but are never executed."
+            },
+            {
+              "id": "action:class:B:0",
+              "regionId": "node:B",
+              "family": "class",
+              "target": "B",
+              "action": "href",
+              "raw": "https://example.test/",
+              "line": 6,
+              "href": "https://example.test/",
+              "executable": false,
+              "security": "safe",
+              "message": "Href is an action record; non-SVG renderers keep it as source-only metadata."
+            }
+          ]
+        },
+        "repeated": {
+          "source": "classDiagram\nclass C1~T~\nclick C1~T~ call firstFunction()\nclick C1~T~ call secondFunction()",
+          "editingBody": {
+            "kind": "class",
+            "classes": [
+              {
+                "id": "C1",
+                "generic": "T",
+                "members": []
+              }
+            ],
+            "relations": [],
+            "notes": [],
+            "source": "classDiagram\nclass C1~T~\nclick C1~T~ call firstFunction()\nclick C1~T~ call secondFunction()"
+          },
+          "strictModel": {
+            "classes": [
+              {
+                "id": "C1",
+                "label": "C1<T>",
+                "generic": "T",
+                "attributes": [],
+                "methods": []
+              }
+            ],
+            "classDefs": {
+              "__map": []
+            },
+            "relationships": [],
+            "notes": [],
+            "namespaces": []
+          },
+          "actions": [
+            {
+              "id": "action:class:C1:0",
+              "regionId": "node:C1",
+              "family": "class",
+              "target": "C1",
+              "action": "call",
+              "raw": "firstFunction()",
+              "line": 3,
+              "executable": false,
+              "security": "source-only",
+              "message": "Callbacks/calls are recorded for analysis but are never executed."
+            },
+            {
+              "id": "action:class:C1:1",
+              "regionId": "node:C1",
+              "family": "class",
+              "target": "C1",
+              "action": "call",
+              "raw": "secondFunction()",
+              "line": 4,
+              "executable": false,
+              "security": "source-only",
+              "message": "Callbacks/calls are recorded for analysis but are never executed."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "candidatea651",
+      "artifact": {
+        "version": "0.5.7",
+        "revision": "a651db1b977fa48e5053cdb392d5f824c0f19eef",
+        "archiveSha256": "efd4e57c8f6f21c87f6597203f07eba5572eff2fd58c4bea0acc2223edb62fbf"
+      },
+      "entries": {
+        ".": {
+          "entry": "./dist/index.js",
+          "sha256": "c2f4d717853fa45321cae7ca62225725fe71f70941faa315eac9b4bc193510e7"
+        },
+        "./agent/core": {
+          "entry": "./dist/agent-core.js",
+          "sha256": "e5a2726f09b8df4fa288866cf96c6b990b7dd96390861378c943e790964db935"
+        }
+      },
+      "available": {
+        "editingParser": true,
+        "strictParser": true,
+        "actionCollector": true
+      },
+      "cases": {
+        "exact": {
+          "source": "classDiagram\nclass C1~T~\nclick C1~T~ call someFunction()",
+          "editingBody": {
+            "kind": "class",
+            "classes": [
+              {
+                "id": "C1",
+                "generic": "T",
+                "members": []
+              }
+            ],
+            "relations": [],
+            "notes": [],
+            "source": "classDiagram\nclass C1~T~\nclick C1~T~ call someFunction()"
+          },
+          "strictModel": {
+            "classes": [
+              {
+                "id": "C1",
+                "label": "C1<T>",
+                "generic": "T",
+                "attributes": [],
+                "methods": []
+              }
+            ],
+            "classDefs": {
+              "__map": []
+            },
+            "relationships": [],
+            "notes": [],
+            "namespaces": []
+          },
+          "actions": [
+            {
+              "id": "action:class:C1:0",
+              "regionId": "node:C1",
+              "family": "class",
+              "target": "C1",
+              "action": "call",
+              "raw": "someFunction()",
+              "line": 3,
+              "executable": false,
+              "security": "source-only",
+              "message": "Callbacks/calls are recorded for analysis but are never executed."
+            }
+          ]
+        },
+        "absent": {
+          "source": "classDiagram\nclass C1~T~",
+          "editingBody": {
+            "kind": "class",
+            "classes": [
+              {
+                "id": "C1",
+                "generic": "T",
+                "members": []
+              }
+            ],
+            "relations": [],
+            "notes": []
+          },
+          "strictModel": {
+            "classes": [
+              {
+                "id": "C1",
+                "label": "C1<T>",
+                "generic": "T",
+                "attributes": [],
+                "methods": []
+              }
+            ],
+            "classDefs": {
+              "__map": []
+            },
+            "relationships": [],
+            "notes": [],
+            "namespaces": []
+          },
+          "actions": []
+        },
+        "href": {
+          "source": "classDiagram\nclass C1~T~\nclick C1~T~ \"https://example.test/\"",
+          "editingBody": {
+            "kind": "class",
+            "classes": [
+              {
+                "id": "C1",
+                "generic": "T",
+                "members": [],
+                "href": "https://example.test/"
+              }
+            ],
+            "relations": [],
+            "notes": []
+          },
+          "strictModel": {
+            "classes": [
+              {
+                "id": "C1",
+                "label": "C1<T>",
+                "generic": "T",
+                "attributes": [],
+                "methods": [],
+                "href": "https://example.test/"
+              }
+            ],
+            "classDefs": {
+              "__map": []
+            },
+            "relationships": [],
+            "notes": [],
+            "namespaces": []
+          },
+          "actions": [
+            {
+              "id": "action:class:C1:0",
+              "regionId": "node:C1",
+              "family": "class",
+              "target": "C1",
+              "action": "href",
+              "raw": "https://example.test/",
+              "line": 3,
+              "href": "https://example.test/",
+              "executable": false,
+              "security": "safe",
+              "message": "Href is an action record; non-SVG renderers keep it as source-only metadata."
+            }
+          ]
+        },
+        "unsafeHref": {
+          "source": "classDiagram\nclass C1~T~\nclick C1~T~ \"javascript:alert(1)\"",
+          "editingBody": {
+            "kind": "class",
+            "classes": [
+              {
+                "id": "C1",
+                "generic": "T",
+                "members": []
+              }
+            ],
+            "relations": [],
+            "notes": [],
+            "source": "classDiagram\nclass C1~T~\nclick C1~T~ \"javascript:alert(1)\""
+          },
+          "strictModel": {
+            "classes": [
+              {
+                "id": "C1",
+                "label": "C1<T>",
+                "generic": "T",
+                "attributes": [],
+                "methods": []
+              }
+            ],
+            "classDefs": {
+              "__map": []
+            },
+            "relationships": [],
+            "notes": [],
+            "namespaces": []
+          },
+          "actions": [
+            {
+              "id": "action:class:C1:0",
+              "regionId": "node:C1",
+              "family": "class",
+              "target": "C1",
+              "action": "href",
+              "raw": "\"javascript:alert(1)\"",
+              "line": 3,
+              "href": "javascript:alert(1)",
+              "executable": false,
+              "security": "unsafe",
+              "message": "Unsafe href is source-only and must be stripped by strict renderers."
+            }
+          ]
+        },
+        "callback": {
+          "source": "classDiagram\nclass C1~T~\ncallback C1~T~ \"someFunction\"",
+          "editingBody": {
+            "kind": "class",
+            "classes": [
+              {
+                "id": "C1",
+                "generic": "T",
+                "members": []
+              }
+            ],
+            "relations": [],
+            "notes": [],
+            "source": "classDiagram\nclass C1~T~\ncallback C1~T~ \"someFunction\""
+          },
+          "strictModel": {
+            "classes": [
+              {
+                "id": "C1",
+                "label": "C1<T>",
+                "generic": "T",
+                "attributes": [],
+                "methods": []
+              }
+            ],
+            "classDefs": {
+              "__map": []
+            },
+            "relationships": [],
+            "notes": [],
+            "namespaces": []
+          },
+          "actions": [
+            {
+              "id": "action:class:C1:0",
+              "regionId": "node:C1",
+              "family": "class",
+              "target": "C1",
+              "action": "callback",
+              "raw": "\"someFunction\"",
+              "line": 3,
+              "executable": false,
+              "security": "source-only",
+              "message": "Callbacks/calls are recorded for analysis but are never executed."
+            }
+          ]
+        },
+        "separateTargets": {
+          "source": "classDiagram\nclass A\nclass B\nclass C\nclick A call someFunction()\nclick B \"https://example.test/\"",
+          "editingBody": {
+            "kind": "class",
+            "classes": [
+              {
+                "id": "A",
+                "members": []
+              },
+              {
+                "id": "B",
+                "members": [],
+                "href": "https://example.test/"
+              },
+              {
+                "id": "C",
+                "members": []
+              }
+            ],
+            "relations": [],
+            "notes": [],
+            "source": "classDiagram\nclass A\nclass B\nclass C\nclick A call someFunction()\nclick B \"https://example.test/\""
+          },
+          "strictModel": {
+            "classes": [
+              {
+                "id": "A",
+                "label": "A",
+                "attributes": [],
+                "methods": []
+              },
+              {
+                "id": "B",
+                "label": "B",
+                "attributes": [],
+                "methods": [],
+                "href": "https://example.test/"
+              },
+              {
+                "id": "C",
+                "label": "C",
+                "attributes": [],
+                "methods": []
+              }
+            ],
+            "classDefs": {
+              "__map": []
+            },
+            "relationships": [],
+            "notes": [],
+            "namespaces": []
+          },
+          "actions": [
+            {
+              "id": "action:class:A:0",
+              "regionId": "node:A",
+              "family": "class",
+              "target": "A",
+              "action": "call",
+              "raw": "someFunction()",
+              "line": 5,
+              "executable": false,
+              "security": "source-only",
+              "message": "Callbacks/calls are recorded for analysis but are never executed."
+            },
+            {
+              "id": "action:class:B:0",
+              "regionId": "node:B",
+              "family": "class",
+              "target": "B",
+              "action": "href",
+              "raw": "https://example.test/",
+              "line": 6,
+              "href": "https://example.test/",
+              "executable": false,
+              "security": "safe",
+              "message": "Href is an action record; non-SVG renderers keep it as source-only metadata."
+            }
+          ]
+        },
+        "repeated": {
+          "source": "classDiagram\nclass C1~T~\nclick C1~T~ call firstFunction()\nclick C1~T~ call secondFunction()",
+          "editingBody": {
+            "kind": "class",
+            "classes": [
+              {
+                "id": "C1",
+                "generic": "T",
+                "members": []
+              }
+            ],
+            "relations": [],
+            "notes": [],
+            "source": "classDiagram\nclass C1~T~\nclick C1~T~ call firstFunction()\nclick C1~T~ call secondFunction()"
+          },
+          "strictModel": {
+            "classes": [
+              {
+                "id": "C1",
+                "label": "C1<T>",
+                "generic": "T",
+                "attributes": [],
+                "methods": []
+              }
+            ],
+            "classDefs": {
+              "__map": []
+            },
+            "relationships": [],
+            "notes": [],
+            "namespaces": []
+          },
+          "actions": [
+            {
+              "id": "action:class:C1:0",
+              "regionId": "node:C1",
+              "family": "class",
+              "target": "C1",
+              "action": "call",
+              "raw": "firstFunction()",
+              "line": 3,
+              "executable": false,
+              "security": "source-only",
+              "message": "Callbacks/calls are recorded for analysis but are never executed."
+            },
+            {
+              "id": "action:class:C1:1",
+              "regionId": "node:C1",
+              "family": "class",
+              "target": "C1",
+              "action": "call",
+              "raw": "secondFunction()",
+              "line": 4,
+              "executable": false,
+              "security": "source-only",
+              "message": "Callbacks/calls are recorded for analysis but are never executed."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

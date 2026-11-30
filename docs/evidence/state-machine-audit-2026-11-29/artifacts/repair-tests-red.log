@@ -1,0 +1,81 @@
+bun test v1.4.5 (a7733435c)
+
+tests/artifact-provenance.test.ts:
+34 | test('frozen npm candidates bind optional requested source provenance independently of archive identity', async () => {
+35 |   const revision = 'a'.repeat(40), declared = frozenFixture(revision), anonymous = frozenFixture()
+36 |   expect((await declared.load(revision)).artifact?.revision).toBe(revision)
+37 |   for (const request of ['b'.repeat(40), undefined]) {
+38 |     const result = await declared.load(request)
+39 |     expect(result.artifact).toBeUndefined()
+                                 ^
+error: expect(received).toBeUndefined()
+
+Received: {
+  kind: "node",
+  root: "/tmp/trident-artifact-provenance-17h9ov/install/node_modules/fixture",
+  module: "/tmp/trident-artifact-provenance-17h9ov/install/node_modules/fixture/index.js",
+  version: "2.0.0",
+  sha256: "23f21032d99d27f77d28db34ab577a2f5285661bfe9a02fd70fbb67e9263677d",
+  integrity: "sha512-qDQMu+rAie8JHBKIcoxREF/HWAylkfWZpWGgwY5QgFYLUtprtOJpiwAf9hdBD+CuG017OfbcjK+yHzk3nqKaGw==",
+  candidate: {
+    tarball: "/tmp/trident-artifact-provenance-17h9ov/candidate.tgz",
+    sha256: "181278434260388bcc4cff8c7a27caf818d216a6a2a1d0f230f9c699fc565c33",
+    sourceRevision: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  },
+  revision: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  sourceRevision: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+}
+
+      at <anonymous> (/workspace/trident/tests/artifact-provenance.test.ts:39:29)
+(fail) frozen npm candidates bind optional requested source provenance independently of archive identity [6.90ms]
+51 |     { ...declared, sourceRevision: 'b'.repeat(40) },
+52 |     { ...declared, sourceRevision: undefined },
+53 |     { ...anonymous, revision: 'a'.repeat(40) },
+54 |     { ...anonymous, sourceRevision: 'a'.repeat(40) },
+55 |     { ...declared, candidate: { ...declared.candidate, sourceRevision: '' } },
+56 |   ]) expect(() => verifyProvidedCommunityArtifact(artifact)).toThrow('source revision')
+                                                                  ^
+error: expect(received).toThrow(expected)
+
+Expected substring: "source revision"
+
+Received function did not throw
+Received value: undefined
+
+      at <anonymous> (/workspace/trident/tests/artifact-provenance.test.ts:56:62)
+(fail) npm candidate declared provenance is valid and agrees with both artifact revision fields [3.11ms]
+88 |       await new Promise(resolve => setTimeout(resolve, 10))
+89 |     }
+90 |     const second = await prepareCommunitySource(fixture.node('B'), fixture.cache, fixture.remote)
+91 |     writeFileSync(fixture.resume, 'copied')
+92 |     const firstArtifact = await first
+93 |     expect(readFileSync(firstArtifact.executable, 'utf8')).toBe('REV-A')
+                                                                ^
+error: expect(received).toBe(expected)
+
+Expected: "REV-A"
+Received: "REV-B"
+
+      at <anonymous> (/workspace/trident/tests/artifact-provenance.test.ts:93:60)
+(fail) Rust source revisions own build output through copying after concurrent builds complete [201.09ms]
+103 | test('legacy shared-target Rust receipts require a rebuild and cannot be admitted as frozen artifacts', async () => {
+104 |   const fixture = sourceFixture(), revision = fixture.revisions.A!, directory = join(fixture.cache, `1jehuang--mermaid-rs-renderer@${revision}`), executable = join(directory, 'bin/mmdr'), previous = process.env.AM_BENCH_CARGO
+105 |   mkdirSync(join(directory, 'bin'), { recursive: true }); writeFileSync(executable, 'REV-B')
+106 |   const old = { kind: 'cli' as const, executable, args: [], input: 'stdin' as const, format: 'svg' as const, version: `git-${revision.slice(0, 12)}`, revision, sha256: digest('REV-B'), sourceRoot: join(directory, 'source'), buildCommand: ['cargo', 'build', '--release', '--bin', 'mmdr'], boundary: 'cold-public-cli' as const, defaults: 'old receipt' }
+107 |   writeFileSync(join(directory, 'artifact.json'), JSON.stringify(old))
+108 |   expect(() => verifyProvidedCommunityArtifact(old)).toThrow('build recipe')
+                                                           ^
+error: expect(received).toThrow(expected)
+
+Expected substring: "build recipe"
+
+Received function did not throw
+Received value: undefined
+
+      at <anonymous> (/workspace/trident/tests/artifact-provenance.test.ts:108:54)
+(fail) legacy shared-target Rust receipts require a rebuild and cannot be admitted as frozen artifacts [19.48ms]
+
+ 0 pass
+ 4 fail
+ 7 expect() calls
+Ran 4 tests across 1 file. [262.00ms]

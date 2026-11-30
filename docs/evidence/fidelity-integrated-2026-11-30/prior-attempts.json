@@ -1,0 +1,24 @@
+{
+  "invalidSourceDrift": {
+    "protocol": "trident-qualification-disposition-v1",
+    "status": "invalid-source-drift",
+    "eligibleForReuse": false,
+    "nativeFailureClaim": false,
+    "error": "Fidelity inputs or harness changed during collection; recollect",
+    "logSha256": "c2a67675fb2f60950660e7e0db558cb22bbc7e1783b5b3d66ed1e72aac9c79a0",
+    "reason": "Initial root16-file qualification overlapped executing harness edits. Existing source-control integrity guard correctly rejected it. Keep raw diagnostic artifacts; do not reduce as campaign data or reuse control."
+  },
+  "blockedExactArtifactGate": {
+    "protocol": "trident-qualification-disposition-v1",
+    "status": "blocked-review-gate",
+    "workerCommit": "925f583eeee830565c1dc2310697f5a8f7a52233",
+    "baseCallbacksBlocked": 506,
+    "candidateCallbacksBlocked": 506,
+    "nativeFailureClaim": false,
+    "eligibleForFullReuse": false,
+    "reason": "Exact new revision/archive pairs absent from reviewed schema-version metadata. Root assigned actual native/schema qualification before metadata integration and new freeze. No full run launched. Preserve these evidence bytes."
+  },
+  "finalQualifiedControl": "f101d6906416ea98ea24aa512faa17ed9505d50e62bde88b2e690e78ab005e9a",
+  "finalFullControl": "973e582dee79075c065fd6c491017aee394d3c24f9dafa686a1dacb4272585f7",
+  "note": "Earlierdiagnostics retained outsidebundle; neither control reused forfinalcollection."
+}

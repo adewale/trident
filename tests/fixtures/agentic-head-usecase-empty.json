@@ -1,0 +1,208 @@
+[
+  {
+    "source": "usecase-beta\nEmpty(\"\")",
+    "model": {
+      "type": "usecase",
+      "actors": {
+        "__map": []
+      },
+      "useCases": {
+        "__map": [
+          [
+            "Empty",
+            {
+              "id": "Empty",
+              "label": "",
+              "labelType": "text",
+              "business": false,
+              "classes": [],
+              "shape": "ellipse",
+              "styles": []
+            }
+          ]
+        ]
+      },
+      "systemBoundaries": {
+        "__map": []
+      },
+      "relationships": [],
+      "notes": {
+        "__map": []
+      },
+      "jsonNodes": {
+        "__map": []
+      },
+      "classDefs": {
+        "__map": []
+      },
+      "direction": "LR",
+      "accTitle": "",
+      "accDescr": "",
+      "accDescription": "",
+      "source": "usecase-beta\nEmpty(\"\")",
+      "headerSpan": [
+        0,
+        12
+      ],
+      "statements": [
+        {
+          "kind": "node",
+          "span": [
+            13,
+            22
+          ],
+          "nodes": [
+            {
+              "id": "Empty",
+              "span": [
+                13,
+                22
+              ],
+              "idSpan": [
+                13,
+                18
+              ],
+              "labelSpan": [
+                20,
+                20
+              ],
+              "defines": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "source": "usecase-beta\nA empty@-- \"\" --> B",
+    "model": {
+      "type": "usecase",
+      "actors": {
+        "__map": []
+      },
+      "useCases": {
+        "__map": [
+          [
+            "A",
+            {
+              "id": "A",
+              "label": "A",
+              "labelType": "text",
+              "business": false,
+              "classes": [],
+              "shape": "ellipse",
+              "styles": []
+            }
+          ],
+          [
+            "B",
+            {
+              "id": "B",
+              "label": "B",
+              "labelType": "text",
+              "business": false,
+              "classes": [],
+              "shape": "ellipse",
+              "styles": []
+            }
+          ]
+        ]
+      },
+      "systemBoundaries": {
+        "__map": []
+      },
+      "relationships": [
+        {
+          "id": "empty",
+          "explicitId": true,
+          "source": "A",
+          "target": "B",
+          "type": "association",
+          "arrowType": 0,
+          "minlen": 1,
+          "classes": [],
+          "styles": [],
+          "animate": false,
+          "label": "",
+          "labelType": "text"
+        }
+      ],
+      "notes": {
+        "__map": []
+      },
+      "jsonNodes": {
+        "__map": []
+      },
+      "classDefs": {
+        "__map": []
+      },
+      "direction": "LR",
+      "accTitle": "",
+      "accDescr": "",
+      "accDescription": "",
+      "source": "usecase-beta\nA empty@-- \"\" --> B",
+      "headerSpan": [
+        0,
+        12
+      ],
+      "statements": [
+        {
+          "kind": "edge",
+          "span": [
+            13,
+            32
+          ],
+          "nodes": [
+            {
+              "id": "A",
+              "span": [
+                13,
+                14
+              ],
+              "idSpan": [
+                13,
+                14
+              ],
+              "labelSpan": [
+                13,
+                14
+              ]
+            },
+            {
+              "id": "B",
+              "span": [
+                31,
+                32
+              ],
+              "idSpan": [
+                31,
+                32
+              ],
+              "labelSpan": [
+                31,
+                32
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "id": "empty",
+              "span": [
+                13,
+                32
+              ],
+              "idSpan": [
+                15,
+                20
+              ],
+              "labelSpan": [
+                25,
+                25
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

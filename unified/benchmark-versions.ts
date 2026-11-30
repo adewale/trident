@@ -145,7 +145,7 @@ export function assertCurrentBenchmarkArtifact(peer: PreparedCommunity & { brows
   if (!a || !b) return
   const native = a.kind === 'cli' && b.cliRelease
   const expected = native ? native.version : b.version ?? (b.adapter === 'franken' ? selected.distribution?.version : b.adapter === 'source-cli' ? selected.release?.tag.replace(/^v/, '') : undefined)
-  if (expected && a.version.replace(/^v/, '') !== expected.replace(/^v/, '')) throw Error(`${selected.id}: stale prepared artifact ${a.version}; selected latest is ${expected}`)
+  if (expected && !a.candidate && a.version.replace(/^v/, '') !== expected.replace(/^v/, '')) throw Error(`${selected.id}: stale prepared artifact ${a.version}; selected latest is ${expected}`)
   if (peer.browser && peer.browser.version.replace(/^v/, '') !== a.version.replace(/^v/, '')) throw Error(`${selected.id}: prepared browser version differs from its selected artifact`)
   const revision = native ? native.revision : b.adapter === 'extra-source' ? b.sourcePin : b.adapter === 'franken' ? selected.distribution?.revision : b.adapter === 'source-cli' ? selected.release?.commit : undefined
   if (revision && (a.sourceRevision ?? a.revision) !== revision) throw Error(`${selected.id}: prepared source revision differs from the current selection`)

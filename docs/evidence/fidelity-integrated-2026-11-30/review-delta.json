@@ -1,0 +1,1152 @@
+{
+  "historicalKnownAbsences": 111,
+  "historicalControlIdentity": "b744748826487f2063fa68163c9d61e4c6d3ef3ea5e51f2f8c7d0ae676dd793f",
+  "currentControlIdentity": "973e582dee79075c065fd6c491017aee394d3c24f9dafa686a1dacb4272585f7",
+  "currentDispositionCounts": {
+    "unassessed": 29,
+    "confirmed-absence": 81,
+    "passed": 1
+  },
+  "note": "Same fixed keys.81remain confirmed,29 are reopened asunassessed under exactnewartifact review,oneclass callback isnowanactualpass. Historical files untouched; these are not29newly failing nativecapabilities.",
+  "cases": [
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/agentflow-diagnostics-lifecycle.spec.ts\u00000",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/agentflow/agentflow-diagnostics-lifecycle.spec.ts\u00000",
+      "file": "packages/mermaid/src/diagrams/agentflow/agentflow-diagnostics-lifecycle.spec.ts",
+      "ordinal": 0,
+      "name": "agentflow diagnostics lifecycle reports an unsupported shape after getData(), without rendering",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "unassessed",
+      "currentReason": "Agentic AgentflowBody does not retain a diagnostic list",
+      "category": "agentflow-diagnostics"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/agentflow-diagnostics-lifecycle.spec.ts\u00001",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/agentflow/agentflow-diagnostics-lifecycle.spec.ts\u00001",
+      "file": "packages/mermaid/src/diagrams/agentflow/agentflow-diagnostics-lifecycle.spec.ts",
+      "ordinal": 1,
+      "name": "agentflow diagnostics lifecycle reports a removed shape as an error after getData()",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "unassessed",
+      "currentReason": "Agentic AgentflowBody does not retain a diagnostic list",
+      "category": "agentflow-diagnostics"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/agentflow-diagnostics-lifecycle.spec.ts\u00002",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/agentflow/agentflow-diagnostics-lifecycle.spec.ts\u00002",
+      "file": "packages/mermaid/src/diagrams/agentflow/agentflow-diagnostics-lifecycle.spec.ts",
+      "ordinal": 2,
+      "name": "agentflow diagnostics lifecycle does not accumulate duplicates when getData() is called more than once",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "unassessed",
+      "currentReason": "Agentic AgentflowBody does not retain a diagnostic list",
+      "category": "agentflow-diagnostics"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/agentflow-diagnostics-lifecycle.spec.ts\u00003",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/agentflow/agentflow-diagnostics-lifecycle.spec.ts\u00003",
+      "file": "packages/mermaid/src/diagrams/agentflow/agentflow-diagnostics-lifecycle.spec.ts",
+      "ordinal": 3,
+      "name": "agentflow diagnostics lifecycle reports the position of the offending node when one was captured",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "unassessed",
+      "currentReason": "Agentic AgentflowBody does not retain a diagnostic list",
+      "category": "agentflow-diagnostics"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/agentflow-semantic-model.spec.ts\u00001",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/agentflow/agentflow-semantic-model.spec.ts\u00001",
+      "file": "packages/mermaid/src/diagrams/agentflow/agentflow-semantic-model.spec.ts",
+      "ordinal": 1,
+      "name": "agentflow getSemanticModel() DB surface returns a model with vertices, edges, subGraphs, connectors, diagnostics",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "unassessed",
+      "currentReason": "Agentic AgentflowBody does not retain a diagnostic list",
+      "category": "agentflow-diagnostics"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/agentflow-semantic-model.spec.ts\u00002",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/agentflow/agentflow-semantic-model.spec.ts\u00002",
+      "file": "packages/mermaid/src/diagrams/agentflow/agentflow-semantic-model.spec.ts",
+      "ordinal": 2,
+      "name": "agentflow getSemanticModel() styled-vs-unstyled equivalence produces identical models for styled and unstyled variants of the same diagram",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "unassessed",
+      "currentReason": "Agentic AgentflowBody does not retain a diagnostic list",
+      "category": "agentflow-diagnostics"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/agentflow-shape-catalogue.spec.ts\u00000",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/agentflow/agentflow-shape-catalogue.spec.ts\u00000",
+      "file": "packages/mermaid/src/diagrams/agentflow/agentflow-shape-catalogue.spec.ts",
+      "ordinal": 0,
+      "name": "agentflow shape catalogue carries icon metadata through without selecting an icon shape",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "unassessed",
+      "currentReason": "Agentic AgentflowBody does not retain a diagnostic list",
+      "category": "agentflow-diagnostics"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/agentflow-shape-catalogue.spec.ts\u00001",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/agentflow/agentflow-shape-catalogue.spec.ts\u00001",
+      "file": "packages/mermaid/src/diagrams/agentflow/agentflow-shape-catalogue.spec.ts",
+      "ordinal": 1,
+      "name": "agentflow shape catalogue carries image metadata through without selecting an image shape",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "unassessed",
+      "currentReason": "Agentic AgentflowBody does not retain a diagnostic list",
+      "category": "agentflow-diagnostics"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/agentflow-shape-catalogue.spec.ts\u00003",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/agentflow/agentflow-shape-catalogue.spec.ts\u00003",
+      "file": "packages/mermaid/src/diagrams/agentflow/agentflow-shape-catalogue.spec.ts",
+      "ordinal": 3,
+      "name": "agentflow shape catalogue still reports an explicitly authored out-of-catalogue shape",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "unassessed",
+      "currentReason": "Agentic AgentflowBody does not retain a diagnostic list",
+      "category": "agentflow-diagnostics"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/agentflow-shape-catalogue.spec.ts\u00005",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/agentflow/agentflow-shape-catalogue.spec.ts\u00005",
+      "file": "packages/mermaid/src/diagrams/agentflow/agentflow-shape-catalogue.spec.ts",
+      "ordinal": 5,
+      "name": "agentflow shape catalogue leaves the six domain shapes working",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "unassessed",
+      "currentReason": "Agentic AgentflowBody does not retain a diagnostic list",
+      "category": "agentflow-diagnostics"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/agentflow-shape-catalogue.spec.ts\u00006",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/agentflow/agentflow-shape-catalogue.spec.ts\u00006",
+      "file": "packages/mermaid/src/diagrams/agentflow/agentflow-shape-catalogue.spec.ts",
+      "ordinal": 6,
+      "name": "agentflow shape catalogue treats the [/\u2026/] short form as an input, same as shape: input",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "unassessed",
+      "currentReason": "Agentic AgentflowBody does not retain a diagnostic list",
+      "category": "agentflow-diagnostics"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/diagnostics.spec.ts\u00002",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/agentflow/diagnostics.spec.ts\u00002",
+      "file": "packages/mermaid/src/diagrams/agentflow/diagnostics.spec.ts",
+      "ordinal": 2,
+      "name": "agentflow diagnostic vocabulary actually emits SHAPE_UNSUPPORTED",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "unassessed",
+      "currentReason": "Agentic AgentflowBody does not retain a diagnostic list",
+      "category": "agentflow-diagnostics"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/diagnostics.spec.ts\u00003",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/agentflow/diagnostics.spec.ts\u00003",
+      "file": "packages/mermaid/src/diagrams/agentflow/diagnostics.spec.ts",
+      "ordinal": 3,
+      "name": "agentflow diagnostic vocabulary actually emits SHAPE_REMOVED",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "unassessed",
+      "currentReason": "Agentic AgentflowBody does not retain a diagnostic list",
+      "category": "agentflow-diagnostics"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/diagnostics.spec.ts\u00004",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/agentflow/diagnostics.spec.ts\u00004",
+      "file": "packages/mermaid/src/diagrams/agentflow/diagnostics.spec.ts",
+      "ordinal": 4,
+      "name": "agentflow diagnostic vocabulary actually emits CONTAINMENT_VIOLATION",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "unassessed",
+      "currentReason": "Agentic AgentflowBody does not retain a diagnostic list",
+      "category": "agentflow-diagnostics"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/diagnostics.spec.ts\u00005",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/agentflow/diagnostics.spec.ts\u00005",
+      "file": "packages/mermaid/src/diagrams/agentflow/diagnostics.spec.ts",
+      "ordinal": 5,
+      "name": "agentflow diagnostic vocabulary emits nothing for a clean diagram",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "unassessed",
+      "currentReason": "Agentic AgentflowBody does not retain a diagnostic list",
+      "category": "agentflow-diagnostics"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-containment-cycle.spec.ts\u00002",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/agentflow/parser/agentflow-containment-cycle.spec.ts\u00002",
+      "file": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-containment-cycle.spec.ts",
+      "ordinal": 2,
+      "name": "mutual containment between two flow containers neither container collapsed reports the dropped nesting as a containment violation",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "unassessed",
+      "currentReason": "Agentic AgentflowBody does not retain a diagnostic list",
+      "category": "agentflow-diagnostics"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-flow-metadata.spec.ts\u00003",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/agentflow/parser/agentflow-flow-metadata.spec.ts\u00003",
+      "file": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-flow-metadata.spec.ts",
+      "ordinal": 3,
+      "name": "issue #63: inline @{ } metadata on flow headers carries inline metadata verbatim without validating it (issue #64)",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "unassessed",
+      "currentReason": "Agentic AgentflowBody does not retain a diagnostic list",
+      "category": "agentflow-diagnostics"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00000",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00000",
+      "file": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts",
+      "ordinal": 0,
+      "name": "issue #64: parser does not validate metadata (semantics owns it) metadata is carried, never validated keeps an unknown metadata key on a vertex without warning",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "unassessed",
+      "currentReason": "Agentic AgentflowBody does not retain a diagnostic list",
+      "category": "agentflow-diagnostics"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00001",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00001",
+      "file": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts",
+      "ordinal": 1,
+      "name": "issue #64: parser does not validate metadata (semantics owns it) metadata is carried, never validated keeps an unknown metadata key on a flow without warning",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "unassessed",
+      "currentReason": "Agentic AgentflowBody does not retain a diagnostic list",
+      "category": "agentflow-diagnostics"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00002",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00002",
+      "file": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts",
+      "ordinal": 2,
+      "name": "issue #64: parser does not validate metadata (semantics owns it) metadata is carried, never validated keeps a \"misapplied\" known key (model on a flow-only? no \u2014 execution on a flow) and does not warn",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "unassessed",
+      "currentReason": "Agentic AgentflowBody does not retain a diagnostic list",
+      "category": "agentflow-diagnostics"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00003",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00003",
+      "file": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts",
+      "ordinal": 3,
+      "name": "issue #64: parser does not validate metadata (semantics owns it) metadata is carried, never validated carries arbitrary edge metadata, not just instruction",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "unassessed",
+      "currentReason": "Agentic AgentflowBody does not retain a diagnostic list",
+      "category": "agentflow-diagnostics"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00004",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00004",
+      "file": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts",
+      "ordinal": 4,
+      "name": "issue #64: parser does not validate metadata (semantics owns it) metadata is carried, never validated carries `prompt` as an ordinary unknown key (no alias, no rename, no warning)",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "unassessed",
+      "currentReason": "Agentic AgentflowBody does not retain a diagnostic list",
+      "category": "agentflow-diagnostics"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00005",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00005",
+      "file": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts",
+      "ordinal": 5,
+      "name": "issue #64: parser does not validate metadata (semantics owns it) removed semantic checks no longer fire does not resolve/validate connectorRef",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "unassessed",
+      "currentReason": "Agentic AgentflowBody does not retain a diagnostic list",
+      "category": "agentflow-diagnostics"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00006",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00006",
+      "file": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts",
+      "ordinal": 6,
+      "name": "issue #64: parser does not validate metadata (semantics owns it) removed semantic checks no longer fire does not warn on a flow with no input node",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "unassessed",
+      "currentReason": "Agentic AgentflowBody does not retain a diagnostic list",
+      "category": "agentflow-diagnostics"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00007",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00007",
+      "file": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts",
+      "ordinal": 7,
+      "name": "issue #64: parser does not validate metadata (semantics owns it) removed semantic checks no longer fire does not warn on a duplicate id",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "unassessed",
+      "currentReason": "Agentic AgentflowBody does not retain a diagnostic list",
+      "category": "agentflow-diagnostics"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00008",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00008",
+      "file": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts",
+      "ordinal": 8,
+      "name": "issue #64: parser does not validate metadata (semantics owns it) removed semantic checks no longer fire does not warn on declaring the reserved `connectors` id",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "unassessed",
+      "currentReason": "Agentic AgentflowBody does not retain a diagnostic list",
+      "category": "agentflow-diagnostics"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4Boundary.spec.ts\u00000",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4Boundary.spec.ts\u00000",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4Boundary.spec.ts",
+      "ordinal": 0,
+      "name": "parsing a C4 Boundary should parse a C4 diagram with one Boundary correctly",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4Boundary.spec.ts\u00004",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4Boundary.spec.ts\u00004",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4Boundary.spec.ts",
+      "ordinal": 4,
+      "name": "parsing a C4 Boundary should parse a link",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4Boundary.spec.ts\u00005",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4Boundary.spec.ts\u00005",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4Boundary.spec.ts",
+      "ordinal": 5,
+      "name": "parsing a C4 Boundary should parse tags",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts\u00000",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts\u00000",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts",
+      "ordinal": 0,
+      "name": "parsing a C4 Container should parse a C4 diagram with one Container correctly",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts\u000013",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts\u000013",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts",
+      "ordinal": 13,
+      "name": "parsing a C4 ContainerDb should parse a sprite",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts\u000014",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts\u000014",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts",
+      "ordinal": 14,
+      "name": "parsing a C4 ContainerDb should parse a link",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts\u000015",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts\u000015",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts",
+      "ordinal": 15,
+      "name": "parsing a C4 ContainerDb should parse tags",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts\u000016",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts\u000016",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts",
+      "ordinal": 16,
+      "name": "parsing a C4 ContainerQueue should parse a C4 diagram with one Container correctly",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts\u000021",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts\u000021",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts",
+      "ordinal": 21,
+      "name": "parsing a C4 ContainerQueue should parse a sprite",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts\u000022",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts\u000022",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts",
+      "ordinal": 22,
+      "name": "parsing a C4 ContainerQueue should parse a link",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts\u000023",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts\u000023",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts",
+      "ordinal": 23,
+      "name": "parsing a C4 ContainerQueue should parse tags",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts\u000024",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts\u000024",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts",
+      "ordinal": 24,
+      "name": "parsing a C4 Container_Ext should parse a C4 diagram with one Container correctly",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts\u000029",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts\u000029",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts",
+      "ordinal": 29,
+      "name": "parsing a C4 Container_Ext should parse a sprite",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts\u000030",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts\u000030",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts",
+      "ordinal": 30,
+      "name": "parsing a C4 Container_Ext should parse a link",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts\u000031",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts\u000031",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts",
+      "ordinal": 31,
+      "name": "parsing a C4 Container_Ext should parse tags",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts\u000032",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts\u000032",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts",
+      "ordinal": 32,
+      "name": "parsing a C4 ContainerDb_Ext should parse a C4 diagram with one Container correctly",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts\u000037",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts\u000037",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts",
+      "ordinal": 37,
+      "name": "parsing a C4 ContainerDb_Ext should parse a sprite",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts\u000038",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts\u000038",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts",
+      "ordinal": 38,
+      "name": "parsing a C4 ContainerDb_Ext should parse a link",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts\u000039",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts\u000039",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts",
+      "ordinal": 39,
+      "name": "parsing a C4 ContainerDb_Ext should parse tags",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts\u000040",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts\u000040",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts",
+      "ordinal": 40,
+      "name": "parsing a C4 ContainerQueue_Ext should parse a C4 diagram with one Container correctly",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts\u000045",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts\u000045",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts",
+      "ordinal": 45,
+      "name": "parsing a C4 ContainerQueue_Ext should parse a sprite",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts\u000046",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts\u000046",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts",
+      "ordinal": 46,
+      "name": "parsing a C4 ContainerQueue_Ext should parse a link",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts\u000047",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts\u000047",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts",
+      "ordinal": 47,
+      "name": "parsing a C4 ContainerQueue_Ext should parse tags",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts\u00005",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts\u00005",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts",
+      "ordinal": 5,
+      "name": "parsing a C4 Container should parse a sprite",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts\u00006",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts\u00006",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts",
+      "ordinal": 6,
+      "name": "parsing a C4 Container should parse a link",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts\u00007",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts\u00007",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts",
+      "ordinal": 7,
+      "name": "parsing a C4 Container should parse tags",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts\u00008",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts\u00008",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts",
+      "ordinal": 8,
+      "name": "parsing a C4 ContainerDb should parse a C4 diagram with one Container correctly",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4Person.spec.ts\u00000",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4Person.spec.ts\u00000",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4Person.spec.ts",
+      "ordinal": 0,
+      "name": "parsing a C4 Person should parse a C4 diagram with one Person correctly",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4Person.spec.ts\u00004",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4Person.spec.ts\u00004",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4Person.spec.ts",
+      "ordinal": 4,
+      "name": "parsing a C4 Person should parse a sprite",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4Person.spec.ts\u00005",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4Person.spec.ts\u00005",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4Person.spec.ts",
+      "ordinal": 5,
+      "name": "parsing a C4 Person should parse a link",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4Person.spec.ts\u00006",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4Person.spec.ts\u00006",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4Person.spec.ts",
+      "ordinal": 6,
+      "name": "parsing a C4 Person should parse tags",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4PersonExt.spec.ts\u00000",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4PersonExt.spec.ts\u00000",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4PersonExt.spec.ts",
+      "ordinal": 0,
+      "name": "parsing a C4 Person_Ext should parse a C4 diagram with one Person_Ext correctly",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4PersonExt.spec.ts\u00004",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4PersonExt.spec.ts\u00004",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4PersonExt.spec.ts",
+      "ordinal": 4,
+      "name": "parsing a C4 Person_Ext should parse a sprite",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4PersonExt.spec.ts\u00005",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4PersonExt.spec.ts\u00005",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4PersonExt.spec.ts",
+      "ordinal": 5,
+      "name": "parsing a C4 Person_Ext should parse a link",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4PersonExt.spec.ts\u00006",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4PersonExt.spec.ts\u00006",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4PersonExt.spec.ts",
+      "ordinal": 6,
+      "name": "parsing a C4 Person_Ext should parse tags",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts\u00000",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts\u00000",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts",
+      "ordinal": 0,
+      "name": "parsing a C4 System should parse a C4 diagram with one System correctly",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts\u000011",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts\u000011",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts",
+      "ordinal": 11,
+      "name": "parsing a C4 SystemDb should parse a sprite",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts\u000012",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts\u000012",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts",
+      "ordinal": 12,
+      "name": "parsing a C4 SystemDb should parse a link",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts\u000013",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts\u000013",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts",
+      "ordinal": 13,
+      "name": "parsing a C4 SystemDb should parse tags",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts\u000014",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts\u000014",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts",
+      "ordinal": 14,
+      "name": "parsing a C4 SystemQueue should parse a C4 diagram with one System correctly",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts\u000018",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts\u000018",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts",
+      "ordinal": 18,
+      "name": "parsing a C4 SystemQueue should parse a sprite",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts\u000019",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts\u000019",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts",
+      "ordinal": 19,
+      "name": "parsing a C4 SystemQueue should parse a link",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts\u000020",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts\u000020",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts",
+      "ordinal": 20,
+      "name": "parsing a C4 SystemQueue should parse tags",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts\u000021",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts\u000021",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts",
+      "ordinal": 21,
+      "name": "parsing a C4 System_Ext should parse a C4 diagram with one System correctly",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts\u000025",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts\u000025",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts",
+      "ordinal": 25,
+      "name": "parsing a C4 System_Ext should parse a sprite",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts\u000026",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts\u000026",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts",
+      "ordinal": 26,
+      "name": "parsing a C4 System_Ext should parse a link",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts\u000027",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts\u000027",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts",
+      "ordinal": 27,
+      "name": "parsing a C4 System_Ext should parse tags",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts\u000028",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts\u000028",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts",
+      "ordinal": 28,
+      "name": "parsing a C4 SystemDb_Ext should parse a C4 diagram with one System correctly",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts\u000032",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts\u000032",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts",
+      "ordinal": 32,
+      "name": "parsing a C4 SystemDb_Ext should parse a sprite",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts\u000033",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts\u000033",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts",
+      "ordinal": 33,
+      "name": "parsing a C4 SystemDb_Ext should parse a link",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts\u000034",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts\u000034",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts",
+      "ordinal": 34,
+      "name": "parsing a C4 SystemDb_Ext should parse tags",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts\u000035",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts\u000035",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts",
+      "ordinal": 35,
+      "name": "parsing a C4 SystemQueue_Ext should parse a C4 diagram with one System correctly",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts\u000039",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts\u000039",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts",
+      "ordinal": 39,
+      "name": "parsing a C4 SystemQueue_Ext should parse a sprite",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts\u00004",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts\u00004",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts",
+      "ordinal": 4,
+      "name": "parsing a C4 System should parse a sprite",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts\u000040",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts\u000040",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts",
+      "ordinal": 40,
+      "name": "parsing a C4 SystemQueue_Ext should parse a link",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts\u000041",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts\u000041",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts",
+      "ordinal": 41,
+      "name": "parsing a C4 SystemQueue_Ext should parse tags",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts\u00005",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts\u00005",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts",
+      "ordinal": 5,
+      "name": "parsing a C4 System should parse a link",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts\u00006",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts\u00006",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts",
+      "ordinal": 6,
+      "name": "parsing a C4 System should parse tags",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts\u00007",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts\u00007",
+      "file": "packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts",
+      "ordinal": 7,
+      "name": "parsing a C4 SystemDb should parse a C4 diagram with one System correctly",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps text wrapping as a renderer setting, not per C4 element"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/class/classDiagram.spec.ts\u000026",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/class/classDiagram.spec.ts\u000026",
+      "file": "packages/mermaid/src/diagrams/class/classDiagram.spec.ts",
+      "ordinal": 26,
+      "name": "given a basic class diagram,  when parsing class definition should bind click event on generic class",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "passed",
+      "currentReason": null
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/class/classDiagram.spec.ts\u0000283",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/class/classDiagram.spec.ts\u0000283",
+      "file": "packages/mermaid/src/diagrams/class/classDiagram.spec.ts",
+      "ordinal": 283,
+      "name": "given a basic class diagram,  when parsing class definition should parse diagram with direction",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "a class's domId is Mermaid's renderer identity (with a running counter)"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/flowchart/flowDb-dropped-subgraph-members.spec.ts\u00000",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/flowchart/flowDb-dropped-subgraph-members.spec.ts\u00000",
+      "file": "packages/mermaid/src/diagrams/flowchart/flowDb-dropped-subgraph-members.spec.ts",
+      "ordinal": 0,
+      "name": "members a subgraph loses to an earlier subgraph records a node listed in two unrelated subgraphs",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps a subgraph title's text without recording whether it was written as markdown"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/flowchart/flowDb-dropped-subgraph-members.spec.ts\u00001",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/flowchart/flowDb-dropped-subgraph-members.spec.ts\u00001",
+      "file": "packages/mermaid/src/diagrams/flowchart/flowDb-dropped-subgraph-members.spec.ts",
+      "ordinal": 1,
+      "name": "members a subgraph loses to an earlier subgraph records every shared node of a subgraph, in source order",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps a subgraph title's text without recording whether it was written as markdown"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/flowchart/flowDb-dropped-subgraph-members.spec.ts\u00002",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/flowchart/flowDb-dropped-subgraph-members.spec.ts\u00002",
+      "file": "packages/mermaid/src/diagrams/flowchart/flowDb-dropped-subgraph-members.spec.ts",
+      "ordinal": 2,
+      "name": "members a subgraph loses to an earlier subgraph records nothing for subgraphs that share no node",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps a subgraph title's text without recording whether it was written as markdown"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/flowchart/flowDb-dropped-subgraph-members.spec.ts\u00003",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/flowchart/flowDb-dropped-subgraph-members.spec.ts\u00003",
+      "file": "packages/mermaid/src/diagrams/flowchart/flowDb-dropped-subgraph-members.spec.ts",
+      "ordinal": 3,
+      "name": "members a subgraph loses to an earlier subgraph records nothing for a subgraph nested in another that lists the same node",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps a subgraph title's text without recording whether it was written as markdown"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/flowchart/flowDb-dropped-subgraph-members.spec.ts\u00004",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/flowchart/flowDb-dropped-subgraph-members.spec.ts\u00004",
+      "file": "packages/mermaid/src/diagrams/flowchart/flowDb-dropped-subgraph-members.spec.ts",
+      "ordinal": 4,
+      "name": "members a subgraph loses to an earlier subgraph records nothing when the keeping subgraph is nested deeper in the dropping one",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps a subgraph title's text without recording whether it was written as markdown"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/flowchart/flowDb-dropped-subgraph-members.spec.ts\u00005",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/flowchart/flowDb-dropped-subgraph-members.spec.ts\u00005",
+      "file": "packages/mermaid/src/diagrams/flowchart/flowDb-dropped-subgraph-members.spec.ts",
+      "ordinal": 5,
+      "name": "members a subgraph loses to an earlier subgraph records nothing when a repeated subgraph id lists a node again",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps a subgraph title's text without recording whether it was written as markdown"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/flowchart/flowDb.spec.ts\u000025",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/flowchart/flowDb.spec.ts\u000025",
+      "file": "packages/mermaid/src/diagrams/flowchart/flowDb.spec.ts",
+      "ordinal": 25,
+      "name": "flow db repeated subgraph ids (issue #8326) produces a single group node in getData with both members parented to it",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps a subgraph title's text without recording whether it was written as markdown"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/flowchart/flowDb.spec.ts\u000026",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/flowchart/flowDb.spec.ts\u000026",
+      "file": "packages/mermaid/src/diagrams/flowchart/flowDb.spec.ts",
+      "ordinal": 26,
+      "name": "flow db repeated subgraph ids (issue #8326) applies a class set after a repeated declaration to the merged subgraph",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps a subgraph title's text without recording whether it was written as markdown"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/flowchart/flowDb.spec.ts\u000029",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/flowchart/flowDb.spec.ts\u000029",
+      "file": "packages/mermaid/src/diagrams/flowchart/flowDb.spec.ts",
+      "ordinal": 29,
+      "name": "flow db repeated subgraph ids (issue #8326) flattens a subgraph redeclared inside its own body instead of creating a cycle",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps a subgraph title's text without recording whether it was written as markdown"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/flowchart/flowDb.spec.ts\u000030",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/flowchart/flowDb.spec.ts\u000030",
+      "file": "packages/mermaid/src/diagrams/flowchart/flowDb.spec.ts",
+      "ordinal": 30,
+      "name": "flow db repeated subgraph ids (issue #8326) merges an empty first declaration with a later one containing a nested subgraph",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps a subgraph title's text without recording whether it was written as markdown"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/flowchart/parser/flow-node-data.spec.js\u000029",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/flowchart/parser/flow-node-data.spec.js\u000029",
+      "file": "packages/mermaid/src/diagrams/flowchart/parser/flow-node-data.spec.js",
+      "ordinal": 29,
+      "name": "when parsing directions should handle overriding edge animate again",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid records a written animate: false and an unwritten animate the same way"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js\u00008",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js\u00008",
+      "file": "packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js",
+      "ordinal": 8,
+      "name": "when parsing a gantt diagram it should handle a task definition",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps a task's start as written, not resolved to a date"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js\u00009",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js\u00009",
+      "file": "packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js",
+      "ordinal": 9,
+      "name": "when parsing a gantt diagram it should handle a task with start/end time relative to other tasks",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid keeps a task's start as written, not resolved to a date"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/sequence/keywordActors.spec.ts\u000012",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/sequence/keywordActors.spec.ts\u000012",
+      "file": "packages/mermaid/src/diagrams/sequence/keywordActors.spec.ts",
+      "ordinal": 12,
+      "name": "actor-menu statements still parse parses a properties statement",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "Agentic keeps no actor properties in its render model"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/sequence/keywordActors.spec.ts\u000013",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/sequence/keywordActors.spec.ts\u000013",
+      "file": "packages/mermaid/src/diagrams/sequence/keywordActors.spec.ts",
+      "ordinal": 13,
+      "name": "actor-menu statements still parse parses a details statement",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "Agentic keeps no actor properties in its render model"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js\u00000",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js\u00000",
+      "file": "packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js",
+      "ordinal": 0,
+      "name": "more than one sequence diagram should not have duplicated messages",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "unassessed",
+      "currentReason": "agentic-mermaid keeps no wrap flag unless one was written; Mermaid then reads its configuration",
+      "category": "wrap"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js\u000046",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js\u000046",
+      "file": "packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js",
+      "ordinal": 46,
+      "name": "when parsing a sequenceDiagram should handle notes and messages without wrap specified",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "unassessed",
+      "currentReason": "agentic-mermaid keeps no wrap flag unless one was written; Mermaid then reads its configuration",
+      "category": "wrap"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js\u000048",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js\u000048",
+      "file": "packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js",
+      "ordinal": 48,
+      "name": "when parsing a sequenceDiagram should handle notes and messages with nowrap or line breaks",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "unassessed",
+      "currentReason": "agentic-mermaid keeps no wrap flag unless one was written; Mermaid then reads its configuration",
+      "category": "wrap"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js\u000082",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js\u000082",
+      "file": "packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js",
+      "ordinal": 82,
+      "name": "when parsing a sequenceDiagram should handle properties EXPERIMENTAL: USE WITH CAUTION",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "Agentic keeps no actor properties in its render model"
+    },
+    {
+      "key": "packages/parser/tests/gitGraph.test.ts\u00002",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/gitGraph.test.ts\u00002",
+      "file": "packages/parser/tests/gitGraph.test.ts",
+      "ordinal": 2,
+      "name": "Parsing Commit Statements should parse commits with all properties",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid stores a commit without type: as NORMAL"
+    },
+    {
+      "key": "packages/parser/tests/gitGraph.test.ts\u00004",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/gitGraph.test.ts\u00004",
+      "file": "packages/parser/tests/gitGraph.test.ts",
+      "ordinal": 4,
+      "name": "Parsing Commit Statements should parse commits with only a message and no other properties",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid stores a commit without type: as NORMAL"
+    },
+    {
+      "key": "packages/parser/tests/gitGraph.test.ts\u00006",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/gitGraph.test.ts\u00006",
+      "file": "packages/parser/tests/gitGraph.test.ts",
+      "ordinal": 6,
+      "name": "Parsing Commit Statements should parse multiple commits with different types",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "agentic-mermaid stores a commit without type: as NORMAL"
+    },
+    {
+      "key": "packages/parser/tests/treeView.test.ts\u000018",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/treeView.test.ts\u000018",
+      "file": "packages/parser/tests/treeView.test.ts",
+      "ordinal": 18,
+      "name": "TreeView Parser Structured terminals should handle empty icon()",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "Agentic normalizes empty icon() and icon(none) to the same value"
+    },
+    {
+      "key": "packages/parser/tests/treeView.test.ts\u000020",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/treeView.test.ts\u000020",
+      "file": "packages/parser/tests/treeView.test.ts",
+      "ordinal": 20,
+      "name": "TreeView Parser Structured terminals should handle all annotations in any order",
+      "previousDisposition": "confirmed-absence",
+      "currentDisposition": "confirmed-absence",
+      "currentReason": "Agentic normalizes empty icon() and icon(none) to the same value"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+{"state":{"archive":"reviewed","stage":"frozen"}}
+{"action":"SelectNewBytes","state":{"archive":"new","stage":"requested"}}
+{"action":"Validate","state":{"archive":"new","stage":"rejected"}}

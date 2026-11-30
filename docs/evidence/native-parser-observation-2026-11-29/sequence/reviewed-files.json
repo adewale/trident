@@ -1,0 +1,20 @@
+[
+  {
+    "file": "agentic-observation.mjs",
+    "reviewedSha256": "0355f8d0f1a690c2977433e3a0bfc388034331a203e732fa01a0e086e5e2de79",
+    "liveSha256": "0355f8d0f1a690c2977433e3a0bfc388034331a203e732fa01a0e086e5e2de79",
+    "matchesLive": true
+  },
+  {
+    "file": "agentic-parser.mjs",
+    "reviewedSha256": "b8defa3c0bd31842d984c2ed2e2147fb6554f8cd93592b62967c39fd11a61a53",
+    "liveSha256": "b8defa3c0bd31842d984c2ed2e2147fb6554f8cd93592b62967c39fd11a61a53",
+    "matchesLive": true
+  },
+  {
+    "file": "views/sequence.mjs",
+    "reviewedSha256": "a978eca87ad7742a160aa2eada810bc3c47ed8c88f83ebb0ff514109f306b873",
+    "liveSha256": "a978eca87ad7742a160aa2eada810bc3c47ed8c88f83ebb0ff514109f306b873",
+    "matchesLive": true
+  }
+]

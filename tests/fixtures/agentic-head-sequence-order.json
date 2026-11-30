@@ -1,0 +1,1378 @@
+{
+  "revision": "927b907d79325d8db5b6b892f51fd7b3fd7c94d6",
+  "candidateSha256": "98a0cc422976e479c25010ac3ebfe8b1c08a70ac26470050c6a6f92f8ce984bb",
+  "cases": {
+    "handle-par-over-statements": {
+      "id": "corpus:mermaid-upstream-suite-bench:sequence-upstream-it-should-handle-par-over-statements",
+      "family": "sequence",
+      "source": "sequenceDiagram\npar_over Parallel overlap\nAlice ->> Bob: Message\nNote left of Alice: Alice note\nNote right of Bob: Bob note\nend",
+      "value": {
+        "actors": [
+          {
+            "id": "Alice",
+            "label": "Alice",
+            "type": "participant"
+          },
+          {
+            "id": "Bob",
+            "label": "Bob",
+            "type": "participant"
+          }
+        ],
+        "messages": [
+          {
+            "from": "Alice",
+            "to": "Bob",
+            "label": "Message",
+            "lineStyle": "solid",
+            "startHead": "none",
+            "endHead": "filled",
+            "centralStart": false,
+            "centralEnd": false
+          }
+        ],
+        "blocks": [
+          {
+            "type": "par_over",
+            "label": "Parallel overlap",
+            "startIndex": 0,
+            "endIndex": 0,
+            "dividers": []
+          }
+        ],
+        "notes": [
+          {
+            "actorIds": [
+              "Alice"
+            ],
+            "text": "Alice note",
+            "position": "left",
+            "afterIndex": 0
+          },
+          {
+            "actorIds": [
+              "Bob"
+            ],
+            "text": "Bob note",
+            "position": "right",
+            "afterIndex": 0
+          }
+        ],
+        "activationEvents": [],
+        "boxes": [],
+        "nativeParser": "parseSequenceDiagram",
+        "editingModel": {
+          "kind": "sequence",
+          "participants": [
+            {
+              "id": "Alice",
+              "label": "Alice",
+              "kind": "participant"
+            },
+            {
+              "id": "Bob",
+              "label": "Bob",
+              "kind": "participant"
+            }
+          ],
+          "messages": [],
+          "statements": [
+            {
+              "kind": "fragment",
+              "fragment": {
+                "fragmentKind": "par_over",
+                "label": "Parallel overlap",
+                "branches": [
+                  {
+                    "messages": [
+                      {
+                        "from": "Alice",
+                        "to": "Bob",
+                        "text": "Message",
+                        "style": "sync",
+                        "arrow": "->>"
+                      }
+                    ],
+                    "statements": [
+                      {
+                        "before": 1,
+                        "statement": {
+                          "kind": "note",
+                          "position": "left",
+                          "actorIds": [
+                            "Alice"
+                          ],
+                          "text": "Alice note"
+                        }
+                      },
+                      {
+                        "before": 1,
+                        "statement": {
+                          "kind": "note",
+                          "position": "right",
+                          "actorIds": [
+                            "Bob"
+                          ],
+                          "text": "Bob note"
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "rawLines": [
+                  "par_over Parallel overlap",
+                  "Alice ->> Bob: Message",
+                  "Note left of Alice: Alice note",
+                  "Note right of Bob: Bob note",
+                  "end"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "handle-no-label-opt": {
+      "id": "corpus:mermaid-upstream-suite-bench:sequence-upstream-should-handle-no-label-opt",
+      "family": "sequence",
+      "source": "sequenceDiagram\nAlice->Bob: Hello Bob, how are you?\nopt # comment\nBob-->Alice: I am good thanks!\nend",
+      "value": {
+        "actors": [
+          {
+            "id": "Alice",
+            "label": "Alice",
+            "type": "participant"
+          },
+          {
+            "id": "Bob",
+            "label": "Bob",
+            "type": "participant"
+          }
+        ],
+        "messages": [
+          {
+            "from": "Alice",
+            "to": "Bob",
+            "label": "Hello Bob, how are you?",
+            "lineStyle": "solid",
+            "startHead": "none",
+            "endHead": "none",
+            "centralStart": false,
+            "centralEnd": false
+          },
+          {
+            "from": "Bob",
+            "to": "Alice",
+            "label": "I am good thanks!",
+            "lineStyle": "dashed",
+            "startHead": "none",
+            "endHead": "none",
+            "centralStart": false,
+            "centralEnd": false
+          }
+        ],
+        "blocks": [
+          {
+            "type": "opt",
+            "label": "",
+            "startIndex": 1,
+            "endIndex": 1,
+            "dividers": []
+          }
+        ],
+        "notes": [],
+        "activationEvents": [],
+        "boxes": [],
+        "nativeParser": "parseSequenceDiagram",
+        "editingModel": {
+          "kind": "sequence",
+          "participants": [
+            {
+              "id": "Alice",
+              "label": "Alice",
+              "kind": "participant"
+            },
+            {
+              "id": "Bob",
+              "label": "Bob",
+              "kind": "participant"
+            }
+          ],
+          "messages": [
+            {
+              "from": "Alice",
+              "to": "Bob",
+              "text": "Hello Bob, how are you?",
+              "style": "line",
+              "arrow": "->"
+            }
+          ],
+          "statements": [
+            {
+              "kind": "message",
+              "ref": 0
+            },
+            {
+              "kind": "fragment",
+              "fragment": {
+                "fragmentKind": "opt",
+                "branches": [
+                  {
+                    "messages": [
+                      {
+                        "from": "Bob",
+                        "to": "Alice",
+                        "text": "I am good thanks!",
+                        "style": "line-dashed",
+                        "arrow": "-->"
+                      }
+                    ],
+                    "statements": [
+                      {
+                        "before": 0,
+                        "statement": {
+                          "kind": "opaque-block",
+                          "lines": [
+                            "# comment"
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "rawLines": [
+                  "opt ",
+                  "# comment",
+                  "Bob-->Alice: I am good thanks!",
+                  "end"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "handle-notes-and-messages-with-wrap-specified": {
+      "id": "corpus:mermaid-upstream-suite-bench:sequence-upstream-should-handle-notes-and-messages-with-wrap-specified",
+      "family": "sequence",
+      "source": "sequenceDiagram\nparticipant 1\nparticipant 2\nparticipant 3\nparticipant 4\n1->>2:wrap: single-line text\nnote right of 2:wrap: single-line text\n2->>3:wrap: multiline<br/>text\nnote right of 3:wrap: multiline<br/>text",
+      "value": {
+        "actors": [
+          {
+            "id": "1",
+            "label": "1",
+            "type": "participant"
+          },
+          {
+            "id": "2",
+            "label": "2",
+            "type": "participant"
+          },
+          {
+            "id": "3",
+            "label": "3",
+            "type": "participant"
+          },
+          {
+            "id": "4",
+            "label": "4",
+            "type": "participant"
+          }
+        ],
+        "messages": [
+          {
+            "from": "1",
+            "to": "2",
+            "label": "single-line text",
+            "wrap": true,
+            "lineStyle": "solid",
+            "startHead": "none",
+            "endHead": "filled",
+            "centralStart": false,
+            "centralEnd": false
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "label": "multiline\ntext",
+            "wrap": true,
+            "lineStyle": "solid",
+            "startHead": "none",
+            "endHead": "filled",
+            "centralStart": false,
+            "centralEnd": false
+          }
+        ],
+        "blocks": [],
+        "notes": [
+          {
+            "actorIds": [
+              "2"
+            ],
+            "text": "single-line text",
+            "wrap": true,
+            "position": "right",
+            "afterIndex": 0
+          },
+          {
+            "actorIds": [
+              "3"
+            ],
+            "text": "multiline\ntext",
+            "wrap": true,
+            "position": "right",
+            "afterIndex": 1
+          }
+        ],
+        "activationEvents": [],
+        "boxes": [],
+        "nativeParser": "parseSequenceDiagram",
+        "editingModel": {
+          "kind": "sequence",
+          "participants": [
+            {
+              "id": "1",
+              "label": "1",
+              "kind": "participant"
+            },
+            {
+              "id": "2",
+              "label": "2",
+              "kind": "participant"
+            },
+            {
+              "id": "3",
+              "label": "3",
+              "kind": "participant"
+            },
+            {
+              "id": "4",
+              "label": "4",
+              "kind": "participant"
+            }
+          ],
+          "messages": [
+            {
+              "from": "1",
+              "to": "2",
+              "text": "single-line text",
+              "style": "sync",
+              "wrap": true,
+              "arrow": "->>"
+            },
+            {
+              "from": "2",
+              "to": "3",
+              "text": "multiline<br/>text",
+              "style": "sync",
+              "wrap": true,
+              "arrow": "->>"
+            }
+          ],
+          "statements": [
+            {
+              "kind": "participant",
+              "ref": 0
+            },
+            {
+              "kind": "participant",
+              "ref": 1
+            },
+            {
+              "kind": "participant",
+              "ref": 2
+            },
+            {
+              "kind": "participant",
+              "ref": 3
+            },
+            {
+              "kind": "message",
+              "ref": 0
+            },
+            {
+              "kind": "note",
+              "position": "right",
+              "actorIds": [
+                "2"
+              ],
+              "text": "single-line text",
+              "wrap": true
+            },
+            {
+              "kind": "message",
+              "ref": 1
+            },
+            {
+              "kind": "note",
+              "position": "right",
+              "actorIds": [
+                "3"
+              ],
+              "text": "multiline<br/>text",
+              "wrap": true
+            }
+          ]
+        }
+      }
+    },
+    "handle-notes-and-messages-without-wrap-specified": {
+      "id": "corpus:mermaid-upstream-suite-bench:sequence-upstream-should-handle-notes-and-messages-without-wrap-specified",
+      "family": "sequence",
+      "source": "sequenceDiagram\nparticipant 1\nparticipant 2\nparticipant 3\nparticipant 4\n1->>2: single-line text\nnote right of 2: single-line text\n2->>3:nowrap: single-line text\nnote right of 3:nowrap: single-line text\n3->>4: multiline<br/>text\nnote right of 4: multiline<br/>text\n4->>1:nowrap: multiline<br/>text\nnote right of 1:nowrap: multiline<br/>text",
+      "value": {
+        "actors": [
+          {
+            "id": "1",
+            "label": "1",
+            "type": "participant"
+          },
+          {
+            "id": "2",
+            "label": "2",
+            "type": "participant"
+          },
+          {
+            "id": "3",
+            "label": "3",
+            "type": "participant"
+          },
+          {
+            "id": "4",
+            "label": "4",
+            "type": "participant"
+          }
+        ],
+        "messages": [
+          {
+            "from": "1",
+            "to": "2",
+            "label": "single-line text",
+            "lineStyle": "solid",
+            "startHead": "none",
+            "endHead": "filled",
+            "centralStart": false,
+            "centralEnd": false
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "label": "single-line text",
+            "wrap": false,
+            "lineStyle": "solid",
+            "startHead": "none",
+            "endHead": "filled",
+            "centralStart": false,
+            "centralEnd": false
+          },
+          {
+            "from": "3",
+            "to": "4",
+            "label": "multiline\ntext",
+            "lineStyle": "solid",
+            "startHead": "none",
+            "endHead": "filled",
+            "centralStart": false,
+            "centralEnd": false
+          },
+          {
+            "from": "4",
+            "to": "1",
+            "label": "multiline\ntext",
+            "wrap": false,
+            "lineStyle": "solid",
+            "startHead": "none",
+            "endHead": "filled",
+            "centralStart": false,
+            "centralEnd": false
+          }
+        ],
+        "blocks": [],
+        "notes": [
+          {
+            "actorIds": [
+              "2"
+            ],
+            "text": "single-line text",
+            "position": "right",
+            "afterIndex": 0
+          },
+          {
+            "actorIds": [
+              "3"
+            ],
+            "text": "single-line text",
+            "wrap": false,
+            "position": "right",
+            "afterIndex": 1
+          },
+          {
+            "actorIds": [
+              "4"
+            ],
+            "text": "multiline\ntext",
+            "position": "right",
+            "afterIndex": 2
+          },
+          {
+            "actorIds": [
+              "1"
+            ],
+            "text": "multiline\ntext",
+            "wrap": false,
+            "position": "right",
+            "afterIndex": 3
+          }
+        ],
+        "activationEvents": [],
+        "boxes": [],
+        "nativeParser": "parseSequenceDiagram",
+        "editingModel": {
+          "kind": "sequence",
+          "participants": [
+            {
+              "id": "1",
+              "label": "1",
+              "kind": "participant"
+            },
+            {
+              "id": "2",
+              "label": "2",
+              "kind": "participant"
+            },
+            {
+              "id": "3",
+              "label": "3",
+              "kind": "participant"
+            },
+            {
+              "id": "4",
+              "label": "4",
+              "kind": "participant"
+            }
+          ],
+          "messages": [
+            {
+              "from": "1",
+              "to": "2",
+              "text": "single-line text",
+              "style": "sync",
+              "arrow": "->>"
+            },
+            {
+              "from": "2",
+              "to": "3",
+              "text": "single-line text",
+              "style": "sync",
+              "wrap": false,
+              "arrow": "->>"
+            },
+            {
+              "from": "3",
+              "to": "4",
+              "text": "multiline<br/>text",
+              "style": "sync",
+              "arrow": "->>"
+            },
+            {
+              "from": "4",
+              "to": "1",
+              "text": "multiline<br/>text",
+              "style": "sync",
+              "wrap": false,
+              "arrow": "->>"
+            }
+          ],
+          "statements": [
+            {
+              "kind": "participant",
+              "ref": 0
+            },
+            {
+              "kind": "participant",
+              "ref": 1
+            },
+            {
+              "kind": "participant",
+              "ref": 2
+            },
+            {
+              "kind": "participant",
+              "ref": 3
+            },
+            {
+              "kind": "message",
+              "ref": 0
+            },
+            {
+              "kind": "note",
+              "position": "right",
+              "actorIds": [
+                "2"
+              ],
+              "text": "single-line text"
+            },
+            {
+              "kind": "message",
+              "ref": 1
+            },
+            {
+              "kind": "note",
+              "position": "right",
+              "actorIds": [
+                "3"
+              ],
+              "text": "single-line text",
+              "wrap": false
+            },
+            {
+              "kind": "message",
+              "ref": 2
+            },
+            {
+              "kind": "note",
+              "position": "right",
+              "actorIds": [
+                "4"
+              ],
+              "text": "multiline<br/>text"
+            },
+            {
+              "kind": "message",
+              "ref": 3
+            },
+            {
+              "kind": "note",
+              "position": "right",
+              "actorIds": [
+                "1"
+              ],
+              "text": "multiline<br/>text",
+              "wrap": false
+            }
+          ]
+        }
+      }
+    },
+    "handle-simple-actor-creation": {
+      "id": "corpus:mermaid-upstream-suite-bench:sequence-upstream-should-handle-simple-actor-creation",
+      "family": "sequence",
+      "source": "sequenceDiagram\n  participant a as Alice\n  a ->>b: Hello Bob?\n  create participant c\n  b-->>c: Hello c!\n  c ->> b: Hello b?\n  create actor d as Donald\n  a ->> d: Hello Donald?",
+      "value": {
+        "actors": [
+          {
+            "id": "a",
+            "label": "Alice",
+            "type": "participant"
+          },
+          {
+            "id": "b",
+            "label": "b",
+            "type": "participant"
+          },
+          {
+            "id": "c",
+            "label": "c",
+            "type": "participant",
+            "createMessageIndex": 1
+          },
+          {
+            "id": "d",
+            "label": "Donald",
+            "type": "actor",
+            "createMessageIndex": 3
+          }
+        ],
+        "messages": [
+          {
+            "from": "a",
+            "to": "b",
+            "label": "Hello Bob?",
+            "lineStyle": "solid",
+            "startHead": "none",
+            "endHead": "filled",
+            "centralStart": false,
+            "centralEnd": false
+          },
+          {
+            "from": "b",
+            "to": "c",
+            "label": "Hello c!",
+            "lineStyle": "dashed",
+            "startHead": "none",
+            "endHead": "filled",
+            "centralStart": false,
+            "centralEnd": false
+          },
+          {
+            "from": "c",
+            "to": "b",
+            "label": "Hello b?",
+            "lineStyle": "solid",
+            "startHead": "none",
+            "endHead": "filled",
+            "centralStart": false,
+            "centralEnd": false
+          },
+          {
+            "from": "a",
+            "to": "d",
+            "label": "Hello Donald?",
+            "lineStyle": "solid",
+            "startHead": "none",
+            "endHead": "filled",
+            "centralStart": false,
+            "centralEnd": false
+          }
+        ],
+        "blocks": [],
+        "notes": [],
+        "activationEvents": [],
+        "boxes": [],
+        "nativeParser": "parseSequenceDiagram",
+        "editingModel": {
+          "kind": "sequence",
+          "participants": [
+            {
+              "id": "a",
+              "label": "Alice",
+              "kind": "participant"
+            },
+            {
+              "id": "b",
+              "label": "b",
+              "kind": "participant"
+            },
+            {
+              "id": "c",
+              "label": "c",
+              "kind": "participant"
+            },
+            {
+              "id": "d",
+              "label": "Donald",
+              "kind": "actor"
+            }
+          ],
+          "messages": [
+            {
+              "from": "a",
+              "to": "b",
+              "text": "Hello Bob?",
+              "style": "sync",
+              "arrow": "->>"
+            },
+            {
+              "from": "b",
+              "to": "c",
+              "text": "Hello c!",
+              "style": "reply",
+              "arrow": "-->>"
+            },
+            {
+              "from": "c",
+              "to": "b",
+              "text": "Hello b?",
+              "style": "sync",
+              "arrow": "->>"
+            },
+            {
+              "from": "a",
+              "to": "d",
+              "text": "Hello Donald?",
+              "style": "sync",
+              "arrow": "->>"
+            }
+          ],
+          "statements": [
+            {
+              "kind": "participant",
+              "ref": 0
+            },
+            {
+              "kind": "message",
+              "ref": 0
+            },
+            {
+              "kind": "create",
+              "id": "c",
+              "declaration": "participant",
+              "label": "c"
+            },
+            {
+              "kind": "message",
+              "ref": 1
+            },
+            {
+              "kind": "message",
+              "ref": 2
+            },
+            {
+              "kind": "create",
+              "id": "d",
+              "declaration": "actor",
+              "label": "Donald"
+            },
+            {
+              "kind": "message",
+              "ref": 3
+            }
+          ]
+        }
+      }
+    },
+    "handle-simple-actor-destruction": {
+      "id": "corpus:mermaid-upstream-suite-bench:sequence-upstream-should-handle-simple-actor-destruction",
+      "family": "sequence",
+      "source": "sequenceDiagram\n  participant a as Alice\n  a ->>b: Hello Bob?\n  destroy a\n  b-->>a: Hello Alice!\n  b ->> c: Where is Alice?\n  destroy c\n  b ->> c: Where are you?",
+      "value": {
+        "actors": [
+          {
+            "id": "a",
+            "label": "Alice",
+            "type": "participant",
+            "destroyMessageIndex": 1
+          },
+          {
+            "id": "b",
+            "label": "b",
+            "type": "participant"
+          },
+          {
+            "id": "c",
+            "label": "c",
+            "type": "participant",
+            "destroyMessageIndex": 3
+          }
+        ],
+        "messages": [
+          {
+            "from": "a",
+            "to": "b",
+            "label": "Hello Bob?",
+            "lineStyle": "solid",
+            "startHead": "none",
+            "endHead": "filled",
+            "centralStart": false,
+            "centralEnd": false
+          },
+          {
+            "from": "b",
+            "to": "a",
+            "label": "Hello Alice!",
+            "lineStyle": "dashed",
+            "startHead": "none",
+            "endHead": "filled",
+            "centralStart": false,
+            "centralEnd": false
+          },
+          {
+            "from": "b",
+            "to": "c",
+            "label": "Where is Alice?",
+            "lineStyle": "solid",
+            "startHead": "none",
+            "endHead": "filled",
+            "centralStart": false,
+            "centralEnd": false
+          },
+          {
+            "from": "b",
+            "to": "c",
+            "label": "Where are you?",
+            "lineStyle": "solid",
+            "startHead": "none",
+            "endHead": "filled",
+            "centralStart": false,
+            "centralEnd": false
+          }
+        ],
+        "blocks": [],
+        "notes": [],
+        "activationEvents": [],
+        "boxes": [],
+        "nativeParser": "parseSequenceDiagram",
+        "editingModel": {
+          "kind": "sequence",
+          "participants": [
+            {
+              "id": "a",
+              "label": "Alice",
+              "kind": "participant"
+            },
+            {
+              "id": "b",
+              "label": "b",
+              "kind": "participant"
+            },
+            {
+              "id": "c",
+              "label": "c",
+              "kind": "participant"
+            }
+          ],
+          "messages": [
+            {
+              "from": "a",
+              "to": "b",
+              "text": "Hello Bob?",
+              "style": "sync",
+              "arrow": "->>"
+            },
+            {
+              "from": "b",
+              "to": "a",
+              "text": "Hello Alice!",
+              "style": "reply",
+              "arrow": "-->>"
+            },
+            {
+              "from": "b",
+              "to": "c",
+              "text": "Where is Alice?",
+              "style": "sync",
+              "arrow": "->>"
+            },
+            {
+              "from": "b",
+              "to": "c",
+              "text": "Where are you?",
+              "style": "sync",
+              "arrow": "->>"
+            }
+          ],
+          "statements": [
+            {
+              "kind": "participant",
+              "ref": 0
+            },
+            {
+              "kind": "message",
+              "ref": 0
+            },
+            {
+              "kind": "destroy",
+              "actorId": "a"
+            },
+            {
+              "kind": "message",
+              "ref": 1
+            },
+            {
+              "kind": "message",
+              "ref": 2
+            },
+            {
+              "kind": "destroy",
+              "actorId": "c"
+            },
+            {
+              "kind": "message",
+              "ref": 3
+            }
+          ]
+        }
+      }
+    },
+    "creation-and-destruction-of-the-same-actor": {
+      "id": "corpus:mermaid-upstream-suite-bench:sequence-upstream-should-handle-the-creation-and-destruction-of-the-same-actor",
+      "family": "sequence",
+      "source": "sequenceDiagram\n  a ->>b: Hello Bob?\n  create participant c\n  b ->>c: Hello c!\n  c ->> b: Hello b?\n  destroy c\n  b ->> c : Bye c !",
+      "value": {
+        "actors": [
+          {
+            "id": "a",
+            "label": "a",
+            "type": "participant"
+          },
+          {
+            "id": "b",
+            "label": "b",
+            "type": "participant"
+          },
+          {
+            "id": "c",
+            "label": "c",
+            "type": "participant",
+            "createMessageIndex": 1,
+            "destroyMessageIndex": 3
+          }
+        ],
+        "messages": [
+          {
+            "from": "a",
+            "to": "b",
+            "label": "Hello Bob?",
+            "lineStyle": "solid",
+            "startHead": "none",
+            "endHead": "filled",
+            "centralStart": false,
+            "centralEnd": false
+          },
+          {
+            "from": "b",
+            "to": "c",
+            "label": "Hello c!",
+            "lineStyle": "solid",
+            "startHead": "none",
+            "endHead": "filled",
+            "centralStart": false,
+            "centralEnd": false
+          },
+          {
+            "from": "c",
+            "to": "b",
+            "label": "Hello b?",
+            "lineStyle": "solid",
+            "startHead": "none",
+            "endHead": "filled",
+            "centralStart": false,
+            "centralEnd": false
+          },
+          {
+            "from": "b",
+            "to": "c",
+            "label": "Bye c !",
+            "lineStyle": "solid",
+            "startHead": "none",
+            "endHead": "filled",
+            "centralStart": false,
+            "centralEnd": false
+          }
+        ],
+        "blocks": [],
+        "notes": [],
+        "activationEvents": [],
+        "boxes": [],
+        "nativeParser": "parseSequenceDiagram",
+        "editingModel": {
+          "kind": "sequence",
+          "participants": [
+            {
+              "id": "a",
+              "label": "a",
+              "kind": "participant"
+            },
+            {
+              "id": "b",
+              "label": "b",
+              "kind": "participant"
+            },
+            {
+              "id": "c",
+              "label": "c",
+              "kind": "participant"
+            }
+          ],
+          "messages": [
+            {
+              "from": "a",
+              "to": "b",
+              "text": "Hello Bob?",
+              "style": "sync",
+              "arrow": "->>"
+            },
+            {
+              "from": "b",
+              "to": "c",
+              "text": "Hello c!",
+              "style": "sync",
+              "arrow": "->>"
+            },
+            {
+              "from": "c",
+              "to": "b",
+              "text": "Hello b?",
+              "style": "sync",
+              "arrow": "->>"
+            },
+            {
+              "from": "b",
+              "to": "c",
+              "text": "Bye c !",
+              "style": "sync",
+              "arrow": "->>"
+            }
+          ],
+          "statements": [
+            {
+              "kind": "message",
+              "ref": 0
+            },
+            {
+              "kind": "create",
+              "id": "c",
+              "declaration": "participant",
+              "label": "c"
+            },
+            {
+              "kind": "message",
+              "ref": 1
+            },
+            {
+              "kind": "message",
+              "ref": 2
+            },
+            {
+              "kind": "destroy",
+              "actorId": "c"
+            },
+            {
+              "kind": "message",
+              "ref": 3
+            }
+          ]
+        }
+      }
+    },
+    "nested-fragments-and-activations": {
+      "id": "probe:nested-fragments-and-activations",
+      "family": "sequence",
+      "source": "sequenceDiagram\nloop Outer\nNote over A,B: before\nA->>B: outer\nalt First\nactivate B\nB-->>A: inner\ndeactivate B\nelse Second\nNote right of B: after\nend\nNote left of A: tail\nend",
+      "value": {
+        "actors": [
+          {
+            "id": "A",
+            "label": "A",
+            "type": "participant"
+          },
+          {
+            "id": "B",
+            "label": "B",
+            "type": "participant"
+          }
+        ],
+        "messages": [
+          {
+            "from": "A",
+            "to": "B",
+            "label": "outer",
+            "lineStyle": "solid",
+            "startHead": "none",
+            "endHead": "filled",
+            "centralStart": false,
+            "centralEnd": false
+          },
+          {
+            "from": "B",
+            "to": "A",
+            "label": "inner",
+            "lineStyle": "dashed",
+            "startHead": "none",
+            "endHead": "filled",
+            "centralStart": false,
+            "centralEnd": false
+          }
+        ],
+        "blocks": [
+          {
+            "type": "alt",
+            "label": "First",
+            "startIndex": 1,
+            "endIndex": 1,
+            "dividers": [
+              {
+                "index": 2,
+                "label": "Second"
+              }
+            ]
+          },
+          {
+            "type": "loop",
+            "label": "Outer",
+            "startIndex": 0,
+            "endIndex": 1,
+            "dividers": []
+          }
+        ],
+        "notes": [
+          {
+            "actorIds": [
+              "A",
+              "B"
+            ],
+            "text": "before",
+            "position": "over",
+            "afterIndex": -1
+          },
+          {
+            "actorIds": [
+              "B"
+            ],
+            "text": "after",
+            "position": "right",
+            "afterIndex": 1
+          },
+          {
+            "actorIds": [
+              "A"
+            ],
+            "text": "tail",
+            "position": "left",
+            "afterIndex": 1
+          }
+        ],
+        "activationEvents": [
+          {
+            "actorId": "B",
+            "kind": "activate",
+            "messageIndex": 1
+          },
+          {
+            "actorId": "B",
+            "kind": "deactivate",
+            "messageIndex": 2
+          }
+        ],
+        "boxes": [],
+        "nativeParser": "parseSequenceDiagram",
+        "editingModel": {
+          "kind": "sequence",
+          "participants": [
+            {
+              "id": "A",
+              "label": "A",
+              "kind": "participant"
+            },
+            {
+              "id": "B",
+              "label": "B",
+              "kind": "participant"
+            }
+          ],
+          "messages": [],
+          "statements": [
+            {
+              "kind": "fragment",
+              "fragment": {
+                "fragmentKind": "loop",
+                "label": "Outer",
+                "branches": [
+                  {
+                    "messages": [
+                      {
+                        "from": "A",
+                        "to": "B",
+                        "text": "outer",
+                        "style": "sync",
+                        "arrow": "->>"
+                      }
+                    ],
+                    "statements": [
+                      {
+                        "before": 0,
+                        "statement": {
+                          "kind": "note",
+                          "position": "over",
+                          "actorIds": [
+                            "A",
+                            "B"
+                          ],
+                          "text": "before"
+                        }
+                      },
+                      {
+                        "before": 1,
+                        "statement": {
+                          "kind": "fragment",
+                          "fragment": {
+                            "fragmentKind": "alt",
+                            "label": "First",
+                            "branches": [
+                              {
+                                "messages": [
+                                  {
+                                    "from": "B",
+                                    "to": "A",
+                                    "text": "inner",
+                                    "style": "reply",
+                                    "arrow": "-->>"
+                                  }
+                                ],
+                                "statements": [
+                                  {
+                                    "before": 0,
+                                    "statement": {
+                                      "kind": "activation",
+                                      "actorId": "B",
+                                      "activate": true,
+                                      "rawLine": "activate B"
+                                    }
+                                  },
+                                  {
+                                    "before": 1,
+                                    "statement": {
+                                      "kind": "activation",
+                                      "actorId": "B",
+                                      "activate": false,
+                                      "rawLine": "deactivate B"
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "label": "Second",
+                                "messages": [],
+                                "statements": [
+                                  {
+                                    "before": 0,
+                                    "statement": {
+                                      "kind": "note",
+                                      "position": "right",
+                                      "actorIds": [
+                                        "B"
+                                      ],
+                                      "text": "after"
+                                    }
+                                  }
+                                ]
+                              }
+                            ],
+                            "rawLines": [
+                              "alt First",
+                              "activate B",
+                              "B-->>A: inner",
+                              "deactivate B",
+                              "else Second",
+                              "Note right of B: after",
+                              "end"
+                            ]
+                          }
+                        }
+                      },
+                      {
+                        "before": 1,
+                        "statement": {
+                          "kind": "note",
+                          "position": "left",
+                          "actorIds": [
+                            "A"
+                          ],
+                          "text": "tail"
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "rawLines": [
+                  "loop Outer",
+                  "Note over A,B: before",
+                  "A->>B: outer",
+                  "alt First",
+                  "activate B",
+                  "B-->>A: inner",
+                  "deactivate B",
+                  "else Second",
+                  "Note right of B: after",
+                  "end",
+                  "Note left of A: tail",
+                  "end"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

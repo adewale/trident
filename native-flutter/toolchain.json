@@ -4,6 +4,6 @@
   "engineRevision": "cf636b1dfb818dd6a3ff16e390e93b1a036969c8",
   "dart": "3.13.7",
   "package": "mermaid_flutter",
-  "packageVersion": "0.3.2",
+  "packageVersion": "0.5.0",
   "target": "lib/davebench_worker.dart"
 }

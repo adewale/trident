@@ -1,0 +1,50 @@
+{
+  "variant": "baseline71",
+  "method": "Exact original pinned callback getter assertions, actual public SDK artifacts, isolated baseline/current Trident view closures. No source rewriting or live worker mutation.",
+  "passed": 0,
+  "failed": 6,
+  "rows": [
+    {
+      "artifact": "frozen927",
+      "revision": "927b907d79325d8db5b6b892f51fd7b3fd7c94d6",
+      "name": "original: should handle special characters in loop",
+      "status": "failed",
+      "reason": "unsupported: Agentic records an empty block and a block holding one message the same way"
+    },
+    {
+      "artifact": "frozen927",
+      "revision": "927b907d79325d8db5b6b892f51fd7b3fd7c94d6",
+      "name": "original: should handle special characters in opt",
+      "status": "failed",
+      "reason": "unsupported: Agentic records an empty block and a block holding one message the same way"
+    },
+    {
+      "artifact": "frozen927",
+      "revision": "927b907d79325d8db5b6b892f51fd7b3fd7c94d6",
+      "name": "original: should handle no-label opt",
+      "status": "failed",
+      "reason": "unsupported: Agentic records an empty block and a block holding one message the same way"
+    },
+    {
+      "artifact": "localE78",
+      "revision": "e78e68a7448b13ff54668578e9b29ca8b59f4b6c",
+      "name": "original: should handle special characters in loop",
+      "status": "failed",
+      "reason": "unsupported: Agentic records an empty block and a block holding one message the same way"
+    },
+    {
+      "artifact": "localE78",
+      "revision": "e78e68a7448b13ff54668578e9b29ca8b59f4b6c",
+      "name": "original: should handle special characters in opt",
+      "status": "failed",
+      "reason": "unsupported: Agentic records an empty block and a block holding one message the same way"
+    },
+    {
+      "artifact": "localE78",
+      "revision": "e78e68a7448b13ff54668578e9b29ca8b59f4b6c",
+      "name": "original: should handle no-label opt",
+      "status": "failed",
+      "reason": "unsupported: Agentic records an empty block and a block holding one message the same way"
+    }
+  ]
+}

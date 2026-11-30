@@ -1,0 +1,128 @@
+{
+  "protocol": "released-agentic-class-binding-verification-v1",
+  "artifact": {
+    "version": "0.5.6",
+    "integrity": "sha512-fHA2btF+GZ6s+AInzOJFzQQOCRX1ntFG94fpmu68TECTXg5iTOeDiVvhT6AhyALXtcDCpr51EfJFGipjq642TQ==",
+    "moduleSha256": "01c277a6b3e55bf99d313e9ce0aea0860f46f80f5a09f74913007d0915028fdf",
+    "installedClosureSha256": "6f991b2cefdc2f4bafd3f40c7b25281d1e2dc64ac50ab37b5336613f51fd286d",
+    "rootModuleSha256": "5d910ddc4658b2c0423c390e206aa36ce31eb7873f0d0bb558ea609c255499f1"
+  },
+  "controlIdentity": "d6bbcec309497611a9283f74f1d3dc3d79c75bf908a6dc936b525a4a29061848",
+  "file": "packages/mermaid/src/diagrams/class/classDiagram-styles.spec.js",
+  "controlCounts": {
+    "passed": 10,
+    "failed": 0,
+    "unsupported": 0,
+    "trident-blocked": 0,
+    "reference-unqualified": 0,
+    "upstream-skipped": 0,
+    "upstream-expected-failure": 0
+  },
+  "candidateCounts": {
+    "passed": 9,
+    "failed": 1,
+    "unsupported": 0,
+    "trident-blocked": 0,
+    "reference-unqualified": 0,
+    "upstream-skipped": 0,
+    "upstream-expected-failure": 0
+  },
+  "targetRecords": [
+    {
+      "key": "packages/mermaid/src/diagrams/class/classDiagram-styles.spec.js\u00008",
+      "ordinal": 8,
+      "file": "packages/mermaid/src/diagrams/class/classDiagram-styles.spec.js",
+      "name": "class diagram,  when parsing data from a classDiagram it should properly assign styles from a class defined inside the diagram",
+      "status": "passed",
+      "calls": 2,
+      "rejections": 0
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/class/classDiagram-styles.spec.js\u00009",
+      "ordinal": 9,
+      "file": "packages/mermaid/src/diagrams/class/classDiagram-styles.spec.js",
+      "name": "class diagram,  when parsing data from a classDiagram it should properly assign multiple classes and styles from classes defined inside the diagram",
+      "status": "failed",
+      "calls": 2,
+      "rejections": 0,
+      "reason": "AssertionError: expected [ 'stroke:#333', 'stroke-width:6px' ] to strictly equal [ 'fill:#f9f', 'stroke:#333', \u2026(1) ]\n    at /workspace/mermaid/packages/mermaid/src/diagrams/class/classDiagram-styles.spec.js:111:52\n    at file:///workspace/fidelity-runtime/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///workspace/fidelity-runtime/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///workspace/fidelity-runtime/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///workspace/fidelity-runtime/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///workspace/fidelity-runtime/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///workspace/fidelity-runtime/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///workspace/fidelity-runtime/node_modules/@vitest/runner/dist/chunk-"
+    }
+  ],
+  "interpretation": "Both unknown callbacks now assessed; ordinal8 passes, ordinal9 retains released native replacement semantics and fails the original fill-style assertion.",
+  "focusedTests": {
+    "passed": 78,
+    "failed": 0,
+    "assertions": 446
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "60382b2981d1a7c5799c54bddb32c713f36e639759692fb1783bf261129926c1"
+    },
+    {
+      "path": "green-final.log",
+      "sha256": "d3675f632397e020293b205a1990eae4dc1c1799e40730316564a90201362771"
+    },
+    {
+      "path": "green-runtime-entry.log",
+      "sha256": "e2721061350959305fc1b5df2bf7b1fb0ad6ef6426a87b3c729defb9cb524e89"
+    },
+    {
+      "path": "lint-final.log",
+      "sha256": "c31c616a13da0ef61872fc1e56c9a05f31b012123c6ee14788ae308ff7180191"
+    },
+    {
+      "path": "native-captures.json.gz",
+      "sha256": "61d20f50a2fe05ae89e9635dc83cb92a6d7248c9b8b1d271a9da882cb0472046"
+    },
+    {
+      "path": "pinned-results.json.gz",
+      "sha256": "aff2292e4cc0212d4a6769af325084811b3ff27705ef36985140203cd885badf"
+    },
+    {
+      "path": "pinned.log",
+      "sha256": "1b2dc56298543bb45cfb3a8c72d449ee3574b463bf8c7a9eb7eb228d5a4c6eb2"
+    },
+    {
+      "path": "red.log",
+      "sha256": "5af4a56a82b5c4d12fddd70b6e38fa3d6c9b8de3d52dfce71afa846b0ec2108a"
+    },
+    {
+      "path": "reproduce.sh",
+      "sha256": "70a550a637b1889018f5a84d86a31a64ade8166e2416a84b2542c0dc1c345b0a"
+    },
+    {
+      "path": "smoke.json",
+      "sha256": "2139c09fe826b4433d49760c2918670472fcb5a0cf3ad1e85897855fd9edb5b4"
+    },
+    {
+      "path": "typecheck-final.log",
+      "sha256": "d76793afbbb0f20c1a50a08831428a5f8dc627169847d9278a96cfc6079c70e0"
+    },
+    {
+      "path": "verify.py",
+      "sha256": "11c35a7c395f33a0d2fdfdf1778fb69d53e1a9866bc67e72f831cc85ca67bd7c"
+    },
+    {
+      "path": "../../../../tests/fixtures/agentic-stable-class-observation-models.json",
+      "sha256": "bc9b6f5009c1279e8ccd020167fc53287881df5075113a868f7b4b60f780730f"
+    },
+    {
+      "path": "../../../../tests/fidelity-agentic-stable-class-observation.test.ts",
+      "sha256": "9ffe22576b7ef7448d4a37261aabda6c6e7ef42034af3703cfb09b06d7b2a3dc"
+    },
+    {
+      "path": "../../../../unified/mermaid-fidelity/views/misc.mjs",
+      "sha256": "fdf59e57f5b1fbfc9cfb0eb129375601669dfe45e60c89494fbb0e466479272a"
+    },
+    {
+      "path": "../../../../unified/mermaid-fidelity/views/agentic-class-order.mjs",
+      "sha256": "7b34173617d3b177edf580047fda75b794fee766305ae9ed4e24503e563cebcc"
+    },
+    {
+      "path": "../../../../unified/mermaid-fidelity/runtime.ts",
+      "sha256": "ed4c4ee4b458c34a2f68c0bc0236f692d6b34c8dee17c79d45298838b5d0fe59"
+    }
+  ],
+  "limits": "One original pinned style file, released0.5.6 only. Raw stack/cache paths are historical observations, not portable dependencies. Other artifacts/full-cohort metrics are collected separately."
+}

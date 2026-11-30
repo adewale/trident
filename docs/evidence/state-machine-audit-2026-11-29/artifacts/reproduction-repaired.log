@@ -1,0 +1,22 @@
+{
+  "directory": "/workspace/trident-audit/artifacts/reproduction-yjVTwn",
+  "provenance": {
+    "requestedRevision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "admitted": false,
+    "error": "Frozen artifact validation failed (not reacquired): Error: Frozen candidate source revision differs from the requested source revision"
+  },
+  "race": {
+    "pin": "b1eb21a815fd4ab61de38c93d2e916a2932a7955",
+    "sequential": true,
+    "concurrent": [
+      {
+        "status": "fulfilled",
+        "reviewed": true
+      },
+      {
+        "status": "rejected",
+        "error": "Error: git failed (128); /workspace/trident-audit/artifacts/reproduction-yjVTwn/concurrent-cache/extra-source/orbiter-python@b1eb21a815fd4ab61de38c93d2e916a2932a7955/acquisition.log\nfatal: cannot copy '/usr/local/share/git-core/templates/hooks/applypatch-msg.sample' to '/workspace/trident-audit/artifacts/reproduction-yjVTwn/concurrent-cache/extra-source/orbiter-python@b1eb21a815fd4ab61de38c93d2e916a2932a7955/source/.git/hooks/applypatch-msg.sample': File exists\n"
+      }
+    ]
+  }
+}

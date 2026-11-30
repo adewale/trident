@@ -1,0 +1,1679 @@
+{
+  "artifact": {
+    "version": "0.5.6",
+    "integrity": "sha512-fHA2btF+GZ6s+AInzOJFzQQOCRX1ntFG94fpmu68TECTXg5iTOeDiVvhT6AhyALXtcDCpr51EfJFGipjq642TQ==",
+    "moduleSha256": "01c277a6b3e55bf99d313e9ce0aea0860f46f80f5a09f74913007d0915028fdf",
+    "installedClosureSha256": "6f991b2cefdc2f4bafd3f40c7b25281d1e2dc64ac50ab37b5336613f51fd286d",
+    "rootModuleSha256": "5d910ddc4658b2c0423c390e206aa36ce31eb7873f0d0bb558ea609c255499f1"
+  },
+  "contract": "Root public withParserObservation around successful renderMermaidASCII; paired with the original core editing model for the exact same source. Output text is not parsed.",
+  "cases": {
+    "exactOne": {
+      "source": "classDiagram\nclass Class01:::pink\n classDef pink fill:#f9f,stroke:#333,stroke-width:6px",
+      "sourceSha256": "95e3c4b910f8f7b5c6a100fe9fce15bfeacdc09155775a354891111334ca1981",
+      "body": {
+        "kind": "class",
+        "classes": [
+          {
+            "id": "Class01",
+            "members": [],
+            "className": "pink"
+          }
+        ],
+        "relations": [],
+        "notes": [],
+        "classDefs": {
+          "pink": {
+            "fill": "#f9f",
+            "stroke": "#333",
+            "stroke-width": "6px"
+          }
+        }
+      },
+      "observation": {
+        "protocol": "agentic-parser-observation-v1",
+        "family": "class",
+        "operation": "renderMermaidASCII",
+        "events": [
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "header",
+            "text": "classDiagram",
+            "source": {
+              "line": 1,
+              "column": 1,
+              "offset": 0,
+              "endOffset": 12,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "class",
+            "text": "class Class01:::pink",
+            "source": {
+              "line": 2,
+              "column": 1,
+              "offset": 13,
+              "endOffset": 33,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "classDef",
+            "text": "classDef pink fill:#f9f,stroke:#333,stroke-width:6px",
+            "source": {
+              "line": 3,
+              "column": 1,
+              "offset": 34,
+              "endOffset": 86,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "header",
+            "text": "classDiagram",
+            "source": {
+              "line": 1,
+              "column": 1,
+              "offset": 0,
+              "endOffset": 12,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "class",
+            "text": "class Class01:::pink",
+            "source": {
+              "line": 2,
+              "column": 1,
+              "offset": 13,
+              "endOffset": 33,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "classDef",
+            "text": "classDef pink fill:#f9f,stroke:#333,stroke-width:6px",
+            "source": {
+              "line": 3,
+              "column": 1,
+              "offset": 34,
+              "endOffset": 86,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "mutation",
+            "kind": "add-class",
+            "value": {
+              "id": "Class01",
+              "label": "Class01",
+              "attributes": [],
+              "methods": []
+            }
+          },
+          {
+            "family": "class",
+            "unit": "mutation",
+            "kind": "declare-class",
+            "value": {
+              "id": "Class01",
+              "label": "Class01",
+              "attributes": [],
+              "methods": [],
+              "className": "pink"
+            },
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "mutation",
+            "kind": "define-class",
+            "value": {
+              "name": "pink",
+              "props": {
+                "fill": "#f9f",
+                "stroke": "#333",
+                "stroke-width": "6px"
+              }
+            }
+          }
+        ]
+      },
+      "rendererReturnedText": true
+    },
+    "exactMultiple": {
+      "source": "classDiagram\nclass Class01:::pink\n cssClass \"Class01\" bold\n classDef pink fill:#f9f\n classDef bold stroke:#333,stroke-width:6px",
+      "sourceSha256": "e9536acad8fd32c84e4e05cfb5731cfc0f8a6a3ea31cb78794ef5f1461d69ab7",
+      "body": {
+        "kind": "class",
+        "classes": [
+          {
+            "id": "Class01",
+            "members": [],
+            "className": "bold"
+          }
+        ],
+        "relations": [],
+        "notes": [],
+        "classDefs": {
+          "pink": {
+            "fill": "#f9f"
+          },
+          "bold": {
+            "stroke": "#333",
+            "stroke-width": "6px"
+          }
+        }
+      },
+      "observation": {
+        "protocol": "agentic-parser-observation-v1",
+        "family": "class",
+        "operation": "renderMermaidASCII",
+        "events": [
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "header",
+            "text": "classDiagram",
+            "source": {
+              "line": 1,
+              "column": 1,
+              "offset": 0,
+              "endOffset": 12,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "class",
+            "text": "class Class01:::pink",
+            "source": {
+              "line": 2,
+              "column": 1,
+              "offset": 13,
+              "endOffset": 33,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "assignment",
+            "text": "cssClass \"Class01\" bold",
+            "source": {
+              "line": 3,
+              "column": 1,
+              "offset": 34,
+              "endOffset": 57,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "classDef",
+            "text": "classDef pink fill:#f9f",
+            "source": {
+              "line": 4,
+              "column": 1,
+              "offset": 58,
+              "endOffset": 81,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "classDef",
+            "text": "classDef bold stroke:#333,stroke-width:6px",
+            "source": {
+              "line": 5,
+              "column": 1,
+              "offset": 82,
+              "endOffset": 124,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "header",
+            "text": "classDiagram",
+            "source": {
+              "line": 1,
+              "column": 1,
+              "offset": 0,
+              "endOffset": 12,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "class",
+            "text": "class Class01:::pink",
+            "source": {
+              "line": 2,
+              "column": 1,
+              "offset": 13,
+              "endOffset": 33,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "assignment",
+            "text": "cssClass \"Class01\" bold",
+            "source": {
+              "line": 3,
+              "column": 1,
+              "offset": 34,
+              "endOffset": 57,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "classDef",
+            "text": "classDef pink fill:#f9f",
+            "source": {
+              "line": 4,
+              "column": 1,
+              "offset": 58,
+              "endOffset": 81,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "classDef",
+            "text": "classDef bold stroke:#333,stroke-width:6px",
+            "source": {
+              "line": 5,
+              "column": 1,
+              "offset": 82,
+              "endOffset": 124,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "mutation",
+            "kind": "add-class",
+            "value": {
+              "id": "Class01",
+              "label": "Class01",
+              "attributes": [],
+              "methods": []
+            }
+          },
+          {
+            "family": "class",
+            "unit": "mutation",
+            "kind": "declare-class",
+            "value": {
+              "id": "Class01",
+              "label": "Class01",
+              "attributes": [],
+              "methods": [],
+              "className": "pink"
+            },
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "mutation",
+            "kind": "define-class",
+            "value": {
+              "name": "pink",
+              "props": {
+                "fill": "#f9f"
+              }
+            }
+          },
+          {
+            "family": "class",
+            "unit": "mutation",
+            "kind": "define-class",
+            "value": {
+              "name": "bold",
+              "props": {
+                "stroke": "#333",
+                "stroke-width": "6px"
+              }
+            }
+          }
+        ]
+      },
+      "rendererReturnedText": true
+    },
+    "definitionBeforeAssignment": {
+      "source": "classDiagram\nclassDef pink fill:#f9f\nclass A:::pink",
+      "sourceSha256": "bf48349892854b267b735b618c12c8081cd7e101bc0fe4560e1ffe8dda81e12c",
+      "body": {
+        "kind": "class",
+        "classes": [
+          {
+            "id": "A",
+            "members": [],
+            "className": "pink"
+          }
+        ],
+        "relations": [],
+        "notes": [],
+        "classDefs": {
+          "pink": {
+            "fill": "#f9f"
+          }
+        }
+      },
+      "observation": {
+        "protocol": "agentic-parser-observation-v1",
+        "family": "class",
+        "operation": "renderMermaidASCII",
+        "events": [
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "header",
+            "text": "classDiagram",
+            "source": {
+              "line": 1,
+              "column": 1,
+              "offset": 0,
+              "endOffset": 12,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "classDef",
+            "text": "classDef pink fill:#f9f",
+            "source": {
+              "line": 2,
+              "column": 1,
+              "offset": 13,
+              "endOffset": 36,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "class",
+            "text": "class A:::pink",
+            "source": {
+              "line": 3,
+              "column": 1,
+              "offset": 37,
+              "endOffset": 51,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "header",
+            "text": "classDiagram",
+            "source": {
+              "line": 1,
+              "column": 1,
+              "offset": 0,
+              "endOffset": 12,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "classDef",
+            "text": "classDef pink fill:#f9f",
+            "source": {
+              "line": 2,
+              "column": 1,
+              "offset": 13,
+              "endOffset": 36,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "class",
+            "text": "class A:::pink",
+            "source": {
+              "line": 3,
+              "column": 1,
+              "offset": 37,
+              "endOffset": 51,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "mutation",
+            "kind": "define-class",
+            "value": {
+              "name": "pink",
+              "props": {
+                "fill": "#f9f"
+              }
+            }
+          },
+          {
+            "family": "class",
+            "unit": "mutation",
+            "kind": "add-class",
+            "value": {
+              "id": "A",
+              "label": "A",
+              "attributes": [],
+              "methods": []
+            }
+          },
+          {
+            "family": "class",
+            "unit": "mutation",
+            "kind": "declare-class",
+            "value": {
+              "id": "A",
+              "label": "A",
+              "attributes": [],
+              "methods": [],
+              "className": "pink"
+            },
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          }
+        ]
+      },
+      "rendererReturnedText": true
+    },
+    "repeatedDefinitions": {
+      "source": "classDiagram\nclass A:::pink\nclassDef pink fill:red\nclassDef pink stroke:blue",
+      "sourceSha256": "6e512e7cc64565a801c0b5377085a72f62cdc83c4b81f7e6621b13397eed285b",
+      "body": {
+        "kind": "class",
+        "classes": [
+          {
+            "id": "A",
+            "members": [],
+            "className": "pink"
+          }
+        ],
+        "relations": [],
+        "notes": [],
+        "classDefs": {
+          "pink": {
+            "fill": "red",
+            "stroke": "blue"
+          }
+        }
+      },
+      "observation": {
+        "protocol": "agentic-parser-observation-v1",
+        "family": "class",
+        "operation": "renderMermaidASCII",
+        "events": [
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "header",
+            "text": "classDiagram",
+            "source": {
+              "line": 1,
+              "column": 1,
+              "offset": 0,
+              "endOffset": 12,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "class",
+            "text": "class A:::pink",
+            "source": {
+              "line": 2,
+              "column": 1,
+              "offset": 13,
+              "endOffset": 27,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "classDef",
+            "text": "classDef pink fill:red",
+            "source": {
+              "line": 3,
+              "column": 1,
+              "offset": 28,
+              "endOffset": 50,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "classDef",
+            "text": "classDef pink stroke:blue",
+            "source": {
+              "line": 4,
+              "column": 1,
+              "offset": 51,
+              "endOffset": 76,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "header",
+            "text": "classDiagram",
+            "source": {
+              "line": 1,
+              "column": 1,
+              "offset": 0,
+              "endOffset": 12,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "class",
+            "text": "class A:::pink",
+            "source": {
+              "line": 2,
+              "column": 1,
+              "offset": 13,
+              "endOffset": 27,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "classDef",
+            "text": "classDef pink fill:red",
+            "source": {
+              "line": 3,
+              "column": 1,
+              "offset": 28,
+              "endOffset": 50,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "classDef",
+            "text": "classDef pink stroke:blue",
+            "source": {
+              "line": 4,
+              "column": 1,
+              "offset": 51,
+              "endOffset": 76,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "mutation",
+            "kind": "add-class",
+            "value": {
+              "id": "A",
+              "label": "A",
+              "attributes": [],
+              "methods": []
+            }
+          },
+          {
+            "family": "class",
+            "unit": "mutation",
+            "kind": "declare-class",
+            "value": {
+              "id": "A",
+              "label": "A",
+              "attributes": [],
+              "methods": [],
+              "className": "pink"
+            },
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "mutation",
+            "kind": "define-class",
+            "value": {
+              "name": "pink",
+              "props": {
+                "fill": "red"
+              }
+            }
+          },
+          {
+            "family": "class",
+            "unit": "mutation",
+            "kind": "define-class",
+            "value": {
+              "name": "pink",
+              "props": {
+                "stroke": "blue"
+              }
+            }
+          }
+        ]
+      },
+      "rendererReturnedText": true
+    },
+    "inlineBeforeDefinition": {
+      "source": "classDiagram\nclass A:::pink\nstyle A stroke:blue\nclassDef pink fill:red",
+      "sourceSha256": "aa565a8b988c38394e3ecbec35e7ee2c43a3a8de3bfaed89cbe179415cc96d81",
+      "body": {
+        "kind": "class",
+        "classes": [
+          {
+            "id": "A",
+            "members": [],
+            "className": "pink",
+            "style": {
+              "stroke": "blue"
+            }
+          }
+        ],
+        "relations": [],
+        "notes": [],
+        "classDefs": {
+          "pink": {
+            "fill": "red"
+          }
+        }
+      },
+      "observation": {
+        "protocol": "agentic-parser-observation-v1",
+        "family": "class",
+        "operation": "renderMermaidASCII",
+        "events": [
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "header",
+            "text": "classDiagram",
+            "source": {
+              "line": 1,
+              "column": 1,
+              "offset": 0,
+              "endOffset": 12,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "class",
+            "text": "class A:::pink",
+            "source": {
+              "line": 2,
+              "column": 1,
+              "offset": 13,
+              "endOffset": 27,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "style",
+            "text": "style A stroke:blue",
+            "source": {
+              "line": 3,
+              "column": 1,
+              "offset": 28,
+              "endOffset": 47,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "classDef",
+            "text": "classDef pink fill:red",
+            "source": {
+              "line": 4,
+              "column": 1,
+              "offset": 48,
+              "endOffset": 70,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "header",
+            "text": "classDiagram",
+            "source": {
+              "line": 1,
+              "column": 1,
+              "offset": 0,
+              "endOffset": 12,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "class",
+            "text": "class A:::pink",
+            "source": {
+              "line": 2,
+              "column": 1,
+              "offset": 13,
+              "endOffset": 27,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "style",
+            "text": "style A stroke:blue",
+            "source": {
+              "line": 3,
+              "column": 1,
+              "offset": 28,
+              "endOffset": 47,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "classDef",
+            "text": "classDef pink fill:red",
+            "source": {
+              "line": 4,
+              "column": 1,
+              "offset": 48,
+              "endOffset": 70,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "mutation",
+            "kind": "add-class",
+            "value": {
+              "id": "A",
+              "label": "A",
+              "attributes": [],
+              "methods": []
+            }
+          },
+          {
+            "family": "class",
+            "unit": "mutation",
+            "kind": "declare-class",
+            "value": {
+              "id": "A",
+              "label": "A",
+              "attributes": [],
+              "methods": [],
+              "className": "pink"
+            },
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "mutation",
+            "kind": "set-style",
+            "value": {
+              "id": "A",
+              "label": "A",
+              "attributes": [],
+              "methods": [],
+              "className": "pink",
+              "inlineStyle": {
+                "stroke": "blue"
+              }
+            }
+          },
+          {
+            "family": "class",
+            "unit": "mutation",
+            "kind": "define-class",
+            "value": {
+              "name": "pink",
+              "props": {
+                "fill": "red"
+              }
+            }
+          }
+        ]
+      },
+      "rendererReturnedText": true
+    },
+    "interleavedAssignment": {
+      "source": "classDiagram\nclass A:::pink\nclassDef pink fill:red\ncssClass \"A\" bold\nclassDef bold stroke:blue",
+      "sourceSha256": "0520da0b02e97a9c07aff4d97dcdfe4d050c1750c83f527d9d0f3fb298e38a3f",
+      "body": {
+        "kind": "class",
+        "classes": [
+          {
+            "id": "A",
+            "members": [],
+            "className": "bold"
+          }
+        ],
+        "relations": [],
+        "notes": [],
+        "classDefs": {
+          "pink": {
+            "fill": "red"
+          },
+          "bold": {
+            "stroke": "blue"
+          }
+        }
+      },
+      "observation": {
+        "protocol": "agentic-parser-observation-v1",
+        "family": "class",
+        "operation": "renderMermaidASCII",
+        "events": [
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "header",
+            "text": "classDiagram",
+            "source": {
+              "line": 1,
+              "column": 1,
+              "offset": 0,
+              "endOffset": 12,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "class",
+            "text": "class A:::pink",
+            "source": {
+              "line": 2,
+              "column": 1,
+              "offset": 13,
+              "endOffset": 27,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "classDef",
+            "text": "classDef pink fill:red",
+            "source": {
+              "line": 3,
+              "column": 1,
+              "offset": 28,
+              "endOffset": 50,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "assignment",
+            "text": "cssClass \"A\" bold",
+            "source": {
+              "line": 4,
+              "column": 1,
+              "offset": 51,
+              "endOffset": 68,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "classDef",
+            "text": "classDef bold stroke:blue",
+            "source": {
+              "line": 5,
+              "column": 1,
+              "offset": 69,
+              "endOffset": 94,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "header",
+            "text": "classDiagram",
+            "source": {
+              "line": 1,
+              "column": 1,
+              "offset": 0,
+              "endOffset": 12,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "class",
+            "text": "class A:::pink",
+            "source": {
+              "line": 2,
+              "column": 1,
+              "offset": 13,
+              "endOffset": 27,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "classDef",
+            "text": "classDef pink fill:red",
+            "source": {
+              "line": 3,
+              "column": 1,
+              "offset": 28,
+              "endOffset": 50,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "assignment",
+            "text": "cssClass \"A\" bold",
+            "source": {
+              "line": 4,
+              "column": 1,
+              "offset": 51,
+              "endOffset": 68,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "classDef",
+            "text": "classDef bold stroke:blue",
+            "source": {
+              "line": 5,
+              "column": 1,
+              "offset": 69,
+              "endOffset": 94,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "mutation",
+            "kind": "add-class",
+            "value": {
+              "id": "A",
+              "label": "A",
+              "attributes": [],
+              "methods": []
+            }
+          },
+          {
+            "family": "class",
+            "unit": "mutation",
+            "kind": "declare-class",
+            "value": {
+              "id": "A",
+              "label": "A",
+              "attributes": [],
+              "methods": [],
+              "className": "pink"
+            },
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "mutation",
+            "kind": "define-class",
+            "value": {
+              "name": "pink",
+              "props": {
+                "fill": "red"
+              }
+            }
+          },
+          {
+            "family": "class",
+            "unit": "mutation",
+            "kind": "define-class",
+            "value": {
+              "name": "bold",
+              "props": {
+                "stroke": "blue"
+              }
+            }
+          }
+        ]
+      },
+      "rendererReturnedText": true
+    },
+    "plainStyle": {
+      "source": "classDiagram\nclass A\nstyle A fill:red",
+      "sourceSha256": "3ace28dbdd7ba4e216dc78d5bbe5f7e581179b78a9dc139c75dba62958fd0af6",
+      "body": {
+        "kind": "class",
+        "classes": [
+          {
+            "id": "A",
+            "members": [],
+            "style": {
+              "fill": "red"
+            }
+          }
+        ],
+        "relations": [],
+        "notes": []
+      },
+      "observation": {
+        "protocol": "agentic-parser-observation-v1",
+        "family": "class",
+        "operation": "renderMermaidASCII",
+        "events": [
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "header",
+            "text": "classDiagram",
+            "source": {
+              "line": 1,
+              "column": 1,
+              "offset": 0,
+              "endOffset": 12,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "class",
+            "text": "class A",
+            "source": {
+              "line": 2,
+              "column": 1,
+              "offset": 13,
+              "endOffset": 20,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "style",
+            "text": "style A fill:red",
+            "source": {
+              "line": 3,
+              "column": 1,
+              "offset": 21,
+              "endOffset": 37,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "header",
+            "text": "classDiagram",
+            "source": {
+              "line": 1,
+              "column": 1,
+              "offset": 0,
+              "endOffset": 12,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "class",
+            "text": "class A",
+            "source": {
+              "line": 2,
+              "column": 1,
+              "offset": 13,
+              "endOffset": 20,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "style",
+            "text": "style A fill:red",
+            "source": {
+              "line": 3,
+              "column": 1,
+              "offset": 21,
+              "endOffset": 37,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "mutation",
+            "kind": "add-class",
+            "value": {
+              "id": "A",
+              "label": "A",
+              "attributes": [],
+              "methods": []
+            }
+          },
+          {
+            "family": "class",
+            "unit": "mutation",
+            "kind": "declare-class",
+            "value": {
+              "id": "A",
+              "label": "A",
+              "attributes": [],
+              "methods": []
+            },
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "mutation",
+            "kind": "set-style",
+            "value": {
+              "id": "A",
+              "label": "A",
+              "attributes": [],
+              "methods": [],
+              "inlineStyle": {
+                "fill": "red"
+              }
+            }
+          }
+        ]
+      },
+      "rendererReturnedText": true
+    },
+    "otherUnstyledClass": {
+      "source": "classDiagram\nclass A:::pink\nclass B\nclassDef pink fill:red",
+      "sourceSha256": "4f4e8eae203fbdd430832e00884fae1b50fa05d851618fd8294b43f244825caf",
+      "body": {
+        "kind": "class",
+        "classes": [
+          {
+            "id": "A",
+            "members": [],
+            "className": "pink"
+          },
+          {
+            "id": "B",
+            "members": []
+          }
+        ],
+        "relations": [],
+        "notes": [],
+        "classDefs": {
+          "pink": {
+            "fill": "red"
+          }
+        }
+      },
+      "observation": {
+        "protocol": "agentic-parser-observation-v1",
+        "family": "class",
+        "operation": "renderMermaidASCII",
+        "events": [
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "header",
+            "text": "classDiagram",
+            "source": {
+              "line": 1,
+              "column": 1,
+              "offset": 0,
+              "endOffset": 12,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "class",
+            "text": "class A:::pink",
+            "source": {
+              "line": 2,
+              "column": 1,
+              "offset": 13,
+              "endOffset": 27,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "class",
+            "text": "class B",
+            "source": {
+              "line": 3,
+              "column": 1,
+              "offset": 28,
+              "endOffset": 35,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "classDef",
+            "text": "classDef pink fill:red",
+            "source": {
+              "line": 4,
+              "column": 1,
+              "offset": 36,
+              "endOffset": 58,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "header",
+            "text": "classDiagram",
+            "source": {
+              "line": 1,
+              "column": 1,
+              "offset": 0,
+              "endOffset": 12,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "class",
+            "text": "class A:::pink",
+            "source": {
+              "line": 2,
+              "column": 1,
+              "offset": 13,
+              "endOffset": 27,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "class",
+            "text": "class B",
+            "source": {
+              "line": 3,
+              "column": 1,
+              "offset": 28,
+              "endOffset": 35,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "classDef",
+            "text": "classDef pink fill:red",
+            "source": {
+              "line": 4,
+              "column": 1,
+              "offset": 36,
+              "endOffset": 58,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "mutation",
+            "kind": "add-class",
+            "value": {
+              "id": "A",
+              "label": "A",
+              "attributes": [],
+              "methods": []
+            }
+          },
+          {
+            "family": "class",
+            "unit": "mutation",
+            "kind": "declare-class",
+            "value": {
+              "id": "A",
+              "label": "A",
+              "attributes": [],
+              "methods": [],
+              "className": "pink"
+            },
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "mutation",
+            "kind": "add-class",
+            "value": {
+              "id": "B",
+              "label": "B",
+              "attributes": [],
+              "methods": []
+            }
+          },
+          {
+            "family": "class",
+            "unit": "mutation",
+            "kind": "declare-class",
+            "value": {
+              "id": "B",
+              "label": "B",
+              "attributes": [],
+              "methods": []
+            },
+            "source": {
+              "line": 3,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "mutation",
+            "kind": "define-class",
+            "value": {
+              "name": "pink",
+              "props": {
+                "fill": "red"
+              }
+            }
+          }
+        ]
+      },
+      "rendererReturnedText": true
+    },
+    "repeatedInlineStyle": {
+      "source": "classDiagram\nclass A:::pink\nstyle A fill:red\nstyle A stroke:blue\nclassDef pink fill:green",
+      "sourceSha256": "65e714a57f19f8532e13f20195d1e2505b4590bb0964afcba3cfa77f543719f9",
+      "body": {
+        "kind": "class",
+        "classes": [
+          {
+            "id": "A",
+            "members": [],
+            "className": "pink",
+            "style": {
+              "fill": "red",
+              "stroke": "blue"
+            }
+          }
+        ],
+        "relations": [],
+        "notes": [],
+        "classDefs": {
+          "pink": {
+            "fill": "green"
+          }
+        }
+      },
+      "observation": {
+        "protocol": "agentic-parser-observation-v1",
+        "family": "class",
+        "operation": "renderMermaidASCII",
+        "events": [
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "header",
+            "text": "classDiagram",
+            "source": {
+              "line": 1,
+              "column": 1,
+              "offset": 0,
+              "endOffset": 12,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "class",
+            "text": "class A:::pink",
+            "source": {
+              "line": 2,
+              "column": 1,
+              "offset": 13,
+              "endOffset": 27,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "style",
+            "text": "style A fill:red",
+            "source": {
+              "line": 3,
+              "column": 1,
+              "offset": 28,
+              "endOffset": 44,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "style",
+            "text": "style A stroke:blue",
+            "source": {
+              "line": 4,
+              "column": 1,
+              "offset": 45,
+              "endOffset": 64,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "classDef",
+            "text": "classDef pink fill:green",
+            "source": {
+              "line": 5,
+              "column": 1,
+              "offset": 65,
+              "endOffset": 89,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "header",
+            "text": "classDiagram",
+            "source": {
+              "line": 1,
+              "column": 1,
+              "offset": 0,
+              "endOffset": 12,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "class",
+            "text": "class A:::pink",
+            "source": {
+              "line": 2,
+              "column": 1,
+              "offset": 13,
+              "endOffset": 27,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "style",
+            "text": "style A fill:red",
+            "source": {
+              "line": 3,
+              "column": 1,
+              "offset": 28,
+              "endOffset": 44,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "style",
+            "text": "style A stroke:blue",
+            "source": {
+              "line": 4,
+              "column": 1,
+              "offset": 45,
+              "endOffset": 64,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "statement",
+            "kind": "classDef",
+            "text": "classDef pink fill:green",
+            "source": {
+              "line": 5,
+              "column": 1,
+              "offset": 65,
+              "endOffset": 89,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "mutation",
+            "kind": "add-class",
+            "value": {
+              "id": "A",
+              "label": "A",
+              "attributes": [],
+              "methods": []
+            }
+          },
+          {
+            "family": "class",
+            "unit": "mutation",
+            "kind": "declare-class",
+            "value": {
+              "id": "A",
+              "label": "A",
+              "attributes": [],
+              "methods": [],
+              "className": "pink"
+            },
+            "source": {
+              "line": 2,
+              "unit": "normalized"
+            }
+          },
+          {
+            "family": "class",
+            "unit": "mutation",
+            "kind": "set-style",
+            "value": {
+              "id": "A",
+              "label": "A",
+              "attributes": [],
+              "methods": [],
+              "className": "pink",
+              "inlineStyle": {
+                "fill": "red"
+              }
+            }
+          },
+          {
+            "family": "class",
+            "unit": "mutation",
+            "kind": "set-style",
+            "value": {
+              "id": "A",
+              "label": "A",
+              "attributes": [],
+              "methods": [],
+              "className": "pink",
+              "inlineStyle": {
+                "fill": "red",
+                "stroke": "blue"
+              }
+            }
+          },
+          {
+            "family": "class",
+            "unit": "mutation",
+            "kind": "define-class",
+            "value": {
+              "name": "pink",
+              "props": {
+                "fill": "green"
+              }
+            }
+          }
+        ]
+      },
+      "rendererReturnedText": true
+    }
+  }
+}

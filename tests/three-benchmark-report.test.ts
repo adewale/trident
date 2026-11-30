@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync, realpathSync } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { writeSnapshot } from '../unified/results-snapshot.ts'
@@ -67,8 +67,18 @@ test('observed zero and wholly unassessed drawing outputs remain different', () 
   expect(page.split('## Drawing Correctness')[1]!.split('## Mermaid Fidelity')[0]).toContain('| — | — | b 1.0.0 | Not assessed | 0–2 | — | 2 |')
 })
 
+// Snapshot publication also renders the complete standalone fact page, so its
+// fixture includes the control and aggregate facts omitted by league-only tests.
+function snapshotFixture() {
+  const model = leaguesFixture()
+  const drawing = { ...model.drawing, totals: { correct: 4, unknown: 4 }, results: [...model.drawing.results, ...model.drawing.results.map(row => ({ ...row, format: 'terminal' }))] }
+  const fidelity = { ...model.fidelity, expandedCallbacks: 2, selectedFiles: 1, results: [...model.fidelity.results, { project: 'mermaid-js/mermaid', version: '1.0.0', counts: { passed: 2, failed: 0, unsupported: 0, 'trident-blocked': 0, 'reference-unqualified': 0, 'upstream-skipped': 0 } }] }
+  const catalog = { nodes: [...model.catalog.nodes, { id: 'mermaid-js/mermaid', benchmark: { version: '1.0.0', outputs: ['svg'] } }] }
+  return { ...model, drawing, fidelity, catalog }
+}
+
 test('snapshot regeneration reads all three current results', () => {
-  const { davebench, drawing, fidelity, catalog } = leaguesFixture()
+  const { davebench, drawing, fidelity, catalog } = snapshotFixture()
   const root = mkdtempSync(join(tmpdir(), 'trident-current-leagues-'))
   const files = currentBenchmarkResultFiles
   try {
@@ -82,6 +92,29 @@ test('snapshot regeneration reads all three current results', () => {
     expect(() => writeSnapshot(root, true)).toThrow('stale')
     rmSync(join(root, files[2]!))
     expect(() => writeSnapshot(root)).toThrow('all three')
+  } finally { rmSync(root, { recursive: true, force: true }) }
+})
+
+for (const managed of ['docs/davebench-families.md', 'docs/davebench-completion.md', 'docs/fidelity-unassessed.md']) test(`snapshot regeneration removes obsolete managed output ${managed}`, () => {
+  const { davebench, drawing, fidelity, catalog } = snapshotFixture()
+  const root = mkdtempSync(join(tmpdir(), 'trident-obsolete-snapshot-'))
+  try {
+    const data = [davebench, drawing, fidelity, catalog]
+    currentBenchmarkResultFiles.forEach((file, index) => {
+      const path = join(root, file); mkdirSync(join(path, '..'), { recursive: true }); writeFileSync(path, JSON.stringify(data[index]))
+    })
+    writeSnapshot(root)
+    const path = join(root, managed), notes = join(root, 'docs/notes.md')
+    writeFileSync(path, 'A generated page from the preceding result generation.\n')
+    writeFileSync(notes, 'Keep this independently maintained document.\n')
+    const results = readFileSync(join(root, 'RESULTS.md'), 'utf8')
+    expect(() => writeSnapshot(root, true)).toThrow('obsolete output ' + join(realpathSync(root), managed))
+    expect(readFileSync(path, 'utf8')).toBe('A generated page from the preceding result generation.\n')
+    expect(readFileSync(join(root, 'RESULTS.md'), 'utf8')).toBe(results)
+    writeSnapshot(root)
+    expect(existsSync(path)).toBe(false)
+    expect(readFileSync(notes, 'utf8')).toBe('Keep this independently maintained document.\n')
+    writeSnapshot(root, true)
   } finally { rmSync(root, { recursive: true, force: true }) }
 })
 

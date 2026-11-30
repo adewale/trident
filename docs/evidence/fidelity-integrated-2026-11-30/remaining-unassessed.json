@@ -1,0 +1,528 @@
+{
+  "candidate": [
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/agentflow-diagnostics-lifecycle.spec.ts\u00000",
+      "name": "agentflow diagnostics lifecycle reports an unsupported shape after getData(), without rendering",
+      "status": "unsupported",
+      "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/agentflow-diagnostics-lifecycle.spec.ts\u00001",
+      "name": "agentflow diagnostics lifecycle reports a removed shape as an error after getData()",
+      "status": "unsupported",
+      "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/agentflow-diagnostics-lifecycle.spec.ts\u00002",
+      "name": "agentflow diagnostics lifecycle does not accumulate duplicates when getData() is called more than once",
+      "status": "unsupported",
+      "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/agentflow-diagnostics-lifecycle.spec.ts\u00003",
+      "name": "agentflow diagnostics lifecycle reports the position of the offending node when one was captured",
+      "status": "unsupported",
+      "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/agentflow-semantic-model.spec.ts\u00001",
+      "name": "agentflow getSemanticModel() DB surface returns a model with vertices, edges, subGraphs, connectors, diagnostics",
+      "status": "unsupported",
+      "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/agentflow-semantic-model.spec.ts\u00002",
+      "name": "agentflow getSemanticModel() styled-vs-unstyled equivalence produces identical models for styled and unstyled variants of the same diagram",
+      "status": "unsupported",
+      "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/agentflow-shape-catalogue.spec.ts\u00000",
+      "name": "agentflow shape catalogue carries icon metadata through without selecting an icon shape",
+      "status": "unsupported",
+      "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/agentflow-shape-catalogue.spec.ts\u00001",
+      "name": "agentflow shape catalogue carries image metadata through without selecting an image shape",
+      "status": "unsupported",
+      "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/agentflow-shape-catalogue.spec.ts\u00003",
+      "name": "agentflow shape catalogue still reports an explicitly authored out-of-catalogue shape",
+      "status": "unsupported",
+      "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/agentflow-shape-catalogue.spec.ts\u00005",
+      "name": "agentflow shape catalogue leaves the six domain shapes working",
+      "status": "unsupported",
+      "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/agentflow-shape-catalogue.spec.ts\u00006",
+      "name": "agentflow shape catalogue treats the [/\u2026/] short form as an input, same as shape: input",
+      "status": "unsupported",
+      "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/diagnostics.spec.ts\u00002",
+      "name": "agentflow diagnostic vocabulary actually emits SHAPE_UNSUPPORTED",
+      "status": "unsupported",
+      "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/diagnostics.spec.ts\u00003",
+      "name": "agentflow diagnostic vocabulary actually emits SHAPE_REMOVED",
+      "status": "unsupported",
+      "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/diagnostics.spec.ts\u00004",
+      "name": "agentflow diagnostic vocabulary actually emits CONTAINMENT_VIOLATION",
+      "status": "unsupported",
+      "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/diagnostics.spec.ts\u00005",
+      "name": "agentflow diagnostic vocabulary emits nothing for a clean diagram",
+      "status": "unsupported",
+      "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js\u00000",
+      "name": "more than one sequence diagram should not have duplicated messages",
+      "status": "unsupported",
+      "reason": "agentic-mermaid keeps no wrap flag unless one was written; Mermaid then reads its configuration"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js\u000046",
+      "name": "when parsing a sequenceDiagram should handle notes and messages without wrap specified",
+      "status": "unsupported",
+      "reason": "agentic-mermaid keeps no wrap flag unless one was written; Mermaid then reads its configuration"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js\u000048",
+      "name": "when parsing a sequenceDiagram should handle notes and messages with nowrap or line breaks",
+      "status": "unsupported",
+      "reason": "agentic-mermaid keeps no wrap flag unless one was written; Mermaid then reads its configuration"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-containment-cycle.spec.ts\u00002",
+      "name": "mutual containment between two flow containers neither container collapsed reports the dropped nesting as a containment violation",
+      "status": "unsupported",
+      "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-flow-metadata.spec.ts\u00003",
+      "name": "issue #63: inline @{ } metadata on flow headers carries inline metadata verbatim without validating it (issue #64)",
+      "status": "unsupported",
+      "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00000",
+      "name": "issue #64: parser does not validate metadata (semantics owns it) metadata is carried, never validated keeps an unknown metadata key on a vertex without warning",
+      "status": "unsupported",
+      "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00001",
+      "name": "issue #64: parser does not validate metadata (semantics owns it) metadata is carried, never validated keeps an unknown metadata key on a flow without warning",
+      "status": "unsupported",
+      "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00002",
+      "name": "issue #64: parser does not validate metadata (semantics owns it) metadata is carried, never validated keeps a \"misapplied\" known key (model on a flow-only? no \u2014 execution on a flow) and does not warn",
+      "status": "unsupported",
+      "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00003",
+      "name": "issue #64: parser does not validate metadata (semantics owns it) metadata is carried, never validated carries arbitrary edge metadata, not just instruction",
+      "status": "unsupported",
+      "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00004",
+      "name": "issue #64: parser does not validate metadata (semantics owns it) metadata is carried, never validated carries `prompt` as an ordinary unknown key (no alias, no rename, no warning)",
+      "status": "unsupported",
+      "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00005",
+      "name": "issue #64: parser does not validate metadata (semantics owns it) removed semantic checks no longer fire does not resolve/validate connectorRef",
+      "status": "unsupported",
+      "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00006",
+      "name": "issue #64: parser does not validate metadata (semantics owns it) removed semantic checks no longer fire does not warn on a flow with no input node",
+      "status": "unsupported",
+      "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00007",
+      "name": "issue #64: parser does not validate metadata (semantics owns it) removed semantic checks no longer fire does not warn on a duplicate id",
+      "status": "unsupported",
+      "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00008",
+      "name": "issue #64: parser does not validate metadata (semantics owns it) removed semantic checks no longer fire does not warn on declaring the reserved `connectors` id",
+      "status": "unsupported",
+      "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+    }
+  ],
+  "base9069": [
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000061",
+      "name": "radar should handle curves should handle one curve with one detailed entry",
+      "status": "unsupported",
+      "reason": "Agentic Radar structured observations retain distinct keyed values but omit duplicate keyed-entry occurrences"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000062",
+      "name": "radar should handle curves should handle one curve with one detailed entry",
+      "status": "unsupported",
+      "reason": "Agentic Radar structured observations retain distinct keyed values but omit duplicate keyed-entry occurrences"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000063",
+      "name": "radar should handle curves should handle one curve with one detailed entry",
+      "status": "unsupported",
+      "reason": "Agentic Radar structured observations retain distinct keyed values but omit duplicate keyed-entry occurrences"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/agentflow-diagnostics-lifecycle.spec.ts\u00000",
+      "name": "agentflow diagnostics lifecycle reports an unsupported shape after getData(), without rendering",
+      "status": "unsupported",
+      "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/agentflow-diagnostics-lifecycle.spec.ts\u00001",
+      "name": "agentflow diagnostics lifecycle reports a removed shape as an error after getData()",
+      "status": "unsupported",
+      "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/agentflow-diagnostics-lifecycle.spec.ts\u00002",
+      "name": "agentflow diagnostics lifecycle does not accumulate duplicates when getData() is called more than once",
+      "status": "unsupported",
+      "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/agentflow-diagnostics-lifecycle.spec.ts\u00003",
+      "name": "agentflow diagnostics lifecycle reports the position of the offending node when one was captured",
+      "status": "unsupported",
+      "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/agentflow-semantic-model.spec.ts\u00001",
+      "name": "agentflow getSemanticModel() DB surface returns a model with vertices, edges, subGraphs, connectors, diagnostics",
+      "status": "unsupported",
+      "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/agentflow-semantic-model.spec.ts\u00002",
+      "name": "agentflow getSemanticModel() styled-vs-unstyled equivalence produces identical models for styled and unstyled variants of the same diagram",
+      "status": "unsupported",
+      "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/agentflow-shape-catalogue.spec.ts\u00000",
+      "name": "agentflow shape catalogue carries icon metadata through without selecting an icon shape",
+      "status": "unsupported",
+      "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/agentflow-shape-catalogue.spec.ts\u00001",
+      "name": "agentflow shape catalogue carries image metadata through without selecting an image shape",
+      "status": "unsupported",
+      "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/agentflow-shape-catalogue.spec.ts\u00003",
+      "name": "agentflow shape catalogue still reports an explicitly authored out-of-catalogue shape",
+      "status": "unsupported",
+      "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/agentflow-shape-catalogue.spec.ts\u00005",
+      "name": "agentflow shape catalogue leaves the six domain shapes working",
+      "status": "unsupported",
+      "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/agentflow-shape-catalogue.spec.ts\u00006",
+      "name": "agentflow shape catalogue treats the [/\u2026/] short form as an input, same as shape: input",
+      "status": "unsupported",
+      "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/diagnostics.spec.ts\u00002",
+      "name": "agentflow diagnostic vocabulary actually emits SHAPE_UNSUPPORTED",
+      "status": "unsupported",
+      "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/diagnostics.spec.ts\u00003",
+      "name": "agentflow diagnostic vocabulary actually emits SHAPE_REMOVED",
+      "status": "unsupported",
+      "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/diagnostics.spec.ts\u00004",
+      "name": "agentflow diagnostic vocabulary actually emits CONTAINMENT_VIOLATION",
+      "status": "unsupported",
+      "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/diagnostics.spec.ts\u00005",
+      "name": "agentflow diagnostic vocabulary emits nothing for a clean diagram",
+      "status": "unsupported",
+      "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js\u00000",
+      "name": "more than one sequence diagram should not have duplicated messages",
+      "status": "unsupported",
+      "reason": "agentic-mermaid keeps no wrap flag unless one was written; Mermaid then reads its configuration"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js\u000046",
+      "name": "when parsing a sequenceDiagram should handle notes and messages without wrap specified",
+      "status": "unsupported",
+      "reason": "agentic-mermaid keeps no wrap flag unless one was written; Mermaid then reads its configuration"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js\u000048",
+      "name": "when parsing a sequenceDiagram should handle notes and messages with nowrap or line breaks",
+      "status": "unsupported",
+      "reason": "agentic-mermaid keeps no wrap flag unless one was written; Mermaid then reads its configuration"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-containment-cycle.spec.ts\u00002",
+      "name": "mutual containment between two flow containers neither container collapsed reports the dropped nesting as a containment violation",
+      "status": "unsupported",
+      "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-flow-metadata.spec.ts\u00003",
+      "name": "issue #63: inline @{ } metadata on flow headers carries inline metadata verbatim without validating it (issue #64)",
+      "status": "unsupported",
+      "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00000",
+      "name": "issue #64: parser does not validate metadata (semantics owns it) metadata is carried, never validated keeps an unknown metadata key on a vertex without warning",
+      "status": "unsupported",
+      "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00001",
+      "name": "issue #64: parser does not validate metadata (semantics owns it) metadata is carried, never validated keeps an unknown metadata key on a flow without warning",
+      "status": "unsupported",
+      "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00002",
+      "name": "issue #64: parser does not validate metadata (semantics owns it) metadata is carried, never validated keeps a \"misapplied\" known key (model on a flow-only? no \u2014 execution on a flow) and does not warn",
+      "status": "unsupported",
+      "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00003",
+      "name": "issue #64: parser does not validate metadata (semantics owns it) metadata is carried, never validated carries arbitrary edge metadata, not just instruction",
+      "status": "unsupported",
+      "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00004",
+      "name": "issue #64: parser does not validate metadata (semantics owns it) metadata is carried, never validated carries `prompt` as an ordinary unknown key (no alias, no rename, no warning)",
+      "status": "unsupported",
+      "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00005",
+      "name": "issue #64: parser does not validate metadata (semantics owns it) removed semantic checks no longer fire does not resolve/validate connectorRef",
+      "status": "unsupported",
+      "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00006",
+      "name": "issue #64: parser does not validate metadata (semantics owns it) removed semantic checks no longer fire does not warn on a flow with no input node",
+      "status": "unsupported",
+      "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00007",
+      "name": "issue #64: parser does not validate metadata (semantics owns it) removed semantic checks no longer fire does not warn on a duplicate id",
+      "status": "unsupported",
+      "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts\u00008",
+      "name": "issue #64: parser does not validate metadata (semantics owns it) removed semantic checks no longer fire does not warn on declaring the reserved `connectors` id",
+      "status": "unsupported",
+      "reason": "Agentic AgentflowBody does not retain a diagnostic list"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/railroad/parser/abnfDiagram.spec.ts\u000010",
+      "name": "ABNF Parser Error Handling should throw on missing keyword",
+      "status": "unsupported",
+      "reason": "Actual native parse returned preserved"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/railroad/parser/ebnfDiagram.spec.ts\u000012",
+      "name": "EBNF Parser Error Handling should throw on missing keyword",
+      "status": "unsupported",
+      "reason": "Actual native parse returned preserved"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/railroad/parser/pegDiagram.spec.ts\u000012",
+      "name": "PEG Parser Error Handling should throw on missing keyword",
+      "status": "unsupported",
+      "reason": "Actual native parse returned preserved"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/railroad/parser/railroadDiagram.spec.ts\u000014",
+      "name": "Railroad Parser Error Handling should throw on missing railroad-beta keyword",
+      "status": "unsupported",
+      "reason": "Actual native parse returned preserved"
+    }
+  ],
+  "frozen927": [
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000061",
+      "name": "radar should handle curves should handle one curve with one detailed entry",
+      "status": "unsupported",
+      "reason": "Agentic Radar structured observations retain distinct keyed values but omit duplicate keyed-entry occurrences"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000062",
+      "name": "radar should handle curves should handle one curve with one detailed entry",
+      "status": "unsupported",
+      "reason": "Agentic Radar structured observations retain distinct keyed values but omit duplicate keyed-entry occurrences"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000063",
+      "name": "radar should handle curves should handle one curve with one detailed entry",
+      "status": "unsupported",
+      "reason": "Agentic Radar structured observations retain distinct keyed values but omit duplicate keyed-entry occurrences"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/railroad/parser/abnfDiagram.spec.ts\u000010",
+      "name": "ABNF Parser Error Handling should throw on missing keyword",
+      "status": "unsupported",
+      "reason": "Actual native parse returned preserved"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/railroad/parser/ebnfDiagram.spec.ts\u000012",
+      "name": "EBNF Parser Error Handling should throw on missing keyword",
+      "status": "unsupported",
+      "reason": "Actual native parse returned preserved"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/railroad/parser/pegDiagram.spec.ts\u000012",
+      "name": "PEG Parser Error Handling should throw on missing keyword",
+      "status": "unsupported",
+      "reason": "Actual native parse returned preserved"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/railroad/parser/railroadDiagram.spec.ts\u000014",
+      "name": "Railroad Parser Error Handling should throw on missing railroad-beta keyword",
+      "status": "unsupported",
+      "reason": "Actual native parse returned preserved"
+    }
+  ],
+  "locale78": [
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000061",
+      "name": "radar should handle curves should handle one curve with one detailed entry",
+      "status": "unsupported",
+      "reason": "Agentic Radar structured observations retain distinct keyed values but omit duplicate keyed-entry occurrences"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000062",
+      "name": "radar should handle curves should handle one curve with one detailed entry",
+      "status": "unsupported",
+      "reason": "Agentic Radar structured observations retain distinct keyed values but omit duplicate keyed-entry occurrences"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000063",
+      "name": "radar should handle curves should handle one curve with one detailed entry",
+      "status": "unsupported",
+      "reason": "Agentic Radar structured observations retain distinct keyed values but omit duplicate keyed-entry occurrences"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/railroad/parser/abnfDiagram.spec.ts\u000010",
+      "name": "ABNF Parser Error Handling should throw on missing keyword",
+      "status": "unsupported",
+      "reason": "Actual native parse returned preserved"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/railroad/parser/ebnfDiagram.spec.ts\u000012",
+      "name": "EBNF Parser Error Handling should throw on missing keyword",
+      "status": "unsupported",
+      "reason": "Actual native parse returned preserved"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/railroad/parser/pegDiagram.spec.ts\u000012",
+      "name": "PEG Parser Error Handling should throw on missing keyword",
+      "status": "unsupported",
+      "reason": "Actual native parse returned preserved"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/railroad/parser/railroadDiagram.spec.ts\u000014",
+      "name": "Railroad Parser Error Handling should throw on missing railroad-beta keyword",
+      "status": "unsupported",
+      "reason": "Actual native parse returned preserved"
+    }
+  ],
+  "stable": [
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000061",
+      "name": "radar should handle curves should handle one curve with one detailed entry",
+      "status": "unsupported",
+      "reason": "Agentic Radar structured observations retain distinct keyed values but omit duplicate keyed-entry occurrences"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000062",
+      "name": "radar should handle curves should handle one curve with one detailed entry",
+      "status": "unsupported",
+      "reason": "Agentic Radar structured observations retain distinct keyed values but omit duplicate keyed-entry occurrences"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000063",
+      "name": "radar should handle curves should handle one curve with one detailed entry",
+      "status": "unsupported",
+      "reason": "Agentic Radar structured observations retain distinct keyed values but omit duplicate keyed-entry occurrences"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/railroad/parser/abnfDiagram.spec.ts\u000010",
+      "name": "ABNF Parser Error Handling should throw on missing keyword",
+      "status": "unsupported",
+      "reason": "Actual native parse returned preserved"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/railroad/parser/ebnfDiagram.spec.ts\u000012",
+      "name": "EBNF Parser Error Handling should throw on missing keyword",
+      "status": "unsupported",
+      "reason": "Actual native parse returned preserved"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/railroad/parser/pegDiagram.spec.ts\u000012",
+      "name": "PEG Parser Error Handling should throw on missing keyword",
+      "status": "unsupported",
+      "reason": "Actual native parse returned preserved"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/railroad/parser/railroadDiagram.spec.ts\u000014",
+      "name": "Railroad Parser Error Handling should throw on missing railroad-beta keyword",
+      "status": "unsupported",
+      "reason": "Actual native parse returned preserved"
+    }
+  ]
+}

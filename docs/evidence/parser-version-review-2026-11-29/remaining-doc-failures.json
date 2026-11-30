@@ -1,0 +1,8 @@
+{
+  "docs/intro/index.md:138": "error: GANTT_BAD_DATE: Invalid calendar date \"weekdays\" for dateFormat \"YYYY-MM-DD\"",
+  "docs/intro/index.md:151": "error: GANTT_BAD_DATE: Invalid calendar date \"weekdays\" for dateFormat \"YYYY-MM-DD\"",
+  "docs/syntax/all-examples.md:887": "error: Journey task \"Search for items\" has invalid score N. Expected a finite number from N through N",
+  "docs/syntax/all-examples.md:906": "error: Journey task \"Search for items\" has invalid score N. Expected a finite number from N through N",
+  "docs/syntax/gantt.md:657": "error: Raw Mermaid themeCSS is not allowed in default security mode because selectors can escape an imported SVG; use a declarative StyleSpec",
+  "docs/syntax/gantt.md:697": "error: Raw Mermaid themeCSS is not allowed in default security mode because selectors can escape an imported SVG; use a declarative StyleSpec"
+}

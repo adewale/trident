@@ -1,0 +1,134 @@
+{
+  "variant": "current",
+  "method": "Exact original pinned callback getter assertions, actual public SDK artifacts, isolated baseline/current Trident view closures. No source rewriting or live worker mutation.",
+  "passed": 6,
+  "failed": 0,
+  "rows": [
+    {
+      "artifact": "frozen927",
+      "revision": "927b907d79325d8db5b6b892f51fd7b3fd7c94d6",
+      "name": "original: should handle special characters in loop",
+      "status": "passed",
+      "types": [
+        5,
+        10,
+        6,
+        11
+      ],
+      "messageTexts": [
+        "Hello Bob, how are you?",
+        "-:<>,",
+        "I am good thanks!",
+        ""
+      ],
+      "ignored": [
+        "# comment"
+      ]
+    },
+    {
+      "artifact": "frozen927",
+      "revision": "927b907d79325d8db5b6b892f51fd7b3fd7c94d6",
+      "name": "original: should handle special characters in opt",
+      "status": "passed",
+      "types": [
+        5,
+        15,
+        6,
+        16
+      ],
+      "messageTexts": [
+        "Hello Bob, how are you?",
+        "-:<>,",
+        "I am good thanks!",
+        ""
+      ],
+      "ignored": [
+        "# comment"
+      ]
+    },
+    {
+      "artifact": "frozen927",
+      "revision": "927b907d79325d8db5b6b892f51fd7b3fd7c94d6",
+      "name": "original: should handle no-label opt",
+      "status": "passed",
+      "types": [
+        5,
+        15,
+        6,
+        16
+      ],
+      "messageTexts": [
+        "Hello Bob, how are you?",
+        "",
+        "I am good thanks!",
+        ""
+      ],
+      "ignored": [
+        "# comment"
+      ]
+    },
+    {
+      "artifact": "localE78",
+      "revision": "e78e68a7448b13ff54668578e9b29ca8b59f4b6c",
+      "name": "original: should handle special characters in loop",
+      "status": "passed",
+      "types": [
+        5,
+        10,
+        6,
+        11
+      ],
+      "messageTexts": [
+        "Hello Bob, how are you?",
+        "-:<>,",
+        "I am good thanks!",
+        ""
+      ],
+      "ignored": [
+        "# comment"
+      ]
+    },
+    {
+      "artifact": "localE78",
+      "revision": "e78e68a7448b13ff54668578e9b29ca8b59f4b6c",
+      "name": "original: should handle special characters in opt",
+      "status": "passed",
+      "types": [
+        5,
+        15,
+        6,
+        16
+      ],
+      "messageTexts": [
+        "Hello Bob, how are you?",
+        "-:<>,",
+        "I am good thanks!",
+        ""
+      ],
+      "ignored": [
+        "# comment"
+      ]
+    },
+    {
+      "artifact": "localE78",
+      "revision": "e78e68a7448b13ff54668578e9b29ca8b59f4b6c",
+      "name": "original: should handle no-label opt",
+      "status": "passed",
+      "types": [
+        5,
+        15,
+        6,
+        16
+      ],
+      "messageTexts": [
+        "Hello Bob, how are you?",
+        "",
+        "I am good thanks!",
+        ""
+      ],
+      "ignored": [
+        "# comment"
+      ]
+    }
+  ]
+}

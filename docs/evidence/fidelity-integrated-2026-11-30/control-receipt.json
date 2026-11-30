@@ -1,0 +1,7 @@
+{
+  "protocol": "fidelity-control-v1",
+  "identity": "973e582dee79075c065fd6c491017aee394d3c24f9dafa686a1dacb4272585f7",
+  "resultsSha256": "19b86f42067a859dfcc6c6944760ad01fb01b64506fd1c2f902c4da8a0bb4b88",
+  "auditSha256": "bbbfe6243ac5e40e3d834ed42f8bf93a73502f22807727203569ee20c59c4beb",
+  "environmentSha256": "ba6224c08cc239e0774341919b686278a50f4077c94cb770b833f934c50aa59d"
+}

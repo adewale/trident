@@ -35,6 +35,27 @@ const resolvers: Record<string, Resolver> = {}
 export function registerBridge(project: string, resolve: Resolver) { resolvers[project] = resolve }
 export const bridgedProjects = () => Object.keys(resolvers)
 
+/** The bridge records its parser identity independently of prepared or selected
+ * peers. Publication decides whether another final row measured that parser. */
+export function parserBridgeRelationship(bridge: ParserBridge | undefined): { parserProject?: string; parserVersion?: string } {
+  if (!bridge?.sharedParserWith) return {}
+  return { parserProject: bridge.sharedParserWith, parserVersion: bridge.parserVersion }
+}
+
+/** A shared measurement is a relationship between final measured rows. Revisit
+ * kept rows as well as fresh ones after a partial rerun changes either peer. */
+export function measuredParserRelationships<T extends { project: string; version: string; parserProject?: string; parserVersion?: string; sharedParserWith?: string }>(rows: readonly T[]): Array<Omit<T, 'sharedParserWith'> & { parserProject?: string; sharedParserWith?: string }> {
+  const versions = new Map(rows.map(row => [row.project, row.version]))
+  return rows.map(row => {
+    // Older publications recorded only sharedParserWith; retain that parser
+    // identity while replacing the derived same-measurement claim.
+    const parserProject = row.parserProject ?? row.sharedParserWith
+    const { sharedParserWith: _previous, ...value } = row
+    const shared = parserProject && parserProject !== row.project && row.parserVersion && versions.get(parserProject) === row.parserVersion
+    return { ...value, ...(parserProject ? { parserProject } : {}), ...(shared ? { sharedParserWith: parserProject } : {}) }
+  })
+}
+
 /** Bridges run under the Node used by the Vitest runner, not Bun. */
 export const nodeExecutable = () => process.env.NODE_BIN ?? execFileSync('which', ['node'], { encoding: 'utf8' }).trim()
 export const parserBridgeDirectory = (project: string, outRoot: string) => join(outRoot, project.replace(/[^A-Za-z0-9._-]+/g, '-'))

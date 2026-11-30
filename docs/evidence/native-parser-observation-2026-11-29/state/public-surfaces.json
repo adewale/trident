@@ -1,0 +1,60 @@
+[
+  {
+    "artifact": {
+      "revision": "927b907d79325d8db5b6b892f51fd7b3fd7c94d6",
+      "archiveSha256": "98a0cc422976e479c25010ac3ebfe8b1c08a70ac26470050c6a6f92f8ce984bb"
+    },
+    "rootExportsMatchingParseStateObservation": [
+      "GitGraphParseError",
+      "MindmapParseError",
+      "ParsedDiagramFamilyMismatchError",
+      "parseAgentflowModel",
+      "parseArchitectureDiagram",
+      "parseClassDiagram",
+      "parseErDiagram",
+      "parseExtensionId",
+      "parseGitGraph",
+      "parseMindmap",
+      "parseRegisteredMermaid",
+      "parseSemVer",
+      "parseSequenceDiagram",
+      "parseUsecaseModel",
+      "withParserObservation"
+    ],
+    "parseMermaidCallError": {
+      "name": "TypeError",
+      "message": "root[operation] is not a function. (In 'root[operation](`stateDiagram-v2\nstate Outer {\nstate A\nA --> B: Next\nstate C\nB --> C\n}`)', 'root[operation]' is undefined)"
+    },
+    "parseRegisteredMermaidStateEvents": 0,
+    "renderMermaidASCIIStateEvents": 22
+  },
+  {
+    "artifact": {
+      "revision": "e78e68a7448b13ff54668578e9b29ca8b59f4b6c",
+      "archiveSha256": "3931cbb2e33af62364028ce06ac6e1e68301f53918e4b4a3952f3059df651d54"
+    },
+    "rootExportsMatchingParseStateObservation": [
+      "GitGraphParseError",
+      "MindmapParseError",
+      "ParsedDiagramFamilyMismatchError",
+      "parseAgentflowModel",
+      "parseArchitectureDiagram",
+      "parseClassDiagram",
+      "parseErDiagram",
+      "parseExtensionId",
+      "parseGitGraph",
+      "parseMindmap",
+      "parseRegisteredMermaid",
+      "parseSemVer",
+      "parseSequenceDiagram",
+      "parseUsecaseModel",
+      "withParserObservation"
+    ],
+    "parseMermaidCallError": {
+      "name": "TypeError",
+      "message": "root[operation] is not a function. (In 'root[operation](`stateDiagram-v2\nstate Outer {\nstate A\nA --> B: Next\nstate C\nB --> C\n}`)', 'root[operation]' is undefined)"
+    },
+    "parseRegisteredMermaidStateEvents": 0,
+    "renderMermaidASCIIStateEvents": 22
+  }
+]

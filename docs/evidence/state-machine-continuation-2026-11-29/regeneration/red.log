@@ -1,0 +1,108 @@
+bun test v1.4.5 (a7733435c)
+
+tests/results-snapshot-concurrency.test.ts:
+28 |   return JSON.parse(result.stdout)
+29 | }
+30 |
+31 | test('snapshot replacement detects a separate editor save immediately before committing a fact document', () => {
+32 |   const root = fixture(), result = run(root, 'edit')
+33 |   expect(result.error).toContain('changed during results snapshot')
+                            ^
+error: Received value must be an array type, or both received and expected values must be strings.
+      at <anonymous> (/workspace/trident/tests/results-snapshot-concurrency.test.ts:33:24)
+(fail) snapshot replacement detects a separate editor save immediately before committing a fact document [64.92ms]
+39 |   expect(readdirSync(root).filter(file => file.includes('.pending-'))).toEqual([])
+40 | })
+41 |
+42 | test('snapshot conflict detection preserves a separately deleted fact document', () => {
+43 |   const root = fixture(), result = run(root, 'delete')
+44 |   expect(result.error).toContain('changed during results snapshot')
+                            ^
+error: Received value must be an array type, or both received and expected values must be strings.
+      at <anonymous> (/workspace/trident/tests/results-snapshot-concurrency.test.ts:44:24)
+(fail) snapshot conflict detection preserves a separately deleted fact document [62.48ms]
+52 |   const root = fixture()
+53 |   let peerRoot = root
+54 |   if (mode === 'alias') { peerRoot = join(temporary.dir(), 'alias'); symlinkSync(root, peerRoot, 'dir') }
+55 |   const result = run(root, mode, peerRoot)
+56 |   expect(result.error).toBeUndefined()
+57 |   expect(result.peer.completed).toBe(false)
+                                     ^
+error: expect(received).toBe(expected)
+
+Expected: false
+Received: true
+
+      at <anonymous> (/workspace/trident/tests/results-snapshot-concurrency.test.ts:57:33)
+(fail) snapshot ownership excludes a concurrent write generation before publication [72.81ms]
+52 |   const root = fixture()
+53 |   let peerRoot = root
+54 |   if (mode === 'alias') { peerRoot = join(temporary.dir(), 'alias'); symlinkSync(root, peerRoot, 'dir') }
+55 |   const result = run(root, mode, peerRoot)
+56 |   expect(result.error).toBeUndefined()
+57 |   expect(result.peer.completed).toBe(false)
+                                     ^
+error: expect(received).toBe(expected)
+
+Expected: false
+Received: true
+
+      at <anonymous> (/workspace/trident/tests/results-snapshot-concurrency.test.ts:57:33)
+(fail) snapshot ownership excludes a concurrent check generation before publication [68.67ms]
+52 |   const root = fixture()
+53 |   let peerRoot = root
+54 |   if (mode === 'alias') { peerRoot = join(temporary.dir(), 'alias'); symlinkSync(root, peerRoot, 'dir') }
+55 |   const result = run(root, mode, peerRoot)
+56 |   expect(result.error).toBeUndefined()
+57 |   expect(result.peer.completed).toBe(false)
+                                     ^
+error: expect(received).toBe(expected)
+
+Expected: false
+Received: true
+
+      at <anonymous> (/workspace/trident/tests/results-snapshot-concurrency.test.ts:57:33)
+(fail) snapshot ownership excludes a concurrent alias generation before publication [71.61ms]
+52 |   const root = fixture()
+53 |   let peerRoot = root
+54 |   if (mode === 'alias') { peerRoot = join(temporary.dir(), 'alias'); symlinkSync(root, peerRoot, 'dir') }
+55 |   const result = run(root, mode, peerRoot)
+56 |   expect(result.error).toBeUndefined()
+57 |   expect(result.peer.completed).toBe(false)
+                                     ^
+error: expect(received).toBe(expected)
+
+Expected: false
+Received: true
+
+      at <anonymous> (/workspace/trident/tests/results-snapshot-concurrency.test.ts:57:33)
+(fail) snapshot ownership excludes a concurrent temp generation before publication [77.55ms]
+59 |   expect(result.recoveryError).toBeUndefined()
+60 | })
+61 |
+62 | test('a changed benchmark input aborts generation and a subsequent stable retry recovers', () => {
+63 |   const result = run(fixture(), 'input')
+64 |   expect(result.error).toContain('changed during results snapshot')
+                            ^
+error: Received value must be an array type, or both received and expected values must be strings.
+      at <anonymous> (/workspace/trident/tests/results-snapshot-concurrency.test.ts:64:24)
+(fail) a changed benchmark input aborts generation and a subsequent stable retry recovers [64.83ms]
+67 |   expect(result.recoveredDocument).toContain('<!-- fact:drawing-correct -->3<!-- /fact -->')
+68 | })
+69 |
+70 | test('the reproduced mixed-generation schedule cannot complete either overlapping generation against changed inputs', () => {
+71 |   const result = run(fixture(), 'mixed')
+72 |   expect(result.peer.completed).toBe(false)
+                                     ^
+error: expect(received).toBe(expected)
+
+Expected: false
+Received: true
+
+      at <anonymous> (/workspace/trident/tests/results-snapshot-concurrency.test.ts:72:33)
+(fail) the reproduced mixed-generation schedule cannot complete either overlapping generation against changed inputs [76.57ms]
+
+ 0 pass
+ 8 fail
+ 20 expect() calls
+Ran 8 tests across 1 file. [584.00ms]

@@ -1,0 +1,7 @@
+{
+  "mode": "mixed",
+  "root": "/tmp/trident-state-audit-eikeAe",
+  "newerResultsSurvived": true,
+  "document": "Original handwritten prose.\n<!-- fact:drawing-correct -->2<!-- /fact -->\n",
+  "checkError": "Error: Results snapshot is stale: /tmp/trident-state-audit-eikeAe/README.md (run bun commands.ts results:snapshot)"
+}

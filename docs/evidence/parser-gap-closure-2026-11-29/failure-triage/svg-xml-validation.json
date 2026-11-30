@@ -1,0 +1,278 @@
+[
+  {
+    "artifact": "frozen927",
+    "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-comments.spec.ts\u000010",
+    "callIndex": 0,
+    "result": "valid XML"
+  },
+  {
+    "artifact": "frozen927",
+    "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-comments.spec.ts\u00008",
+    "callIndex": 0,
+    "result": "valid XML"
+  },
+  {
+    "artifact": "frozen927",
+    "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-comments.spec.ts\u00009",
+    "callIndex": 0,
+    "result": "valid XML"
+  },
+  {
+    "artifact": "frozen927",
+    "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-containment-cycle.spec.ts\u00001",
+    "callIndex": 0,
+    "result": "valid XML"
+  },
+  {
+    "artifact": "frozen927",
+    "key": "packages/mermaid/src/diagrams/cynefin/cynefin.integration.spec.ts\u000012",
+    "callIndex": 0,
+    "result": "valid XML"
+  },
+  {
+    "artifact": "frozen927",
+    "key": "packages/mermaid/src/diagrams/cynefin/cynefin.integration.spec.ts\u000013",
+    "callIndex": 0,
+    "result": "valid XML"
+  },
+  {
+    "artifact": "frozen927",
+    "key": "packages/mermaid/src/diagrams/er/parser/erDiagram.spec.js\u0000523",
+    "callIndex": 0,
+    "result": "valid XML"
+  },
+  {
+    "artifact": "frozen927",
+    "key": "packages/mermaid/src/diagrams/er/parser/erDiagram.spec.js\u0000524",
+    "callIndex": 0,
+    "result": "valid XML"
+  },
+  {
+    "artifact": "frozen927",
+    "key": "packages/mermaid/src/diagrams/er/parser/erDiagram.spec.js\u0000525",
+    "callIndex": 0,
+    "result": "valid XML"
+  },
+  {
+    "artifact": "frozen927",
+    "key": "packages/mermaid/src/diagrams/er/parser/erDiagram.spec.js\u0000525",
+    "callIndex": 1,
+    "result": "valid XML"
+  },
+  {
+    "artifact": "frozen927",
+    "key": "packages/mermaid/src/diagrams/er/parser/erDiagram.spec.js\u0000525",
+    "callIndex": 2,
+    "result": "valid XML"
+  },
+  {
+    "artifact": "frozen927",
+    "key": "packages/mermaid/src/diagrams/er/parser/erDiagram.spec.js\u0000525",
+    "callIndex": 3,
+    "result": "valid XML"
+  },
+  {
+    "artifact": "frozen927",
+    "key": "packages/mermaid/src/diagrams/er/parser/erDiagram.spec.js\u0000536",
+    "callIndex": 0,
+    "result": "valid XML"
+  },
+  {
+    "artifact": "frozen927",
+    "key": "packages/mermaid/src/diagrams/er/parser/erDiagram.spec.js\u0000536",
+    "callIndex": 1,
+    "result": "valid XML"
+  },
+  {
+    "artifact": "frozen927",
+    "key": "packages/mermaid/src/diagrams/er/parser/erDiagram.spec.js\u0000536",
+    "callIndex": 2,
+    "result": "valid XML"
+  },
+  {
+    "artifact": "frozen927",
+    "key": "packages/mermaid/src/diagrams/er/parser/erDiagram.spec.js\u0000536",
+    "callIndex": 3,
+    "result": "valid XML"
+  },
+  {
+    "artifact": "frozen927",
+    "key": "packages/mermaid/src/diagrams/er/parser/erDiagram.spec.js\u0000536",
+    "callIndex": 4,
+    "result": "valid XML"
+  },
+  {
+    "artifact": "frozen927",
+    "key": "packages/mermaid/src/diagrams/er/parser/erDiagram.spec.js\u0000536",
+    "callIndex": 5,
+    "result": "valid XML"
+  },
+  {
+    "artifact": "frozen927",
+    "key": "packages/mermaid/src/diagrams/radar/radar.spec.ts\u00008",
+    "callIndex": 0,
+    "result": "valid XML"
+  },
+  {
+    "artifact": "frozen927",
+    "key": "packages/mermaid/src/diagrams/radar/radar.spec.ts\u00008",
+    "callIndex": 1,
+    "result": "valid XML"
+  },
+  {
+    "artifact": "frozen927",
+    "key": "packages/mermaid/src/diagrams/radar/radar.spec.ts\u00008",
+    "callIndex": 2,
+    "result": "valid XML"
+  },
+  {
+    "artifact": "frozen927",
+    "key": "packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js\u000038",
+    "callIndex": 0,
+    "result": "valid XML"
+  },
+  {
+    "artifact": "frozen927",
+    "key": "packages/mermaid/src/diagrams/state/parser/state-style.spec.js\u000010",
+    "callIndex": 0,
+    "result": "valid XML"
+  },
+  {
+    "artifact": "locale78",
+    "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-comments.spec.ts\u000010",
+    "callIndex": 0,
+    "result": "valid XML"
+  },
+  {
+    "artifact": "locale78",
+    "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-comments.spec.ts\u00008",
+    "callIndex": 0,
+    "result": "valid XML"
+  },
+  {
+    "artifact": "locale78",
+    "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-comments.spec.ts\u00009",
+    "callIndex": 0,
+    "result": "valid XML"
+  },
+  {
+    "artifact": "locale78",
+    "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-containment-cycle.spec.ts\u00001",
+    "callIndex": 0,
+    "result": "valid XML"
+  },
+  {
+    "artifact": "locale78",
+    "key": "packages/mermaid/src/diagrams/cynefin/cynefin.integration.spec.ts\u000012",
+    "callIndex": 0,
+    "result": "valid XML"
+  },
+  {
+    "artifact": "locale78",
+    "key": "packages/mermaid/src/diagrams/cynefin/cynefin.integration.spec.ts\u000013",
+    "callIndex": 0,
+    "result": "valid XML"
+  },
+  {
+    "artifact": "locale78",
+    "key": "packages/mermaid/src/diagrams/er/parser/erDiagram.spec.js\u0000523",
+    "callIndex": 0,
+    "result": "valid XML"
+  },
+  {
+    "artifact": "locale78",
+    "key": "packages/mermaid/src/diagrams/er/parser/erDiagram.spec.js\u0000524",
+    "callIndex": 0,
+    "result": "valid XML"
+  },
+  {
+    "artifact": "locale78",
+    "key": "packages/mermaid/src/diagrams/er/parser/erDiagram.spec.js\u0000525",
+    "callIndex": 0,
+    "result": "valid XML"
+  },
+  {
+    "artifact": "locale78",
+    "key": "packages/mermaid/src/diagrams/er/parser/erDiagram.spec.js\u0000525",
+    "callIndex": 1,
+    "result": "valid XML"
+  },
+  {
+    "artifact": "locale78",
+    "key": "packages/mermaid/src/diagrams/er/parser/erDiagram.spec.js\u0000525",
+    "callIndex": 2,
+    "result": "valid XML"
+  },
+  {
+    "artifact": "locale78",
+    "key": "packages/mermaid/src/diagrams/er/parser/erDiagram.spec.js\u0000525",
+    "callIndex": 3,
+    "result": "valid XML"
+  },
+  {
+    "artifact": "locale78",
+    "key": "packages/mermaid/src/diagrams/er/parser/erDiagram.spec.js\u0000536",
+    "callIndex": 0,
+    "result": "valid XML"
+  },
+  {
+    "artifact": "locale78",
+    "key": "packages/mermaid/src/diagrams/er/parser/erDiagram.spec.js\u0000536",
+    "callIndex": 1,
+    "result": "valid XML"
+  },
+  {
+    "artifact": "locale78",
+    "key": "packages/mermaid/src/diagrams/er/parser/erDiagram.spec.js\u0000536",
+    "callIndex": 2,
+    "result": "valid XML"
+  },
+  {
+    "artifact": "locale78",
+    "key": "packages/mermaid/src/diagrams/er/parser/erDiagram.spec.js\u0000536",
+    "callIndex": 3,
+    "result": "valid XML"
+  },
+  {
+    "artifact": "locale78",
+    "key": "packages/mermaid/src/diagrams/er/parser/erDiagram.spec.js\u0000536",
+    "callIndex": 4,
+    "result": "valid XML"
+  },
+  {
+    "artifact": "locale78",
+    "key": "packages/mermaid/src/diagrams/er/parser/erDiagram.spec.js\u0000536",
+    "callIndex": 5,
+    "result": "valid XML"
+  },
+  {
+    "artifact": "locale78",
+    "key": "packages/mermaid/src/diagrams/radar/radar.spec.ts\u00008",
+    "callIndex": 0,
+    "result": "valid XML"
+  },
+  {
+    "artifact": "locale78",
+    "key": "packages/mermaid/src/diagrams/radar/radar.spec.ts\u00008",
+    "callIndex": 1,
+    "result": "valid XML"
+  },
+  {
+    "artifact": "locale78",
+    "key": "packages/mermaid/src/diagrams/radar/radar.spec.ts\u00008",
+    "callIndex": 2,
+    "result": "valid XML"
+  },
+  {
+    "artifact": "locale78",
+    "key": "packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js\u000038",
+    "callIndex": 0,
+    "result": "valid XML"
+  },
+  {
+    "artifact": "locale78",
+    "key": "packages/mermaid/src/diagrams/state/parser/state-style.spec.js\u000010",
+    "callIndex": 0,
+    "result": "valid XML"
+  }
+]

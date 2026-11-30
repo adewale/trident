@@ -7,7 +7,8 @@ import { assessmentConfirmations } from '../unified/mermaid-fidelity/verificatio
 // docs/evidence/fidelity-model-concept-review-2026-11-15.json confirms reasons by their exact
 // text. Each native model below is the probe output of the installed candidate artifact for
 // the test source in its comment (scripts/fidelity-probe.ts), trimmed to what the view reads;
-// the view must give exactly the reason the review confirmed, or the callback is unconfirmed.
+// Unchanged readings must give exactly the confirmed reason. Later public data
+// can supersede a historical absence; body-only fixtures then remain explicit gaps.
 const review = JSON.parse(readFileSync(join(import.meta.dir, '../docs/evidence/fidelity-model-concept-review-2026-11-15.json'), 'utf8'))
 const confirmations = assessmentConfirmations([review])
 
@@ -46,8 +47,6 @@ test('the views give exactly the reasons the 2026-11-15 review confirmed for the
     ['Latias94/merman', hooks => (nativeAstView('Latias94/merman', 'Railroad', { type: 'railroad', title: null, accTitle: null, accDescr: null, rules: [{ name: 'rule', definition: { type: 'sequence', elements: [{ type: 'terminal', value: 'a' }, { type: 'nonterminal', name: 'b' }] } }] }, hooks) as any).rules[0].definition],
     // agentflow-beta TB / a["A"] / a@{ __proto__: / polluted: true }
     ['Latias94/merman', hooks => nativeSchemaView('Latias94/merman', 'agentflow', { connectors: [], direction: 'TB', diagnostics: [], subGraphs: [], vertices: [{ id: 'a', label: 'A', shape: 'square', vertexKind: 'task' }], edges: [], type: 'agentflow', title: null }, hooks).getVertices().get('a').metadata],
-    // classDiagram / class Class01:::pink / classDef pink fill:#f9f,stroke:#333,stroke-width:6px
-    ['adewale/agentic-mermaid', hooks => nativeSchemaView('adewale/agentic-mermaid', 'class', { kind: 'class', classes: [{ id: 'Class01', members: [], className: 'pink' }], relations: [], notes: [], classDefs: { pink: { fill: '#f9f', stroke: '#333', 'stroke-width': '6px' } } }, hooks).getClass('Class01').styles],
     // sequenceDiagram / critical Establish a connection to the DB / Service-->DB: connect / end
     ['adewale/agentic-mermaid', hooks => nativeSchemaView('adewale/agentic-mermaid', 'sequence', { kind: 'sequence', participants: [{ id: 'Service', label: 'Service', kind: 'participant' }, { id: 'DB', label: 'DB', kind: 'participant' }], messages: [], statements: [{ kind: 'opaque-block', lines: ['    critical Establish a connection to the DB', '        Service-->DB: connect', '    end'] }] }, hooks).getMessages()],
     // flowchart TD / A e1@--> B / C e2@--> D / E e3@--> F / e1@{ animate: true } / e2@{ animate: false } / e3@{ animate: true } / e3@{ animate: false }
@@ -69,4 +68,14 @@ test('the views give exactly the reasons the 2026-11-15 review confirmed for the
   for (const project of ['lukilabs/beautiful-mermaid', 'kais-radwan/ascii-mermaid'])
     cases.push([project, hooks => nativeSchemaView(project, 'class', { classes: [{ id: 'Class1', label: 'Class1', attributes: [], methods: [] }, { id: 'Class02', label: 'Class02', attributes: [], methods: [] }], relationships: [{ from: 'Class1', to: 'Class02', type: 'association', markerAt: 'to' }], namespaces: [] }, hooks).getRelations()[0].relation])
   for (const [project, read] of cases) expect([project, confirmations.confirmed(project, reasonOf(read))]).toEqual([project, true])
+  // The dated review stays unchanged. A later public renderer trace disproved
+  // this style-order absence; its body-only probe lacks that required carrier.
+  const missingTrace = 'Agentic native class observation: released class renderer observation reader is unavailable'
+  const hooks = {
+    unavailable: (reason: string): never => { throw Error('gap: ' + reason) },
+    unsupported: (reason: string): never => { throw Error('unexpected absence: ' + reason) },
+  }
+  const bodyOnly = nativeSchemaView('adewale/agentic-mermaid', 'class', { kind: 'class', classes: [{ id: 'Class01', members: [], className: 'pink' }], relations: [], notes: [], classDefs: { pink: { fill: '#f9f', stroke: '#333', 'stroke-width': '6px' } } }, hooks)
+  expect(() => bodyOnly.getClass('Class01').styles).toThrow('gap: ' + missingTrace)
+  expect(confirmations.confirmed('adewale/agentic-mermaid', missingTrace)).toBe(false)
 })

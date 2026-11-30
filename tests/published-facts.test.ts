@@ -1,8 +1,8 @@
 import { expect, test } from 'bun:test'
-import { mkdtempSync, writeFileSync, readFileSync, mkdirSync, cpSync, existsSync } from 'node:fs'
+import { mkdtempSync, writeFileSync, readFileSync, mkdirSync, cpSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
-import { fillFacts, publishedFacts } from '../unified/published-facts.ts'
+import { PUBLISHED_FACTS_PAGE, publishedFacts, renderPublishedFacts } from '../unified/published-facts.ts'
 import { currentBenchmarkResultFiles } from '../unified/three-benchmark-report.ts'
 import { writeSnapshot } from '../unified/results-snapshot.ts'
 import { fidelityScoring } from '../unified/mermaid-fidelity/scoring.ts'
@@ -10,22 +10,45 @@ import { fidelityScoring } from '../unified/mermaid-fidelity/scoring.ts'
 const root = resolve(import.meta.dir, '..')
 const read = (path: string) => JSON.parse(readFileSync(join(root, path), 'utf8'))
 
-test('a fact marker is filled from the result files and an unknown fact is an error', () => {
+test('every published fact has a stable anchor and unknown facts are errors', () => {
   const [davebench, drawing, fidelity] = currentBenchmarkResultFiles.slice(0, 3).map(read)
-  const facts = publishedFacts(davebench, drawing, fidelity)
-  // The population fact is the scored population: under the current scoring protocol, the
-  // diagram and parser callbacks the control passes; for older result files, every one.
+  const facts = publishedFacts(davebench, drawing, fidelity), rendered = renderPublishedFacts(facts)
   expect(facts['fidelity-population']).toBe(fidelityScoring(fidelity).population.toLocaleString('en-US'))
-  expect(fillFacts('x <!-- fact:fidelity-population -->1<!-- /fact --> y', facts)).toBe(`x <!-- fact:fidelity-population -->${facts['fidelity-population']}<!-- /fact --> y`)
-  expect(() => fillFacts('<!-- fact:nonsense -->1<!-- /fact -->', facts)).toThrow('unknown published fact')
+  for (const [name, value] of Object.entries(facts)) {
+    expect(rendered).toContain(`id="fact-${name}"`)
+    expect(rendered).toContain(`| ${value} |`)
+  }
+  expect(rendered).toContain('This entire file is generated')
+  expect(() => renderPublishedFacts({ nonsense: '1' })).toThrow('Unknown published fact')
 })
 
-test('results:snapshot --check fails when a published number drifts from the results', () => {
+test('results:snapshot checks generated fact drift and never replaces or checks handwritten documents', () => {
   const copy = mkdtempSync(join(tmpdir(), 'trident-facts-'))
-  for (const path of [...currentBenchmarkResultFiles, 'RESULTS.md', 'README.md', ...(existsSync(join(root, 'docs/davebench-families.md')) ? ['docs/davebench-families.md'] : []), ...(existsSync(join(root, 'docs/davebench-completion.md')) ? ['docs/davebench-completion.md'] : []), ...(existsSync(join(root, 'docs/fidelity-unassessed.md')) ? ['docs/fidelity-unassessed.md'] : [])]) { mkdirSync(join(copy, path, '..'), { recursive: true }); cpSync(join(root, path), join(copy, path)) }
+  for (const path of currentBenchmarkResultFiles) { mkdirSync(join(copy, path, '..'), { recursive: true }); cpSync(join(root, path), join(copy, path)) }
+  const humanFiles = ['README.md', 'docs/benchmark-portfolio.md', 'docs/benchmark-results-details.md', 'docs/davebench-definition.md', 'docs/overall-scoring.md', 'results/release/README.md']
+  for (const file of humanFiles) { mkdirSync(join(copy, file, '..'), { recursive: true }); writeFileSync(join(copy, file), 'Handwritten prose.\n') }
+  writeSnapshot(copy)
+  const factsPath = join(copy, PUBLISHED_FACTS_PAGE), generated = readFileSync(factsPath, 'utf8')
   expect(() => writeSnapshot(copy, true)).not.toThrow()
-  writeFileSync(join(copy, 'README.md'), readFileSync(join(copy, 'README.md'), 'utf8').replace(/<!-- fact:fidelity-population -->[^<]*<!-- \/fact -->/, '<!-- fact:fidelity-population -->3,602<!-- /fact -->'))
-  expect(() => writeSnapshot(copy, true)).toThrow('README.md')
+  writeFileSync(factsPath, generated.replace(/(id="fact-fidelity-population"><\/a>[^|]*\| )[^|]*/, '$1stale '))
+  expect(() => writeSnapshot(copy, true)).toThrow(PUBLISHED_FACTS_PAGE)
+  writeSnapshot(copy)
+  expect(readFileSync(factsPath, 'utf8')).toBe(generated)
+  for (const file of humanFiles) {
+    expect(readFileSync(join(copy, file), 'utf8')).toBe('Handwritten prose.\n')
+    writeFileSync(join(copy, file), 'An editor changed this document.\n')
+  }
+  expect(() => writeSnapshot(copy, true)).not.toThrow()
+  writeSnapshot(copy)
+  for (const file of humanFiles) expect(readFileSync(join(copy, file), 'utf8')).toBe('An editor changed this document.\n')
+})
+
+test('handwritten documents link to generated facts instead of embedding managed fact values', () => {
+  for (const file of ['README.md', 'docs/benchmark-portfolio.md', 'docs/benchmark-results-details.md', 'results/release/README.md']) {
+    const text = readFileSync(join(root, file), 'utf8')
+    expect(text).not.toContain('<!-- fact:')
+    expect(text).toContain('current-benchmark-facts.md')
+  }
 })
 
 test('a leader fact names ties and is marked while an unassessed case could still overtake it', () => {

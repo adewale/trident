@@ -1,0 +1,11 @@
+{
+  "verifiedArtifact": true,
+  "gate": null,
+  "wrongOldArchiveRejected": true,
+  "wrongOldRevisionRejected": true,
+  "confirmedOriginal": 32,
+  "confirmedCompat": 32,
+  "confirmedOtherRevision": 0,
+  "confirmedRelease056": 0,
+  "reviewCorrection": "EightTreeViewcallbackconfirmationswithdrawn:plainindentwidthretainedinpublicsourcemetadata"
+}

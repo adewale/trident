@@ -1,0 +1,66 @@
+bun test v1.4.5 (a7733435c)
+
+tests/artifact-provenance.test.ts:
+(pass) frozen npm candidates bind optional requested source provenance independently of archive identity [9.24ms]
+(pass) npm candidate declared provenance is valid and agrees with both artifact revision fields [5.32ms]
+(pass) Rust source revisions own build output through copying after concurrent builds complete [299.85ms]
+(pass) legacy shared-target Rust receipts require a rebuild and cannot be admitted as frozen artifacts [111.23ms]
+
+tests/fidelity-scoring.test.ts:
+(pass) the scored population is the qualified callbacks under diagrams/ and parser/; the rest are inventory [4.01ms]
+(pass) an unsupported verdict is unassessed in scoring while its raw disposition is kept [6.81ms]
+(pass) results published under the earlier definition are read under it [0.10ms]
+(pass) a project without a public parse interface is n/a: no Fidelity row, rank or synthesis component [1.51ms]
+(pass) Grok, MermaidText and Loom are declared n/a in the catalog; Mermaid Dart and Flutter stay applicable [1.51ms]
+(pass) an unreviewed view version makes every qualified callback unassessed, whatever was observed [0.69ms]
+(pass) every project a view module names declares the versions its views were reviewed against [1.95ms]
+(pass) Mermaid Flutter's row names Mermaid Dart's parser at the versions its app resolves [2.22ms]
+(pass) a partial re-run cannot be merged into a result published under the earlier definition [1.43ms]
+(pass) a source distribution rebuilt under the same version is reviewed per revision [0.06ms]
+(pass) a merged row keeps the source revision its view review was checked against [1.03ms]
+(pass) different frozen Mermaid Dart and Flutter parser versions remain independent measurements [0.33ms]
+
+tests/release-cli.test.ts:
+(pass) public CLI archive member tool retains archive ownership, version and binding checks [24.58ms]
+(pass) public CLI archive member ./tool retains archive ownership, version and binding checks [12.82ms]
+(pass) a versionless CLI requires an explicit matching release-tag identity [9.98ms]
+
+tests/adapter-companion-identity.test.ts:
+(pass) changing an executed companion invalidates the owning public artifact [1.67ms]
+(pass) an unchanged entry cannot hide a changed imported module or installed dependency [22.94ms]
+(pass) bundled nested modules are sealed even without a dependency declaration [45.05ms]
+(pass) hoisted dependencies cannot hide executable bundled payload behind unchanged entry bytes [11.02ms]
+(pass) npm command links bind their target and reject targets outside the sealed packages [8.34ms]
+
+tests/fidelity-views-version-review.test.ts:
+(pass) zombie-mermaid 5.16's note -> state edge is a note, never a transition, and its side is not inferred [1.49ms]
+(pass) Frankenmermaid 0.5.0 keeps a later concurrency region's start without Mermaid's divider id [1.65ms]
+(pass) zombie-mermaid 5.16 messages translate a recorded wrap; an unrecorded one stays absent [0.57ms]
+(pass) Agentic requirement direction is read as recorded, with no default filled in by the view [0.09ms]
+(pass) zombie-mermaid 5.17 participants translate a recorded wrap: / nowrap:; an unrecorded one stays absent [0.18ms]
+(pass) mermaid_core LabelText is read as native semantic text without flattening ordinary text records [0.78ms]
+(pass) Frankenmermaid 0.7 kanban reads retained card metadata without inventing fields for older IR [0.35ms]
+(pass) Frankenmermaid central connections come only from recorded message metadata [0.54ms]
+(pass) Agentic unreleased model review requires captured archive bytes as well as the declared HEAD revision [0.05ms]
+(pass) two reviewed archives cannot swap their declared revisions [0.04ms]
+
+tests/benchmark-versions.test.ts:
+(pass) collector admission verifies the actual module and browser bytes even when versions still match [3.13ms]
+(pass) version changes include native releases, unchanged-version distribution revisions and companions [0.29ms]
+(pass) fresh selection replaces old pins, keeps Mermaid at the oracle pin, freezes companions and leaves historical catalog untouched [1.72ms]
+(pass) release selection dereferences annotated stable tags rather than selecting a prerelease [0.31ms]
+(pass) a repository-hosted distribution follows current shipped files even when its version number has not changed [0.37ms]
+(pass) registry errors and newly published unbound CLIs block selection rather than silently reusing old releases [0.18ms]
+(pass) cached packages, source revisions and pipeline companions must match newly selected artifacts [0.16ms]
+(pass) source-only projects resolve current HEAD without inventing a release version [0.14ms]
+(pass) the Crafter preparation installs selected companion versions rather than historical recipe constants [0.11ms]
+(pass) a newer native rendering release replaces an older SDK and an unavailable new CLI cannot fall back to the old SDK [0.14ms]
+(pass) versions --since lists only the selected projects whose frozen artifact changed [0.08ms]
+(pass) Mermaid's row stays at the oracle pin and its newest release is only reported [0.15ms]
+(pass) a distribution whose default branch carries an untagged version follows the CLI release instead [0.20ms]
+(pass) a packed candidate is admitted at its own version while measured bytes and source identity remain checked [1.75ms]
+
+ 48 pass
+ 0 fail
+ 223 expect() calls
+Ran 48 tests across 6 files. [950.00ms]

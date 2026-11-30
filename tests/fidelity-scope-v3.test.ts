@@ -90,3 +90,18 @@ test('a refusal counts when Mermaid recognises the refused source as a diagram, 
   // A v1 file records no detector result, so only accepted sources verify.
   expect(verifiedRefusal(row('packet\n0-10: "a"\n12-20: "b"'), { ...v2, protocol: 'fidelity-refusal-verification-v1', verdicts: { [sourceDigest('packet\n0-10: "a"\n12-20: "b"')]: { accepted: false } } })).toBe(false)
 })
+
+test('revision-scoped model reviews cannot confirm another artifact or an unidentified row', () => {
+  const reason = 'Candidate keeps normalized rules, not authored singleton expressions'
+  const revision = 'a'.repeat(40)
+  const reviews = assessmentConfirmations([{ protocol: 'fidelity-model-concept-review-v2', artifacts: [{ project: 'z', version: '2', revision }], concepts: [{ verdict: 'confirmed', projects: { z: { [reason]: 4 } } }] }])
+  expect(reviews.confirmed('z', reason, { version: '2', revision })).toBe(true)
+  expect(reviews.confirmed('z', reason, { version: '1', revision })).toBe(false)
+  expect(reviews.confirmed('z', reason, { version: '2', revision: 'b'.repeat(40) })).toBe(false)
+  expect(reviews.confirmed('z', reason)).toBe(false)
+  for (const [identity, count] of [[{ version: '2', revision }, 1], [{ version: '1', revision }, 0], [{ version: '2', revision: 'b'.repeat(40) }, 0]] as const) {
+    const candidate = { project: 'z', ...identity, missingFiles: [], cases: cases({ concept: { status: 'unsupported', unsupportedKind: 'assessment', reason } }) }
+    const merged = mergeFidelityRuns([run([reference, candidate])], { reviews })
+    expect(merged.results.find((row: any) => row.project === 'z')!.known.confirmedAbsences).toBe(count)
+  }
+})

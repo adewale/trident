@@ -8,6 +8,7 @@
 // re-split from a display string. Every mapping was checked against the project's parser
 // source where it is cited, and against probe output (scripts/fidelity-probe.ts).
 import { entriesOf, record, styleList, SUBGRAPH_FIELDS, CLASS_ALWAYS, styleStrings, classView, card, headOf, shapeOf, edgeType, strokeOf, c4View, C4_MACRO, C4_BOUNDARY_MACRO, text, WRAP, flowchartView, VERTEX_ABSENT, erView, identifying } from '../view-core.mjs'
+import { agenticClassOrderStyles, agenticEditingClassOrderStyles } from './agentic-class-order.mjs'
 
 // ---------------------------------------------------------------------------------------
 // Class diagrams.
@@ -425,9 +426,49 @@ function graphClassModel(raw, name) {
 // '#f9f' }); namespaces keep name and label. The accessibility title and description are
 // the body's meta.accessibility fields (accessibilityTitle / accessibilityDescription in
 // the runtime's model; model-concept review 2026-11-14).
+// The public analysis API records callback declarations without executable
+// payloads. Mermaid classDb.setClickEvent sets haveCallback independently of
+// setClickFunc security gating (pinned source lines 434–452). This projection
+// answers declaration presence only. Read family, target and kind; never a function.
+function agenticClassCallbackReader(raw, hooks) {
+  if (typeof raw.readNativeClassActions !== 'function') return undefined
+  let callbacks
+  return id => {
+    if (!callbacks) {
+      const refuse = () => hooks.unavailable('Agentic class actions do not uniquely associate native callback targets with the returned classes')
+      const ids = Array.isArray(raw.classes) ? raw.classes.map(item => item?.id) : undefined
+      if (!Array.isArray(ids) || ids.some(id => typeof id !== 'string') || new Set(ids).size !== ids.length) return refuse()
+      const known = new Set(ids)
+      if (raw.editingModel) {
+        const declarations = Array.isArray(raw.editingModel.classes) ? raw.editingModel.classes.map(item => item?.id) : undefined
+        if (!Array.isArray(declarations) || declarations.length !== ids.length || new Set(declarations).size !== ids.length || declarations.some(id => !known.has(id))) return refuse()
+      }
+      const actions = raw.readNativeClassActions()
+      if (!Array.isArray(actions)) return refuse()
+      const found = new Set()
+      for (const action of actions) {
+        if (action?.family !== 'class' || !known.has(action.target) || !['href', 'call', 'callback'].includes(action.action) || action.executable !== false) return refuse()
+        if (action.action === 'call' || action.action === 'callback') {
+          if (action.security !== 'source-only') return refuse()
+          found.add(action.target)
+        }
+      }
+      callbacks = found
+    }
+    return callbacks.has(id) ? true : undefined
+  }
+}
+
 function agenticClassModel(raw, hooks) {
   if (raw.nativeParser === 'parseClassDiagram') return agenticSourceClassModel(raw, hooks)
+  const callbackFor = agenticClassCallbackReader(raw, hooks)
   const rows = 'agentic-mermaid keeps a class body as raw rows, not split into annotations, attributes and methods'
+  let orderedStyles
+  const stylesFor = item => {
+    if (!(item.className ?? '').split(/\s+/).some(name => Object.hasOwn(raw.classDefs ?? {}, name))) return styleStrings(item.style)
+    orderedStyles ??= agenticEditingClassOrderStyles(raw, hooks)
+    return orderedStyles.get(item.id)
+  }
   // ClassNamespaceDecl.name and ClassNode.namespace are qualified paths. The
   // editable body lists authored declarations, while its renderer and writer
   // expand their path prefixes into the namespace hierarchy.
@@ -435,15 +476,15 @@ function agenticClassModel(raw, hooks) {
   return {
     classes: () => raw.classes.map(item => [item.id, {
       label: item.label ?? item.id,
+      ...(callbackFor ? { haveCallback: () => callbackFor(item.id) } : {}),
       ...(item.generic ? { type: item.generic } : { type: '' }),
       cssClasses: () => cssClasses(item.className ? [item.className] : [], Boolean(item.href), 'agentic-mermaid', hooks),
       link: item.href ?? undefined,
       tooltip: item.tooltip ?? undefined,
       parent: item.namespace ?? undefined,
-      // Mermaid's styles merge the classDef of an assigned class with the class's style
-      // statements in statement order; the model keeps them apart (className, classDefs,
-      // style), so only a class without a defined class has its styles answered.
-      styles: () => (item.className && raw.classDefs?.[item.className] ? hooks.unsupported("agentic-mermaid keeps a class's style statements, its class and the classDefs apart, not the styles list Mermaid merges from them in statement order") : styleStrings(item.style)),
+      // The original editing body supplies ownership; a lazy public renderer
+      // trace supplies native style order without reading its drawn text.
+      styles: () => stylesFor(item),
     }]),
     namespaces,
     getAccTitle: raw.accessibilityTitle ?? '',
@@ -460,6 +501,14 @@ function agenticClassModel(raw, hooks) {
 // namespace trees, styles and direction. Keep the editing model's declaration
 // flags and labels where the render model has expanded their representation.
 function agenticSourceClassModel(raw, hooks) {
+  const callbackFor = agenticClassCallbackReader(raw, hooks)
+  let orderedStyles
+  const stylesFor = item => {
+    if (!membersWithDefinition(item)) return styleStrings(item.inlineStyle)
+    orderedStyles ??= agenticClassOrderStyles(raw, hooks)
+    return orderedStyles.get(item.id)
+  }
+  const membersWithDefinition = item => (item.className ?? '').split(/\s+/).some(id => raw.classDefs.has(id))
   const editable = raw.editingModel
   const declarations = new Set((editable?.namespaces ?? []).map(space => space.name))
   const spaces = []
@@ -484,13 +533,13 @@ function agenticSourceClassModel(raw, hooks) {
       return [item.id, {
         label: declaration ? declaration.label ?? item.id : item.generic ? () => hooks.unsupported('Agentic folds the generic type into its render label; the editing declaration is unavailable') : item.label,
         type: item.generic ?? '',
+        ...(callbackFor ? { haveCallback: () => callbackFor(item.id) } : {}),
         annotations: item.annotation ? [item.annotation] : [],
         members: item.attributes.map(item => member(item, false)),
         methods: item.methods.map(item => member(item, true)),
-        // Mermaid copies classDef styles into a node only when that definition
-        // is read after the assignment. Agentic resolves classDefs at render
-        // time and retains no relative declaration order in this model.
-        styles: () => (item.className ?? '').split(/\s+/).some(id => raw.classDefs.has(id)) ? hooks.unsupported('Agentic renders assigned classDefs separately without retaining Mermaid\'s classDef/assignment mutation order') : styleStrings(item.inlineStyle),
+        // Definition/assignment order comes from the same strict public parse,
+        // with snapshots checked against this returned native model.
+        styles: () => stylesFor(item),
         cssClasses: () => cssClasses((item.className ?? '').split(/\s+/), Boolean(item.href), 'agentic-mermaid', hooks),
         link: item.href ?? undefined,
         tooltip: item.tooltip ?? undefined,
@@ -1756,6 +1805,13 @@ function beautifulGraph(graph, name, keeps, hooks) {
   const ambiguous = `${name} records a bare node and a rectangle labelled with its own id as the same 'rectangle'`
   const head = (has, marker) => (has ? headOf(keeps.markers ? marker ?? 'arrow' : 'arrow') : 'none')
   const view = flowchartView({
+    // Agentic's typed flowchart excludes unmodeled edge metadata: a written step
+    // takes its opaque fallback (families-source-hooks / flowchart-unsupported).
+    // Only that typed variant proves an omitted step; render graphs do not.
+    unsetEdgeStep: keeps.typedFlowchart,
+    // Runtime clear reads the candidate's fresh header-only parse. Its known
+    // empty topology has no dropped memberships; nonempty lossy histories stay unknown.
+    droppedSubGraphMembers: keeps.typedFlowchart && graph.nodes instanceof Map && graph.nodes.size === 0 && graph.edges.length === 0 && Array.isArray(graph.subgraphs) && graph.subgraphs.length === 0 ? () => [] : undefined,
     nodes: () => entriesOf(graph.nodes).map(([id, node]) => {
       const shape = GRAPH_SHAPE[node.shape] ?? shapeOf(node.shape)
       // A shape written as @{ shape: X } is Mermaid's vertex type X as written; agentic-mermaid
@@ -1801,7 +1857,7 @@ function beautifulGraph(graph, name, keeps, hooks) {
 }
 flowchartSchema['adewale/agentic-mermaid'] = (raw, hooks) => {
   if (hooks[BASE_ONLY] || !raw.graph) return undefined
-  return { ...beautifulGraph(raw.graph, 'agentic-mermaid', { markers: true, length: true, animate: true }, hooks), getAccTitle: () => raw.accessibilityTitle ?? '', getAccDescription: () => raw.accessibilityDescription ?? '' }
+  return { ...beautifulGraph(raw.graph, 'agentic-mermaid', { markers: true, length: true, animate: true, typedFlowchart: raw.kind === 'flowchart' }, hooks), getAccTitle: () => raw.accessibilityTitle ?? '', getAccDescription: () => raw.accessibilityDescription ?? '' }
 }
 flowchartSchema['crafter-station/mermaid'] = (raw, hooks) => {
   if (hooks[BASE_ONLY]) return undefined

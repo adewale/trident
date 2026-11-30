@@ -1,0 +1,122 @@
+import {readFileSync,writeFileSync} from 'node:fs'
+import {createHash} from 'node:crypto'
+import {resolve} from 'node:path'
+import {pathToFileURL} from 'node:url'
+const out='/workspace/trident-next/parser-api-review'
+const previous=JSON.parse(readFileSync('/workspace/trident-work/head-capability-review/native-probes.json','utf8')).results
+const cases:Record<string,{family:string;source:string;operation?:string}>={}
+for(const [id,value] of Object.entries(previous) as any){
+ if(!/^(railroad|tree-|class-|sequence-|agentflow-shape)/.test(id))continue
+ const family=id.startsWith('tree-')?'treeview':id.split('-')[0]
+ cases[id]={family,source:value.source}
+}
+Object.assign(cases,{
+ 'sequence-autonumber':{family:'sequence',source:'sequenceDiagram\nparticipant A\nparticipant B\nautonumber 10 5\nA->>B: First\nautonumber off\nA->>B: Hidden\nautonumber\nA->>B: Last'},
+ 'treemap-class-before':{family:'treemap',source:'treemap\nclassDef blue fill:blue;\n"Root"\n  "Leaf": 10'},
+ 'treemap-class-after':{family:'treemap',source:'treemap\n"Root"\nclassDef blue fill:blue;\n  "Leaf": 10'},
+ 'git-implicit-normal':{family:'gitgraph',source:'gitGraph\ncommit id:"A"'},
+ 'git-explicit-normal':{family:'gitgraph',source:'gitGraph\ncommit id:"A" type: NORMAL'},
+ 'radar-defaults':{family:'radar',source:'radar-beta\naxis A, B\ncurve X{1,2}'},
+ 'radar-options-written':{family:'radar',source:'radar-beta\naxis A, B\ncurve X{1,2}\nshowLegend true\nticks 5\nmin 0\ngraticule circle'},
+ 'radar-single-positional':{family:'radar',source:'radar-beta\naxis my-axis\ncurve my-curve {1}'},
+ 'radar-single-keyed':{family:'radar',source:'radar-beta\naxis my-axis\ncurve my-curve {my-axis:1}'},
+ 'radar-reordered':{family:'radar',source:'radar-beta\naxis A, B\ncurve X{B:2,A:1}'},
+ 'gantt-weekday':{family:'gantt',source:'gantt\ndateFormat YYYY-MM-DD\nweekday monday\nTask :a, 2024-01-01, 1d'},
+ 'gantt-excludes':{family:'gantt',source:'gantt\ndateFormat YYYY-MM-DD\nexcludes sunday, MONDAY\nTask :a, 2024-01-01, 1d'},
+ 'state-order':{family:'state',source:'stateDiagram-v2\nstate Outer {\nstate A\nA --> B: Next\nstate C\nB --> C\n}'},
+ 'flow-markdown-title':{family:'flowchart',source:'flowchart TB\nsubgraph S["`Hello **world**`"]\nA\nend'},
+ 'flow-plain-title':{family:'flowchart',source:'flowchart TB\nsubgraph S["Hello **world**"]\nA\nend'},
+ 'flow-animate-absent':{family:'flowchart',source:'flowchart TB\nA e@--> B'},
+ 'flow-animate-false':{family:'flowchart',source:'flowchart TB\nA e@--> B\ne@{ animate: false }'},
+ 'c4-wrap':{family:'c4',source:'C4Context\nPerson(a, "Alice", "Hello")'},
+})
+Object.assign(cases, {
+ 'railroad-abnf-valid':{family:'railroad',source:'railroad-abnf-beta\nr = "a" ;'},
+ 'railroad-ebnf-valid':{family:'railroad',source:'railroad-ebnf-beta\nr = "a" ;'},
+ 'railroad-peg-valid':{family:'railroad',source:'railroad-peg-beta\nr <- "a" ;'},
+ 'class-exact-one':{family:'class',source:'classDiagram\nclass Class01:::pink\n classDef pink fill:#f9f,stroke:#333,stroke-width:6px'},
+ 'class-exact-multiple':{family:'class',source:'classDiagram\nclass Class01:::pink\n cssClass "Class01" bold\n classDef pink fill:#f9f\n classDef bold stroke:#333,stroke-width:6px'},
+})
+for (const option of ['ticks 5','max 50','graticule circle','graticule polygon','showLegend true','showLegend false']) cases['radar-option-'+option]={family:'radar',source:'radar-beta\naxis ax1, ax2\ncurve c1 { ax1 1, ax2 2 }\n'+option}
+for (const [id,curve] of Object.entries({p1:'curve my-curve { 1 }',p2:'curve my-curve {1}',p3:'curve my-curve {\n1\n}',k1:'curve my-curve { my-axis 1 }',k2:'curve my-curve { my-axis : 1 }',k3:'curve my-curve {\nmy-axis: 1\n}'})) cases['radar-exact-'+id]={family:'radar',source:'radar-beta\naxis my-axis\n'+curve}
+for (const day of ['sunday','monday','tuesday','wednesday','thursday','friday','saturday']) cases['gantt-day-'+day]={family:'gantt',source:'gantt\ndateFormat YYYY-MM-DD\nweekday '+day+'\nTask :a, 2024-01-01, 1d'}
+cases['radar-duplicate-key']={family:'radar',source:'radar-beta\naxis A\ncurve X{A:1,A:2}'}
+for (const [id, value] of Object.entries({...cases})) {
+ if(value.family==='sequence'||value.family==='class') cases[id+'-public-parser']={...value,operation:value.family==='sequence'?'parseSequenceDiagram':'parseClassDiagram'}
+}
+for (const [id, value] of Object.entries({...cases})) {
+ if(['gantt','state','flowchart'].includes(value.family)) cases[id+'-public-renderer']={...value,operation:'renderMermaidASCII'}
+}
+
+for (const file of ['fidelity-model-concept-review-2026-11-14.json','fidelity-model-concept-review-2026-11-15.json']) {
+ const review=JSON.parse(readFileSync('/workspace/trident/docs/evidence/'+file,'utf8'))
+ for(const concept of review.concepts) if(concept.projects?.['adewale/agentic-mermaid']) for(const id of concept.probes??[]) {
+  const probe=review.probeSources[id]; if(!probe)continue
+  cases['legacy-'+id]={...probe}
+  if(probe.family==='sequence'||probe.family==='class'||probe.family==='er') cases['legacy-'+id+'-public-parser']={...probe,operation:{sequence:'parseSequenceDiagram',class:'parseClassDiagram',er:'parseErDiagram'}[probe.family]}
+ }
+}
+Object.assign(cases,{
+ 'class-callback-exact':{family:'class',source:'classDiagram\nclass C1~T~\nclick C1~T~ call someFunction()'},
+ 'class-callback-absent':{family:'class',source:'classDiagram\nclass C1~T~'},
+ 'class-safe-href':{family:'class',source:'classDiagram\nclass C1~T~\nclick C1~T~ "https://example.test/"'},
+ 'class-unsafe-href':{family:'class',source:'classDiagram\nclass C1~T~\nclick C1~T~ "javascript:alert(1)"'},
+ 'class-callback-keyword':{family:'class',source:'classDiagram\nclass C1~T~\ncallback C1~T~ "someFunction"'},
+ 'c4-plain':{family:'c4',source:'C4Context\nPerson(a,"Alice","Description")'},
+ 'c4-prefix-wrap':{family:'c4',source:'C4Context\nPerson(a,"wrap: Alice","Description")'},
+ 'c4-config-wrap-false':{family:'c4',source:'---\nconfig:\n  c4:\n    wrap: false\n---\nC4Context\nPerson(a,"Alice","Description")'},
+ 'c4-config-wrap-true':{family:'c4',source:'---\nconfig:\n  c4:\n    wrap: true\n---\nC4Context\nPerson(a,"Alice","Description")'},
+ 'flow-md-plain-looking':{family:'flowchart',source:'flowchart TB\nsubgraph S["`Hello`"]\nA\nend'},
+ 'flow-plain-same-label':{family:'flowchart',source:'flowchart TB\nsubgraph S["Hello"]\nA\nend'},
+ 'gantt-shifted':{family:'gantt',source:'gantt\ndateFormat YYYY-MM-DD\nsection S\nT1 :a1, 2024-01-02, 3d\nT2 :a2, after a1, 2d'},
+ 'sequence-plain-wrap':{family:'sequence',source:'sequenceDiagram\nA->>B: Plain'},
+ 'sequence-wrap-config-false':{family:'sequence',source:'---\nconfig:\n  sequence:\n    wrap: false\n---\nsequenceDiagram\nA->>B: Plain',operation:'parseSequenceDiagram'},
+ 'sequence-wrap-config-true':{family:'sequence',source:'---\nconfig:\n  sequence:\n    wrap: true\n---\nsequenceDiagram\nA->>B: Plain',operation:'parseSequenceDiagram'},
+})
+import {execFileSync} from 'node:child_process'
+import {verifyProvidedCommunityArtifact} from '/workspace/trident/unified/community.ts'
+for(const [label,file] of [['base9069','/workspace/trident-next/base-prepared/community-prepared.json'],['candidatea651','/workspace/trident-next/candidate-prepared/community-prepared.json']]){
+ const a=JSON.parse(readFileSync(file,'utf8')).find((p:any)=>p.node.id==='adewale/agentic-mermaid').artifact
+ verifyProvidedCommunityArtifact(a)
+ if(createHash('sha256').update(readFileSync(a.candidate.tarball)).digest('hex')!==a.candidate.sha256||a.candidate.sourceRevision!==a.revision)throw Error('Archive identity changed')
+ const manifestBytes=readFileSync(resolve(a.root,'package.json')),manifest=JSON.parse(manifestBytes.toString())
+ const archivedManifest=execFileSync('tar',['-xOf',a.candidate.tarball,'package/package.json'],{maxBuffer:64*1024*1024})
+ if(!manifestBytes.equals(archivedManifest))throw Error('Installed manifest differs from archive')
+ const modules:any={},entries:any={}
+ for(const name of ['.','./agent/core']){
+  const exposure=manifest.exports[name],entry=typeof exposure==='string'?exposure:exposure.import??exposure.default
+  const bytes=readFileSync(resolve(a.root,entry)),shipped=execFileSync('tar',['-xOf',a.candidate.tarball,'package/'+entry.replace(/^\.\//,'')],{maxBuffer:64*1024*1024})
+  if(!bytes.equals(shipped))throw Error('Installed public entry differs from archive: '+name)
+  modules[name]=await import(pathToFileURL(resolve(a.root,entry)).href);entries[name]={entry,sha256:createHash('sha256').update(bytes).digest('hex')}
+ }
+ const root=modules['.'],core=modules['./agent/core'],results:any={},additional:any={}
+ for(const [id,{family,source,operation='parseRegisteredMermaid'}] of Object.entries(cases)){
+  const events:any[]=[]
+  try{const native=root.withParserObservation(family,(event:any)=>events.push(event),()=>root[operation](source));results[id]={family,source,operation,native,events}}
+  catch(error:any){results[id]={family,source,operation,error:{name:error.name,message:error.message},events}}
+ }
+ const coreCall=(id:string,operation:string,source:string)=>{
+  try { additional[id]={source,operation,native:core[operation](source)} } catch(error:any){additional[id]={source,operation,error:{name:error.name,message:error.message}}}
+ }
+ for(const id of ['class-callback-exact','class-callback-absent','class-safe-href','class-unsafe-href','class-callback-keyword']){
+  const source=cases[id].source;coreCall(id+'-analysis','analyzeMermaidSource',source)
+  const parsed=core.parseRegisteredMermaid(source)
+  if(parsed.ok)try{additional[id+'-actions']={source,operation:'collectActionRecords',native:core.collectActionRecords(parsed.value)}}catch(error:any){additional[id+'-actions']={error:{name:error.name,message:error.message}}}
+ }
+ for(const id of ['legacy-g-start','gantt-shifted','flow-markdown-title','flow-plain-title','flow-md-plain-looking','flow-plain-same-label']){
+  const source=cases[id]?.source;if(!source)continue
+  coreCall(id+'-analysis','analyzeMermaidSource',source)
+  try{const parsed=core.parseRegisteredMermaid(source);additional[id+'-layout']={source,operation:'layoutMermaid',native:parsed.ok?core.layoutMermaid(parsed.value):parsed}}catch(error:any){additional[id+'-layout']={source,operation:'layoutMermaid',error:{name:error.name,message:error.message}}}
+ }
+ for(const id of ['agentflow-shape-clean','agentflow-shape-unsupported','agentflow-shape-removed']){
+  const source=cases[id].source
+  try {const parsed=core.parseRegisteredMermaid(source);additional[id+'-verify']={source,operation:'verifyMermaid',native:parsed.ok?core.verifyMermaid(parsed.value):parsed}}catch(error:any){additional[id+'-verify']={source,operation:'verifyMermaid',error:{name:error.name,message:error.message}}}
+ }
+ for(const id of ['c4-plain','c4-prefix-wrap','c4-config-wrap-false','c4-config-wrap-true']){
+  const source=cases[id].source
+  try{const native=root.renderMermaidSVGWithReceipt(source);additional[id+'-receipt']={source,operation:'renderMermaidSVGWithReceipt',native:{receipt:native.receipt,svgSha256:createHash('sha256').update(native.svg).digest('hex')}}}catch(error:any){additional[id+'-receipt']={source,operation:'renderMermaidSVGWithReceipt',error:{name:error.name,message:error.message}}}
+ }
+ const surfaces=Object.fromEntries(Object.entries(modules).map(([name,api]:any)=>[name,Object.entries(api).filter(([,v])=>typeof v==='function').map(([k])=>k)]))
+ writeFileSync(resolve(out,label+'.json'),JSON.stringify({artifact:{project:'adewale/agentic-mermaid',version:a.version,revision:a.revision,archiveSha256:a.candidate.sha256,moduleSha256:a.sha256,installedClosureSha256:a.installedClosureSha256},verification:{providedArtifact:'passed',archiveSha256:'passed',installedPublicEntriesMatchArchive:true},entries,surfaces,results,additional},(_key,v)=>v instanceof Map?{$map:[...v]}:v instanceof Set?{$set:[...v]}:v,2)+'\n')
+ console.log(label,Object.keys(results).length,Object.keys(additional).length)
+}

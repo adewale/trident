@@ -1,0 +1,4 @@
+{"state": {"parent": true, "descendant": true, "tracked": true, "interrupted": false, "exited": false}}
+{"action": "Cancel", "state": {"parent": true, "descendant": true, "tracked": true, "interrupted": true, "exited": false}}
+{"action": "ParentExit", "state": {"parent": false, "descendant": true, "tracked": true, "interrupted": true, "exited": false}}
+{"action": "ForceExit", "state": {"parent": false, "descendant": false, "tracked": true, "interrupted": true, "exited": true}}

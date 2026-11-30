@@ -1,0 +1,27 @@
+{
+  "total": 137,
+  "captured": 137,
+  "noCalls": [],
+  "errors": [
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-yaml-error-position.spec.ts\u00000",
+      "message": "expected the parse to throw a YAML error"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-yaml-error-position.spec.ts\u00001",
+      "message": "expected the parse to throw a YAML error"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-yaml-error-position.spec.ts\u00002",
+      "message": "expected the parse to throw a YAML error"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-yaml-error-position.spec.ts\u00003",
+      "message": "expected the parse to throw a YAML error"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/agentflow/parser/agentflow-yaml-error-position.spec.ts\u00005",
+      "message": "expected the parse to throw a YAML error"
+    }
+  ]
+}

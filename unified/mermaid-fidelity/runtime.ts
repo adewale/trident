@@ -9,6 +9,7 @@ import { persistentBridge } from './bridge-client.mjs'
 import { nativeAstView, mermaidConstants } from './schema-views.mjs'
 import { importFamily } from './namespace.mjs'
 import { parseAgenticSource } from './agentic-parser.mjs'
+import { observeAgenticParse, observeAgenticRegisteredParse } from './agentic-observation.mjs'
 import { unsupportedKind, type UnsupportedKind, type UnsupportedProvenance } from './outcome-kinds.ts'
 import { unboundNativeCapability } from './native-capabilities.mjs'
 
@@ -31,7 +32,7 @@ function configuredCall() {
 }
 let nativeLoadGap: string | undefined,
   useBunParser = false
-let api: any,
+let api: any, observationApi: any,
   definitions = new Map<string, any>(),
   configurations: any,
   language: any
@@ -192,6 +193,27 @@ function invokeParser(call: () => any) {
     throw error
   }
 }
+// A lazy renderer call happens after parsing has returned. Record its actual
+// failure on the owning callback before rethrowing, so an upstream toThrow()
+// cannot turn a candidate layout crash into a passing parser observation.
+function auditedNativeLayout(read: (() => any) | undefined) {
+  return read ? () => {
+    try { return read() }
+    catch (error) {
+      if (error instanceof AdapterGap) throw error
+      return candidateFault('Native layout: ' + String(error))
+    }
+  } : undefined
+}
+function auditedNativeObservation(read: (() => any) | undefined) {
+  return read ? () => {
+    try { return read() }
+    catch (error) {
+      if (error instanceof AdapterGap) throw error
+      return candidateFault('Native parser observation: ' + String(error))
+    }
+  } : undefined
+}
 function deferred(reason: string, surface?: Surface): any {
   if (active && !failureReport()) active.gaps.add(reason)
   touch(surface)
@@ -315,6 +337,7 @@ export async function initialize(file?: string) {
   } else {
     try {
       api = await import(/* @vite-ignore */ pathToFileURL(job.target.entry).href)
+      if (job.target.tool === 'agentic' && job.target.observationEntry) observationApi = await import(/* @vite-ignore */ pathToFileURL(job.target.observationEntry).href)
       if (job.target.peer?.artifact?.kind === 'franken') api.initSync({ module: readFileSync(job.target.peer.artifact.wasm) })
     } catch (error) {
       api = {}
@@ -456,12 +479,12 @@ function nativeParse(family: string, source: string) {
   if (job.target.tool === 'bridge') return bridgeReply(bridgeOutput({ family, source }), family, 'Parser bridge')
   if (job.target.tool === 'agentic') {
     try {
-      const parsed = invokeParser(() => parseAgenticSource(api, family, source))
+      const parsed = invokeParser(() => parseAgenticSource(api, family, source, observationApi))
       if (parsed) {
         if (parsed.model?.then) return gap('Asynchronous parser cannot supply the original synchronous parse interface')
         // Harness metadata selects the reviewed native model; it is not an
         // authored source field or a projection of Mermaid's parser result.
-        return { ...parsed.model, nativeParser: parsed.operation, editingModel: parsed.editingModel }
+        return { ...parsed.model, nativeParser: parsed.operation, editingModel: parsed.editingModel, editingComments: parsed.editingComments, editingIgnoredStatements: parsed.editingIgnoredStatements, nativeParserObservation: parsed.observation, nativeLayout: auditedNativeLayout(parsed.nativeLayout), readNativeClassActions: auditedNativeObservation(parsed.readNativeClassActions) }
       }
     } catch (error: any) {
       if (error instanceof AdapterGap) throw error
@@ -471,7 +494,8 @@ function nativeParse(family: string, source: string) {
       throw error
     }
     if (typeof api.parseRegisteredMermaid !== 'function') return gap('Agentic no longer exports its editing parser and has no reviewed source parser for ' + family)
-    const result = invokeParser(() => api.parseRegisteredMermaid(source))
+    const observed = invokeParser(() => observeAgenticRegisteredParse(api, family, source, observationApi))
+    const result = observed.value, parserApi = observed.observation ? observationApi : api
     if (result?.then) return gap('Asynchronous parser cannot supply the original synchronous parse interface')
     if (!result.ok) {
       const errors = Array.isArray(result.error) ? result.error : [result.error]
@@ -483,7 +507,26 @@ function nativeParse(family: string, source: string) {
       recordUnsupported('Actual native parse returned ' + result.value.body.kind, 'native')
       throw Error('Native semantic support unavailable')
     }
-    return { ...result.value.body, ...(result.value.meta?.title !== undefined ? { title: result.value.meta.title } : {}), ...(result.value.meta?.accessibility?.title !== undefined ? { accessibilityTitle: result.value.meta.accessibility.title } : {}), ...(result.value.meta?.accessibility?.descr !== undefined ? { accessibilityDescription: result.value.meta.accessibility.descr } : {}) }
+    let layout: any, renderedObservation: any, classActions: any
+    const readNativeClassActions = family === 'class' && typeof api.collectActionRecords === 'function' ? () => {
+      if (classActions === undefined) classActions = api.collectActionRecords(result.value)
+      return classActions
+    } : undefined
+    const readNativeParserObservation = ['gantt', 'state', 'class'].includes(family) && typeof observationApi?.withParserObservation === 'function' && typeof observationApi.renderMermaidASCII === 'function' ? () => {
+      if (renderedObservation !== undefined) return renderedObservation
+      // The already admitted source is parsed by the candidate's own public
+      // renderer. Consume only its published parser events after success;
+      // neither output text nor layout supplies a parser field.
+      const read = observeAgenticParse(observationApi, family, 'renderMermaidASCII', source, observationApi)
+      renderedObservation = read.observation
+      return renderedObservation
+    } : undefined
+    const nativeLayout = family === 'eventmodeling' && typeof parserApi.layoutMermaid === 'function' ? () => {
+      if (layout !== undefined) return layout
+      try { layout = parserApi.layoutMermaid(result.value) } catch (error: any) { throw Error('Candidate layout fault: ' + String(error?.message ?? error), { cause: error }) }
+      return layout
+    } : undefined
+    return { ...result.value.body, nativeLayout: auditedNativeLayout(nativeLayout), nativeParserObservation: observed.observation, readNativeParserObservation: auditedNativeObservation(readNativeParserObservation), readNativeClassActions: auditedNativeObservation(readNativeClassActions), ...(family === 'treeview' ? { nativeTreeviewSource: { map: result.value.source, text: source }, ...(observed.observation ? { nativeTreeviewObservation: { protocol: 'agentic-treeview-observation-v1', events: observed.observation.events } } : {}) } : {}), ...(result.value.meta?.title !== undefined ? { title: result.value.meta.title } : {}), ...(result.value.meta?.accessibility?.title !== undefined ? { accessibilityTitle: result.value.meta.accessibility.title } : {}), ...(result.value.meta?.accessibility?.descr !== undefined ? { accessibilityDescription: result.value.meta.accessibility.descr } : {}) }
   }
   if (job.target.tool === 'beautiful') {
     const names: Record<string, string> = { flowchart: 'parseMermaid', state: 'parseMermaid', sequence: 'parseSequenceDiagram', class: 'parseClassDiagram', er: 'parseErDiagram' }

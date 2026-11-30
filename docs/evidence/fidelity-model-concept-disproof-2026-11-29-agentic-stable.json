@@ -1,0 +1,123 @@
+{
+  "protocol": "fidelity-model-concept-disproof-v1",
+  "reviewed": "2026-11-29",
+  "subject": "Explicit no-revision release-scoped retractions from independently observed public native data. This file can only veto confirmations, never grant one.",
+  "artifacts": [
+    {
+      "project": "adewale/agentic-mermaid",
+      "version": "0.5.6",
+      "revision": null,
+      "registryIntegrity": "sha512-fHA2btF+GZ6s+AInzOJFzQQOCRX1ntFG94fpmu68TECTXg5iTOeDiVvhT6AhyALXtcDCpr51EfJFGipjq642TQ==",
+      "moduleSha256": "01c277a6b3e55bf99d313e9ce0aea0860f46f80f5a09f74913007d0915028fdf",
+      "installedClosureSha256": "6f991b2cefdc2f4bafd3f40c7b25281d1e2dc64ac50ab37b5336613f51fd286d",
+      "observationRootEntrySha256": "5d910ddc4658b2c0423c390e206aa36ce31eb7873f0d0bb558ea609c255499f1"
+    }
+  ],
+  "scope": "Exact project/version with absent row revision only. Explicit null is not a wildcard: a revisioned source candidate declaring 0.5.6 is not matched. Other versions/revisions and historical review files remain unchanged.",
+  "method": "Existing 99 public probes plus 13 public Class/Sequence ASCII renderer probes, using the verified retained registry artifact. Root withParserObservation is public in 0.5.6, but parseClassDiagram and parseSequenceDiagram root exports are absent. Attempting those missing exports is an interface observation, not a product refusal. Native statement/scalar DSL text was not parsed.",
+  "evidenceFiles": [
+    "native-parser-observation-2026-11-29/stable056-public-probes.json.gz",
+    "native-parser-observation-2026-11-29/stable056-renderer-probes.json.gz",
+    "native-parser-observation-2026-11-29/stable056-keyed-duplicate.json.gz"
+  ],
+  "concepts": [
+    {
+      "basis": "model-concept",
+      "concept": "agentic-stable-public-observer-retraction-2",
+      "verdict": "disproved",
+      "projects": {
+        "adewale/agentic-mermaid": {
+          "Agentic renders assigned classDefs separately without retaining Mermaid's classDef/assignment mutation order": 2,
+          "agentic-mermaid keeps a class's style statements, its class and the classDefs apart, not the styles list Mermaid merges from them in statement order": 2
+        }
+      },
+      "observedCallbacks": 2,
+      "action": "Revoke this exact historical absence confirmation only for the declared artifact pairs. A remaining unsupported callback is unassessed unless a different exact reason has independent evidence.",
+      "evidence": "class-order-*-public-parser and class-exact-*-public-parser expose ordered define-class {name,props}, declare-class snapshots with className, and final native className/classDefs. The two exact sources are captured. No source statement grammar is implemented. Independently observed in the verified 0.5.6 root API; Class and State/Gantt use the explicitly identified public ASCII renderer parser boundary because their direct root parser export is absent."
+    },
+    {
+      "basis": "model-concept",
+      "concept": "agentic-stable-public-observer-retraction-3",
+      "verdict": "disproved",
+      "projects": {
+        "adewale/agentic-mermaid": {
+          "agentic-mermaid resolves a curve's entries to one value per axis in axis order; the written entries are not kept": 6
+        }
+      },
+      "observedCallbacks": 6,
+      "action": "Revoke this exact historical absence confirmation only for the declared artifact pairs. A remaining unsupported callback is unassessed unless a different exact reason has independent evidence.",
+      "evidence": "Public structured events distinguish keyed from positional entries and retain positional values. The historical universal claim is false. Duplicate keyed occurrence multiplicity remains unresolved under a new narrower reason; this disproof does not confirm that new reason or make keyed callbacks pass. Independently observed in the verified 0.5.6 root API; Class and State/Gantt use the explicitly identified public ASCII renderer parser boundary because their direct root parser export is absent."
+    },
+    {
+      "basis": "model-concept",
+      "concept": "agentic-stable-public-observer-retraction-4",
+      "verdict": "disproved",
+      "projects": {
+        "adewale/agentic-mermaid": {
+          "agentic-mermaid merges radar option defaults, so the written options are not kept": 6
+        }
+      },
+      "observedCallbacks": 6,
+      "action": "Revoke this exact historical absence confirmation only for the declared artifact pairs. A remaining unsupported callback is unassessed unless a different exact reason has independent evidence.",
+      "evidence": "Six exact radar-option probes have ordered typed setTicks / setMax / setGraticule / setShowLegend events; omitted defaults produce no such writes. Values and write order are public. Independently observed in the verified 0.5.6 root API; Class and State/Gantt use the explicitly identified public ASCII renderer parser boundary because their direct root parser export is absent."
+    },
+    {
+      "basis": "model-concept",
+      "concept": "agentic-stable-public-observer-retraction-5",
+      "verdict": "disproved",
+      "projects": {
+        "adewale/agentic-mermaid": {
+          "agentic-mermaid keeps classDef statements in a map, so their position among the treemap rows is not kept": 2
+        }
+      },
+      "observedCallbacks": 2,
+      "action": "Revoke this exact historical absence confirmation only for the declared artifact pairs. A remaining unsupported callback is unassessed unless a different exact reason has independent evidence.",
+      "evidence": "treemap-class-before / treemap-class-after emit ordered define-class {name,style} and add-node {id,...} values; class definition position among rows is public. Independently observed in the verified 0.5.6 root API; Class and State/Gantt use the explicitly identified public ASCII renderer parser boundary because their direct root parser export is absent."
+    },
+    {
+      "basis": "model-concept",
+      "concept": "agentic-stable-public-observer-retraction-6",
+      "verdict": "disproved",
+      "projects": {
+        "adewale/agentic-mermaid": {
+          "agentic-mermaid's gantt model keeps no weekday setting": 7
+        }
+      },
+      "observedCallbacks": 7,
+      "action": "Revoke this exact historical absence confirmation only for the declared artifact pairs. A remaining unsupported callback is unassessed unless a different exact reason has independent evidence.",
+      "evidence": "All seven gantt-day-*-public-renderer probes emit set:weekStart with the exact weekday scalar. Public native initialize also retains default weekStart. This is the public renderer parse boundary, not the editing parse entry. Independently observed in the verified 0.5.6 root API; Class and State/Gantt use the explicitly identified public ASCII renderer parser boundary because their direct root parser export is absent."
+    },
+    {
+      "basis": "model-concept",
+      "concept": "agentic-stable-public-observer-retraction-7",
+      "verdict": "disproved",
+      "projects": {
+        "adewale/agentic-mermaid": {
+          "agentic-mermaid's gantt model keeps no excludes tokens as written": 1
+        }
+      },
+      "observedCallbacks": 1,
+      "action": "Revoke this exact historical absence confirmation only for the declared artifact pairs. A remaining unsupported callback is unassessed unless a different exact reason has independent evidence.",
+      "evidence": "gantt-excludes-public-renderer emits ordered appendExcludes typed tokens, e.g weekday/sunday and weekday/monday. This is a public renderer parse boundary, not the editing parse entry; no raw calendar syntax decoding is needed for the current callback. Independently observed in the verified 0.5.6 root API; Class and State/Gantt use the explicitly identified public ASCII renderer parser boundary because their direct root parser export is absent."
+    },
+    {
+      "basis": "model-concept",
+      "concept": "agentic-stable-public-observer-retraction-8",
+      "verdict": "disproved",
+      "projects": {
+        "adewale/agentic-mermaid": {
+          "agentic-mermaid keeps a composite's states and transitions as separate lists, not Mermaid's statement document": 7
+        }
+      },
+      "observedCallbacks": 7,
+      "action": "Revoke this exact historical absence confirmation only for the declared artifact pairs. A remaining unsupported callback is unassessed unless a different exact reason has independent evidence.",
+      "evidence": "Public native parser mutations retain ordered group, node, member, and transition events. The historical universal claim that only separate unordered lists are public is false. This retraction does not assert complete Mermaid document fidelity for every callback; unmatched or missing fields stay unassessed. Independently observed in the verified 0.5.6 root API; Class and State/Gantt use the explicitly identified public ASCII renderer parser boundary because their direct root parser export is absent."
+    }
+  ],
+  "limits": [
+    "No stable Railroad or Treeview retraction: the observed registered paths emit no such events and their body support differs.",
+    "Actor properties and callbacks remain missing from the observed structured values.",
+    "Keyed Radar duplicate multiplicity stays unconfirmed under the narrow reason; this file does not assert a full keyed AST.",
+    "Disproof of a universal missing-order claim does not assert complete Mermaid statement document fidelity or a passing callback."
+  ]
+}

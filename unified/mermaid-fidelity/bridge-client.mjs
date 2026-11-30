@@ -5,14 +5,15 @@
 // failure for the runtime to record as a Trident gap, never a result.
 import { MessageChannel, Worker, receiveMessageOnPort } from 'node:worker_threads'
 import { randomUUID } from 'node:crypto'
+import { bridgeSupervisorPath } from './bridge-supervisor.mjs'
 
 const MARK = '\u0001TRIDENT\u0001'
 const WORKER = `
 const { workerData, parentPort } = require('node:worker_threads')
 const { spawn } = require('node:child_process')
 const { StringDecoder } = require('node:string_decoder')
-const { command, args, cwd, state, port, mark } = workerData
-const child = spawn(command, args, { cwd, detached: process.platform !== 'win32', env: { ...process.env, TRIDENT_BRIDGE_SERVE: '1' }, stdio: ['pipe', 'pipe', 'pipe'] })
+const { command, args, cwd, state, port, mark, supervisor, node } = workerData
+const child = spawn(node, [supervisor, JSON.stringify({ command, args, cwd })], { detached: process.platform !== 'win32', stdio: ['pipe', 'pipe', 'pipe', 'ipc'] })
 let buffer = '', stderr = '', pending
 const decoder = new StringDecoder('utf8')
 const wake = message => { port.postMessage({ ...message, requestId: pending }); pending = undefined; Atomics.store(state, 0, 1); Atomics.notify(state, 0) }
@@ -32,20 +33,16 @@ child.stdout.on('data', data => {
   }
 })
 child.on('error', error => wake({ failure: 'bridge could not start: ' + error.message }))
-// A reaped process id can be reused; never signal it again.
-child.on('exit', code => Atomics.store(state, 1, 0))
 child.on('exit', code => wake({ failure: 'bridge exited with ' + code + (stderr ? ': ' + stderr.slice(-400) : '') }))
 child.stdin.on('error', () => {})
-Atomics.store(state, 1, child.pid ?? 0)
 parentPort.on('message', ({ request, requestId, stop }) => {
-  // Stopping waits for the child's exit event: libuv reaps the child before it
-  // fires. A worker terminated first leaves the dead child unreaped, and once
-  // this process exits it passes to PID 1, which in containers often never reaps.
+  // The supervisor exits only after reaping the parser. Wait to reap that
+  // supervisor too; terminating this worker first would discard its reaper.
   if (stop) {
-    const reaped = () => { Atomics.store(state, 2, 1); Atomics.notify(state, 2) }
+    const reaped = () => { Atomics.store(state, 1, 1); Atomics.notify(state, 1) }
     if (!child.pid || child.exitCode !== null || child.signalCode !== null) return reaped()
     child.once('exit', reaped)
-    try { process.kill(process.platform === 'win32' ? child.pid : -child.pid, 'SIGKILL') } catch { reaped() }
+    try { child.send({ stop: true }) } catch {}
     return
   }
   if (pending) return wake({ failure: 'overlapping bridge request' })
@@ -58,13 +55,15 @@ export function persistentBridge(command, args, cwd, timeoutMs = 10_000) {
   if (!Number.isFinite(timeoutMs) || timeoutMs <= 0) throw Error('Bridge timeout must be finite and positive')
   let worker, port, state, closed = false, sequence = 0
   const epoch = randomUUID()
+  const supervisor = bridgeSupervisorPath
+  const node = process.versions.bun ? process.env.NODE_BIN ?? 'node' : process.execPath
   const start = () => {
-    // [0]: reply ready flag, [1]: the child's process id, [2]: child reaped
-    state = new Int32Array(new SharedArrayBuffer(12))
+    // [0]: reply ready flag, [1]: parser and supervisor reaped
+    state = new Int32Array(new SharedArrayBuffer(8))
     const channel = new MessageChannel()
     port = channel.port1
     try {
-      worker = new Worker(WORKER, { eval: true, workerData: { command, args, cwd, state, port: channel.port2, mark: MARK }, transferList: [channel.port2] })
+      worker = new Worker(WORKER, { eval: true, workerData: { command, args, cwd, state, port: channel.port2, mark: MARK, supervisor, node }, transferList: [channel.port2] })
     } catch (error) {
       channel.port2.close()
       throw error
@@ -73,12 +72,13 @@ export function persistentBridge(command, args, cwd, timeoutMs = 10_000) {
     worker.on('error', () => {}) // The bounded wait reports a worker failure as a gap.
   }
   const stop = () => {
-    // Bounded: a worker that cannot answer is still killed and terminated below.
+    // Bounded even if the worker cannot answer. Termination closes its IPC
+    // lifetime channel; the separate supervisor still kills/reaps the parser.
     if (worker) {
-      try { Atomics.store(state, 2, 0); worker.postMessage({ stop: true }); Atomics.wait(state, 2, 0, 2000) } catch {}
+      try { Atomics.store(state, 1, 0); worker.postMessage({ stop: true }); Atomics.wait(state, 1, 0, 2000) } catch {}
     }
-    const pid = state && Atomics.load(state, 1)
-    try { if (pid) process.kill(process.platform === 'win32' ? pid : -pid, 'SIGKILL') } catch {}
+    // Signal only through owned channels, never a copied PID that another
+    // thread might have reaped and the operating system might have reused.
     worker?.terminate()
     port?.close()
     worker = undefined

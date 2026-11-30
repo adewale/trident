@@ -59,10 +59,11 @@ test("agentic-mermaid 0.5.6 keeps a class's style statements and an edge's writt
   expect(cls.getClass('A').styles).toEqual(['stroke-width:4px', 'fill:#f9f', 'font-size:20px'])
   expect(cls.getClass('B').styles).toEqual([])
   // classDiagram / class C:::pink / classDef pink fill:#f9f: Mermaid merges the classDef into
-  // C's styles in statement order; the model keeps className and classDefs apart.
+  // C's styles in statement order. Later public renderer observations can supply
+  // that order, but this historical body-only fixture has no trace reader.
   const merged = nativeSchemaView('adewale/agentic-mermaid', 'class', { kind: 'class', classes: [{ id: 'C', members: [], className: 'pink' }], relations: [], notes: [], classDefs: { pink: { fill: '#f9f' } } }, hooks)
-  expect(() => merged.getClass('C').styles).toThrow('unsupported')
-  expect(log.at(-1)).toContain('apart, not the styles list Mermaid merges')
+  expect(() => merged.getClass('C').styles).toThrow('gap')
+  expect(log.at(-1)).toBe('gap: Agentic native class observation: released class renderer observation reader is unavailable')
   // The body rows stay raw: still the candidate's unsupported concept.
   expect(() => cls.getClass('A').members).toThrow('unsupported')
   expect(log.at(-1)).toContain('raw rows')

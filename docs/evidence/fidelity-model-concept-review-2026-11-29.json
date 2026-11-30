@@ -1,0 +1,16 @@
+{
+  "protocol": "fidelity-model-concept-review-v1",
+  "date": "2026-11-29",
+  "concepts": [
+    {
+      "concept": "sequence autonumber directive position",
+      "verdict": "confirmed",
+      "projects": {
+        "fasouto/termaid": {
+          "termaid does not record the position of autonumber directives": 1
+        }
+      },
+      "evidence": "parser-version-review-2026-11-29/termaid-autonumber.json: moving autonumber 4 2 from before both messages to between them returns the identical native model; global start/step are retained, chronology is not."
+    }
+  ]
+}

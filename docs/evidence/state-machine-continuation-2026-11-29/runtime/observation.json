@@ -1,0 +1,9 @@
+{
+  "owner": 1556413,
+  "parser": 1556429,
+  "supervisor": 1556422,
+  "runnerExit": 143,
+  "parserAfterOwnerExit": "absent",
+  "supervisorAfterCleanup": "Z",
+  "parserReapedBySupervisor": true
+}

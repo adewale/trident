@@ -7,7 +7,7 @@
 // public instance fields (and their type arguments), and adds every public class
 // in the same packages that implements or extends a class already reached.
 //
-// A concrete class that extends or implements an abstract model class (a sealed
+// LabelText and a concrete class that extends or implements an abstract model class (a sealed
 // expression or event hierarchy) is one of several kinds of the same declared type, so
 // its class name is listed too: the bridge prints it as `$class`, the only field that
 // tells such kinds apart when their own fields coincide (SeqCreate and SeqDestroy).
@@ -171,7 +171,7 @@ void main(List<String> args) {
     ..writeln();
   final kinds = [
     for (final c in concrete)
-      if (supertypes(c).any((s) => reached.contains(s) && s.isAbstract)) c,
+      if (supertypes(c).any((s) => reached.contains(s) && s.isAbstract) || MirrorSystem.getName(c.simpleName) == 'LabelText') c,
   ];
   out
     ..writeln(

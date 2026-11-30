@@ -1,0 +1,2 @@
+$ bun run commands.ts lint
+Checked 576 files in 225ms. No fixes applied.

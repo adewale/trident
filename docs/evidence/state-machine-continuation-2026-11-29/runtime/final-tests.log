@@ -1,0 +1,29 @@
+bun test v1.4.5 (a7733435c)
+
+tests/fidelity-session-owner.test.ts:
+(pass) foreground cancellation reaps a busy parser through bridge (primed=false) [1938.50ms]
+(pass) foreground cancellation reaps a busy parser through bridge (primed=true) [1142.80ms]
+(pass) foreground cancellation reaps a busy parser through native (primed=false) [1396.91ms]
+(pass) foreground cancellation reaps a busy parser through native (primed=true) [1214.77ms]
+
+tests/fidelity-session.test.ts:
+(pass) worker startup errors return transport failures and allow another attempt [165.47ms]
+(pass) persistent replies preserve Unicode, own a request identity, and restart after a deadline [1241.47ms]
+(pass) a marked stale reply cannot be attributed to the current request [70.78ms]
+(pass) stopping a bridge reaps its process, after a deadline and on close [1160.20ms]
+(pass) a parser that exits before replying does not leave its supervisor behind [134.88ms]
+(pass) failed parser process creation stays a transport gap and can be retried [91.86ms]
+
+tests/fidelity-control.test.ts:
+(pass) the executing import rewriter belongs to the sealed runtime dependency closure [63.73ms]
+(pass) control reuse binds selected source and installed bytes while allowing relocation [1688.60ms]
+(pass) a reuse receipt cannot bless altered or missing native/audit evidence [1.31ms]
+(pass) release labels and notes preserve Node qualification; dependency bytes and assertions revoke it [993.80ms]
+(pass) worker identity follows transitive imports and reexports without including inactive sources [13.59ms]
+(pass) a changed bridge invalidates only its own candidate qualification [239.87ms]
+(pass) package scope affects execution even though the release label does not [0.72ms]
+
+ 17 pass
+ 0 fail
+ 58 expect() calls
+Ran 17 tests across 3 files. [11.59s]

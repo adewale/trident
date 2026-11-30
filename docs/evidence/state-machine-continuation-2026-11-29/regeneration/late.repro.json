@@ -1,0 +1,32 @@
+{
+  "mode": "late",
+  "root": "/tmp/trident-regeneration-continuation-aU8p4F",
+  "editorPhase": "validation finished, before rename",
+  "events": [
+    {
+      "event": "temporaryPrepared",
+      "document": "Original prose.\n<!-- fact:drawing-correct -->2<!-- /fact -->\n"
+    },
+    {
+      "event": "renameCalled"
+    },
+    {
+      "event": "editorSaved",
+      "phase": "validation finished, before rename",
+      "document": "Edited prose.\n<!-- fact:drawing-correct -->2<!-- /fact -->\n"
+    },
+    {
+      "event": "renameReturned",
+      "document": "Original prose.\n<!-- fact:drawing-correct -->2<!-- /fact -->\n"
+    },
+    {
+      "event": "generationReturned"
+    },
+    {
+      "event": "renameReturned",
+      "document": "Original prose.\n<!-- fact:drawing-correct -->2<!-- /fact -->\n"
+    }
+  ],
+  "document": "Original prose.\n<!-- fact:drawing-correct -->2<!-- /fact -->\n",
+  "recoveredDocument": "Original prose.\n<!-- fact:drawing-correct -->2<!-- /fact -->\n"
+}

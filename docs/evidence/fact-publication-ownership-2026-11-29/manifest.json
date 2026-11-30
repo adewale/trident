@@ -1,0 +1,94 @@
+{
+  "baselineCommit": "d711e6ac042bb3a4fbb2395dc9de2999bdb83ba4",
+  "checker": "everystate 0.4.1",
+  "originalInvariant": "NoLostEdit == (edited /\\ pc = \"published\") => document = 1",
+  "historicalCopiesUnchanged": {
+    "FactGuard.tla": true,
+    "FactGuardOriginal.cfg": true,
+    "FactGuardOriginal.result.json": true
+  },
+  "sourceSha256": {
+    "unified/results-snapshot.ts": "0c0dde0213fa6f595a1eb1fd3b7c270851928c114d5da31c62af4817af57edc4",
+    "unified/published-facts.ts": "a43e33834ca9d6d1eb8efeaf551d6b49ff455c1c00794d820a172130b35824bb",
+    "tests/published-facts.test.ts": "d0042d32dfca4e9a420072ff5fc9215c398cb3b1a42294ae7419517cf3302291",
+    "tests/results-snapshot-concurrency.test.ts": "046b1f2ea6bf651f12a86071b6f033e467176b8d3f6aa5dee6bddcfa216ba7f7",
+    "tests/three-benchmark-report.test.ts": "279e89d4b37d5de8c26f3ebc22acf413e73d0c6a39f343ca6f12236d2ba988b3",
+    "tests/fixtures/results-snapshot-race-driver.mjs": "949332e77e9f888b9cdf7c0ea941e3dec3964d384c5dcbdc33d9b7066530b368"
+  },
+  "evidenceSha256": {
+    "FactGuard.tla": "a43acaccff61b350d83f387ea10fa38ac0ec1d536d1b1bb42de64768fe0356af",
+    "FactGuardOriginal.cfg": "88136f0c0efdefde926dea3f17fab5eb87dbac0d690dc933a2723817f2a6a03f",
+    "FactGuardOriginal.result.json": "9543db7f4ae1d3c6f12ff4a7c62b33dbe447b0e5c35c6cc0e63c98524eba15b3",
+    "FactOwnership.cfg": "c6ec238ce562ca2c1e8f695cb5f8243eb9c0bb976612d9e5f77265459efeae80",
+    "FactOwnership.tla": "9bf853d8ffa185345f599142879478affd2421d00821868685abcd69e437c692",
+    "FactOwnershipMixed.cfg": "69eccb5a9e205f59024f80f692a3e290ac3213d4d07a000d14352fe85e2455ad",
+    "README.md": "493811aa4dac250eef2829d5b4fff995ef2f60f43de0b8aed8af479f98e381de",
+    "baseline-late-conform.json": "6dd67abf3b65ace05722c2652833a5f450308d541237a3cd824cdb84bd7cbe9d",
+    "baseline-late.repro.json": "2af820654269dc0a76f401fd1b6dd7f9928c27a191fc0bdcab06d3e8b473318d",
+    "baseline-late.trace.jsonl": "447b9b6c61d06bbc400a5b9b7577cb5a13f4b6e718556d1b34277fb1bd8daf8d",
+    "before.repro.json": "5c31fd8f1a552f149ffe3d5c0c97bf32a2bafdd5bb16502071f7f68dda3d551e",
+    "delete.repro.json": "6e990c177c4e010c8299dddcb65f99f903e6ee8110299dbc1757a7fb962284a1",
+    "edit.repro.json": "e958dba94cadbedc724d7bbbf5590f451ba8779b991fb6f49ca4fdae1b9a1b8a",
+    "facts-equivalence.json": "f3746ff83beccd054d40cbf95beb2cc8a4a3095625cc87472b8b26eaaea04a81",
+    "green.log": "2c16d3831171faf16edb352554b53d878e155cc99e26605c7a7fdc1c48d4e648",
+    "late-conform.json": "21594a39852b17a343963bc7f34f5eaaf6a54695a226d3db2f26278b1ebd1a44",
+    "late-delete.repro.json": "688afcaac8e586a8a1313b21e485daf3d171423e3bae602c75cbe3a58f83c948",
+    "late.repro.json": "3ec98e1ab682bf02c4a9dec5ed51c30a14922b0cf7c5009569a2d385065e74b9",
+    "late.trace.jsonl": "f1c49b58fe776f41fe100032368bcff97f0dd9e3efe232d8ce3348ddb2f579b4",
+    "lint.log": "ec9c635f6453415ce8915a9070c792fd8ab3a296b3db9c6c7c22013183b3fdee",
+    "macos-alias/README.md": "0adf6d7bfcc705e61307386c336afdafe30bc4db96382ff61ff5d3ee388cc9f6",
+    "macos-alias/green.log": "29c93e5c0d607bf9c807fda2ec0dc2cc2a23fe314b13458cd474b290dc4ec502",
+    "macos-alias/lint.log": "c8aa557563f48f8cdaa2ad3cf32bbb7098dd5e88d9386671c144ae5a745d962f",
+    "macos-alias/original-publication-witness.json": "0ec5d9c2ac30b259d0de81a0f3d29c69cdd11dbae9f28ac2e76f3ebccda76012",
+    "macos-alias/red.log": "d5ee67a192d2ff1eabba0658cf904f7d5c9600f1423a489f69a9923414c73e5b",
+    "macos-alias/typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "model-mutation.json": "a1b89fb1b85c545b74aaa15ea81eb0281a6ea8bb50739306fe5c9a970fc3c279",
+    "model-pass.json": "d156181cd7a71e1714a9704e3e8b608fb150712fa0db1565d8ee4f270dd8c932",
+    "red.log": "0d44e8fd58833e358baa13a94ace1a422a23fd050d7e96da99762d2654040f5c",
+    "snapshot-check.log": "62d186a1b6bc3691a1a66b98261a895c4a6fe11338070e484e6fbe8121094853",
+    "typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "logPresentationTrailingWhitespaceRemoved": [
+    "red.log"
+  ],
+  "historicalSourceWitnesses": [
+    {
+      "context": "Original generated-only publication repair; parent green.log records31tests239assertions, before Mac alias fixture repair.",
+      "commit": "925f583eeee830565c1dc2310697f5a8f7a52233",
+      "originalManifest": "macos-alias/original-publication-witness.json",
+      "sourceSha256": {
+        "unified/results-snapshot.ts": "0c0dde0213fa6f595a1eb1fd3b7c270851928c114d5da31c62af4817af57edc4",
+        "unified/published-facts.ts": "a43e33834ca9d6d1eb8efeaf551d6b49ff455c1c00794d820a172130b35824bb",
+        "tests/published-facts.test.ts": "d0042d32dfca4e9a420072ff5fc9215c398cb3b1a42294ae7419517cf3302291",
+        "tests/results-snapshot-concurrency.test.ts": "acaafb03dff141d6f2c619392c6de632ba687b24173c720c4819823eddd1e472",
+        "tests/three-benchmark-report.test.ts": "279e89d4b37d5de8c26f3ebc22acf413e73d0c6a39f343ca6f12236d2ba988b3",
+        "tests/fixtures/results-snapshot-race-driver.mjs": "515f19fe29c16df37e420c86012fe94c65dc70fa4af5aaa00f504ed5877fa325"
+      },
+      "allSourceHashesMatchCommit": true
+    }
+  ],
+  "currentSourceWitness": {
+    "context": "Mac alias fixture-only portability repair; publication source unchanged. Current tests do not retroactively witness original31-test run.",
+    "greenLog": "macos-alias/green.log",
+    "testsPassed": 37,
+    "assertions": 291,
+    "redLog": "macos-alias/red.log",
+    "redFailures": 6,
+    "directMacOSRunClaim": true,
+    "nativeMacCIConfirmation": {
+      "url": "https://github.com/adewale/trident/actions/runs/46325541705/job/141543343491",
+      "workflowRunId": 46325541705,
+      "jobId": 141543343491,
+      "headCommit": "e88302e93dfba8e264ec4c9ed7a1802afea2448f",
+      "completedAt": "2026-11-30T00:00:27Z",
+      "passed": 1486,
+      "skipped": 24,
+      "failed": 0,
+      "assertions": 67792,
+      "tests": 1510,
+      "files": 184,
+      "observation": "Root agent read actual GitHub job logs and confirmed normal and aliased publication schedules pass; child gh redirect of earlier failed job was unavailable."
+    }
+  },
+  "updatedAt": "2026-11-30T00:10:52.397547Z"
+}

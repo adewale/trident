@@ -1,0 +1,472 @@
+{
+  "note": "Index of retained checker JSON; not a new model-check run. Counts on violations stop at a counterexample.",
+  "results": [
+    {
+      "scope": "artifacts",
+      "model": "SharedCargoTarget.tla",
+      "configuration": "SharedCargoTargetIsolated.cfg",
+      "recordedResult": "cargo-isolated.json",
+      "role": "repair",
+      "status": "ok",
+      "distinct": 9,
+      "generated": 13,
+      "depth": 5,
+      "invariant": null
+    },
+    {
+      "scope": "artifacts",
+      "model": "SharedCargoTarget.tla",
+      "configuration": "SharedCargoTarget.cfg",
+      "recordedResult": "cargo-failure.json",
+      "role": "baseline/mutation",
+      "status": "invariant",
+      "distinct": 9,
+      "generated": 9,
+      "depth": 4,
+      "invariant": "SealedBytesBelongToRevision"
+    },
+    {
+      "scope": "artifacts",
+      "model": "FrozenCandidate.tla",
+      "configuration": "FrozenCandidateGuarded.cfg",
+      "recordedResult": "frozen-guarded.json",
+      "role": "repair",
+      "status": "ok",
+      "distinct": 3,
+      "generated": 3,
+      "depth": 3,
+      "invariant": null
+    },
+    {
+      "scope": "artifacts",
+      "model": "FrozenCandidate.tla",
+      "configuration": "FrozenCandidate.cfg",
+      "recordedResult": "frozen-failure.json",
+      "role": "baseline/mutation",
+      "status": "invariant",
+      "distinct": 3,
+      "generated": 3,
+      "depth": 3,
+      "invariant": "RequestedProvenancePreserved"
+    },
+    {
+      "scope": "artifacts",
+      "model": "ArchiveReview.tla",
+      "configuration": "ArchiveReview.cfg",
+      "recordedResult": "archive-review-pass.json",
+      "role": "repair",
+      "status": "ok",
+      "distinct": 3,
+      "generated": 3,
+      "depth": 3,
+      "invariant": null
+    },
+    {
+      "scope": "artifacts",
+      "model": "ArchiveReview.tla",
+      "configuration": "ArchiveReviewBroken.cfg",
+      "recordedResult": "archive-review-mutation.json",
+      "role": "mutation",
+      "status": "invariant",
+      "distinct": 3,
+      "generated": 3,
+      "depth": 3,
+      "invariant": "OnlyReviewedBytesAdmitted"
+    },
+    {
+      "scope": "artifacts",
+      "model": "PreparationLock.tla",
+      "configuration": "PreparationLock.cfg",
+      "recordedResult": "lock-pass.json",
+      "role": "guarded",
+      "status": "ok",
+      "distinct": 29,
+      "generated": 43,
+      "depth": 7,
+      "invariant": null
+    },
+    {
+      "scope": "artifacts",
+      "model": "PreparationLock.tla",
+      "configuration": "PreparationLockBroken.cfg",
+      "recordedResult": "lock-mutation.json",
+      "role": "mutation",
+      "status": "invariant",
+      "distinct": 6,
+      "generated": 8,
+      "depth": 3,
+      "invariant": "AtMostOnePreparer"
+    },
+    {
+      "scope": "artifacts",
+      "model": "ControlReuse.tla",
+      "configuration": "ControlReuse.cfg",
+      "recordedResult": "control-pass.json",
+      "role": "guarded",
+      "status": "ok",
+      "distinct": 32,
+      "generated": 49,
+      "depth": 6,
+      "invariant": null
+    },
+    {
+      "scope": "artifacts",
+      "model": "ControlReuse.tla",
+      "configuration": "ControlReuseBroken.cfg",
+      "recordedResult": "control-mutation.json",
+      "role": "mutation",
+      "status": "invariant",
+      "distinct": 10,
+      "generated": 10,
+      "depth": 3,
+      "invariant": "NoChangedEvidenceAdmitted"
+    },
+    {
+      "scope": "runtime",
+      "model": "Bridge.tla",
+      "configuration": "Bridge.cfg",
+      "recordedResult": "Bridge.json",
+      "role": "guarded",
+      "status": "ok",
+      "distinct": 16,
+      "generated": 21,
+      "depth": 7,
+      "invariant": null
+    },
+    {
+      "scope": "runtime",
+      "model": "Bridge.tla",
+      "configuration": "BridgeBroken.cfg",
+      "recordedResult": "BridgeBroken.json",
+      "role": "mutation",
+      "status": "invariant",
+      "distinct": 8,
+      "generated": 8,
+      "depth": 4,
+      "invariant": "NoWrongAttribution"
+    },
+    {
+      "scope": "runtime",
+      "model": "Callback.tla",
+      "configuration": "Callback.cfg",
+      "recordedResult": "Callback.json",
+      "role": "guarded",
+      "status": "ok",
+      "distinct": 10,
+      "generated": 14,
+      "depth": 8,
+      "invariant": null
+    },
+    {
+      "scope": "runtime",
+      "model": "Callback.tla",
+      "configuration": "CallbackBroken.cfg",
+      "recordedResult": "CallbackBroken.json",
+      "role": "mutation",
+      "status": "invariant",
+      "distinct": 6,
+      "generated": 6,
+      "depth": 4,
+      "invariant": "ReleasedAtBoundary"
+    },
+    {
+      "scope": "runtime",
+      "model": "Cancellation.tla",
+      "configuration": "Cancellation.cfg",
+      "recordedResult": "Cancellation.json",
+      "role": "guarded",
+      "status": "ok",
+      "distinct": 4,
+      "generated": 5,
+      "depth": 3,
+      "invariant": null
+    },
+    {
+      "scope": "runtime",
+      "model": "Cancellation.tla",
+      "configuration": "CancellationBroken.cfg",
+      "recordedResult": "CancellationBroken.json",
+      "role": "mutation",
+      "status": "invariant",
+      "distinct": 5,
+      "generated": 5,
+      "depth": 4,
+      "invariant": "NoCancelledOrphan"
+    },
+    {
+      "scope": "runtime",
+      "model": "GraphCustody.tla",
+      "configuration": "GraphCustody.cfg",
+      "recordedResult": "GraphCustody.json",
+      "role": "guarded",
+      "status": "ok",
+      "distinct": 18,
+      "generated": 18,
+      "depth": 4,
+      "invariant": null
+    },
+    {
+      "scope": "runtime",
+      "model": "GraphCustody.tla",
+      "configuration": "GraphCustodyAlias.cfg",
+      "recordedResult": "GraphCustodyAlias.json",
+      "role": "mutation",
+      "status": "invariant",
+      "distinct": 18,
+      "generated": 18,
+      "depth": 4,
+      "invariant": "NoRenderMutation"
+    },
+    {
+      "scope": "runtime",
+      "model": "GraphCustody.tla",
+      "configuration": "GraphCustodySource.cfg",
+      "recordedResult": "GraphCustodySource.json",
+      "role": "mutation",
+      "status": "invariant",
+      "distinct": 11,
+      "generated": 11,
+      "depth": 3,
+      "invariant": "ExactCustody"
+    },
+    {
+      "scope": "runtime",
+      "model": "OwnerDeath.tla",
+      "configuration": "OwnerDeath.cfg",
+      "recordedResult": "OwnerDeath.json",
+      "role": "open finding",
+      "status": "invariant",
+      "distinct": 4,
+      "generated": 4,
+      "depth": 3,
+      "invariant": "NoOrphan"
+    },
+    {
+      "scope": "regeneration",
+      "model": "ManagedOutput.tla",
+      "configuration": "ManagedOutput.cfg",
+      "recordedResult": "ManagedOutput.result.json",
+      "role": "guarded",
+      "status": "ok",
+      "distinct": 2,
+      "generated": 2,
+      "depth": 2,
+      "invariant": null
+    },
+    {
+      "scope": "regeneration",
+      "model": "ManagedOutput.tla",
+      "configuration": "ManagedOutputBaseline.cfg",
+      "recordedResult": "ManagedOutputBaseline.result.json",
+      "role": "mutation",
+      "status": "invariant",
+      "distinct": 2,
+      "generated": 2,
+      "depth": 2,
+      "invariant": "NoObsoleteOutput"
+    },
+    {
+      "scope": "regeneration",
+      "model": "AtomicFile.tla",
+      "configuration": "AtomicFile.cfg",
+      "recordedResult": "AtomicFile.result.json",
+      "role": "guarded",
+      "status": "ok",
+      "distinct": 7,
+      "generated": 7,
+      "depth": 4,
+      "invariant": null
+    },
+    {
+      "scope": "regeneration",
+      "model": "AtomicFile.tla",
+      "configuration": "AtomicFileInPlace.cfg",
+      "recordedResult": "AtomicFileInPlace.result.json",
+      "role": "mutation",
+      "status": "invariant",
+      "distinct": 2,
+      "generated": 2,
+      "depth": 2,
+      "invariant": "NoPartialTarget"
+    },
+    {
+      "scope": "regeneration",
+      "model": "FactUpdate.tla",
+      "configuration": "FactUpdate.cfg",
+      "recordedResult": "FactUpdate.result.json",
+      "role": "open finding",
+      "status": "invariant",
+      "distinct": 7,
+      "generated": 7,
+      "depth": 4,
+      "invariant": "NoLostEdit"
+    },
+    {
+      "scope": "regeneration",
+      "model": "Publication.tla",
+      "configuration": "Publication.cfg",
+      "recordedResult": "Publication.result.json",
+      "role": "open finding",
+      "status": "invariant",
+      "distinct": 13,
+      "generated": 15,
+      "depth": 5,
+      "invariant": "QuiescentGeneration"
+    }
+  ],
+  "conformance": [
+    {
+      "scope": "artifacts",
+      "recordedResult": "archive-review-conformance.json",
+      "status": "conforms",
+      "observations": 3,
+      "matched": 3,
+      "invariant": null,
+      "violationLine": null
+    },
+    {
+      "scope": "artifacts",
+      "recordedResult": "cargo-conformance.json",
+      "status": "invariant",
+      "observations": 5,
+      "matched": 5,
+      "invariant": "SealedBytesBelongToRevision",
+      "violationLine": 5
+    },
+    {
+      "scope": "artifacts",
+      "recordedResult": "cargo-repaired-conformance.json",
+      "status": "conforms",
+      "observations": 5,
+      "matched": 5,
+      "invariant": null,
+      "violationLine": null
+    },
+    {
+      "scope": "artifacts",
+      "recordedResult": "control-conformance-audit.json",
+      "status": "conforms",
+      "observations": 3,
+      "matched": 3,
+      "invariant": null,
+      "violationLine": null
+    },
+    {
+      "scope": "artifacts",
+      "recordedResult": "control-conformance-environment.json",
+      "status": "conforms",
+      "observations": 3,
+      "matched": 3,
+      "invariant": null,
+      "violationLine": null
+    },
+    {
+      "scope": "artifacts",
+      "recordedResult": "control-conformance-identity.json",
+      "status": "conforms",
+      "observations": 3,
+      "matched": 3,
+      "invariant": null,
+      "violationLine": null
+    },
+    {
+      "scope": "artifacts",
+      "recordedResult": "control-conformance-results.json",
+      "status": "conforms",
+      "observations": 3,
+      "matched": 3,
+      "invariant": null,
+      "violationLine": null
+    },
+    {
+      "scope": "artifacts",
+      "recordedResult": "control-conformance-valid.json",
+      "status": "conforms",
+      "observations": 2,
+      "matched": 2,
+      "invariant": null,
+      "violationLine": null
+    },
+    {
+      "scope": "artifacts",
+      "recordedResult": "frozen-conformance.json",
+      "status": "invariant",
+      "observations": 3,
+      "matched": 3,
+      "invariant": "RequestedProvenancePreserved",
+      "violationLine": 3
+    },
+    {
+      "scope": "artifacts",
+      "recordedResult": "frozen-repaired-conformance.json",
+      "status": "conforms",
+      "observations": 3,
+      "matched": 3,
+      "invariant": null,
+      "violationLine": null
+    },
+    {
+      "scope": "artifacts",
+      "recordedResult": "lock-conformance.json",
+      "status": "conforms",
+      "observations": 10,
+      "matched": 10,
+      "invariant": null,
+      "violationLine": null
+    },
+    {
+      "scope": "runtime",
+      "recordedResult": "Cancellation-conform.json",
+      "status": "conforms",
+      "observations": 4,
+      "matched": 4,
+      "invariant": null,
+      "violationLine": null
+    },
+    {
+      "scope": "runtime",
+      "recordedResult": "OwnerDeath-conform.json",
+      "status": "invariant",
+      "observations": 3,
+      "matched": 3,
+      "invariant": "NoOrphan",
+      "violationLine": 3
+    },
+    {
+      "scope": "regeneration",
+      "recordedResult": "FactUpdate-conform.result.json",
+      "status": "invariant",
+      "observations": 4,
+      "matched": 4,
+      "invariant": "NoLostEdit",
+      "violationLine": 4
+    },
+    {
+      "scope": "regeneration",
+      "recordedResult": "FactUpdateBehavior-conform.result.json",
+      "status": "conforms",
+      "observations": 4,
+      "matched": 4,
+      "invariant": null,
+      "violationLine": null
+    },
+    {
+      "scope": "regeneration",
+      "recordedResult": "Publication-conform.result.json",
+      "status": "invariant",
+      "observations": 5,
+      "matched": 5,
+      "invariant": "QuiescentGeneration",
+      "violationLine": 5
+    },
+    {
+      "scope": "regeneration",
+      "recordedResult": "PublicationBehavior-conform.result.json",
+      "status": "conforms",
+      "observations": 5,
+      "matched": 5,
+      "invariant": null,
+      "violationLine": null
+    }
+  ]
+}

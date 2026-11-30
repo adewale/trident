@@ -1,0 +1,59 @@
+{
+  "directory": "/workspace/trident-audit/artifacts/cargo-reproduction-3TL4Sc",
+  "requestedA": "d9891d45d6ca49e4f3777155ca44f8f8fb7edefd",
+  "requestedB": "d89c5fa50cf2e129a7719004762a2703fa384e03",
+  "artifactA": {
+    "kind": "cli",
+    "executable": "/workspace/trident-audit/artifacts/cargo-reproduction-3TL4Sc/cache/1jehuang--mermaid-rs-renderer@d9891d45d6ca49e4f3777155ca44f8f8fb7edefd/bin/mmdr",
+    "args": [
+      "-i",
+      "-",
+      "-e",
+      "svg"
+    ],
+    "input": "stdin",
+    "format": "svg",
+    "defaults": "Public CLI SVG output with package default features, default font metrics/cache. Font/file caches are shared OS state, not cold-filesystem claims.",
+    "version": "git-d9891d45d6ca",
+    "revision": "d9891d45d6ca49e4f3777155ca44f8f8fb7edefd",
+    "sha256": "5d783273ba2b08ca0585c0fd19506ca5b4538d77c381bb249ae8c3a1faf07220",
+    "sourceRoot": "/workspace/trident-audit/artifacts/cargo-reproduction-3TL4Sc/cache/1jehuang--mermaid-rs-renderer@d9891d45d6ca49e4f3777155ca44f8f8fb7edefd/source",
+    "buildCommand": [
+      "/workspace/trident-audit/artifacts/cargo-reproduction-3TL4Sc/cargo-wrapper.py",
+      "build",
+      "--release",
+      "--bin",
+      "mmdr"
+    ],
+    "boundary": "cold-public-cli"
+  },
+  "artifactB": {
+    "kind": "cli",
+    "executable": "/workspace/trident-audit/artifacts/cargo-reproduction-3TL4Sc/cache/1jehuang--mermaid-rs-renderer@d89c5fa50cf2e129a7719004762a2703fa384e03/bin/mmdr",
+    "args": [
+      "-i",
+      "-",
+      "-e",
+      "svg"
+    ],
+    "input": "stdin",
+    "format": "svg",
+    "defaults": "Public CLI SVG output with package default features, default font metrics/cache. Font/file caches are shared OS state, not cold-filesystem claims.",
+    "version": "git-d89c5fa50cf2",
+    "revision": "d89c5fa50cf2e129a7719004762a2703fa384e03",
+    "sha256": "5d783273ba2b08ca0585c0fd19506ca5b4538d77c381bb249ae8c3a1faf07220",
+    "sourceRoot": "/workspace/trident-audit/artifacts/cargo-reproduction-3TL4Sc/cache/1jehuang--mermaid-rs-renderer@d89c5fa50cf2e129a7719004762a2703fa384e03/source",
+    "buildCommand": [
+      "/workspace/trident-audit/artifacts/cargo-reproduction-3TL4Sc/cargo-wrapper.py",
+      "build",
+      "--release",
+      "--bin",
+      "mmdr"
+    ],
+    "boundary": "cold-public-cli"
+  },
+  "executableAOutput": "REV-B",
+  "executableBOutput": "REV-B",
+  "sameSha256": true,
+  "wrongArtifactAdmitted": true
+}

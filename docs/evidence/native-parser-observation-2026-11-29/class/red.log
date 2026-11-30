@@ -1,0 +1,88 @@
+bun test v1.4.5 (a7733435c)
+
+tests/fidelity-agentic-class-observation.test.ts:
+1 | import { expect, test } from 'bun:test'
+2 | import captured from './fixtures/agentic-class-observation-models.json'
+3 | import { nativeSchemaView } from '../unified/mermaid-fidelity/schema-views.mjs'
+4 |
+5 | const hooks = { unavailable: (reason: string): never => { throw Error('gap: ' + reason) }, unsupported: (reason: string): never => { throw Error('unsupported: ' + reason) } }
+                                                                                                                                                                             ^
+error: unsupported: Agentic renders assigned classDefs separately without retaining Mermaid's classDef/assignment mutation order
+      at unsupported (/workspace/trident/tests/fidelity-agentic-class-observation.test.ts:5:170)
+      at get (/workspace/trident/unified/mermaid-fidelity/view-core.mjs:41:67)
+      at styles (/workspace/trident/tests/fidelity-agentic-class-observation.test.ts:7:126)
+      at <anonymous> (/workspace/trident/tests/fidelity-agentic-class-observation.test.ts:11:12)
+(fail) frozen927: actual class observations retain definition/assignment order [1.17ms]
+16 |     expect(styles(model('explicitAssignment'), 'A')).toEqual(['fill:red'])
+17 |     expect(styles(model('membersAndStyle'), 'A')).toEqual(['fill:red'])
+18 |   })
+19 |   test(`${artifact.name}: missing/invalid trace and mismatched native body remain binding gaps`, () => {
+20 |     const missing = model('exactOne'); delete missing.nativeParserObservation
+21 |     expect(() => styles(missing)).toThrow('gap:')
+                                       ^
+error: expect(received).toThrow(expected)
+
+Expected substring: "gap:"
+Received message: "unsupported: Agentic renders assigned classDefs separately without retaining Mermaid's classDef/assignment mutation order"
+
+      at <anonymous> (/workspace/trident/tests/fidelity-agentic-class-observation.test.ts:21:35)
+(fail) frozen927: missing/invalid trace and mismatched native body remain binding gaps [0.34ms]
+33 |     expect(() => styles(missingDeclaration)).toThrow('gap:')
+34 |     const duplicate = model('exactOne'); duplicate.nativeParserObservation.events.push(duplicate.nativeParserObservation.events.find((event: any) => event.kind === 'define-class'))
+35 |     expect(() => styles(duplicate)).toThrow('gap:')
+36 |   })
+37 |   test(`${artifact.name}: an unobserved cssClass assignment between definitions stays a gap`, () => {
+38 |     expect(() => styles(model('interleavedUnobservedAssignment'), 'A')).toThrow('gap:')
+                                                                             ^
+error: expect(received).toThrow(expected)
+
+Expected substring: "gap:"
+Received message: "unsupported: Agentic renders assigned classDefs separately without retaining Mermaid's classDef/assignment mutation order"
+
+      at <anonymous> (/workspace/trident/tests/fidelity-agentic-class-observation.test.ts:38:73)
+(fail) frozen927: an unobserved cssClass assignment between definitions stays a gap [0.22ms]
+1 | import { expect, test } from 'bun:test'
+2 | import captured from './fixtures/agentic-class-observation-models.json'
+3 | import { nativeSchemaView } from '../unified/mermaid-fidelity/schema-views.mjs'
+4 |
+5 | const hooks = { unavailable: (reason: string): never => { throw Error('gap: ' + reason) }, unsupported: (reason: string): never => { throw Error('unsupported: ' + reason) } }
+                                                                                                                                                                             ^
+error: unsupported: Agentic renders assigned classDefs separately without retaining Mermaid's classDef/assignment mutation order
+      at unsupported (/workspace/trident/tests/fidelity-agentic-class-observation.test.ts:5:170)
+      at get (/workspace/trident/unified/mermaid-fidelity/view-core.mjs:41:67)
+      at styles (/workspace/trident/tests/fidelity-agentic-class-observation.test.ts:7:126)
+      at <anonymous> (/workspace/trident/tests/fidelity-agentic-class-observation.test.ts:11:12)
+(fail) localE78: actual class observations retain definition/assignment order [0.12ms]
+16 |     expect(styles(model('explicitAssignment'), 'A')).toEqual(['fill:red'])
+17 |     expect(styles(model('membersAndStyle'), 'A')).toEqual(['fill:red'])
+18 |   })
+19 |   test(`${artifact.name}: missing/invalid trace and mismatched native body remain binding gaps`, () => {
+20 |     const missing = model('exactOne'); delete missing.nativeParserObservation
+21 |     expect(() => styles(missing)).toThrow('gap:')
+                                       ^
+error: expect(received).toThrow(expected)
+
+Expected substring: "gap:"
+Received message: "unsupported: Agentic renders assigned classDefs separately without retaining Mermaid's classDef/assignment mutation order"
+
+      at <anonymous> (/workspace/trident/tests/fidelity-agentic-class-observation.test.ts:21:35)
+(fail) localE78: missing/invalid trace and mismatched native body remain binding gaps [0.15ms]
+33 |     expect(() => styles(missingDeclaration)).toThrow('gap:')
+34 |     const duplicate = model('exactOne'); duplicate.nativeParserObservation.events.push(duplicate.nativeParserObservation.events.find((event: any) => event.kind === 'define-class'))
+35 |     expect(() => styles(duplicate)).toThrow('gap:')
+36 |   })
+37 |   test(`${artifact.name}: an unobserved cssClass assignment between definitions stays a gap`, () => {
+38 |     expect(() => styles(model('interleavedUnobservedAssignment'), 'A')).toThrow('gap:')
+                                                                             ^
+error: expect(received).toThrow(expected)
+
+Expected substring: "gap:"
+Received message: "unsupported: Agentic renders assigned classDefs separately without retaining Mermaid's classDef/assignment mutation order"
+
+      at <anonymous> (/workspace/trident/tests/fidelity-agentic-class-observation.test.ts:38:73)
+(fail) localE78: an unobserved cssClass assignment between definitions stays a gap [0.12ms]
+
+ 0 pass
+ 6 fail
+ 4 expect() calls
+Ran 6 tests across 1 file. [20.00ms]

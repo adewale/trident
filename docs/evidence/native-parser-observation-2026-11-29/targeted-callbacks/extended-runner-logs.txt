@@ -1,0 +1,16 @@
+## preflight
+
+{"files":12,"callbacks":84,"node":"v24.22.3","artifacts":[{"label":"frozen927","exports":{"observer":"function","registered":"function","class":"function","sequence":"function"}},{"label":"locale78","exports":{"observer":"function","registered":"function","class":"function","sequence":"function"}}]}
+
+
+## frozen927
+
+Original Vitest tests: mermaid-js/mermaid 12 files
+Original Vitest tests: adewale/agentic-mermaid 12 files
+[{"project":"mermaid-js/mermaid","passed":440,"failed":0,"unsupported":0,"trident-blocked":0,"reference-unqualified":0,"upstream-skipped":0,"upstream-expected-failure":0,"missingFiles":0},{"project":"adewale/agentic-mermaid","passed":338,"failed":8,"unsupported":42,"trident-blocked":52,"reference-unqualified":0,"upstream-skipped":0,"upstream-expected-failure":0,"missingFiles":0}]
+
+
+## locale78
+
+Original Vitest tests: adewale/agentic-mermaid 12 files
+[{"project":"mermaid-js/mermaid","passed":440,"failed":0,"unsupported":0,"trident-blocked":0,"reference-unqualified":0,"upstream-skipped":0,"upstream-expected-failure":0,"missingFiles":0},{"project":"adewale/agentic-mermaid","passed":338,"failed":8,"unsupported":42,"trident-blocked":52,"reference-unqualified":0,"upstream-skipped":0,"upstream-expected-failure":0,"missingFiles":0}]

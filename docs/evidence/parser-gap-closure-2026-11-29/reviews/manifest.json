@@ -1,0 +1,79 @@
+{
+  "protocol": "agentic-parser-api-review-evidence-v1",
+  "review": {
+    "path": "../../fidelity-model-concept-review-2026-11-29-agentic-parser-api.json",
+    "sha256": "90b12c4d40df55ab6de49123cbc6dd693cd7b17d78840bcd93c815807a1d307a"
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 5149,
+      "sha256": "0134b593a14a36086aac348cdb8dc52532e8f4cc9442000e33b2448996ce80f5"
+    },
+    {
+      "path": "agentflow-unconfirmed.json",
+      "bytes": 19277,
+      "sha256": "74143291df9eeb30cda8fa80c4a39559f138d88ddba81433a18bb35b87ef71eb"
+    },
+    {
+      "path": "base9069-public-probes.json.gz",
+      "bytes": 56711,
+      "sha256": "b5129bed0c3c05cb4eccfe3f2aac192c77ee27429af5662861e24879acc40eb9",
+      "uncompressedSha256": "186300084b9436e3ed15e18b85c83ae5190e142a101d507b380b31f62dfca379"
+    },
+    {
+      "path": "base9069-supplement.json.gz",
+      "bytes": 665,
+      "sha256": "cc57d1d276208123516b9e8b41b515f915a05fdbe9f2d6b0d16664c571673be9",
+      "uncompressedSha256": "f4038b15b304661f4c8986b1c6342c15249776929a0df6dbb316a5a2ca00bdab"
+    },
+    {
+      "path": "candidatea651-public-probes.json.gz",
+      "bytes": 57110,
+      "sha256": "be35c6e7ee3034b7d3ec816fa84df854e7b27cf13d0f25c33daa7e6bb5446f3c",
+      "uncompressedSha256": "d219c7b917e4e32d9c7220050f35c8377d0878bf4685c53918ee91425bf35206"
+    },
+    {
+      "path": "candidatea651-supplement.json.gz",
+      "bytes": 663,
+      "sha256": "c926461e2934bc612e67cc92d42d0848a19b0edde14185f31771d5737f098b9e",
+      "uncompressedSha256": "c93cdbb021dc2b2e900d53ea5c4d87ef03ae9c74cfc31836723605aa558e6478"
+    },
+    {
+      "path": "check-original.ts.txt",
+      "bytes": 4128,
+      "sha256": "474b4570d32ef7a4c1d3528eae160fbb5690e80e5d0465704b9741c38cccc262"
+    },
+    {
+      "path": "check-results.json",
+      "bytes": 211,
+      "sha256": "afed470bf8f231db5864479432647ed195f86e22af66b280dfe5390b6e278787"
+    },
+    {
+      "path": "probe-original.ts.txt",
+      "bytes": 11854,
+      "sha256": "65de9311f1565429e3ddbcb77e230bf358135ea752dd13ce400df2fee20f4690"
+    },
+    {
+      "path": "replay.mjs",
+      "bytes": 2903,
+      "sha256": "1155a7dd6224ba4e93cdf47d033301abf922a3ad371d21af77b25a3098967d61"
+    },
+    {
+      "path": "source-contracts.json.gz",
+      "bytes": 201191,
+      "sha256": "ac235347af4581ecfeb02c455b6535263d27fe8594b438a550af05558a8d4966",
+      "uncompressedSha256": "be9083a9bf680f85f8f569bc208c11b256fb51da2b3af3573a32fccd32009f40"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 72505,
+      "sha256": "0617df0c61d57659de2b5948ecf6a06e4e834864acb740388bf27da1a823dd92"
+    },
+    {
+      "path": "supplement-original.ts.txt",
+      "bytes": 1435,
+      "sha256": "8a4489c94691014e352ac7a590ef3224097a7d8a9c27be3abb021bf63187922a"
+    }
+  ]
+}

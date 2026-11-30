@@ -1,0 +1,65 @@
+{
+  "protocol": "trident-affected-upstream-recheck-v1",
+  "workerCommit": "9c9034b297ef63c8d071aacb97834be9691ee7a1",
+  "controlIdentity": "58477ed9637d18144736b50bb0c49d2c96931dda45ff50c797d05e3ca3e30285",
+  "pin": "2086904e76c692331e34a45d7cc3bc30860d040e",
+  "artifact": {
+    "project": "adewale/agentic-mermaid",
+    "version": "0.5.7",
+    "revision": "9069a4a54702e2a6e22d24f622bd7fc567eccaf2",
+    "archiveSha256": "69334b2ab5c432658546a161d81e0a5e4017812b7c49439c49cac7b5710a5985"
+  },
+  "selectedFiles": 352,
+  "referenceCallbacks": 7364,
+  "population": 3327,
+  "keySha256": "74aa5d6f1373635c053228b184245004444c55b5193fd6a5b8317deca28b0f8d",
+  "counts": {
+    "unassessed": 36,
+    "passed": 2957,
+    "failed": 137,
+    "verified-refusal": 116,
+    "confirmed-absence": 81
+  },
+  "priorControlIdentity": "973e582dee79075c065fd6c491017aee394d3c24f9dafa686a1dacb4272585f7",
+  "classifiedChanges": [],
+  "allRawPassLosses": [],
+  "method": "Fresh full affected implementation and reference; classify the previously frozen all-project 3327-key population. Other projects were not recollected or relabelled under this control.",
+  "reviews": [
+    {
+      "path": "docs/evidence/fidelity-capability-review-2026-11-14.json",
+      "sha256": "8e881b3fe6ef9acf919cb0806fcaec98dadc62e3aab89cf80957b0d3dcd83386"
+    },
+    {
+      "path": "docs/evidence/fidelity-model-concept-review-2026-11-14.json",
+      "sha256": "881c3002cf5ae14481cebb2f5bdb9d6f5738467d900fb47899f066c6570aba99"
+    },
+    {
+      "path": "docs/evidence/fidelity-model-concept-review-2026-11-15.json",
+      "sha256": "79fa33235adfbbb64704217d9541ffbc7453331801f66a10a0d9b7ddee0c9077"
+    },
+    {
+      "path": "docs/evidence/fidelity-model-concept-review-2026-11-29.json",
+      "sha256": "2f6cc725e580f8dd952c3f42a63acb99540a0c1d9a6ad2b625c2e97e0f0c02c3"
+    },
+    {
+      "path": "docs/evidence/fidelity-model-concept-review-2026-11-29-agentic-head.json",
+      "sha256": "49d9a4e6f0d9b107b96fed74830d322dc2db9170b2d528c95a9a26d302b6f3d5"
+    },
+    {
+      "path": "docs/evidence/fidelity-model-concept-disproof-2026-11-29-agentic-head.json",
+      "sha256": "25eeec3a22a88560b12aa4d5258e744a81c5d25b9e49cdc239ee99b07ad9a27b"
+    },
+    {
+      "path": "docs/evidence/fidelity-model-concept-disproof-2026-11-29-agentic-stable.json",
+      "sha256": "74655dc4e4a6a0100d0325d3170c72f1db08eee4f391de822dc8195e249c47fe"
+    },
+    {
+      "path": "docs/evidence/fidelity-model-concept-review-2026-11-29-agentic-parser-api.json",
+      "sha256": "90b12c4d40df55ab6de49123cbc6dd693cd7b17d78840bcd93c815807a1d307a"
+    },
+    {
+      "path": "docs/evidence/fidelity-model-concept-disproof-2026-11-30-agentic-consistency.json",
+      "sha256": "168e28ba75e582517de66ab0a0d3070080c8f838b21ca8662d70062527829e90"
+    }
+  ]
+}

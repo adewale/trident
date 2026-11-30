@@ -1,0 +1,120 @@
+{
+  "population": 3327,
+  "sameWorkerControlIdentity": "973e582dee79075c065fd6c491017aee394d3c24f9dafa686a1dacb4272585f7",
+  "before": "base9069",
+  "after": "candidate-a651",
+  "gains": [
+    {
+      "key": "packages/mermaid/src/diagrams/railroad/parser/abnfDiagram.spec.ts\u000010",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/railroad/parser/abnfDiagram.spec.ts\u000010",
+      "file": "packages/mermaid/src/diagrams/railroad/parser/abnfDiagram.spec.ts",
+      "ordinal": 10,
+      "name": "ABNF Parser Error Handling should throw on missing keyword",
+      "before": "unassessed",
+      "after": "passed"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/railroad/parser/abnfDiagram.spec.ts\u000011",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/railroad/parser/abnfDiagram.spec.ts\u000011",
+      "file": "packages/mermaid/src/diagrams/railroad/parser/abnfDiagram.spec.ts",
+      "ordinal": 11,
+      "name": "ABNF Parser Error Handling should throw on missing semicolon",
+      "before": "verified-refusal",
+      "after": "passed"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/railroad/parser/ebnfDiagram.spec.ts\u000012",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/railroad/parser/ebnfDiagram.spec.ts\u000012",
+      "file": "packages/mermaid/src/diagrams/railroad/parser/ebnfDiagram.spec.ts",
+      "ordinal": 12,
+      "name": "EBNF Parser Error Handling should throw on missing keyword",
+      "before": "unassessed",
+      "after": "passed"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/railroad/parser/ebnfDiagram.spec.ts\u000013",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/railroad/parser/ebnfDiagram.spec.ts\u000013",
+      "file": "packages/mermaid/src/diagrams/railroad/parser/ebnfDiagram.spec.ts",
+      "ordinal": 13,
+      "name": "EBNF Parser Error Handling should throw on missing semicolon",
+      "before": "verified-refusal",
+      "after": "passed"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/railroad/parser/pegDiagram.spec.ts\u000012",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/railroad/parser/pegDiagram.spec.ts\u000012",
+      "file": "packages/mermaid/src/diagrams/railroad/parser/pegDiagram.spec.ts",
+      "ordinal": 12,
+      "name": "PEG Parser Error Handling should throw on missing keyword",
+      "before": "unassessed",
+      "after": "passed"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/railroad/parser/pegDiagram.spec.ts\u000013",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/railroad/parser/pegDiagram.spec.ts\u000013",
+      "file": "packages/mermaid/src/diagrams/railroad/parser/pegDiagram.spec.ts",
+      "ordinal": 13,
+      "name": "PEG Parser Error Handling should throw on missing semicolon",
+      "before": "verified-refusal",
+      "after": "passed"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/railroad/parser/railroadDiagram.spec.ts\u000014",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/railroad/parser/railroadDiagram.spec.ts\u000014",
+      "file": "packages/mermaid/src/diagrams/railroad/parser/railroadDiagram.spec.ts",
+      "ordinal": 14,
+      "name": "Railroad Parser Error Handling should throw on missing railroad-beta keyword",
+      "before": "unassessed",
+      "after": "passed"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/railroad/parser/railroadDiagram.spec.ts\u000015",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/railroad/parser/railroadDiagram.spec.ts\u000015",
+      "file": "packages/mermaid/src/diagrams/railroad/parser/railroadDiagram.spec.ts",
+      "ordinal": 15,
+      "name": "Railroad Parser Error Handling should throw on missing semicolon",
+      "before": "verified-refusal",
+      "after": "passed"
+    },
+    {
+      "key": "packages/mermaid/src/diagrams/railroad/parser/railroadDiagram.spec.ts\u000016",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/mermaid/src/diagrams/railroad/parser/railroadDiagram.spec.ts\u000016",
+      "file": "packages/mermaid/src/diagrams/railroad/parser/railroadDiagram.spec.ts",
+      "ordinal": 16,
+      "name": "Railroad Parser Error Handling should throw on unterminated string",
+      "before": "verified-refusal",
+      "after": "passed"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000061",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000061",
+      "file": "packages/parser/tests/radar.test.ts",
+      "ordinal": 61,
+      "name": "radar should handle curves should handle one curve with one detailed entry",
+      "before": "unassessed",
+      "after": "passed"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000062",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000062",
+      "file": "packages/parser/tests/radar.test.ts",
+      "ordinal": 62,
+      "name": "radar should handle curves should handle one curve with one detailed entry",
+      "before": "unassessed",
+      "after": "passed"
+    },
+    {
+      "key": "packages/parser/tests/radar.test.ts\u000063",
+      "sourceKey": "2086904e76c692331e34a45d7cc3bc30860d040e:packages/parser/tests/radar.test.ts\u000063",
+      "file": "packages/parser/tests/radar.test.ts",
+      "ordinal": 63,
+      "name": "radar should handle curves should handle one curve with one detailed entry",
+      "before": "unassessed",
+      "after": "passed"
+    }
+  ],
+  "countsByPreviousDisposition": {
+    "unassessed": 7,
+    "verified-refusal": 5
+  }
+}

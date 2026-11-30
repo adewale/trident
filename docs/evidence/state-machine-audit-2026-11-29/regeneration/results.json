@@ -1,0 +1,72 @@
+[
+  {
+    "name": "ManagedOutput",
+    "command": "/workspace/tooling/everystate/node_modules/.bin/everystate -json -workers 1 -config ManagedOutput.cfg ManagedOutput.tla",
+    "exit": 0,
+    "stdout": "{\"status\":\"ok\",\"generated\":2,\"distinct\":2,\"queue\":0,\"depth\":2}",
+    "stderr": ""
+  },
+  {
+    "name": "ManagedOutputBaseline",
+    "command": "/workspace/tooling/everystate/node_modules/.bin/everystate -json -workers 1 -config ManagedOutputBaseline.cfg ManagedOutput.tla",
+    "exit": 12,
+    "stdout": "{\"status\":\"invariant\",\"name\":\"NoObsoleteOutput\",\"generated\":2,\"distinct\":2,\"queue\":0,\"depth\":2,\"trace\":[{\"action\":null,\"state\":{\"pc\":\"\\\"ready\\\"\",\"present\":\"TRUE\"}},{\"action\":\"Regenerate\",\"state\":{\"pc\":\"\\\"done\\\"\",\"present\":\"TRUE\"}}]}",
+    "stderr": ""
+  },
+  {
+    "name": "Publication",
+    "command": "/workspace/tooling/everystate/node_modules/.bin/everystate -json -workers 1 -config Publication.cfg Publication.tla",
+    "exit": 12,
+    "stdout": "{\"status\":\"invariant\",\"name\":\"QuiescentGeneration\",\"generated\":15,\"distinct\":13,\"queue\":3,\"depth\":5,\"trace\":[{\"action\":null,\"state\":{\"results\":\"0\",\"facts\":\"0\",\"pc\":\"<<0, 0>>\"}},{\"action\":\"PublishResults\",\"state\":{\"results\":\"1\",\"facts\":\"0\",\"pc\":\"<<1, 0>>\"}},{\"action\":\"PublishResults\",\"state\":{\"results\":\"2\",\"facts\":\"0\",\"pc\":\"<<1, 1>>\"}},{\"action\":\"PublishFacts\",\"state\":{\"results\":\"2\",\"facts\":\"2\",\"pc\":\"<<1, 2>>\"}},{\"action\":\"PublishFacts\",\"state\":{\"results\":\"2\",\"facts\":\"1\",\"pc\":\"<<2, 2>>\"}}]}",
+    "stderr": ""
+  },
+  {
+    "name": "FactUpdate",
+    "command": "/workspace/tooling/everystate/node_modules/.bin/everystate -json -workers 1 -config FactUpdate.cfg FactUpdate.tla",
+    "exit": 12,
+    "stdout": "{\"status\":\"invariant\",\"name\":\"NoLostEdit\",\"generated\":7,\"distinct\":7,\"queue\":2,\"depth\":4,\"trace\":[{\"action\":null,\"state\":{\"document\":\"0\",\"pc\":\"0\",\"captured\":\"0\",\"edited\":\"FALSE\"}},{\"action\":\"ReadDocument\",\"state\":{\"document\":\"0\",\"pc\":\"1\",\"captured\":\"0\",\"edited\":\"FALSE\"}},{\"action\":\"EditDocument\",\"state\":{\"document\":\"1\",\"pc\":\"1\",\"captured\":\"0\",\"edited\":\"TRUE\"}},{\"action\":\"PublishDocument\",\"state\":{\"document\":\"0\",\"pc\":\"2\",\"captured\":\"0\",\"edited\":\"TRUE\"}}]}",
+    "stderr": ""
+  },
+  {
+    "name": "AtomicFile",
+    "command": "/workspace/tooling/everystate/node_modules/.bin/everystate -json -workers 1 -config AtomicFile.cfg AtomicFile.tla",
+    "exit": 0,
+    "stdout": "{\"status\":\"ok\",\"generated\":7,\"distinct\":7,\"queue\":0,\"depth\":4}",
+    "stderr": ""
+  },
+  {
+    "name": "AtomicFileInPlace",
+    "command": "/workspace/tooling/everystate/node_modules/.bin/everystate -json -workers 1 -config AtomicFileInPlace.cfg AtomicFile.tla",
+    "exit": 12,
+    "stdout": "{\"status\":\"invariant\",\"name\":\"NoPartialTarget\",\"generated\":2,\"distinct\":2,\"queue\":0,\"depth\":2,\"trace\":[{\"action\":null,\"state\":{\"target\":\"0\",\"temporary\":\"0\",\"pc\":\"0\"}},{\"action\":\"StartWrite\",\"state\":{\"target\":\"1\",\"temporary\":\"1\",\"pc\":\"1\"}}]}",
+    "stderr": ""
+  },
+  {
+    "name": "PublicationBehavior-conform",
+    "command": "/workspace/tooling/everystate/node_modules/.bin/everystate conform -json -trace mixed.trace.jsonl -config PublicationBehavior.cfg Publication.tla",
+    "exit": 0,
+    "stdout": "{\"status\":\"conforms\",\"observations\":5,\"ignored\":0,\"matched\":5,\"candidates\":1}",
+    "stderr": ""
+  },
+  {
+    "name": "Publication-conform",
+    "command": "/workspace/tooling/everystate/node_modules/.bin/everystate conform -json -trace mixed.trace.jsonl -config Publication.cfg Publication.tla",
+    "exit": 12,
+    "stdout": "{\"status\":\"invariant\",\"name\":\"QuiescentGeneration\",\"message\":\"Invariant QuiescentGeneration is violated by the recorded behaviour at line 5.\",\"line\":5,\"observations\":5,\"ignored\":0,\"matched\":5,\"candidates\":1,\"lastMatched\":{\"index\":5,\"line\":5,\"candidates\":1},\"vars\":[\"results\",\"facts\",\"pc\"],\"behavior\":[{\"line\":1,\"action\":null,\"state\":{\"results\":\"0\",\"facts\":\"0\",\"pc\":\"<<0, 0>>\"}},{\"line\":2,\"action\":\"PublishResults\",\"state\":{\"results\":\"1\",\"facts\":\"0\",\"pc\":\"<<1, 0>>\"}},{\"line\":3,\"action\":\"PublishResults\",\"state\":{\"results\":\"2\",\"facts\":\"0\",\"pc\":\"<<1, 1>>\"}},{\"line\":4,\"action\":\"PublishFacts\",\"state\":{\"results\":\"2\",\"facts\":\"2\",\"pc\":\"<<1, 2>>\"}},{\"line\":5,\"action\":\"PublishFacts\",\"state\":{\"results\":\"2\",\"facts\":\"1\",\"pc\":\"<<2, 2>>\"}}]}",
+    "stderr": ""
+  },
+  {
+    "name": "FactUpdateBehavior-conform",
+    "command": "/workspace/tooling/everystate/node_modules/.bin/everystate conform -json -trace lost.trace.jsonl -config FactUpdateBehavior.cfg FactUpdate.tla",
+    "exit": 0,
+    "stdout": "{\"status\":\"conforms\",\"observations\":4,\"ignored\":0,\"matched\":4,\"candidates\":1}",
+    "stderr": ""
+  },
+  {
+    "name": "FactUpdate-conform",
+    "command": "/workspace/tooling/everystate/node_modules/.bin/everystate conform -json -trace lost.trace.jsonl -config FactUpdate.cfg FactUpdate.tla",
+    "exit": 12,
+    "stdout": "{\"status\":\"invariant\",\"name\":\"NoLostEdit\",\"message\":\"Invariant NoLostEdit is violated by the recorded behaviour at line 4.\",\"line\":4,\"observations\":4,\"ignored\":0,\"matched\":4,\"candidates\":1,\"lastMatched\":{\"index\":4,\"line\":4,\"candidates\":1},\"vars\":[\"document\",\"pc\",\"captured\",\"edited\"],\"behavior\":[{\"line\":1,\"action\":null,\"state\":{\"document\":\"0\",\"pc\":\"0\",\"captured\":\"0\",\"edited\":\"FALSE\"}},{\"line\":2,\"action\":\"ReadDocument\",\"state\":{\"document\":\"0\",\"pc\":\"1\",\"captured\":\"0\",\"edited\":\"FALSE\"}},{\"line\":3,\"action\":\"EditDocument\",\"state\":{\"document\":\"1\",\"pc\":\"1\",\"captured\":\"0\",\"edited\":\"TRUE\"}},{\"line\":4,\"action\":\"PublishDocument\",\"state\":{\"document\":\"0\",\"pc\":\"2\",\"captured\":\"0\",\"edited\":\"TRUE\"}}]}",
+    "stderr": ""
+  }
+]

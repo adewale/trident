@@ -53,8 +53,9 @@ Grok's renderer component, MermaidText and Loom's renderer component expose thei
 parsers only through private or unexported code, so the catalog declares their
 Fidelity not applicable (`benchmark.notApplicable.fidelity`, with the reason).
 They are not run, are shown as n/a, and are left out of the Fidelity ranking and
-out of the synthesis's Fidelity component, as Mermaid Flutter is left out of
-Drawing Correctness. The same rule limits a bridge to a project's public parsers:
+out of the synthesis's Fidelity component. Mermaid Flutter's own PNG output is
+assessed by Drawing Correctness under its OCR presence-only profile. The same
+public-interface rule limits a bridge to a project's public parsers:
 Mermaid Dart's bridge calls only the parsers `mermaid_core` exports from its public
 library.
 
@@ -79,6 +80,8 @@ the descendant override cannot enable either class.
 Mermaid Flutter's native PNG API remains in scope. Complete widget or browser
 interaction campaigns are separate experiments rather than renderer prerequisites.
 
+Apply the same public-interface and semantic-equivalence rules to every implementation. An adapter may read existing public analysis or observation APIs when their native fields establish the original assertion. A declaration-presence flag does not establish executable behavior. Missing public access remains an explicit gap; it is not a requirement for upstream to add an exporter. Locally modified product experiments belong in a separate historical appendix and cannot supply the normal comparison's headline score. Review corrections apply to every exact artifact for which the retained evidence establishes the same correction; dated measurements remain reproducible.
+
 Trident does not implement missing features in benchmarked products or require
 an exporter that the selected package does not expose. A broken published package
 is a recorded artifact blocker. Source candidates stay separately identified;
@@ -91,6 +94,17 @@ comparisons belong in Trident under the same rules for every project.
 Product-specific editing and serializer contracts belong to their owning projects.
 Shared API binding checks remain unscored harness controls. The exact Mermaid
 API compatibility diagnostic is optional; its callbacks are not renderer quality.
+
+## Publication ownership
+
+`results:snapshot` owns the complete generated reports and
+[`docs/current-benchmark-facts.md`](docs/current-benchmark-facts.md). Handwritten
+documents link to that page's stable fact anchors; generation never reads,
+rewrites or deletes their prose. Generated files are replaced as whole files, so
+keep handwritten explanations in their linked documents. Cooperative generations
+and checks reserve the canonical output root; observed result-input changes
+abort and require a fresh stable generation. This is not multi-file rollback or
+protection against arbitrary concurrent writers of numeric inputs.
 
 ## Optional maintenance
 

@@ -1,0 +1,25 @@
+bun test v1.4.5 (a7733435c)
+
+tests/fidelity-environments.test.ts:
+(pass) environment receipts reject wrong globals, duplicate files and receipts outside the plan [0.69ms]
+51 |   writeFileSync(jobPath, JSON.stringify(lifecycle))
+52 |   const failed = spawnSync('node', [join(require.resolve('vitest/package.json'), '..', 'vitest.mjs'), 'run', '--config', resolve(import.meta.dirname, '../unified/mermaid-fidelity/config.ts')], { cwd: root, env: { ...process.env, TRIDENT_FIDELITY_JOB: jobPath }, encoding: 'utf8', timeout: 30000 })
+53 |   expect(failed.status).toBe(1)
+54 |   const audit = readFileSync(lifecycle.audit, 'utf8').trim().split('\n').map(line => JSON.parse(line))
+55 |   expect(audit.map(row => [row.index, row.fullName])).toEqual([[0, 'first > cleanup'], [1, 'second'], [2, 'namespace'], [3, 'computed import']])
+56 |   expect(audit[1]!.gaps).toContain('Native host configuration export is not bound: saveConfigFromInitialize')
+                              ^
+error: expect(received).toContain(expected)
+
+Expected to contain: "Native host configuration export is not bound: saveConfigFromInitialize"
+Received: [ "No candidate operation was exercised by this test" ]
+
+      at <anonymous> (/workspace/trident-continuation/runtime/baseline/tests/fidelity-environments.test.ts:56:26)
+(fail) the actual Vitest configuration routes separate files to Node and JSDOM [4326.94ms]
+(pass) the actual Vitest runner loads a public native package from a separate artifact cache (symlink=%s) [1320.65ms]
+(pass) the actual Vitest runner loads a public native package from a separate artifact cache (symlink=%s) [1409.12ms]
+
+ 3 pass
+ 1 fail
+ 18 expect() calls
+Ran 4 tests across 1 file. [7.08s]

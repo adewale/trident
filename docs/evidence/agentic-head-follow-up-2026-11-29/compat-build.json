@@ -1,0 +1,21 @@
+{
+  "sourceRevision": "e78e68a7448b13ff54668578e9b29ca8b59f4b6c",
+  "sourceBranch": "codex/documentation-compatibility",
+  "sourceClean": true,
+  "packageVersion": "0.5.7",
+  "candidate": {
+    "tarball": "/workspace/trident-follow-up/compat-candidate/agentic-mermaid-0.5.7.tgz",
+    "sha256": "3931cbb2e33af62364028ce06ac6e1e68301f53918e4b4a3952f3059df651d54"
+  },
+  "build": [
+    "bun run build",
+    "npm pack --ignore-scripts --pack-destination /workspace/trident-follow-up/compat-candidate"
+  ],
+  "validation": {
+    "affectedTestsPassed": 449,
+    "optionalSkipped": 1,
+    "typecheck": "core and repo passed",
+    "lint": "32 affected TypeScript files passed"
+  },
+  "limits": "Local compatibility branch, not published Agentic release or upstream HEAD. No Agentic PR has been opened."
+}

@@ -1,0 +1,242 @@
+{
+  "protocol": "independent-third-party-final-fidelity-recount-v1",
+  "passed": true,
+  "nativeCalls": 0,
+  "workerCommit": "313feabeb361a2ecfa6932c9c9fc2bdd3353dca1",
+  "controlIdentity": "973e582dee79075c065fd6c491017aee394d3c24f9dafa686a1dacb4272585f7",
+  "scoredKeySha256": "74aa5d6f1373635c053228b184245004444c55b5193fd6a5b8317deca28b0f8d",
+  "population": 3327,
+  "vectors": 28,
+  "positionsChecked": 93156,
+  "jobsChecked": 28,
+  "officialRowsChecked": 120,
+  "sealedInputHashesChecked": 18,
+  "agenticCounts": {
+    "candidate": {
+      "unassessed": 29,
+      "passed": 2969,
+      "failed": 137,
+      "verified-refusal": 111,
+      "confirmed-absence": 81
+    },
+    "base9069": {
+      "unassessed": 36,
+      "passed": 2957,
+      "failed": 137,
+      "verified-refusal": 116,
+      "confirmed-absence": 81
+    },
+    "frozen927": {
+      "confirmed-absence": 110,
+      "passed": 2957,
+      "failed": 137,
+      "verified-refusal": 116,
+      "unassessed": 7
+    },
+    "locale78": {
+      "confirmed-absence": 110,
+      "passed": 2957,
+      "failed": 137,
+      "verified-refusal": 116,
+      "unassessed": 7
+    },
+    "stable": {
+      "verified-refusal": 708,
+      "passed": 2336,
+      "confirmed-absence": 166,
+      "failed": 110,
+      "unassessed": 7
+    }
+  },
+  "candidateVsBaseDispositionTransitions": {
+    "unassessed -> unassessed": 29,
+    "passed -> passed": 2957,
+    "failed -> failed": 137,
+    "verified-refusal -> verified-refusal": 111,
+    "confirmed-absence -> confirmed-absence": 81,
+    "unassessed -> passed": 7,
+    "verified-refusal -> passed": 5
+  },
+  "sameArtifactPassGuards": {
+    "frozen927": {
+      "scoredPassLosses": 0,
+      "rawPassLosses": 0
+    },
+    "locale78": {
+      "scoredPassLosses": 0,
+      "rawPassLosses": 0
+    },
+    "stable": {
+      "scoredPassLosses": 0,
+      "rawPassLosses": 0
+    }
+  },
+  "unchangedPeerCount": 22,
+  "unchangedPeerResults": {
+    "Dicklesworthstone/frankenmermaid": {
+      "classificationChanges": 0,
+      "rawPassLosses": 0
+    },
+    "wevm/ondine": {
+      "classificationChanges": 0,
+      "rawPassLosses": 0
+    },
+    "orestesgaolin/mermaid": {
+      "classificationChanges": 0,
+      "rawPassLosses": 0
+    },
+    "pub:mermaid_flutter": {
+      "classificationChanges": 0,
+      "rawPassLosses": 0
+    },
+    "dfadler/zombie-mermaid": {
+      "classificationChanges": 0,
+      "rawPassLosses": 0
+    },
+    "1jehuang/mermaid-rs-renderer": {
+      "classificationChanges": 0,
+      "rawPassLosses": 0
+    },
+    "AlexanderGrooff/mermaid-ascii": {
+      "classificationChanges": 0,
+      "rawPassLosses": 0
+    },
+    "anomalyco/opencode": {
+      "classificationChanges": 0,
+      "rawPassLosses": 0
+    },
+    "crafter-station/mermaid": {
+      "classificationChanges": 0,
+      "rawPassLosses": 0
+    },
+    "emtyty/merslim": {
+      "classificationChanges": 0,
+      "rawPassLosses": 0
+    },
+    "evangwt/xmermaid": {
+      "classificationChanges": 0,
+      "rawPassLosses": 0
+    },
+    "fasouto/termaid": {
+      "classificationChanges": 0,
+      "rawPassLosses": 0
+    },
+    "kitlangton/merman": {
+      "classificationChanges": 0,
+      "rawPassLosses": 0
+    },
+    "KlangHaus/vitepress-plugin-diagram": {
+      "classificationChanges": 0,
+      "rawPassLosses": 0
+    },
+    "Latias94/merman": {
+      "classificationChanges": 0,
+      "rawPassLosses": 0
+    },
+    "lukilabs/beautiful-mermaid": {
+      "classificationChanges": 0,
+      "rawPassLosses": 0
+    },
+    "Mootikins/figurehead-rs": {
+      "classificationChanges": 0,
+      "rawPassLosses": 0
+    },
+    "obsidianmd/pele": {
+      "classificationChanges": 0,
+      "rawPassLosses": 0
+    },
+    "sandyyst/dsh-plugin-mermaid-gb-svg": {
+      "classificationChanges": 0,
+      "rawPassLosses": 0
+    },
+    "tariqshams/mermaidtui": {
+      "classificationChanges": 0,
+      "rawPassLosses": 0
+    },
+    "kais-radwan/ascii-mermaid": {
+      "classificationChanges": 0,
+      "rawPassLosses": 0
+    },
+    "crabtalk/bezel": {
+      "classificationChanges": 0,
+      "rawPassLosses": 0
+    }
+  },
+  "originalPopulations": {
+    "candidate": {
+      "original180": {
+        "unassessed": 26,
+        "passed": 143,
+        "failed": 5,
+        "confirmed-absence": 6
+      },
+      "binding84": {
+        "passed": 80,
+        "failed": 4
+      }
+    },
+    "base9069": {
+      "original180": {
+        "unassessed": 30,
+        "passed": 139,
+        "failed": 5,
+        "confirmed-absence": 6
+      },
+      "binding84": {
+        "passed": 80,
+        "failed": 4
+      }
+    },
+    "frozen927": {
+      "original180": {
+        "confirmed-absence": 32,
+        "passed": 139,
+        "failed": 5,
+        "unassessed": 4
+      },
+      "binding84": {
+        "passed": 80,
+        "failed": 4
+      }
+    },
+    "locale78": {
+      "original180": {
+        "confirmed-absence": 32,
+        "passed": 139,
+        "failed": 5,
+        "unassessed": 4
+      },
+      "binding84": {
+        "passed": 80,
+        "failed": 4
+      }
+    },
+    "stable": {
+      "original180": {
+        "verified-refusal": 125,
+        "passed": 38,
+        "failed": 3,
+        "unassessed": 4,
+        "confirmed-absence": 10
+      },
+      "binding84": {
+        "passed": 35,
+        "verified-refusal": 47,
+        "failed": 2
+      }
+    }
+  },
+  "candidateUnknowns": {
+    "total": 29,
+    "agentflowOriginal180": 26,
+    "omittedWrapOutsideOriginal180": 3
+  },
+  "coverage": {
+    "projects": 27,
+    "cohortRows": 24,
+    "additionalAgenticRows": 4,
+    "notApplicable": 3,
+    "blocked": 0
+  },
+  "note": "Independent stdlib recount from native raw cases, exact job/peer bytes, compressed vectors, actual review files/refusal verdicts and official reductions. No benchmark/test/native operation was repeated."
+}
