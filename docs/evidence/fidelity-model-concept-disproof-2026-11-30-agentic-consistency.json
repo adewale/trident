@@ -1,0 +1,63 @@
+{
+  "protocol": "fidelity-model-concept-disproof-v1",
+  "reviewed": "2026-11-30",
+  "subject": "Apply the same diagnostic and default-wrap evidence standard to the older reviewed source artifacts",
+  "artifacts": [
+    {
+      "project": "adewale/agentic-mermaid",
+      "version": "0.5.7",
+      "revision": "927b907d79325d8db5b6b892f51fd7b3fd7c94d6"
+    },
+    {
+      "project": "adewale/agentic-mermaid",
+      "version": "0.5.7",
+      "revision": "e78e68a7448b13ff54668578e9b29ca8b59f4b6c"
+    }
+  ],
+  "method": "The retained version-review native comparisons establish equal registered models and existing strict-family observations across these artifacts and upstream 9069. The public observer review already captured authored sequence wrap; absence from a parser body alone cannot establish absence across public verification APIs. Retract the same overbroad claims on older artifacts. This grants no parser behavior and does not change historical measurements. See parser-gap-closure-2026-11-29/version-review and reviews evidence.",
+  "concepts": [
+    {
+      "basis": "model-concept",
+      "concept": "parser-api-seq-wrap",
+      "verdict": "disproved",
+      "projects": {
+        "adewale/agentic-mermaid": {
+          "agentic-mermaid keeps no wrap flag unless one was written; Mermaid then reads its configuration": 0
+        }
+      },
+      "evidence": "The universal old absence reason is too broad: authored native sequence configuration produces explicit false/true wrap on plain messages without per-message controls. Plain source still leaves wrap omitted; whether to project an external Mermaid configuration default is not established by this counterexample. Those callbacks can remain unassessed until bound honestly.",
+      "probes": [
+        "sequence-wrap-config-false",
+        "sequence-wrap-config-true",
+        "legacy-s-wrap-public-parser"
+      ],
+      "sourceReferences": [
+        "src/diagram-parsers.ts:100-105",
+        "src/sequence/parser.ts:340,477,593-597"
+      ],
+      "action": "Revoke the inherited confirmation for every declared artifact; retain unassessed unless the original assertion is established by public native data."
+    },
+    {
+      "basis": "model-concept",
+      "concept": "parser-api-agentflow-diagnostic-scope",
+      "verdict": "disproved",
+      "projects": {
+        "adewale/agentic-mermaid": {
+          "Agentic AgentflowBody does not retain a diagnostic list": 0
+        }
+      },
+      "evidence": "The old body-only absence statement is insufficient as an API-wide absence claim: public verifyMermaid returns typed warnings for clean/unsupported/removed controls. This revokes confirmation, NOT establishes parser diagnostic equivalence. Native warnings have UNSUPPORTED_SYNTAX/agentflow_shape_substitution rather than Mermaid diagnostic IDs/severity and run a broader layout/verification phase. All 26 prior callbacks remain UNCONFIRMED pending a faithful public parse/lifecycle binding.",
+      "probes": [
+        "agentflow-shape-clean-verify",
+        "agentflow-shape-unsupported-verify",
+        "agentflow-shape-removed-verify"
+      ],
+      "sourceReferences": [
+        "src/agent/agentflow-body.ts:82-97",
+        "src/agent/verify.ts",
+        "src/agentflow/types.ts:16-24"
+      ],
+      "action": "Revoke the inherited confirmation for every declared artifact; retain unassessed unless the original assertion is established by public native data."
+    }
+  ]
+}

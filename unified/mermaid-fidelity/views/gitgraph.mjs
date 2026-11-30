@@ -575,9 +575,7 @@ function agenticRadar(raw, hooks) {
   }
   const label = item => written(item.label, item.id, 'agentic-mermaid stores an unlabelled radar axis or curve with its name as label')
   const entries = curve => observed()
-    ? observed().entries.has(curve.id)
-      ? observed().entries.get(curve.id).map(entry => gitAst('Entry', { value: entry.value, axis: entry.mode === 'keyed' ? { $refText: entry.axis } : undefined }, hooks))
-      : observed().kinds.get(curve.id) === 'positional'
+    ? observed().kinds.get(curve.id) === 'positional'
       ? curve.values.map(value => gitAst('Entry', { value, axis: undefined }, hooks))
       : no('Agentic Radar structured observations retain distinct keyed values but omit duplicate keyed-entry occurrences')
     : no("agentic-mermaid resolves a curve's entries to one value per axis in axis order; the written entries are not kept")

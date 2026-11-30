@@ -4,7 +4,7 @@ import { nativeAstView } from '../unified/mermaid-fidelity/schema-views.mjs'
 
 const fixtures = () => JSON.parse(readFileSync(new URL('./fixtures/agentic-head-railroad-observation.json', import.meta.url), 'utf8'))
 const hooks = { unavailable: (why: string): never => { throw Error('gap: ' + why) }, unsupported: (why: string): never => { throw Error('unsupported: ' + why) } }
-const raw = (capture: any, operation = 'parseRegisteredMermaid') => ({ ...capture.native.value.body, nativeParserObservation: { protocol: 'agentic-parser-observation-v1', family: 'railroad', operation, events: capture.events } })
+const raw = (capture: any) => ({ ...capture.native.value.body, nativeParserObservation: { protocol: 'agentic-parser-observation-v1', family: 'railroad', operation: 'parseRegisteredMermaid', events: capture.events } })
 const ast = (model: any) => nativeAstView('adewale/agentic-mermaid', 'Railroad', model, hooks)
 
 for (const sdk of ['frozen927', 'locale78']) {
@@ -18,17 +18,6 @@ for (const sdk of ['frozen927', 'locale78']) {
     expect(choice.alternatives).toHaveLength(3)
     expect(ast(raw(cases.originalQuantifiers)).rules.map((rule: any) => rule.definition.$type)).toEqual(['RailroadOptionalExpr', 'RailroadOneOrMoreExpr', 'RailroadZeroOrMoreExpr'])
     expect(ast(raw(cases.originalSpecial)).rules[0].definition).toEqual({ $type: 'RailroadSpecialExpr', text: 'any character' })
-  })
-  test('Agentic ' + sdk + ' strict public parser envelopes preserve the native IR AST contract', () => {
-    // Both public operations use the same existing native parser producer.
-    // Reusing its captured records proves carrier admission, not new syntax.
-    const capture = fixtures()[sdk].cases.originalSequence
-    const strict = raw(capture, 'parseRailroad')
-    expect(ast(strict).rules).toEqual(ast(raw(capture)).rules)
-    expect(ast(strict).rules[0].definition.$type).toBe('RailroadSequenceExpr')
-    expect(ast(strict).rules[0].definition.elements[1]).toEqual({ $type: 'RailroadNonTerminalExpr', name: 'b' })
-    strict.nativeParserObservation.operation = 'parseRailroadFragment'
-    expect(() => ast(strict)).toThrow('gap: Agentic Railroad observations do not uniquely associate')
   })
   test('Agentic ' + sdk + ' singleton grammar shapes survive independently of the folded body', () => {
     const cases = fixtures()[sdk].cases

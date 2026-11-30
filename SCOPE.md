@@ -80,6 +80,8 @@ the descendant override cannot enable either class.
 Mermaid Flutter's native PNG API remains in scope. Complete widget or browser
 interaction campaigns are separate experiments rather than renderer prerequisites.
 
+Apply the same public-interface and semantic-equivalence rules to every implementation. An adapter may read existing public analysis or observation APIs when their native fields establish the original assertion. A declaration-presence flag does not establish executable behavior. Missing public access remains an explicit gap; it is not a requirement for upstream to add an exporter. Locally modified product experiments belong in a separate historical appendix and cannot supply the normal comparison's headline score. Review corrections apply to every exact artifact for which the retained evidence establishes the same correction; dated measurements remain reproducible.
+
 Trident does not implement missing features in benchmarked products or require
 an exporter that the selected package does not expose. A broken published package
 is a recorded artifact blocker. Source candidates stay separately identified;

@@ -183,38 +183,3 @@ test('Agentic HEAD authored note wrap and nowrap flags survive the ordered editi
   expect(() => inherited[1].wrap).toThrow('unsupported:')
   expect(() => inherited[5].wrap).toThrow('unsupported:')
 })
-
-test('Agentic strict Railroad selection passes exact source once without guessing a fragment notation', () => {
-  const model = require('./fixtures/agentic-head-railroad-observation.json').frozen927.cases.originalSequence.native.value.body
-  const seen: unknown[][] = []
-  const api = {
-    parseRailroad: (...args: unknown[]) => { seen.push(args); return model },
-    parseRegisteredMermaid: () => { throw Error('editing fallback must not run after strict selection') },
-  }
-  const source = '\n        rule = terminal("a") ;\n      '
-  const parsed = parseAgenticSource(api, 'railroad', source)
-  expect(parsed?.operation).toBe('parseRailroad')
-  expect(parsed?.model).toBe(model)
-  expect(seen).toEqual([[source]])
-  // Existing SDK archives without the new API keep the runtime's editing path.
-  expect(parseAgenticSource({ parseRegisteredMermaid: api.parseRegisteredMermaid }, 'railroad', source)).toBeUndefined()
-})
-
-test('Agentic strict Railroad rejection preserves the native failure and never retries editing parsing', () => {
-  const source = 'railroad-ebnf-beta\nrule = ["unclosed";'
-  // This sentinel tests transport, not native syntax semantics. Actual public
-  // grammar refusal is qualified by the SDK and pinned candidate runs.
-  const nativeRejection = Object.freeze({ parserFailure: 'native rejection identity' })
-  const seen: unknown[][] = []
-  const api = {
-    parseRailroad: (...args: unknown[]): never => { seen.push(args); throw nativeRejection },
-    parseRegisteredMermaid: () => { throw Error('editing parser must not hide native rejection') },
-  }
-  try {
-    parseAgenticSource(api, 'railroad', source)
-    throw Error('Expected native rejection')
-  } catch (error) {
-    expect(error).toBe(nativeRejection)
-  }
-  expect(seen).toEqual([[source]])
-})

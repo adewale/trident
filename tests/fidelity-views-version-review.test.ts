@@ -149,16 +149,12 @@ test('the documentation compatibility build is reviewed only at its verified arc
   expect(unreviewedViewGap('adewale/agentic-mermaid', '0.5.7', '927b907d79325d8db5b6b892f51fd7b3fd7c94d6', undefined, archive)).toContain('view not reviewed')
 })
 
-test('the updated base and parser candidate require their independently reviewed exact archive/revision pairs', () => {
-  const project = 'adewale/agentic-mermaid', pairs = [
-    ['9069a4a54702e2a6e22d24f622bd7fc567eccaf2', '69334b2ab5c432658546a161d81e0a5e4017812b7c49439c49cac7b5710a5985'],
-    ['a651db1b977fa48e5053cdb392d5f824c0f19eef', 'efd4e57c8f6f21c87f6597203f07eba5572eff2fd58c4bea0acc2223edb62fbf'],
-  ] as const
-  for (const [index, [revision, archive]] of pairs.entries()) {
-    expect(unreviewedViewGap(project, '0.5.7', revision, undefined, archive)).toBeUndefined()
-    expect(unreviewedViewGap(project, '0.5.7', revision)).toContain('view not reviewed')
-    expect(unreviewedViewGap(project, '0.5.7', revision, undefined, 'a'.repeat(64))).toContain('view not reviewed')
-    expect(unreviewedViewGap(project, '0.5.7', revision, undefined, pairs[1 - index]![1])).toContain('view not reviewed')
-    expect(unreviewedViewGap(project, '0.5.7', pairs[1 - index]![0], undefined, archive)).toContain('view not reviewed')
-  }
+test('unmodified upstream is reviewed and the closed SDK experiment is not admitted', () => {
+  const project = 'adewale/agentic-mermaid'
+  const revision = '9069a4a54702e2a6e22d24f622bd7fc567eccaf2'
+  const archive = '69334b2ab5c432658546a161d81e0a5e4017812b7c49439c49cac7b5710a5985'
+  expect(unreviewedViewGap(project, '0.5.7', revision, undefined, archive)).toBeUndefined()
+  expect(unreviewedViewGap(project, '0.5.7', revision)).toContain('view not reviewed')
+  expect(unreviewedViewGap(project, '0.5.7', revision, undefined, 'a'.repeat(64))).toContain('view not reviewed')
+  expect(unreviewedViewGap(project, '0.5.7', 'a651db1b977fa48e5053cdb392d5f824c0f19eef', undefined, 'efd4e57c8f6f21c87f6597203f07eba5572eff2fd58c4bea0acc2223edb62fbf')).toContain('view not reviewed')
 })

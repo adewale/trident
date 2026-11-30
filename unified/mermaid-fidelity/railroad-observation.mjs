@@ -20,7 +20,7 @@ export function observedRailroadRules(raw, hooks) {
   const observation = raw.nativeParserObservation
   if (observation === undefined) return undefined
   const refuse = () => hooks.unavailable('Agentic Railroad observations do not uniquely associate native grammar rules with the returned model')
-  if (raw.kind !== 'railroad' || raw.notation !== 'railroad' || observation?.protocol !== 'agentic-parser-observation-v1' || observation.family !== 'railroad' || !['parseRegisteredMermaid', 'parseRailroad'].includes(observation.operation) || !Array.isArray(observation.events) || !Array.isArray(raw.rules)) return refuse()
+  if (raw.kind !== 'railroad' || raw.notation !== 'railroad' || observation?.protocol !== 'agentic-parser-observation-v1' || observation.family !== 'railroad' || observation.operation !== 'parseRegisteredMermaid' || !Array.isArray(observation.events) || !Array.isArray(raw.rules)) return refuse()
   const grammar = [], sources = []
   let pending, consumed = 0, building = false
   for (const event of observation.events) {

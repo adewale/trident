@@ -427,7 +427,9 @@ function graphClassModel(raw, name) {
 // the body's meta.accessibility fields (accessibilityTitle / accessibilityDescription in
 // the runtime's model; model-concept review 2026-11-14).
 // The public analysis API records callback declarations without executable
-// payloads. Read only their family, target and action kind; never a function.
+// payloads. Mermaid classDb.setClickEvent sets haveCallback independently of
+// setClickFunc security gating (pinned source lines 434–452). This projection
+// answers declaration presence only. Read family, target and kind; never a function.
 function agenticClassCallbackReader(raw, hooks) {
   if (typeof raw.readNativeClassActions !== 'function') return undefined
   let callbacks

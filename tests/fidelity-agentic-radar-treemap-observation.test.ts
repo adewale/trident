@@ -1,7 +1,6 @@
 import { expect, test } from 'bun:test'
 import captured from './fixtures/agentic-head-radar-treemap-observations.json'
 import emptyCaptures from './fixtures/agentic-radar-empty-native.json'
-import entryCaptures from './fixtures/agentic-radar-entry-observations.json'
 import { nativeAstView } from '../unified/mermaid-fidelity/schema-views.mjs'
 
 const project = 'adewale/agentic-mermaid'
@@ -10,7 +9,6 @@ const hooks = {
   unsupported: (reason: string): never => { throw Error('unsupported: ' + reason) },
 }
 const fixture = (id: keyof typeof captured.probes): any => structuredClone(captured.probes[id].raw)
-const entryFixture = (id: keyof typeof entryCaptures.probes): any => structuredClone(entryCaptures.probes[id].raw)
 const view = (type: string, raw: any) => nativeAstView(project, type, raw, hooks)
 const observedRead = (type: string, raw: any) => type === 'Radar' ? view(type, raw).options : view(type, raw).TreemapRows
 
@@ -56,42 +54,6 @@ test('Radar keyed entry counts remain unavailable because duplicate keyed entrie
   for (const id of ['radar-exact-k1', 'radar-exact-k2', 'radar-exact-k3', 'radar-duplicate-key', 'radar-reordered'] as const) {
     expect(() => view('Radar', fixture(id)).curves[0].entries).toThrow('unsupported:')
   }
-})
-
-test('new public Radar entry observations retain duplicates and written order through the AST view', () => {
-  for (const [id, expected] of [
-    ['duplicate', [['B', 2], ['A', 1], ['B', 9]]],
-    ['permuted', [['A', 1], ['B', 2], ['A', 8]]],
-    ['positional', [[undefined, 2.5], [undefined, 0]]],
-  ] as const) {
-    const raw = entryFixture(id), curve = view('Radar', raw).curves[0]
-    expect(curve.entries.map((entry: any) => [entry.axis?.$refText, entry.value])).toEqual(expected)
-    expect(curve.entries.every((entry: any) => entry.$type === 'Entry')).toBe(true)
-    // The observed written entries do not replace the native first-wins model.
-    expect(raw.curves[0].values).toEqual(id === 'positional' ? [2.5, 0] : [1, 2])
-  }
-  const multiple = view('Radar', entryFixture('multiple'))
-  expect(multiple.curves.map((curve: any) => curve.entries.map((entry: any) => [entry.axis?.$refText, entry.value]))).toEqual([
-    [['B', 2], ['A', 1], ['B', 9]], [[undefined, 1], [undefined, 2]],
-  ])
-})
-
-test('new Radar entry projections refuse malformed order, modes, identity and first-wins conflicts', () => {
-  for (const mutate of [
-    (events: any[]) => { events[1].value.index = 0 },
-    (events: any[]) => { events[0].value.mode = 'other' },
-    (events: any[]) => { events[0].value.mode = 'positional'; delete events[0].value.axis },
-    (events: any[]) => { events[0].value.value = 999 },
-    (events: any[]) => { events[0].value.value = Number.NaN },
-    (events: any[]) => { events[0].value.curve = 'foreign' },
-  ]) {
-    const raw = entryFixture('duplicate'), events = raw.nativeParserObservation.events.filter((event: any) => event.kind === 'consumeCurveEntry')
-    mutate(events)
-    expect(() => view('Radar', raw).curves[0].entries).toThrow('gap:')
-  }
-  const partial = entryFixture('partial')
-  expect(view('Radar', partial).curves[0].name).toBe('m')
-  expect(() => view('Radar', partial).curves[0].entries).toThrow('gap:')
 })
 
 test('actual Treemap native node and class writes preserve row order without claiming authored style text', () => {
