@@ -1,6 +1,6 @@
 # Agentic Mermaid and Trident follow-up — 29 November 2026
 
-**Later follow-up (30 November):** [Parser APIs, remaining gaps and publication ownership](parser-gap-closure-2026-11-30.md) adds the new SDK candidate, fresh artifact reviews and completed full collection. The figures below retain this earlier continuation’s artifacts and review scope.
+**Later follow-up (30 November):** [Unmodified upstream APIs, remaining gaps and publication ownership](parser-gap-closure-2026-11-30.md) measures the frozen upstream artifact with consistent review corrections. SDK PR #634 is closed; its modified-product results belong only to the historical experimental appendix. The figures below retain this earlier continuation’s artifacts and review scope.
 
 **176 of the original 180 callbacks are now assessed**: 138 pass, five fail native assertions, 33 have confirmed absences and four headerless Railroad fragments remain unassessed. Every original operation-binding gap is assessed: **80 pass and four fail native assertions**.
 
