@@ -3,12 +3,14 @@
 // Mermaid input or execute candidate code, and produces no benchmark verdict.
 import {readFileSync,writeFileSync} from 'node:fs'
 import vm from 'node:vm'
-import ts from '/workspace/trident/node_modules/typescript/lib/typescript.js'
+import ts from 'typescript'
+import {join} from 'node:path'
 const dir=process.env.TRIDENT_TRIAGE_DIR??import.meta.dir
+const upstreamRoot=process.env.TRIDENT_UPSTREAM_ROOT??'/workspace/mermaid'
 const failures=JSON.parse(readFileSync(dir+'/exact137.json','utf8')).cases
 const results:any[]=[]
 for(const file of new Set(failures.map((c:any)=>c.file)) as Set<string>){
- const original=readFileSync('/workspace/mermaid/'+file,'utf8'),ast=ts.createSourceFile(file,original,ts.ScriptTarget.Latest,true)
+ const original=readFileSync(join(upstreamRoot,file),'utf8'),ast=ts.createSourceFile(file,original,ts.ScriptTarget.Latest,true)
  const suites:any[]=[];const globalHooks:any[]=[];const registered:any[]=[];let calls:any[]=[];let phase="hook"
  let any:any
  const capture=(label:string,args:any[])=>{calls.push({phase,label,args:args.filter(x=>typeof x==='string'||typeof x==='number'||typeof x==='boolean'),source:typeof args[1]==='string'&&['gitGraph','pie','info','architecture','packet','radar','treemap','sequence','flowchart','state'].includes(args[0])?args[1]:args.find(x=>typeof x==='string')});return any}
