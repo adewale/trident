@@ -1,6 +1,6 @@
 # How the Mermaid implementations evolved — 14 to 29 November 2026
 
-**Latest comparison (30 November):** [The parser-API follow-up](parser-gap-closure-2026-11-30.md) isolates the newer upstream base from the SDK candidate: 12 additional passing Fidelity callbacks, no lost base passes, and 29 comparisons left unconfirmed by fresh review. Its Class metadata binding improves measurement on unchanged older artifacts. The dated comparisons below remain historical.
+**Latest comparison (30 November):** [The upstream follow-up](parser-gap-closure-2026-11-30.md) measures the frozen unmodified upstream artifact. SDK PR #634 is closed; its twelve experimental gains are excluded from the normal comparison. Existing public Class metadata improves measurement on unchanged artifacts. The dated comparisons below remain historical.
 
 Agentic HEAD and Zombie Mermaid show the largest gains in documentation coverage. Latias Merman expands its terminal renderer substantially; sampled Gantt admission losses expose a Trident detector limitation. Termaid improves label correctness on the drawing corpus while refusing unsupported types that previously produced generic flowchart output; its lower completion count is not demonstrated loss of correctly implemented diagrams. Several other release updates preserve the parser behavior measured here.
 

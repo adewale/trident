@@ -17,7 +17,7 @@ counts differ. Trident runs frozen versions through three benchmarks and records
 every case each one passes or fails, so a builder can see what to fix and a chooser
 can see which diagrams will fail.
 
-Recent follow-up: [Agentic parser APIs, benchmark gaps and publication safety](docs/parser-gap-closure-2026-11-30.md) records the 30 November comparison, exact artifacts and remaining uncertainty.
+Recent follow-up: [Unmodified upstream APIs, benchmark gaps and publication safety](docs/parser-gap-closure-2026-11-30.md) records the 30 November comparison, exact artifacts and remaining uncertainty.
 
 ## The three benchmarks
 

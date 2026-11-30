@@ -8,6 +8,21 @@ const revision = 'a'.repeat(40), artifact = { version: '2.0.0', revision }
 const historical = { protocol: 'fidelity-model-concept-review-v1', concepts: [{ verdict: 'confirmed', projects: { [project]: { [reason]: 1, [other]: 1 } } }] }
 const scoped = (verdict: string) => ({ protocol: 'fidelity-model-concept-review-v2', artifacts: [{ project, ...artifact }], concepts: [{ verdict, projects: { [project]: { [reason]: 1 } } }] })
 
+test('current diagnostic and implicit-wrap retractions also apply to older reviewed source artifacts', () => {
+  const evidence = join(import.meta.dir, '../docs/evidence')
+  const correction = JSON.parse(readFileSync(join(evidence, 'fidelity-model-concept-disproof-2026-11-30-agentic-consistency.json'), 'utf8'))
+  const reasons = correction.concepts.flatMap((concept: any) => Object.keys(concept.projects['adewale/agentic-mermaid']))
+  const previous = { protocol: 'fidelity-model-concept-review-v1', concepts: [{ verdict: 'confirmed', projects: { 'adewale/agentic-mermaid': Object.fromEntries(reasons.map((reason: string) => [reason, 1])) } }] }
+  for (const files of [[previous, correction], [correction, previous]]) {
+    const reviews = assessmentConfirmations(files)
+    for (const reason of reasons) {
+      for (const artifact of correction.artifacts) expect(reviews.confirmed('adewale/agentic-mermaid', reason, artifact)).toBe(false)
+      expect(reviews.confirmed('adewale/agentic-mermaid', reason, { version: '0.5.6' })).toBe(true)
+      expect(reviews.confirmed('adewale/agentic-mermaid', reason, { version: '0.5.7', revision: 'f'.repeat(40) })).toBe(true)
+    }
+  }
+})
+
 test('artifact-scoped disproof overrides global and scoped confirmations in either file order', () => {
   for (const files of [[historical, scoped('confirmed'), scoped('disproved')], [scoped('disproved'), scoped('confirmed'), historical]]) {
     const reviews = assessmentConfirmations(files)
