@@ -134,14 +134,14 @@ version matches the one DaveBench and Drawing record.
 
 | Project | Parser the bridge calls |
 |---|---|
-| Latias Merman 0.9.3 | the native CLI's own `parse` command |
+| Latias Merman | the native CLI's own `parse` command |
 | Crafter Mermaid 0.0.3 | the renderer's own `@crafter/mermaid-parser` dependency |
-| Termaid 0.12.0 | `termaid.parser.<family>.parse_<family>()` |
-| Mermaid Dart and Mermaid Flutter 0.3.2 | the 16 `parseX` functions `mermaid_core` 0.3.2 exports from its public library (`package:mermaid_core/mermaid_core.dart`): flowchart, sequence, class, state, ER, pie, gantt, quadrant, journey, timeline, XY chart, mindmap, requirement, C4, sankey and packet (`bridges/dart/lib/families.dart`). Its other 12 parsers (git graph, block, radar, treemap, kanban, architecture, cynefin, venn, ishikawa, wardley, event modeling, railroad) exist only in `src/` libraries the public library does not export; the bridge reports those families as unsupported without calling them, and `bridges/dart/build.ts` refuses to build a bridge that calls an unexported parser or that lists as private a parser the library now exports. Mermaid Flutter calls core's parser unchanged: its row is marked as sharing Mermaid Dart's parser (`sharedParserWith`), with `mermaid_core`'s version read from `native-flutter/app/pubspec.lock` |
-| Bezel 0.2.24 | `bezel-mermaid` `mermaid::parse` |
+| Termaid | `termaid.parser.<family>.parse_<family>()` |
+| Mermaid Dart and Mermaid Flutter 0.5.0 | the 16 `parseX` functions `mermaid_core` 0.5.0 exports from its public library (`package:mermaid_core/mermaid_core.dart`): flowchart, sequence, class, state, ER, pie, gantt, quadrant, journey, timeline, XY chart, mindmap, requirement, C4, sankey and packet (`bridges/dart/lib/families.dart`). Its other 12 parsers (git graph, block, radar, treemap, kanban, architecture, cynefin, venn, ishikawa, wardley, event modeling, railroad) exist only in `src/` libraries the public library does not export; the bridge reports those families as unsupported without calling them, and `bridges/dart/build.ts` refuses to build a bridge that calls an unexported parser or that lists as private a parser the library now exports. Mermaid Flutter calls core's parser unchanged: its row is marked as sharing Mermaid Dart's parser (`sharedParserWith`), with `mermaid_core`'s version read from `native-flutter/app/pubspec.lock` |
+| Bezel | `bezel-mermaid` `mermaid::parse` |
 | Figurehead v0.4.3 | `figurehead::parse` and its per-family parser types |
 | Mermaid RS Renderer 0.3.1 | `parse_mermaid`, the entry point its CLI uses |
-| Mermaid ASCII 1.6.1 | its `pkg/graph`, `pkg/sequence` and `pkg/er` parsers |
+| Mermaid ASCII | its `pkg/graph`, `pkg/sequence` and `pkg/er` parsers |
 | Grok renderer | not run: its bridge would call the binary's private `mermaid.rs` parsers, compiled unchanged beside an export (no public parse interface; see below) |
 | MermaidText | not run: its bridge would reach its unexported Go parsers through an injected export (no public parse interface; see below) |
 | Loom 0.10.0 | not run: its bridge would call its module-private parsers from an unchanged source copy with exports appended (no public parse interface; see below) |

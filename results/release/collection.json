@@ -1,0 +1,452 @@
+{
+  "protocol": "trident-release-campaign-v2",
+  "version": "0.5.0",
+  "status": "prepared",
+  "preparedAt": "2026-12-02T18:06:41.233Z",
+  "publicationCodeBase": "781662ee2f70200e4e3670f0dfbd5a7d702a4ea1",
+  "method": "Publish the completed frozen November public-artifact campaign. Select unchanged measured Agentic 0.5.6 rows and preserve all original peer rows, collection dates and executing plan identities. Aggregate publication plans bind source plans and do not assert a fresh execution. Local product candidates remain historical. Diagnostics replay retained outputs without invoking producers.",
+  "versionFreeze": {
+    "catalog": "catalog.json",
+    "sha256": "69290f6ebc6dd9b1c7c709f06b7de2aafac24789321b4a4c21bbcd9a81fae84d",
+    "bytes": 201510,
+    "checkedAt": "2026-11-29T01:38:11.638Z",
+    "sourceCatalog": {
+      "path": "/workspace/trident-update/campaign/catalog.json",
+      "sha256": "a8dd903dd97e9d4da9cb880d98914b950e07bff85bc5556638a5989ddb219fc0",
+      "bytes": 201269
+    },
+    "frozenNodesSha256": "ed3c573c5e15a0bd937fe2d26adb4130b93a4a21730d3e9cf092deb0874ffdb1",
+    "annotationCorrection": "Correct the superseded native 0.3.2 selection note to the actual measured 0.5.0 operands; frozen nodes are unchanged"
+  },
+  "collection": {
+    "davebench": {
+      "runs": 153,
+      "inputsPerRun": 1342,
+      "creditedInputs": 1338,
+      "serialMeasurements": true,
+      "publicArtifactComposition": true
+    },
+    "drawing": {
+      "cases": 127,
+      "lanes": 35,
+      "observations": 4445,
+      "returnedOutputs": 3856,
+      "totals": {
+        "correct": 3214,
+        "incorrect": 327,
+        "renderer-failure": 588,
+        "invalid-format": 92,
+        "unknown": 224,
+        "unrun": 0
+      },
+      "collection": {
+        "svg": {},
+        "terminal": {},
+        "png": {},
+        "outputsRetained": true,
+        "returnedOutputs": 3856,
+        "startedAt": "2026-11-29T08:13:47.919Z",
+        "finishedAt": "2026-11-29T15:06:47.046Z",
+        "captureArchive": {
+          "path": "captures/drawing-capture-2026-11-29.tar.gz",
+          "sha256": "23d5cd0ba5179ffb9f48c478ee871245e70bde024a0d4f05d369db48706a91cf",
+          "bytes": 5106240,
+          "root": "drawing-retained"
+        }
+      },
+      "obligationEvidence": {
+        "path": "evidence/drawing-obligations.json.gz",
+        "sha256": "44202c8be32f1b8116501681d949aba31a7f690594c06a215e41e69fd909f11f",
+        "bytes": 335035,
+        "assessedAt": "2026-12-02T17:59:47.344Z",
+        "renderersInvoked": false
+      },
+      "historicalManualReviewsTransferred": false
+    },
+    "fidelity": {
+      "controlIdentity": "973e582dee79075c065fd6c491017aee394d3c24f9dafa686a1dacb4272585f7",
+      "pin": "2086904e76c692331e34a45d7cc3bc30860d040e",
+      "selectedFiles": 352,
+      "scoredPopulation": 3327,
+      "originalScoredKeySha256": "74aa5d6f1373635c053228b184245004444c55b5193fd6a5b8317deca28b0f8d",
+      "source": {
+        "path": "/workspace/trident-next/integrated-full-final/cohort-stable/results.json",
+        "sha256": "bf247f281b16d30bc0c246755a10f3acb85eb9969f3c63eaa18917d3e688e6bc",
+        "bytes": 93916864
+      },
+      "priorIndependentReduction": {
+        "path": "/workspace/trident-next/integrated-full-final/official-stable.json",
+        "sha256": "18cd681e07d7acbf3059090a3531167b5aed165c3d455cc5720d1ce27d7f0d26",
+        "bytes": 3940164
+      },
+      "refusalVerification": {
+        "path": "/workspace/trident-next/integrated-full-final/refusal-verification.json",
+        "sha256": "f1b2614f29c84f800cffe69e899cbb2542b53fc5598166344425c3d05ef964ac",
+        "bytes": 996121
+      },
+      "reviews": [
+        {
+          "path": "docs/evidence/fidelity-capability-review-2026-11-14.json",
+          "sha256": "8e881b3fe6ef9acf919cb0806fcaec98dadc62e3aab89cf80957b0d3dcd83386",
+          "bytes": 77635
+        },
+        {
+          "path": "docs/evidence/fidelity-model-concept-review-2026-11-14.json",
+          "sha256": "881c3002cf5ae14481cebb2f5bdb9d6f5738467d900fb47899f066c6570aba99",
+          "bytes": 188257
+        },
+        {
+          "path": "docs/evidence/fidelity-model-concept-review-2026-11-15.json",
+          "sha256": "79fa33235adfbbb64704217d9541ffbc7453331801f66a10a0d9b7ddee0c9077",
+          "bytes": 25817
+        },
+        {
+          "path": "docs/evidence/fidelity-model-concept-review-2026-11-29.json",
+          "sha256": "2f6cc725e580f8dd952c3f42a63acb99540a0c1d9a6ad2b625c2e97e0f0c02c3",
+          "bytes": 573
+        },
+        {
+          "path": "docs/evidence/fidelity-model-concept-disproof-2026-11-29-agentic-stable.json",
+          "sha256": "74655dc4e4a6a0100d0325d3170c72f1db08eee4f391de822dc8195e249c47fe",
+          "bytes": 9519
+        }
+      ]
+    }
+  },
+  "sourceInputs": {
+    "images": {
+      "path": "/workspace/trident-follow-up/images/results.json",
+      "sha256": "f7f3a3a8a8f0fdded0f8eb5a6d129612adf620afa933a92105ae8baa19d4e68f",
+      "plan": "4b184df951fcc8df57f322f4195ae22d914ed60f3ed293916deef7e6e9c42831",
+      "collectedAt": "2026-11-29T17:12:26.397Z"
+    },
+    "stable-images": {
+      "path": "/workspace/trident-follow-up/stable-images/results.json",
+      "sha256": "746f60c7ca892cce2ecea065387841d2181d700f4e3b3dc39a3ad4b7d1e1f51d",
+      "plan": "9a970e57936d57cb7d014cff8e8f3ad8cf7adbe410d131d365d145a5de07eddc",
+      "collectedAt": "2026-11-29T17:31:46.004Z"
+    },
+    "terminal": {
+      "path": "/workspace/trident-follow-up/terminal/results.json",
+      "sha256": "afef3ae659bda1ec5451bd61f739dad53445f20a64c941f6a13b4480fe5542f3",
+      "plan": "c9d3c36aa8eb0c07d73f3ec1c58eed68bdb9807f59d466ed46721bb13924dd22",
+      "collectedAt": "2026-11-29T17:26:27.308Z"
+    },
+    "stable-terminal": {
+      "path": "/workspace/trident-follow-up/stable-terminal/results.json",
+      "sha256": "a7af9de3c2f8bc3a7bbd3770b360a2179358aa1466803f6e5f786222b5b3b98e",
+      "plan": "ecd9485ff3c8d3d2453d4308ccb8ea4a7a1b5bdbecc5d5003655c21936f82a8f",
+      "collectedAt": "2026-11-29T17:32:16.685Z"
+    },
+    "native-png": {
+      "path": "/workspace/trident-follow-up/native-png/results.json",
+      "sha256": "a6c32a1ce923b6b3e36366302145af195da9286e12a6f5aa437fed76aad2b4a8",
+      "plan": "97b65e38b2f1312207953589be8877f9ef9d4a6cd047eed833431b2d648c63ad",
+      "collectedAt": "2026-11-29T17:28:20.429Z"
+    },
+    "catalog": {
+      "path": "/workspace/trident-update/campaign/catalog.json",
+      "sha256": "a8dd903dd97e9d4da9cb880d98914b950e07bff85bc5556638a5989ddb219fc0"
+    },
+    "versions": {
+      "path": "/workspace/trident-update/campaign/versions.json",
+      "sha256": "254a897b37501c92875e7a9301ea4de7a60feee968124ddedd4df401bae3192e"
+    },
+    "drawing": {
+      "path": "/workspace/trident-follow-up/drawing/results.json",
+      "sha256": "0b63c2447d2322641c31216ad301242e3cf76312c7ddc0c6e178d1ad27c23f7f",
+      "plan": "8994186327ebc1626adb56ea4cc61d8b316e71d009518469bae0f50320da9fa2",
+      "collectedAt": "2026-11-29T15:06:47.046Z"
+    },
+    "stable-drawing": {
+      "path": "/workspace/trident-update/campaign/agentic-release-drawing/results.json",
+      "sha256": "5118b696a91d35017fde3c217111d2a62b2d6cf741bbdcd57dea73177a6f56b1",
+      "plan": "2fbe7a527a088e52f191550ff8d3409c73821683600a75e7f19a9a0a7bef04ed",
+      "collectedAt": "2026-11-29T08:14:29.062Z"
+    }
+  },
+  "publicArtifactPreparation": [
+    {
+      "path": "/workspace/trident-follow-up/community-prepared.json",
+      "sha256": "49167a7cd8c4e29514c62384578b700e58b69602da1c9a6f6b08d722798076b9",
+      "bytes": 412371
+    },
+    {
+      "path": "/workspace/trident-follow-up/stable-community-prepared.json",
+      "sha256": "02fde02bd964694943a15c9531ae8dc8c914bfd99f2ac91b896f43da649540e3",
+      "bytes": 80408
+    }
+  ],
+  "artifacts": [
+    {
+      "project": "Dicklesworthstone/frankenmermaid",
+      "version": "0.7.0",
+      "kind": "franken",
+      "candidate": false,
+      "revision": "8008746f7164fb5aa79a0eb259bfc488915d5b40",
+      "sha256": "21874a537eb0a72e2e31f32397cc18d13239bb0c9777fe04329ef85acda2b99e"
+    },
+    {
+      "project": "wevm/ondine",
+      "version": "0.0.3",
+      "kind": "node",
+      "candidate": false,
+      "sha256": "57edf049d726b8f4dd86443c75e0a18eff7fc18c3b3655d1fbb9fc5bb788834b",
+      "integrity": "sha512-O5lb0DvNhiQJQKitkTYEPRyR83uyGxB2SsLcyu1zD3zJeL+sWxAzW+kM+s8srliERxxx3fFUijEfs26EYXZ5OA==",
+      "installedClosureSha256": "7dc4a84f8f288e332d8548e1b487c7ae3e5d4a696a5f27bf168d8a5edd3ad501"
+    },
+    {
+      "project": "orestesgaolin/mermaid",
+      "version": "0.5.0",
+      "kind": "global",
+      "candidate": false,
+      "sha256": "576a445a598655e7a8367dc50ab6e957c2524e260ee5b476786c2db75ba1e199"
+    },
+    {
+      "project": "pub:mermaid_flutter",
+      "version": "0.5.0",
+      "kind": "native-release",
+      "candidate": false,
+      "bundleSha256": "e5810313d640248023dad35fea43368644082d97145afb33ca312e2256b9993d"
+    },
+    {
+      "project": "adewale/agentic-mermaid",
+      "version": "0.5.6",
+      "kind": "node",
+      "candidate": false,
+      "sha256": "01c277a6b3e55bf99d313e9ce0aea0860f46f80f5a09f74913007d0915028fdf",
+      "integrity": "sha512-fHA2btF+GZ6s+AInzOJFzQQOCRX1ntFG94fpmu68TECTXg5iTOeDiVvhT6AhyALXtcDCpr51EfJFGipjq642TQ==",
+      "installedClosureSha256": "6f991b2cefdc2f4bafd3f40c7b25281d1e2dc64ac50ab37b5336613f51fd286d"
+    },
+    {
+      "project": "dfadler/zombie-mermaid",
+      "version": "5.18.0",
+      "kind": "node",
+      "candidate": false,
+      "sha256": "b719ed888c02e820d6cdfe551776272c05ca5242610c6a40906a2fbc7a8f667d",
+      "integrity": "sha512-q7FWGbVM2+cAF7rIywFx9NbjCE0p4Nc3aZUPmafMFgV6vYHiOmNk4JAvQlVVIsFQgp6aAvmVMsqt2gZJKD60hA==",
+      "installedClosureSha256": "401e7b24266742d9fcb6266480f0202ecdd62d8974456c8e53c889aab58932ce"
+    },
+    {
+      "project": "1jehuang/mermaid-rs-renderer",
+      "version": "0.3.1",
+      "kind": "cli",
+      "candidate": false,
+      "revision": "2f993bd79a55235eb59a34d807852276ba25bea7",
+      "sha256": "d8824194cb660ada8edf596a6785278fe7c40aab61a43e8a2be9a19cc16f4923"
+    },
+    {
+      "project": "AlexanderGrooff/mermaid-ascii",
+      "version": "1.6.2",
+      "kind": "cli",
+      "candidate": false,
+      "revision": "e7a2d2f81cdb71e7db47db63f8317dd2aba86284",
+      "sha256": "2746260d89e8652903f22528de2cc03c3e9a1844a144316067dc4c3a053635f1"
+    },
+    {
+      "project": "anomalyco/opencode",
+      "version": "2.4.1",
+      "kind": "node",
+      "candidate": false,
+      "revision": "d1d46b906865e626e0371c26d9d9d0917a65c847"
+    },
+    {
+      "project": "crafter-station/mermaid",
+      "version": "0.0.3",
+      "kind": "node",
+      "candidate": false,
+      "sha256": "c7a25a29f167eb88944f95536b13be8f62443a105a9e4e0c71d96f4fd7433837",
+      "integrity": "sha512-CwJC9ygrnIXyMG0sPNVSJ9BWpwl1NK/fN3aMd1e7xHUTHj/bzfJS+8fS7bsNWoqUPn2KX5FgcBbKxcTGwnh8EQ==",
+      "installedClosureSha256": "e5bcabbd1cffc7a35b588e10e80a44c657e37720f62a597cbee3cdced5cfa2a7"
+    },
+    {
+      "project": "emtyty/merslim",
+      "version": "0.2.3",
+      "kind": "node",
+      "candidate": false,
+      "sha256": "2ef93d0283cc39361c0fb5d62926d870921618c1539f0044f4081a09b1a9cd7d",
+      "integrity": "sha512-LUmNFbtg5RBrtwyR3MkKSPaO6Cgr66j4HsTtqtLGRyzVtLKlcrfIc/I8gm5BHqcyhjGN1pHA7R6h7c8tDSaynA==",
+      "installedClosureSha256": "964e899c2ed1d55a8050ce205ab9d4fc1e4ba51b3b4b7071930d04bcbcb0d710"
+    },
+    {
+      "project": "evangwt/xmermaid",
+      "version": "0.4.2",
+      "kind": "node",
+      "candidate": false,
+      "sha256": "4b083ff3979c7b07e1c364393ef17659ffe7bfcfea75a818260f4de7ece7789b",
+      "integrity": "sha512-/KxDLMfR0THbxtrZiGxDuTKp0NGJTJRHH5ForIvxVxf9ctveEPN9irXUBFYIiKB337CXMhH2w+ds8pJ5hpRGvA==",
+      "installedClosureSha256": "cef7b9fcd8a2f7f46f62094dce57b40ff443ba4ec02b1bdd097bdc5861bb7387"
+    },
+    {
+      "project": "fasouto/termaid",
+      "version": "0.14.1",
+      "kind": "python",
+      "candidate": false,
+      "sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7"
+    },
+    {
+      "project": "kitlangton/merman",
+      "version": "0.2.1",
+      "kind": "node",
+      "candidate": false,
+      "sha256": "f1e16af45f4c43e2c7d69a48c2f3bc286b061b84dca994fa83da98593705793d",
+      "integrity": "sha512-SqKB/VjkjxNgyxAkvGGbTQACrTpPkg5udiDtJswYEnSkOjKdRISYKtK2Hzi/Y8TjK3beHMHyOQeoCS10V+AD4g==",
+      "installedClosureSha256": "7f93f2d21bf27d44e3cab124db5b14e25fe4c43e3a032a6d5e3f68c8845e138d"
+    },
+    {
+      "project": "KlangHaus/vitepress-plugin-diagram",
+      "version": "0.3.2",
+      "kind": "node",
+      "candidate": false,
+      "sha256": "448013e13d696562b1c4cac338a94c937dcc861b1641dd9b5fc56f87bf02cdf8",
+      "integrity": "sha512-ECmsDtEy7745CMQqDP1zkCxHx2zq5Vj+FGOss1gUowirJvYmtxahMQ2jV6/BvPm9cltcm2XQajAqPTYJKmVKEA==",
+      "installedClosureSha256": "ed28eceacf3c495139694016ee62a46b105ad166bddc9d8e8ef05a1506894f25"
+    },
+    {
+      "project": "Latias94/merman",
+      "version": "0.11.0",
+      "kind": "node",
+      "candidate": false,
+      "sha256": "d0e4c20e655991815a1a6e7d28ff31760afeb2cbb56f2d4edf339b4d0a987d0e",
+      "integrity": "sha512-k95lT1huQh+7VCSXTG5zfmRo3i87bdnzWhh/VetX9ns1fCpivbMP2sANgLc4n+3BXDYLXZ8cIVwKmKThYHN9fg==",
+      "installedClosureSha256": "fc98edec1bf3633f8722a1e01536ff428ace80aebdac7165ccdbcea8046934f4"
+    },
+    {
+      "project": "lukilabs/beautiful-mermaid",
+      "version": "1.1.3",
+      "kind": "node",
+      "candidate": false,
+      "sha256": "54acbb8c0d458bfed51bd5e116eb64d475390ac1893bc25a31148646fd9a2c39",
+      "integrity": "sha512-TItrtrAyHp1vwFfFVYauWGrquouk/6SS21Aq3RsxindSYZODcN4xYrPZD6BiZRU+o5mKJzDPz9MUSMvELdylyg==",
+      "installedClosureSha256": "89bb8f13ae04060b12e6eb798a572526b5f3492fd2567282ab16bc3d8cc053b3"
+    },
+    {
+      "project": "Mootikins/figurehead-rs",
+      "version": "v0.4.3",
+      "kind": "cli",
+      "candidate": false,
+      "revision": "34c47a93cd792f24e06b49b5196a1c876240f03a",
+      "sha256": "ef2d5d7a9e243fc1a4d2632782622a5415975735a986a2db3a4ea8778afc3c67"
+    },
+    {
+      "project": "obsidianmd/pele",
+      "version": "1.13.0",
+      "kind": "node",
+      "candidate": false,
+      "sha256": "37bea5005aa6d2dde929032ced5d2958cf642667cbc1fe675f9dfacf4ba15a51",
+      "integrity": "sha512-Ie8UKY9x00MsuR3jO6AzUwzK2Z6MIV3Tf4EDdITiuk8Uaz8K7g0R082WqsqNaSU8DdgkrRvZThzhit83mi/uiw==",
+      "installedClosureSha256": "5c0527b2abfef5860eeecd8c7027c7e4d6b2532302448e1b7511c81f37180612"
+    },
+    {
+      "project": "sandyyst/dsh-plugin-mermaid-gb-svg",
+      "version": "0.1.5",
+      "kind": "node",
+      "candidate": false,
+      "sha256": "e7642aae65ffb9a8e00cf31ebd6a7516a5b9c4cd76deb94624d679f83c0baf47",
+      "integrity": "sha512-hZRSXWNw6xPLcJnqI2xwv2+xuoq/b55bAxge3iueo/XMFJELK1WsGXkpmXBNMzW9qqIvReL+CybUJapVOexE5g==",
+      "installedClosureSha256": "d6ff1a97e66ebd403a75fbca1d78b28a37d2d99901ee3dc03e9706b70fd6024b"
+    },
+    {
+      "project": "tariqshams/mermaidtui",
+      "version": "0.0.6",
+      "kind": "node",
+      "candidate": false,
+      "sha256": "ca735b5d31c6c61667432c89028770f094dc19fbbc0b8763b8b3719ac5fb1dce",
+      "integrity": "sha512-DN8UewGe7CH25pT9BLiV19CSbhnnT03T9o2Xnyy1KupBrsxWUevUAsYAO63yn7ujMNQCPEYm2xxzoItRWlP8Pw==",
+      "installedClosureSha256": "af85902870a14b5cebc7cb977386ef7c3354096cbc8c0ffb03b5452a66725e57"
+    },
+    {
+      "project": "xai-org/grok-build",
+      "version": "git-2bdd1d6a6369",
+      "kind": "cli",
+      "candidate": false,
+      "revision": "2bdd1d6a6369de0e8c68132ea4539e9abd9e14a8",
+      "sha256": "5670ea558a3da830f7a61bedca6668f3bca97e8d608d599662380653303fa46b"
+    },
+    {
+      "project": "Yassimba/loom",
+      "version": "0.10.1",
+      "kind": "node",
+      "candidate": false,
+      "sha256": "c890362de11e32be98b89e0b145323198f61b1a0a771e0e65246d8e44e98ab3a",
+      "integrity": "sha512-01KR/7rQL+wMJwWRdubrQXz0/qkpZvHIL+Uynec9EXJVwl4vhBSnJUWDfgy5+/rxD862S7ouF2kvXM62aDy+FQ==",
+      "installedClosureSha256": "d82e605d899f26b6fc2a136111c7539eb1597bb80ae94b06ff9b80b2f731d290"
+    },
+    {
+      "project": "kais-radwan/ascii-mermaid",
+      "version": "0.1.0",
+      "kind": "node",
+      "candidate": false,
+      "revision": "a91a0c7baec6392212c59221bc67389bb617feb7",
+      "sha256": "6cbc31d2719cfd2be538707c238d3ab1af24c20f2247f7f5a139df17e5bcb1ae"
+    },
+    {
+      "project": "spacedock-dev/mermaidtext",
+      "version": "git-a6b0c7657b94",
+      "kind": "cli",
+      "candidate": false,
+      "revision": "a6b0c7657b947cbd8361ca3b8f0be4302bb5dc12",
+      "sha256": "afd97f38b6dc7a9f65cc675f1c4f95369e0c11adb15acc43f2b257156b59c9ed"
+    },
+    {
+      "project": "mermaid-js/mermaid",
+      "version": "12.3.0",
+      "kind": "node",
+      "candidate": false,
+      "sha256": "fafa28691baf87948a63ec13009437278f25d43ca7d85e74b71f3b53897e1738",
+      "integrity": "sha512-4113TdXeLAsMruJ79OpFL5O8+LTFXhQqZ260rF3tgUmiNAtRm4Uume04I+65PRN6yZ69J4f8rVYWW8zRk65UYw==",
+      "installedClosureSha256": "9befdf67d411eb67c966a5f240edeab7fd529609794fb4a703028d48a7c8155f"
+    },
+    {
+      "project": "crabtalk/bezel",
+      "version": "0.2.32",
+      "kind": "global",
+      "candidate": false,
+      "revision": "2119f5211303e4d586ad4a77c037492fd04e98e5",
+      "sha256": "b8bedcf192eef3ffe59b07c641fea20e97efd7b408748b5743181a8c6dce99e0"
+    }
+  ],
+  "files": {
+    "catalog.json": {
+      "sha256": "69290f6ebc6dd9b1c7c709f06b7de2aafac24789321b4a4c21bbcd9a81fae84d",
+      "bytes": 201510
+    },
+    "images.json": {
+      "sha256": "13f40ebbe43177ee9f4163e30f539214194fb80ffd6192ec1940bd5051fd9617",
+      "bytes": 1242019
+    },
+    "terminal.json": {
+      "sha256": "4109124b56b2699dcc4477e212d2ccd64c7342561787cc2e45665e354ae48229",
+      "bytes": 1021054
+    },
+    "native-png.json": {
+      "sha256": "a6c32a1ce923b6b3e36366302145af195da9286e12a6f5aa437fed76aad2b4a8",
+      "bytes": 68569
+    },
+    "report.json": {
+      "sha256": "807aedf659dc04f2658716f5d663a9857e3f7187867605c57340f7da83c7ddfc",
+      "bytes": 2206958
+    },
+    "report.md": {
+      "sha256": "5ab949f900100ea4811d7e999adca6ca3d3103af74ad0f576f94b3160c952b87",
+      "bytes": 9330
+    },
+    "drawing-correctness.json": {
+      "sha256": "16355bf12bf5e02dcf94703247e409a00e3dc6835d07d6603832ee366743ae8d",
+      "bytes": 602067
+    },
+    "mermaid-fidelity.json": {
+      "sha256": "8d2f3a0b8611159debce8e1986fde899058effea82396c3c5d87b90b3ff579ab",
+      "bytes": 3939422
+    },
+    "captures/drawing-capture-2026-11-29.tar.gz": {
+      "sha256": "23d5cd0ba5179ffb9f48c478ee871245e70bde024a0d4f05d369db48706a91cf",
+      "bytes": 5106240
+    },
+    "evidence/drawing-obligations.json.gz": {
+      "sha256": "44202c8be32f1b8116501681d949aba31a7f690594c06a215e41e69fd909f11f",
+      "bytes": 335035
+    }
+  },
+  "reproducibility": "Current numeric inputs and the Drawing archive are portable. Workspace source paths are recorded provenance, not dependencies. Earlier full Fidelity vectors and independent recount are retained in docs/evidence/fidelity-integrated-2026-11-30. Source-selection scripts are historical snapshots; rerunning them requires their original collected inputs."
+}

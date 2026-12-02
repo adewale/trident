@@ -1,0 +1,59 @@
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, statSync } from 'node:fs'
+import { join } from 'node:path'
+import { createHash } from 'node:crypto'
+import { gzipSync } from 'node:zlib'
+import { withDrawingObligations } from '/workspace/trident/unified/drawing-report.ts'
+const repo = '/workspace/trident', work = '/workspace/trident-release-0.5.0', root = join(repo, 'results/release')
+const read = (p: string) => JSON.parse(readFileSync(p, 'utf8'))
+const identity = (p: string) => ({ sha256: createHash('sha256').update(readFileSync(p)).digest('hex'), bytes: statSync(p).size })
+const write = (p: string, data: any) => writeFileSync(p, JSON.stringify(data, null, 2) + '\n')
+const obligations = read(join(work, 'structure/obligations.json'))
+if (obligations.state !== 'complete' || obligations.rows.length !== 4445 || obligations.method.renderersInvoked !== false) throw Error('Incomplete obligation replay')
+const path = 'evidence/drawing-obligations.json.gz'
+mkdirSync(join(root, 'evidence'), { recursive: true })
+writeFileSync(join(root, path), gzipSync(readFileSync(join(work, 'structure/obligations.json')), { mtime: 0 } as any))
+const original = read(join(root, 'drawing-correctness.json'))
+const drawing = withDrawingObligations(original, obligations)
+if (JSON.stringify(original.results.map((r: any) => r.counts)) !== JSON.stringify(drawing.results.map((r: any) => r.counts)) || JSON.stringify(original.totals) !== JSON.stringify(drawing.totals)) throw Error('Diagnostics changed a ranked label verdict')
+drawing.obligationEvidence = { path, ...identity(join(root, path)), assessedAt: obligations.assessedAt, renderersInvoked: false }
+write(join(root, 'drawing-correctness.json'), drawing)
+const prepared = read('/workspace/trident-follow-up/community-prepared.json')
+const stable = read('/workspace/trident-follow-up/stable-community-prepared.json')
+const native = read(join(root, 'native-png.json'))
+const artifacts = prepared.map((entry: any) => {
+  if (entry.node.id === 'adewale/agentic-mermaid') entry = stable[0]
+  if (entry.node.id === 'pub:mermaid_flutter') return { project: entry.node.id, version: native.artifact.nativeBuild.packageVersion, kind: 'native-release', candidate: false, bundleSha256: native.artifact.nativeBuild.bundleSha256 }
+  const a = entry.artifact
+  if (!a || a.candidate) throw Error('No unmodified public operand for ' + entry.node.id)
+  return { project: entry.node.id, version: a.version, kind: a.kind, candidate: false, revision: a.revision, sha256: a.sha256, integrity: a.integrity, installedClosureSha256: a.installedClosureSha256 }
+})
+const files = ['catalog.json', 'images.json', 'terminal.json', 'native-png.json', 'report.json', 'report.md', 'drawing-correctness.json', 'mermaid-fidelity.json', drawing.collection.captureArchive.path, path]
+const reviews = ['fidelity-capability-review-2026-11-14.json', 'fidelity-model-concept-review-2026-11-14.json', 'fidelity-model-concept-review-2026-11-15.json', 'fidelity-model-concept-review-2026-11-29.json', 'fidelity-model-concept-disproof-2026-11-29-agentic-stable.json']
+const fidelity = read(join(root, 'mermaid-fidelity.json'))
+const report = read(join(root, 'report.json'))
+const historical = '/workspace/trident-next/integrated-full-final/official-stable.json'
+const old = read(historical)
+if (JSON.stringify(fidelity.results.map((r: any) => [r.project, r.scored, r.known])) !== JSON.stringify(old.results.map((r: any) => [r.project, r.scored, r.known]))) throw Error('Fidelity reduction differs from the independently recounted stable cohort')
+const sourceCatalog = read('/workspace/trident-update/campaign/catalog.json')
+const publishedCatalog = read(join(root, 'catalog.json'))
+if (JSON.stringify(sourceCatalog.nodes) !== JSON.stringify(publishedCatalog.nodes)) throw Error('Publication changed frozen catalog nodes')
+const receipt = {
+  protocol: 'trident-release-campaign-v2', version: '0.5.0', status: 'prepared', preparedAt: new Date().toISOString(), publicationCodeBase: '781662ee2f70200e4e3670f0dfbd5a7d702a4ea1',
+  method: 'Publish the completed frozen November public-artifact campaign. Select unchanged measured Agentic 0.5.6 rows and preserve all original peer rows, collection dates and executing plan identities. Aggregate publication plans bind source plans and do not assert a fresh execution. Local product candidates remain historical. Diagnostics replay retained outputs without invoking producers.',
+  versionFreeze: { catalog: 'catalog.json', ...identity(join(root, 'catalog.json')), checkedAt: publishedCatalog.benchmarkVersionsCheckedAt, sourceCatalog: { path: '/workspace/trident-update/campaign/catalog.json', ...identity('/workspace/trident-update/campaign/catalog.json') }, frozenNodesSha256: createHash('sha256').update(JSON.stringify(sourceCatalog.nodes)).digest('hex'), annotationCorrection: 'Correct the superseded native 0.3.2 selection note to the actual measured 0.5.0 operands; frozen nodes are unchanged' },
+  collection: {
+    davebench: { runs: report.runs.length, inputsPerRun: report.corpus.occurrences, creditedInputs: report.credit.inputs, serialMeasurements: true, publicArtifactComposition: true },
+    drawing: { cases: drawing.corpus.cases, lanes: drawing.results.length, observations: 4445, returnedOutputs: drawing.collection.returnedOutputs, totals: drawing.totals, collection: drawing.collection, obligationEvidence: drawing.obligationEvidence, historicalManualReviewsTransferred: false },
+    fidelity: { controlIdentity: fidelity.controlIdentity, pin: fidelity.pin, selectedFiles: fidelity.selectedFiles, scoredPopulation: fidelity.scoredPopulation, originalScoredKeySha256: '74aa5d6f1373635c053228b184245004444c55b5193fd6a5b8317deca28b0f8d', source: { path: '/workspace/trident-next/integrated-full-final/cohort-stable/results.json', ...identity('/workspace/trident-next/integrated-full-final/cohort-stable/results.json') }, priorIndependentReduction: { path: historical, ...identity(historical) }, refusalVerification: { path: '/workspace/trident-next/integrated-full-final/refusal-verification.json', ...identity('/workspace/trident-next/integrated-full-final/refusal-verification.json') }, reviews: reviews.map(name => ({ path: 'docs/evidence/' + name, ...identity(join(repo, 'docs/evidence', name)) })) }
+  },
+  sourceInputs: read(join(work, 'source-inputs.json')),
+  publicArtifactPreparation: ['/workspace/trident-follow-up/community-prepared.json', '/workspace/trident-follow-up/stable-community-prepared.json'].map(path => ({ path, ...identity(path) })),
+  artifacts,
+  files: Object.fromEntries(files.map(path => [path, identity(join(root, path))])),
+  reproducibility: 'Current numeric inputs and the Drawing archive are portable. Workspace source paths are recorded provenance, not dependencies. Earlier full Fidelity vectors and independent recount are retained in docs/evidence/fidelity-integrated-2026-11-30. Source-selection scripts are historical snapshots; rerunning them requires their original collected inputs.'
+}
+write(join(root, 'collection.json'), receipt)
+const evidence = join(repo, 'docs/evidence/release-0.5.0'); mkdirSync(evidence, { recursive: true })
+copyFileSync(join(work, 'prepare.ts'), join(evidence, 'prepare-original.ts.txt'))
+copyFileSync(join(work, 'finalize.ts'), join(evidence, 'finalize-original.ts.txt'))
+console.log(JSON.stringify({ version: receipt.version, timingRuns: report.runs.length, drawingRows: obligations.rows.length, fidelityRows: fidelity.results.length, artifacts: artifacts.length, rankedLabelVerdictsChangedByDiagnostics: 0 }))
