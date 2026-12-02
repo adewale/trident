@@ -23,14 +23,15 @@ test('the release receipt binds the actual version, numeric assets and replay ev
 })
 
 test('every ranked artifact matches its frozen public operand rather than an experimental replacement', () => {
-  const artifacts = new Map<string, any>(receipt.artifacts.map((artifact: any) => [artifact.project, artifact]))
+  interface PublicArtifact { project: string; version: string; candidate: boolean }
+  const artifacts = new Map<string, PublicArtifact>(receipt.artifacts.map((artifact: PublicArtifact) => [artifact.project, artifact]))
   expect(artifacts.size).toBe(receipt.artifacts.length)
   const measured = new Set<string>()
-  const rows = ['images.json', 'terminal.json'].flatMap(file => read(file).runs).concat(read('drawing-correctness.json').results, read('mermaid-fidelity.json').results)
+  const rows: { project: string; version: string }[] = ['images.json', 'terminal.json'].flatMap(file => read(file).runs).concat(read('drawing-correctness.json').results, read('mermaid-fidelity.json').results)
   for (const row of rows) {
     measured.add(row.project)
     const artifact = artifacts.get(row.project)
-    expect(artifact, row.project).toBeDefined()
+    if (!artifact) throw Error('No frozen public operand for measured project ' + row.project)
     expect(artifact.candidate, row.project).toBe(false)
     expect(row.version, row.project).toBe(artifact.version)
   }
