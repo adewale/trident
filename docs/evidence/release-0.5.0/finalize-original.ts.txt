@@ -34,10 +34,13 @@ const report = read(join(root, 'report.json'))
 const historical = '/workspace/trident-next/integrated-full-final/official-stable.json'
 const old = read(historical)
 if (JSON.stringify(fidelity.results.map((r: any) => [r.project, r.scored, r.known])) !== JSON.stringify(old.results.map((r: any) => [r.project, r.scored, r.known]))) throw Error('Fidelity reduction differs from the independently recounted stable cohort')
+const sourceCatalog = read('/workspace/trident-update/campaign/catalog.json')
+const publishedCatalog = read(join(root, 'catalog.json'))
+if (JSON.stringify(sourceCatalog.nodes) !== JSON.stringify(publishedCatalog.nodes)) throw Error('Publication changed frozen catalog nodes')
 const receipt = {
   protocol: 'trident-release-campaign-v2', version: '0.5.0', status: 'prepared', preparedAt: new Date().toISOString(), publicationCodeBase: '781662ee2f70200e4e3670f0dfbd5a7d702a4ea1',
   method: 'Publish the completed frozen November public-artifact campaign. Select unchanged measured Agentic 0.5.6 rows and preserve all original peer rows, collection dates and executing plan identities. Aggregate publication plans bind source plans and do not assert a fresh execution. Local product candidates remain historical. Diagnostics replay retained outputs without invoking producers.',
-  versionFreeze: { catalog: 'catalog.json', ...identity(join(root, 'catalog.json')), checkedAt: read(join(root, 'catalog.json')).benchmarkVersionsCheckedAt },
+  versionFreeze: { catalog: 'catalog.json', ...identity(join(root, 'catalog.json')), checkedAt: publishedCatalog.benchmarkVersionsCheckedAt, sourceCatalog: { path: '/workspace/trident-update/campaign/catalog.json', ...identity('/workspace/trident-update/campaign/catalog.json') }, frozenNodesSha256: createHash('sha256').update(JSON.stringify(sourceCatalog.nodes)).digest('hex'), annotationCorrection: 'Correct the superseded native 0.3.2 selection note to the actual measured 0.5.0 operands; frozen nodes are unchanged' },
   collection: {
     davebench: { runs: report.runs.length, inputsPerRun: report.corpus.occurrences, creditedInputs: report.credit.inputs, serialMeasurements: true, publicArtifactComposition: true },
     drawing: { cases: drawing.corpus.cases, lanes: drawing.results.length, observations: 4445, returnedOutputs: drawing.collection.returnedOutputs, totals: drawing.totals, collection: drawing.collection, obligationEvidence: drawing.obligationEvidence, historicalManualReviewsTransferred: false },

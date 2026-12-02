@@ -11,6 +11,7 @@ const receipt = read('collection.json')
 test('the release receipt binds the actual version, numeric assets and replay evidence', () => {
   expect(receipt.version).toBe(version)
   expect(['prepared', 'published']).toContain(receipt.status)
+  expect(createHash('sha256').update(JSON.stringify(read('catalog.json').nodes)).digest('hex')).toBe(receipt.versionFreeze.frozenNodesSha256)
   for (const name of ['catalog.json', 'images.json', 'terminal.json', 'native-png.json', 'report.json', 'drawing-correctness.json', 'mermaid-fidelity.json']) expect(receipt.files[name]).toBeDefined()
   for (const [name, identity] of Object.entries(receipt.files) as [string, { sha256: string; bytes: number }][]) {
     const bytes = readFileSync(join(root, name))

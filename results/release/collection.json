@@ -2,14 +2,21 @@
   "protocol": "trident-release-campaign-v2",
   "version": "0.5.0",
   "status": "prepared",
-  "preparedAt": "2026-12-02T18:03:34.013Z",
+  "preparedAt": "2026-12-02T18:06:41.233Z",
   "publicationCodeBase": "781662ee2f70200e4e3670f0dfbd5a7d702a4ea1",
   "method": "Publish the completed frozen November public-artifact campaign. Select unchanged measured Agentic 0.5.6 rows and preserve all original peer rows, collection dates and executing plan identities. Aggregate publication plans bind source plans and do not assert a fresh execution. Local product candidates remain historical. Diagnostics replay retained outputs without invoking producers.",
   "versionFreeze": {
     "catalog": "catalog.json",
-    "sha256": "a8dd903dd97e9d4da9cb880d98914b950e07bff85bc5556638a5989ddb219fc0",
-    "bytes": 201269,
-    "checkedAt": "2026-11-29T01:38:11.638Z"
+    "sha256": "69290f6ebc6dd9b1c7c709f06b7de2aafac24789321b4a4c21bbcd9a81fae84d",
+    "bytes": 201510,
+    "checkedAt": "2026-11-29T01:38:11.638Z",
+    "sourceCatalog": {
+      "path": "/workspace/trident-update/campaign/catalog.json",
+      "sha256": "a8dd903dd97e9d4da9cb880d98914b950e07bff85bc5556638a5989ddb219fc0",
+      "bytes": 201269
+    },
+    "frozenNodesSha256": "ed3c573c5e15a0bd937fe2d26adb4130b93a4a21730d3e9cf092deb0874ffdb1",
+    "annotationCorrection": "Correct the superseded native 0.3.2 selection note to the actual measured 0.5.0 operands; frozen nodes are unchanged"
   },
   "collection": {
     "davebench": {
@@ -401,8 +408,8 @@
   ],
   "files": {
     "catalog.json": {
-      "sha256": "a8dd903dd97e9d4da9cb880d98914b950e07bff85bc5556638a5989ddb219fc0",
-      "bytes": 201269
+      "sha256": "69290f6ebc6dd9b1c7c709f06b7de2aafac24789321b4a4c21bbcd9a81fae84d",
+      "bytes": 201510
     },
     "images.json": {
       "sha256": "13f40ebbe43177ee9f4163e30f539214194fb80ffd6192ec1940bd5051fd9617",

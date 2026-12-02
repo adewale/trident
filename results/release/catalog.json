@@ -5448,6 +5448,6 @@
   "benchmarkVersionsCheckedAt": "2026-11-29T01:38:11.638Z",
   "benchmarkVersionPolicy": "Registry current stable latest; latest stable version tag for native releases; current default-branch HEAD for source-only components and repository-hosted distributions. Freeze exact selections before preparation. No fallback to stale artifacts.",
   "campaignSelectionNotes": [
-    "Latest releases resolved once in versions/; native Mermaid Flutter intentionally uses the harness-sealed 0.3.2 build and parser lock rather than the discovered 0.5.0 release. The original resolver output is retained unchanged."
+    "Versions were resolved once for the 29 November campaign. Current publication uses the measured public-artifact operands; native Mermaid Flutter and mermaid_core are both 0.5.0 in the sealed release bundles. Local modified Agentic candidates are retained only as historical experiments. The source catalog and resolver bytes remain recorded in collection provenance; this note corrects the superseded provisional native-build annotation without changing frozen nodes."
   ]
 }
