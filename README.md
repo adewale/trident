@@ -17,7 +17,7 @@ counts differ. Trident runs frozen versions through three benchmarks and records
 every case each one passes or fails, so a builder can see what to fix and a chooser
 can see which diagrams will fail.
 
-Recent follow-up: [Unmodified upstream APIs, benchmark gaps and publication safety](docs/parser-gap-closure-2026-11-30.md) records the 30 November comparison, exact artifacts and remaining uncertainty.
+Release preparation: [0.5.0 notes](docs/release-0.5.0.md) describe the current public-artifact baseline and remaining gaps. The separate [unmodified upstream comparison](docs/parser-gap-closure-2026-11-30.md) retains the Agentic HEAD measurement and historical experiments.
 
 ## The three benchmarks
 
@@ -252,7 +252,7 @@ in its own directory, run its normal `bun install --frozen-lockfile` and
 Prepare that archive through the same package interface used for releases:
 
 ```sh
-bun commands.ts prepare --catalog FRESH_VERSIONS/catalog.json --projects adewale/agentic-mermaid --candidate-tarball PACK_DIR/agentic-mermaid-0.5.7.tgz --candidate-source-revision 927b907d79325d8db5b6b892f51fd7b3fd7c94d6 --out HEAD_ARTIFACTS
+bun commands.ts prepare --catalog FRESH_VERSIONS/catalog.json --projects adewale/agentic-mermaid --candidate-tarball PACK_DIR/agentic-mermaid-0.5.7.tgz --candidate-source-revision 9069a4a54702e2a6e22d24f622bd7fc567eccaf2 --out HEAD_ARTIFACTS
 ```
 
 The source revision and archive digest travel with the prepared artifact. The
@@ -260,14 +260,15 @@ candidate flag selects exactly one project; a different package version is
 permitted only for this explicitly supplied archive. Run each collector with
 that prepared list and `--projects adewale/agentic-mermaid`; retain a separate
 released-version run against the same pinned inputs and Fidelity control.
-Fidelity's reviewed-version gate also checks the source revision for this HEAD
-build. A later commit needs its own schema review even if it still calls itself
-0.5.7. The [29 November review](docs/evidence/parser-version-review-2026-11-29/review.json)
+Fidelity's reviewed-version gate checks the exact archive/revision pair. A newly
+packed archive needs its own verified receipt; a later commit needs its own
+schema review even if it still calls itself 0.5.7. The [29 November review](docs/evidence/parser-version-review-2026-11-29/review.json)
 records the native model comparisons behind the new release bindings.
 
-The [29 November Agentic release/HEAD comparison](docs/agentic-mermaid-head-2026-11-29.md)
-records the fresh benchmark results, per-family gains and remaining gaps for
-this frozen build.
+The [unmodified upstream comparison](docs/parser-gap-closure-2026-11-30.md)
+records the exact frozen source artifact and remaining gaps. The earlier
+[29 November release/HEAD comparison](docs/agentic-mermaid-head-2026-11-29.md)
+retains its distinct historical artifacts and per-family transitions.
 
 The [equal-weight overall synthesis](docs/overall-scoring.md) shows each
 project's score range and possible rank. Exact overall scores wait for complete

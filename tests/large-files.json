@@ -4,7 +4,8 @@
   "allow": {
     "results/release/mermaid-fidelity.json": "Complete numeric accounting for all 352 files across the source control and 23 applicable candidates, including per-file dispositions, scored and inventory populations and adapter-gap reasons, without retaining rendered outputs.",
     "unified/mermaid-fidelity/dom-free-files.json": "Complete per-file callback and semantic-audit fingerprints for both profiles across all 23 frozen candidates; numeric evidence binds automatic DOM-free execution to the measured cohort without retaining rendered outputs.",
-    "results/release/captures/drawing-capture-2026-11-14.tar.gz": "Complete current Drawing capture: 4318 observations and all 3703 returned SVG/terminal outputs, compressed and deduplicated for reassessment without producer renderers. Earlier captures remain in Git history.",
-    "results/release/report.json": "DaveBench report: all 153 runs with each run's failed inputs and reasons, which RESULTS.md and docs/davebench-families.md are generated from; rendered outputs are not retained."
+    "results/release/captures/drawing-capture-2026-11-14.tar.gz": "Historical 0.4.0 Drawing capture, retained for the original release evidence and replay; current publication uses the separately identified November campaign archive.",
+    "results/release/report.json": "DaveBench report: all 153 runs with each run's failed inputs and reasons, which RESULTS.md and docs/davebench-families.md are generated from; rendered outputs are not retained.",
+    "results/release/captures/drawing-capture-2026-11-29.tar.gz": "Complete 0.5.0 public-artifact Drawing capture: 4,445 observations and 3,856 returned SVG, terminal and PNG outputs, with source/ownership hashes and the original collection plans; enables offline reassessment without producers."
   }
 }

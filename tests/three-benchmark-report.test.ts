@@ -176,8 +176,8 @@ test('a v3 Fidelity result with an owner breakdown links the unassessed page and
 
 test('current result files carry no hand-chosen collection date in their names', () => {
   // A dated name once claimed 4 November for Fidelity collected on 5 November. Dates are
-  // published from the timestamps inside each file; only the frozen catalog is named for its cutoff.
-  for (const path of currentBenchmarkResultFiles.slice(0, 3)) expect(path).not.toMatch(/\d{4}-\d{2}-\d{2}/)
+  // published from the timestamps inside each file, including the current catalog's cutoff.
+  for (const path of currentBenchmarkResultFiles) expect(path).not.toMatch(/\d{4}-\d{2}-\d{2}/)
 })
 
 test('a labelled functional subset cannot silently become the current league', () => {

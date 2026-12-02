@@ -61,7 +61,7 @@ test('PNG lane fails only on positive pixel evidence', () => {
 })
 
 test('the PNG lane applies only where no SVG or terminal lane assesses the same drawing', () => {
-  const catalog = JSON.parse(readFileSync(join(import.meta.dirname, '../docs/evidence/benchmark-campaign-2026-11-14/catalog.json'), 'utf8'))
+  const catalog = JSON.parse(readFileSync(join(import.meta.dirname, '../results/release/catalog.json'), 'utf8'))
   const lanes = catalog.nodes.filter((node: any) => pngDrawingLaneApplies(['svg', 'terminal', 'png'].filter(format => communityDeclaresOutput(node, format)))).map((node: any) => node.id)
   expect(lanes).toEqual(['pub:mermaid_flutter'])
   // Native PNG beside an SVG (mmdr, Merslim) is the SVG lane's drawing.
@@ -134,7 +134,7 @@ except ValueError: print('timing worker rejected as drawing target')
 })
 
 test('a Drawing run that would block Mermaid Flutter for want of its drawing bundle is refused', () => {
-  const catalog = JSON.parse(readFileSync(join(import.meta.dirname, '../docs/evidence/benchmark-campaign-2026-11-14/catalog.json'), 'utf8'))
+  const catalog = JSON.parse(readFileSync(join(import.meta.dirname, '../results/release/catalog.json'), 'utf8'))
   const all = catalog.nodes.map((node: any) => node.id)
   expect(pngLanesNeedingBundle(catalog, all, ['svg', 'terminal', 'png'])).toEqual(['pub:mermaid_flutter'])
   expect(pngLanesNeedingBundle(catalog, all, ['svg', 'terminal'])).toEqual([])

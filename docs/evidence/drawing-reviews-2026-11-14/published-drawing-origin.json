@@ -1,0 +1,9 @@
+{
+  "protocol": "trident-historical-result-snapshot-v1",
+  "sourceCommit": "781662ee2f70200e4e3670f0dfbd5a7d702a4ea1",
+  "sourcePath": "results/release/drawing-correctness.json",
+  "sourceSha256": "4929d2c0d2f44952ad88f974e6638eebf64aa15618c7b04696c528d600b9641b",
+  "snapshot": "published-drawing.json.gz",
+  "sha256": "bb89f9c3f359bb873523b35862434de42514fff37d8856da19d454652fd447de",
+  "purpose": "Keep the original November manual-review and obligation evidence testable after current release tables move to the newer public-artifact campaign. No historical verdict is changed or transferred to newer artifacts."
+}

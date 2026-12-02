@@ -2,88 +2,86 @@
 
 ## Unreleased
 
-- Complete the follow-up campaign for 27 implementations: 174 serial timed
-  passes, 4,445 Drawing observations and all 352 selected Fidelity files.
-  The separately identified local Agentic compatibility candidate completes
-  1,338 accepted documentation occurrences in every format, up from frozen
-  HEAD's 1,332. Within this comparison its SVG/PNG ranks move from 3 to 2,
-  and terminal from 2 to 1. Historical published release results are retained.
-- Extend Agentic bindings to its existing public parser observations: native
-  Treeview virtual indentation, pre-normalization Railroad ASTs, class/Treemap
-  order, Radar options/positional values, Gantt calendar fields, sequence ignored
-  statements and guarded State documents. Preserve public-entry layout ownership
-  and independent reads of valid empty Radar drafts.
-- Recollect all 352 Fidelity files for 24 applicable implementations (reference
-  plus 23 candidates) and both Agentic comparisons under a fresh shared control.
-  Frozen HEAD and the unchanged local candidate each pass 2,956/3,327, up 39 with
-  zero former passes lost; published 0.5.6 passes 2,335, up 26 with none lost.
-  The controlled release-to-HEAD comparison gains 621 passes with none lost.
-  Retract disproved absence claims without granting replacement confirmations.
-  Of the original 180 unassessed callbacks, 138 pass, five fail native assertions,
-  33 have confirmed absences and four headerless Railroad fragments remain
-  unassessed. All original 84 operation-binding cases are assessed: 80 pass and
-  four fail native assertions. Three additional keyed Radar cases remain
-  unassessed after the broader absence claim is retracted.
-- Repair cooperative snapshot-generation ownership, extra-source preparation
-  ownership and busy-parser cleanup after foreground owner death. Detect
-  observed prose edits before replacement; retain the actual final
-  comparison-to-rename lost-edit race as an open, mitigated finding. Preserve
-  the original failed property and counterexample rather than weakening it.
-  Rendering/timing measurements remain from the 174-pass/4,445-observation
-  campaign above; this continuation freshly collects Fidelity only.
+Prepared for **0.5.0**. No 0.5.0 tag or GitHub release has been published.
 
-- Correct terminal fallback admission: a source header must occupy a whole
-  visible line or framed cell. Family names inside renderer metadata no longer
-  reject complete charts; source echoes and boxed syntax remain rejected.
-  The same-version recollection changes Latias 0.11.0 terminal admission from
-  988 to 1,118 (rank 5 to 4): 30 Gantt, 68 Gitgraph and 32 ZenUML occurrences.
-  Other unchanged-version terminal completion counts stay unchanged. Remeasured
-  0.10.0 completes 798 under that observer; the controlled 0.10.0 → 0.11.0
-  comparison gains 320 admitted occurrences with none lost. Admission does not
-  certify drawing correctness.
+### Current public-artifact collection
 
-- Bind Agentic Wardley, Cynefin, Venn, Block, Timeline and C4 native data,
-  UseCase AST records, and lazy public Agentflow/Eventmodeling layouts. Retain
-  native layout faults even when an upstream assertion catches the exception.
-- Scope new model-concept confirmations to reviewed artifact versions and
-  source revisions; keep headerless Railroad fragments unverified.
+- Publish the completed 29–30 November campaign as the current release baseline:
+  27 implementations, 153 serial timed runs, 4,445 Drawing observations and all
+  352 selected Fidelity files. The 174 timed runs in the broader investigation
+  also included historical source candidates and an older Latias control;
+  those experimental runs are not added to the release rankings.
+- Keep the corpus, admission rules and scoring definitions unchanged from 0.4.0.
+  Earlier numeric files remain available in Git history. Collection dates and
+  executing identities stay with their actual runs; publication is not recollection.
+- Replay source-obligation diagnostics from all 4,445 retained drawings without
+  invoking producers or changing ranked label verdicts. Keep the earlier 95
+  manual reviews bound to their original result snapshot; they are not inherited
+  by newer artifacts.
+- Use published Agentic Mermaid 0.5.6 in every current league: its Fidelity result
+  is 2,336 passes, 110 assertion/native failures, 708 verified refusals, 166 confirmed
+  absences and seven unassessed callbacks out of 3,327. It has 64 more passes than
+  the previously published harness measured on that same release; these are
+  adapter/observation corrections, not newly shipped product features.
+- Retain unmodified upstream `9069a4a5` as a separate source comparison: 2,957
+  passes, 137 failures, 116 verified refusals, 81 confirmed absences and 36
+  unassessed callbacks. The original 180-key set is 139 pass, five fail, six
+  confirmed absences and 30 unassessed; all original 84 binding cases are assessed
+  (80 pass, four fail). The scored population and original assertions stay frozen.
+- Close Agentic SDK PR #634 without merging. Remove its proposed strict Railroad
+  and ordered Radar-entry adapter paths and active candidate admission. Local
+  compatibility and SDK experiments remain explicitly historical; their scores,
+  output-completion gains and timing results never replace released artifacts.
 
-- Correct Agentic sequence ordering/lifecycle/wrap and Frankenmermaid central
-  connections from captured native models. Match parser sharing to final measured
-  rows, align the Mermaid ASCII release pin, and allow canonical artifact-cache paths.
-- Bind reviewed Agentic HEAD evidence to its verified archive as well as declared
-  commit. Isolate Rust build outputs by revision and reject unsafe legacy local
-  build receipts; validate optional candidate provenance consistently.
+### Versions and native bindings
 
-- Remove obsolete managed pages during results regeneration, and make
-  `results:snapshot --check` reject them while preserving independently maintained docs.
+- Review Bezel 0.2.32, Frankenmermaid 0.7.0, Latias Merman 0.11.0,
+  Mermaid ASCII 1.6.2, Mermaid Dart 0.5.0, OpenCode Merman 2.4.1,
+  Termaid 0.14.1 and Zombie Mermaid 5.18.0. Update verified public release hashes
+  and keep old/current native-model witnesses. Rebuild the sealed native
+  Mermaid Flutter/core 0.5.0 runner at its enforced package lock.
+- Bind existing Agentic public native data: additional diagram families,
+  guarded public layouts, ordered sequence lifecycle records, Treeview virtual
+  indentation, pre-normalization Railroad ASTs, class/Treemap mutation order,
+  Radar options and positional values, Gantt calendars and State documents.
+  Preserve native layout failures, public-entry layout ownership and independent
+  reads of valid empty Radar drafts.
+- Read existing Class action metadata only for callback declaration presence:
+  Mermaid sets `haveCallback` independently of executable security gating.
+  Do not infer execution, styling or callable payloads. Released class-style
+  observations expose one genuine membership failure instead of repairing it.
+- Correct Dart LabelText projection, Frankenmermaid kanban metadata and sequence
+  connections, and Termaid autonumber absence wording. Report Flutter parser
+  ancestry separately from grouping identical measured parser versions.
+- Scope evidence to exact artifacts and retract overbroad absence claims under
+  the same standard for older reviewed source artifacts. The 26 Agentflow
+  diagnostic/lifecycle and three implicit Sequence-wrap reads remain unconfirmed;
+  missing public access remains a gap, not a requirement that upstream add APIs.
+- Triage all 137 source-HEAD failures without changing their scores: 70 diagnostic
+  format differences, 48 documented/native-contract differences, ten contract
+  mismatches, eight unresolved choices and one confirmed ER SVG defect.
 
-- Review native parser models for Bezel 0.2.32, Frankenmermaid 0.7.0,
-  Latias Merman 0.11.0, Mermaid ASCII 1.6.2, Mermaid Dart 0.5.0,
-  OpenCode Merman 2.4.1, Termaid 0.14.1 and Zombie Mermaid 5.18.0. Update
-  package/source bindings and verified native release archive hashes. Retain
-  old/current native captures and consumed-field review evidence.
-- Read Dart 0.5.0 native LabelText values, Frankenmermaid kanban card metadata
-  and central sequence connections. Keep earlier model encodings supported.
-  Correct Termaid autonumber absence wording: start and step are now retained,
-  but the directive position is still absent. Benchmark definitions are unchanged.
-- Allow Vitest to load the selected public package root from an external artifact
-  cache. A native-package integration test reproduces the previously masked
-  loader gap; native inputs and projection rules are unchanged.
-- Support a prepared candidate archive with its SHA-256 and full source revision.
-  Review Agentic Mermaid 0.5.7 only at the recorded frozen `927b907` and local
-  compatibility `e78e68a` archive/revision pairs; other builds remain unreviewed.
-  Bind native typed sequence notes and activations without parsing raw lines.
-- Update the sealed native Mermaid Flutter/core runner to 0.5.0, rebuild both
-  targets at the enforced package lock and report the version from its receipt.
-- Recollect all three benchmarks for 27 implementations and a separate Agentic
-  0.5.6 baseline. Retain the [dated Agentic comparison](docs/agentic-mermaid-head-2026-11-29.md)
-  and frozen version evidence, with per-input gains/losses and remaining gaps.
-- Report Flutter parser ancestry independently from shared-parser grouping:
-  different core versions are independent measurements; matching versions share
-  a parser group.
-  Recollect against one fresh Fidelity control when comparing Agentic release
-  and HEAD with these updated adapters. Historical release results are retained.
+### Observation, integrity and regeneration repairs
+
+- Correct terminal fallback admission: headers must occupy a whole visible line
+  or framed cell. Metadata family names no longer reject complete drawings;
+  actual source echoes remain rejected. Latias 0.11.0 gains 130 admitted
+  occurrences, from 988 to 1,118; other unchanged-version terminal counts stay
+  unchanged. Admission does not certify drawing correctness.
+- Verify source builds by revision, archive digest and installed closure. Isolate
+  Rust outputs by revision, reject unsafe legacy receipts, validate candidate
+  provenance and allow native public package imports from external caches.
+- Repair snapshot-generation and extra-source preparation ownership, and clean
+  up busy parser processes after foreground-owner death. Retain the bounded
+  state-machine audit, original properties and falsifying counterexamples.
+- Close the late prose-save race by removing overlapping ownership: regeneration
+  writes wholly generated reports and a standalone current-facts page and never
+  reads, rewrites or deletes human prose. Separate-process edits and deletions
+  survive the formerly losing schedules, including native macOS path aliases.
+- Remove obsolete managed pages during regeneration; `--check` rejects them.
+  Store the current frozen catalog beside the numeric release inputs, and create
+  generated-output parent directories explicitly rather than depending on the
+  historical catalog path to have created `docs/`.
 
 ## 0.4.0 — 14 November 2026
 
