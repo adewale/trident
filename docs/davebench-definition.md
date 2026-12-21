@@ -110,3 +110,48 @@ The runner writes the rule and rankings to `results.json` and a readable `rankin
 Retain source revision, extraction rule, renderer versions, invocation/conversion path, environment, timeout and numeric results. Each run also counts failed calls by their first error line (`errorReasons`, numbers folded to `N`) beside the admission failures (`invalidReasons`); these are diagnostics, not part of the ranking, and they show whether a failure is the renderer's own or the harness's. Each run records every failed input in `failures`: keys are reasons such as `error: <first line>`, `timeout` and `invalid: <admission reason>`, and values are ranges of positions in the plan's case list (`0-3,17`), so every failed input can be listed; completed inputs are the rest. Each case also records its diagram family (`corpus.families`: the diagram type its first statement declares, after front matter, directives and comments), used only to group results: `results:snapshot` writes [completion by diagram family](davebench-families.md) from it. No SVGs, PNGs, terminal outputs, output hashes, output sizes or drawing judgments are needed.
 
 Run this benchmark with `bun commands.ts davebench --out FRESH_DIRECTORY`. It uses a separate counter-and-timer runner; it does not invoke the older drawing-assessment collectors. `--prepared FILE` reuses installed public artifacts, and `--projects OWNER/PROJECT,...` selects participants. Native CLI PNG exports use the declared stdout binding where supported (including Merman), or a scratch destination. Stdout goes to a regular scratch file, so native exporters can reopen it without a socket-backed pipe; Merman rejects `/dev/null` as a non-regular file. The file is admitted after the clock stops and deleted; no image file is retained.
+
+## Node SVG and equal-work timing
+
+`bun commands.ts davebench:node --prepared community-prepared.json --catalog
+catalog.json --upstream CHECKOUT --out FRESH_DIRECTORY` uses the same pinned
+input list, first 30 warmups, three runs and SVG admission as the browser lane,
+but invokes each public SVG API in a persistent Node process. The pinned Mermaid
+12 oracle remains the input oracle and does not receive a Node SVG row. Node
+and browser results are separate boundaries; do not merge their rankings.
+
+New collectors retain `inputMs` in `plan.cases` order, including failed calls;
+a missing worker duration is `null`. Admission and IPC remain outside the API
+clock. `commonSuccess` and the family tables report only inputs completed in all
+three runs by every compared project at that boundary. A family cell is the
+median of its per-input three-run medians, with the common input count. Missing
+repeats, missing selected projects or legacy records without per-input durations
+cannot establish equal-work times. Whole-corpus ranking rules are unchanged.
+
+## A/A calibration
+
+Prepare one frozen artifact twice into separate preparation snapshots (the
+immutable installed cache may be reused), then collect each snapshot separately
+with the same command, frozen catalog and corpus on a quiet machine. Each
+collection records verified artifact bytes and invocation identity. Compare the
+two captures without rerunning renderers:
+
+```sh
+bun commands.ts davebench:aa --a A0/results.json --b A1/results.json \
+  --project adewale/agentic-mermaid --out FRESH_DIRECTORY
+```
+
+The report includes both A0 and A1 rows per family, their three run medians,
+the A1/A0 ratio and observed range, plus per-input ranges for detecting a slower
+real diagram. The range is `min(A1)/max(A0)` through `max(A1)/min(A0)` over the
+recorded repeats, an observed spread rather than a statistical confidence
+interval. No ratio is inferred from a zero denominator. Different artifacts,
+public invocation, source lists, measurement methods or runtime environments are
+rejected. Browser and Node captures never calibrate each other. No timing
+collection belongs in CI or alongside concurrent builds and tests.
+
+The catalog's `mermaid-js/mermaid@13` row follows stable npm releases within
+major 13 and prepares independently of the `mermaid-js/mermaid` syntax oracle.
+Only the latter runs upstream-original tests and loads the pinned ZenUML addon.
+Version claims for the separate row use its project id, not the `mermaid` package
+alias that denotes the oracle.

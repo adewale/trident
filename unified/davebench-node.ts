@@ -1,3 +1,4 @@
+import { davebenchArtifactIdentities } from './davebench-artifact.ts'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { executionEnvironment } from './execution-environment.ts'
@@ -49,7 +50,7 @@ export async function main(args = process.argv.slice(2)) {
   const startedAt = new Date().toISOString(), runs: DavebenchRun[] = [], blocked: { project: string; reason: string }[] = [], workerIdentities: any[] = [], timeoutMs = 15_000
   const families = inventory.cases.map(input => davebenchFamily(input.source))
   const save = (state: string) => {
-    const report = { schema: 'davebench-node-v1', state, plan, startedAt, updatedAt: new Date().toISOString(), corpus: { commit: inventory.commit, occurrences: inventory.cases.length, files: inventory.files, families, referenceRejected }, environment: executionEnvironment(), workerIdentities,
+    const report = { artifactIdentities: davebenchArtifactIdentities(prepared), preparation: options.get('--prepared'), schema: 'davebench-node-v1', state, plan, startedAt, updatedAt: new Date().toISOString(), corpus: { commit: inventory.commit, occurrences: inventory.cases.length, files: inventory.files, families, referenceRejected }, environment: executionEnvironment(), workerIdentities,
       method: { runs: 3, warmupsPerRun: 30, timeoutMs, outputsRetained: false, outputsAssessed: false, admission: davebenchAdmission, admissionProfile: davebenchAdmissionProfile, elapsed: 'Awaited public Node SVG API only. Import, initialization, warmups, IPC, admission and reporting excluded. No browser timing comparison.' },
       runs, rankings: davebenchRankings(runs, inventory.cases.length), commonSuccess: davebenchCommonSuccess(runs, plan.cases, families, plan.lanes), blocked }
     if (state === 'complete') assertTimingCollection(report)

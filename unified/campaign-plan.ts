@@ -55,7 +55,7 @@ export function assertCampaignCoverage(plan: CampaignPlan, rows: readonly any[],
 export function assertTimingCollection(collection: any) {
   if (collection.state !== 'complete') throw Error('Wait for rendering campaigns to complete')
   if (!Array.isArray(collection.runs) || !Array.isArray(collection.blocked)) throw Error('Missing campaign outcomes')
-  if (/^davebench-(?:simple|terminal|native-png)-v2$/.test(collection.schema) && (!collection.plan || !collection.method?.admissionProfile)) throw Error('New collection requires its campaign plan and admission profile')
+  if (/^davebench-(?:simple|terminal|native-png|node)-v[12]$/.test(collection.schema) && (!collection.plan || !collection.method?.admissionProfile)) throw Error('New collection requires its campaign plan and admission profile')
   if (collection.plan) {
     if (collection.plan.cases.length !== collection.corpus?.occurrences) throw Error('Campaign plan differs from corpus population')
     assertCampaignCoverage(collection.plan, collection.runs, collection.blocked, 'timing')

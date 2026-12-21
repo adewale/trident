@@ -1,3 +1,4 @@
+import { davebenchArtifactIdentities } from './davebench-artifact.ts'
 import { davebenchCommonSuccess, renderDavebenchCommon } from './davebench-common.ts'
 import { executionEnvironment } from './execution-environment.ts'
 import { campaignPlan, assertTimingCollection } from './campaign-plan.ts'
@@ -292,7 +293,7 @@ export async function main(args = process.argv.slice(2)) {
   const referenceRejected = await davebenchReferenceRejected(inventory.cases)
   const emptyRules = inventory.cases.map(input => davebenchEmptyOutputRule(input.source))
   const save = (state: string) => {
-    const report = { schema: 'davebench-simple-v2', state, plan, startedAt, updatedAt: new Date().toISOString(), corpus: { commit: inventory.commit, directory: 'docs/', occurrences: inventory.cases.length, files: inventory.files, families: inventory.cases.map(input => davebenchFamily(input.source)), ...davebenchEmptyOutputCorpus(inventory.cases, emptyRules), referenceRejected },
+    const report = { artifactIdentities: davebenchArtifactIdentities(prepared), preparation: options.get('--prepared'), schema: 'davebench-simple-v2', state, plan, startedAt, updatedAt: new Date().toISOString(), corpus: { commit: inventory.commit, directory: 'docs/', occurrences: inventory.cases.length, files: inventory.files, families: inventory.cases.map(input => davebenchFamily(input.source)), ...davebenchEmptyOutputCorpus(inventory.cases, emptyRules), referenceRejected },
       method: { runs: 3, warmupsPerRun: 30, timeoutMs, outputsRetained: false, outputsAssessed: false, externalRequests: 'Offline: external image requests receive a fixed 1x1 transparent PNG; all other external requests are refused', admission: davebenchAdmission, admissionProfile: davebenchAdmissionProfile, elapsed: 'Sum of awaited render/export calls, including failures; initialization, warm-up, reporting and cleanup excluded. Native CLI includes process startup.', png: 'Browser SVG + shared Chromium canvas PNG conversion unless a prepared native PNG path is available (pngPath: native or trident-conversion). No image inspection.', failures: 'Each run lists its failed inputs by reason as ranges of plan.cases positions (failures); completed inputs are implied.' },
       environment: { ...executionEnvironment(), chromium: browser.version() },
       runs, commonSuccess: davebenchCommonSuccess(runs, plan.cases, inventory.cases.map(input => davebenchFamily(input.source)), plan.lanes), summary: davebenchSummary(runs), rankingRule: davebenchRankingRule, rankings: davebenchRankings(runs, inventory.cases.length), blocked }

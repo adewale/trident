@@ -24,6 +24,7 @@ Benchmarks:
   bun commands.ts mermaid:fidelity --help
 
 Results (read existing numbers; launch no renderers):
+  bun commands.ts davebench:aa --help
   bun commands.ts campaign:results --help
   bun commands.ts results:snapshot [--check]
   bun commands.ts fidelity:coverage --help
@@ -51,6 +52,7 @@ async function main() {
   if (!command || command === '--help' || command === 'help') { console.log(help); return }
   const own: Record<string, { file: string; capability: 'read' | 'prepare' | 'collect'; oracle: boolean }> = {
     davebench: { file: 'unified/davebench.ts', capability: 'collect', oracle: false },
+    'davebench:aa': { file: 'unified/davebench-aa.ts', capability: 'read', oracle: false },
     'davebench:node': { file: 'unified/davebench-node.ts', capability: 'collect', oracle: true },
     'davebench:terminal': { file: 'unified/davebench-terminal.ts', capability: 'collect', oracle: true },
     'davebench:native-png': { file: 'unified/davebench-native-png.ts', capability: 'collect', oracle: true },
