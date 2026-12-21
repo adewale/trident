@@ -2,7 +2,9 @@
 
 **Partial baseline.** This is the original pipeline before Basalt implementation,
 not a Basalt speedup or a replacement for the current release leagues.
-Fidelity observations are retained with unreviewed-view gaps; cold start,
+Historical Fidelity observations are retained with unreviewed-view gaps. A
+[separate fresh original-AM panel](fidelity-am06-reviewed.md) follows exact
+view review and retains its failures, unsupported operations and gaps; cold start,
 payload, heap and edit measurements remain unqualified for this candidate. Drawing label observations are retained with their limits;
 structure and layout observations are retained below with explicit unassessed
 geometry and observer-profile limits. Node SVG, Chromium SVG/converted PNG
