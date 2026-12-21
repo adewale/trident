@@ -144,9 +144,13 @@ bun commands.ts davebench:aa --a A0/results.json --b A1/results.json \
 The report includes both A0 and A1 rows per family using the same median of
 per-input three-run medians as the equal-work tables, plus diagnostic per-run
 family medians, the A1/A0 ratio and observed range, and per-input ranges for detecting a slower
-real diagram. The range is `min(A1)/max(A0)` through `max(A1)/min(A0)` over the
-recorded repeats, an observed spread rather than a statistical confidence
-interval. No ratio is inferred from a zero denominator. Different artifacts,
+real diagram. Per-input ranges are `min(A1)/max(A0)` through `max(A1)/min(A0)` over
+the recorded repeats. Family ranges apply that envelope to the same estimator:
+median of per-input minima in the numerator and maxima in the denominator for
+the lower bound, and the reverse for the upper bound. This keeps the observed
+central family ratio inside its range; diagnostic per-run family medians do not
+define that range. These are observed spreads rather than statistical confidence
+intervals. No ratio is inferred from a zero denominator. Different artifacts,
 public invocation, source lists, measurement methods or runtime environments are
 rejected. Browser and Node captures never calibrate each other. No timing
 collection belongs in CI or alongside concurrent builds and tests.

@@ -43,3 +43,16 @@ test('A/A uses the same median of per-input repeats as equal-work speed rows', (
   for (const run of b.runs) run.inputMs = [2, 2, 2]
   expect(davebenchAa(a, b, project).families[0]).toMatchObject({ ratio: 0.02, replicas: [{ replica: 'A0', medianMs: 100 }, { replica: 'A1', medianMs: 2 }] })
 })
+
+test('the observed family envelope covers the same central estimator when run medians do not', () => {
+  const a: any = collection(0), b: any = collection(0), c = ['one', 'two', 'three', 'four', 'five']
+  for (const item of [a, b]) {
+    item.plan = campaignPlan([{ project, format: 'svg', version: '1' }], c, 3, { sources: c })
+    item.corpus = { occurrences: 5, families: c.map(() => 'flowchart') }
+    for (const run of item.runs) { run.attempted = 5; run.completed = 5 }
+  }
+  a.runs[0].inputMs = [1, 1, 100, 100, 100]; a.runs[1].inputMs = [1, 100, 1, 100, 100]; a.runs[2].inputMs = [100, 1, 1, 100, 100]
+  for (const run of b.runs) run.inputMs = [2, 2, 2, 2, 2]
+  const row = davebenchAa(a, b, project).families[0]!
+  expect(row).toMatchObject({ ratio: 2, range: [0.02, 2], replicas: [{ replica: 'A0', medianMs: 1, repeatsMs: [100, 100, 100] }, { replica: 'A1', medianMs: 2 }] })
+})
