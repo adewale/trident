@@ -16,6 +16,7 @@ Setup:
 
 Benchmarks:
   bun commands.ts davebench --out FRESH_DIRECTORY [--prepared FILE] [--projects IDS]
+  bun commands.ts davebench:node --prepared FILE --out FRESH_DIRECTORY
   bun commands.ts davebench:terminal --prepared FILE --out FRESH_DIRECTORY
   bun commands.ts davebench:native-png --help
   bun commands.ts drawing:correctness --help
@@ -50,6 +51,7 @@ async function main() {
   if (!command || command === '--help' || command === 'help') { console.log(help); return }
   const own: Record<string, { file: string; capability: 'read' | 'prepare' | 'collect'; oracle: boolean }> = {
     davebench: { file: 'unified/davebench.ts', capability: 'collect', oracle: false },
+    'davebench:node': { file: 'unified/davebench-node.ts', capability: 'collect', oracle: true },
     'davebench:terminal': { file: 'unified/davebench-terminal.ts', capability: 'collect', oracle: true },
     'davebench:native-png': { file: 'unified/davebench-native-png.ts', capability: 'collect', oracle: true },
     'drawing:correctness': { file: 'unified/drawing-correctness.ts', capability: 'collect', oracle: true },
