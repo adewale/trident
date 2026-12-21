@@ -3,6 +3,11 @@ import { createRequire } from 'node:module'
 import { pathToFileURL } from 'node:url'
 import { resolve } from 'node:path'
 
+/** Decode public return carriers at the consumption boundary, after any API clock. */
+export function terminalOutputText(value) {
+  return typeof value === 'string' ? value : value instanceof Uint8Array ? new TextDecoder().decode(value) : typeof value?.output === 'string' ? value.output : typeof value?.text === 'string' ? value.text : null
+}
+
 /** The existing terminal bindings, without an output observer or retention. */
 export async function terminalRenderer(peer) {
   const artifact = peer.artifact, config = peer.node.benchmark, cleanups = []
