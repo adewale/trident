@@ -1,0 +1,50 @@
+bun test v1.4.4 (38afee6c8)
+
+tests/fidelity-schema-views.test.ts:
+(pass) an index-addressed graph maps identities, markers and strokes into Mermaid vocabulary [2.62ms]
+(pass) a concept the native model does not carry is unsupported; an unmapped expected field is a gap [0.36ms]
+(pass) ER cardinalities follow Mermaid: cardA from the right-hand marker, IDENTIFYING for a solid line [0.74ms]
+(pass) class relations, notes and absent notes [1.66ms]
+(pass) Ondine has no model, and an AST view claims only what a resolved database can tell apart [1.22ms]
+(pass) zombie-mermaid: crow's-foot words map to Mermaid cardinalities; beautiful-mermaid's association is not a recorded marker [2.38ms]
+(pass) XMermaid: exactly_one is ONLY_ONE, and normalized class relations are unsupported [0.40ms]
+(pass) XMermaid flowchart: a null label is the id on a bare node; style words and markers make the edge type [1.01ms]
+(pass) agentic-mermaid class relations: markerAt and kind give each end; notes keep their class [1.47ms]
+(pass) VitePress relations keep no marker side; Merslim ER keeps keys but not cardinalities [1.21ms]
+(pass) Frankenmermaid flowchart IR: arrow words name both ends and the line; subgraphs come out innermost first [1.91ms]
+(pass) C4 views: Mermaid shape types, the global boundary, and what each model keeps [1.70ms]
+(pass) sequence: block events flatten into Mermaid start, section and end markers in source order [2.92ms]
+(pass) ports: kanban sections and getData nodes; treeView root [1.98ms]
+(pass) Pele and Bezel event modeling relations expose only each endpoint's frame id [0.56ms]
+(pass) Pele's XY chart keeps axes and plots; a plot's colour is Mermaid's theme [0.55ms]
+(pass) Pele's requirement edges follow Mermaid's id translation; their styling is the renderer's [0.81ms]
+(pass) a bridged port's requirements are a Map, and its Kanban section keeps its icon [1.11ms]
+(pass) a tree view AST gets a directory's trailing slash back; an ambiguous icon is not guessed [0.25ms]
+(pass) Loom's mindmap maps each node's text and nesting; its ids and shapes stay unmapped [0.23ms]
+(pass) Agentic 0.6 native href is a link value without inventing target, tooltip or callbacks [0.63ms]
+(pass) Agentic href binding leaves other schema versions and malformed encodings unassessed [0.58ms]
+(pass) Agentic 0.6 architecture consumes native optional icon text independently of named icons [0.66ms]
+(pass) Agentic architecture icon text leaves unreviewed schemas and malformed encodings as gaps [0.88ms]
+(pass) Agentic Eventmodeling frame encodings stay gaps while actual native names remain readable [0.65ms]
+(pass) Agentic authored edge presentation stays unmapped at semantic and both layout consumers [1.20ms]
+
+tests/fidelity-views-version-review.test.ts:
+(pass) zombie-mermaid 5.16's note -> state edge is a note, never a transition, and its side is not inferred [2.06ms]
+(pass) Frankenmermaid 0.5.0 keeps a later concurrency region's start without Mermaid's divider id [5.06ms]
+(pass) zombie-mermaid 5.16 messages translate a recorded wrap; an unrecorded one stays absent [1.65ms]
+(pass) Agentic requirement direction is read as recorded, with no default filled in by the view [0.17ms]
+(pass) zombie-mermaid 5.17 participants translate a recorded wrap: / nowrap:; an unrecorded one stays absent [0.27ms]
+(pass) mermaid_core LabelText is read as native semantic text without flattening ordinary text records [1.01ms]
+(pass) Frankenmermaid 0.7 kanban reads retained card metadata without inventing fields for older IR [0.65ms]
+(pass) Frankenmermaid central connections come only from recorded message metadata [1.36ms]
+(pass) Agentic unreleased model review requires captured archive bytes as well as the declared HEAD revision [0.11ms]
+(pass) candidate bytes cannot inherit a stable registry version review from their package label [0.17ms]
+(pass) two reviewed archives cannot swap their declared revisions [0.04ms]
+(pass) the documentation compatibility build is reviewed only at its verified archive and revision pair [0.09ms]
+(pass) unmodified upstream is reviewed and the closed SDK experiment is not admitted [0.03ms]
+(pass) original Agentic 0.6 partial view review admits only its verified source and candidate archive [0.07ms]
+
+ 40 pass
+ 0 fail
+ 265 expect() calls
+Ran 40 tests across 2 files. [98.00ms]

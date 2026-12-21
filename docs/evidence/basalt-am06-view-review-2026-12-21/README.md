@@ -1,5 +1,7 @@
 # Original AM 0.6.0 model review — blocked on a false absence claim
 
+Current decision: [exact original0.6 partial-view admission](admission/README.md). This supersedes the registry-trust block only; original blocked execution/captures remain historical evidence.
+
 Follow-up: [actual 0.6 selector replay and second absence counterexample](qualification-follow-up.md). The href adapter repair is retained separately; Architecture iconText now independently blocks complete admission. Historical captures below are unchanged.
 
 This checkpoint **does not admit** the archive to reviewed Fidelity views and
