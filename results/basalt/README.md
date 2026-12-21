@@ -2,8 +2,9 @@
 
 **Partial baseline.** This is the original pipeline before Basalt implementation,
 not a Basalt speedup or a replacement for the current release leagues.
-Drawing Correctness, Fidelity, cold start, payload, heap and edit measurements
-remain unqualified for this candidate. Node SVG, Chromium SVG/converted PNG
+Fidelity, cold start, payload, heap and edit measurements remain unqualified
+for this candidate. Drawing label observations are retained with their limits;
+structure/layout replay is in progress. Node SVG, Chromium SVG/converted PNG
 and public terminal output are retained as separate boundaries. G5–G8 and
 family cutover readiness are not established.
 
@@ -214,3 +215,83 @@ bun commands.ts davebench:terminal --catalog FROZEN_CATALOG \
 with standard gzip; replay A/A with `davebench:aa` without rendering. The
 source/output obligations and drawing correspondence still require the separate
 functional collections; these timings alone do not establish G2 or G5.
+
+
+## Drawing label observations
+
+The initial functional capture used Trident `180b0f0` on 21 December 2026,
+11:53:03–11:58:37 UTC, over all **127 reviewed cases**. It retained 1,270 rows
+and returned outputs. These functional calls ran alongside resumed implementation
+work; none of their elapsed times is a performance measurement. No row records a
+resource-related timeout or memory failure.
+
+One introduced harness defect blocked Mermaid 13 terminal output: its public
+ASCII API returns an object with `text`, and the Drawing worker passed that
+object to text storage. DaveBench had already decoded the same carrier after
+its API clock. The shared decoder repair at Trident
+`001425d0997f9e42541daa2ecfb239da807732b2` preserved the public invocation and
+clock boundary, with a red→green regression through both worker protocols and
+independent review. Only those **127 previously unrun terminal cases** were
+collected again, 12:03:02–12:03:06 UTC, from a separate clean repair checkout.
+Existing Node/browser/terminal timing captures were not recollected.
+
+The checked `publishDrawingRun` / `mergeDrawingResults` path replaced only that
+Mermaid 13 terminal lane, verifying the same corpus, frozen artifact bytes and
+observer profile. All other observations remain as originally captured:
+
+| Entry | Output | Correct | Incorrect | Renderer failure | Invalid format | Unknown | Unrun |
+|---|---|---:|---:|---:|---:|---:|---:|
+| adewale/agentic-mermaid 0.6.0 | svg | 125 | 0 | 1 | 0 | 1 | 0 |
+| adewale/agentic-mermaid 0.6.0 | terminal | 126 | 0 | 1 | 0 | 0 | 0 |
+| dfadler/zombie-mermaid 5.18.0 | svg | 120 | 0 | 3 | 2 | 2 | 0 |
+| dfadler/zombie-mermaid 5.18.0 | terminal | 120 | 2 | 3 | 1 | 1 | 0 |
+| lukilabs/beautiful-mermaid 1.1.3 | svg | 92 | 4 | 29 | 2 | 0 | 0 |
+| lukilabs/beautiful-mermaid 1.1.3 | terminal | 83 | 14 | 29 | 1 | 0 | 0 |
+| mermaid-js/mermaid 12.3.0 | svg | 123 | 0 | 1 | 1 | 2 | 0 |
+| mermaid-js/mermaid@13 13.0.0 | svg | 29 | 0 | 0 | 0 | 98 | 0 |
+| obsidianmd/pele 1.13.0 | svg | 125 | 0 | 1 | 0 | 1 | 0 |
+| mermaid-js/mermaid@13 13.0.0 | terminal | 121 | 2 | 0 | 0 | 4 | 0 |
+
+The merged label summary has no blocked lanes. `unknown` remains unverified:
+Mermaid 13's SVG results are mostly outside the glyph observer's paint/typography
+profile, not established wrong drawings. The original AM SVG unknown case is
+`drawing:2295dae5ca33addf` (overlapping label text boxes prevent glyph proof).
+Its one renderer failure, also present in terminal, is
+`regression:68230bdf498c2525` (a bare `subgraph` rejected by the original parser).
+Those original-pipeline limits were not repaired as part of this performance work.
+
+`drawing-labels.json.gz` is the merged label summary; the original summary is
+`drawing-labels-original.json.gz`. `drawing-captures.tar.gz` retains both raw
+capture directories, including every original failure, the initial harness block,
+returned SVG/terminal bytes and authored source/expectation bindings. Extract it
+into a fresh directory to replay observers without renderer calls. The repaired
+lane's capture remains separate so its collector revision cannot be confused
+with the original run. These label observations do not establish topology,
+layout quality, certification soundness or full G5 qualification.
+
+
+## Fidelity checkout incident — qualification pending
+
+The ongoing Fidelity collection's Trident checkout was briefly switched from
+`180b0f0bda6b6057704a990e13dc353882e7befc` to
+`001425d0997f9e42541daa2ecfb239da807732b2` between 12:02:09 and 12:02:29 UTC
+on 21 December 2026, then restored. That was an execution-discipline error;
+the full Fidelity run must not be described as an immutable-180 checkout.
+Both revisions and the exact Git-reflog window are preserved in
+[fidelity-checkout-incident.json](fidelity-checkout-incident.json).
+
+The four changed code files were terminal decoders/terminal workers and their
+regression test. Independent source tracing and the existing
+`fidelityHarnessSources` traversal found byte-identical executed dependencies:
+33 control modules, two native-target helpers and one bridge helper. No
+Fidelity control, target, observer or upstream source file changed. Worker
+records identify upstream files and public calls, but do not record Trident
+HEAD or timestamps per callback, so they cannot prove checkout immutability.
+
+Independent review supports preserving unaffected records **conditional on**
+the collector's normal final `fidelityControlIdentity` / target checks and
+observed-worker audit passing. Those checks are still pending while targets
+run. Mixed or unrecorded execution identity stays unqualified; only a
+demonstrated affected scope should be rerun. This incident does not overlap any
+Node, browser or terminal timing window, nor the completed initial Drawing
+capture. The repaired Drawing subset used its separate clean checkout.

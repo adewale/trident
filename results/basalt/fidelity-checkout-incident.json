@@ -1,0 +1,50 @@
+{
+  "window": {
+    "start": "2026-12-21T12:02:09Z",
+    "end": "2026-12-21T12:02:29Z",
+    "from": "180b0f0bda6b6057704a990e13dc353882e7befc",
+    "temporary": "001425d0997f9e42541daa2ecfb239da807732b2",
+    "restored": "180b0f0bda6b6057704a990e13dc353882e7befc"
+  },
+  "checks": [
+    {
+      "name": "control",
+      "entries": [
+        "config.ts",
+        "setup.ts",
+        "runtime.ts"
+      ],
+      "files": 33,
+      "equal": true,
+      "changed": []
+    },
+    {
+      "name": "native-target-helpers",
+      "entries": [
+        "native-call.mjs",
+        "bridges/common.mjs"
+      ],
+      "files": 2,
+      "equal": true,
+      "changed": []
+    },
+    {
+      "name": "bridge-helper",
+      "entries": [
+        "bridges/common.mjs"
+      ],
+      "files": 1,
+      "equal": true,
+      "changed": []
+    }
+  ],
+  "qualification": "Conditional pending normal final collector identity and audit checks; never describe this as an immutable-180b0f0 checkout.",
+  "changedCodeFiles": [
+    "fidelity/drawing/terminal-worker.mjs",
+    "tests/davebench-terminal.test.ts",
+    "unified/davebench-terminal-worker.mjs",
+    "unified/terminal-renderer.mjs"
+  ],
+  "workerRecordLimits": "Per-worker environment/API audit records identify upstream test files and public calls, but do not record Trident HEAD per row or callback timestamp. Checkout immutability is not claimed.",
+  "independentReview": "Root review: changed files are outside Fidelity control/target/observer imports; execution dependency maps are byte-identical. Preserve unaffected evidence conditional on normal final fidelityControlIdentity/target checks and observed-worker audit; no blanket rerun justified by disjoint edit alone."
+}
