@@ -23,3 +23,6 @@ bun commands.ts results:snapshot --check
 ```
 
 Superseded collections and the legacy results snapshot remain in Git history.
+
+[Basalt baseline](basalt/README.md) retains a separate, explicitly partial Node
+SVG campaign for the proposed pipeline. It does not replace the release leagues.
