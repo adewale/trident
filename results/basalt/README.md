@@ -2,8 +2,8 @@
 
 **Partial baseline.** This is the original pipeline before Basalt implementation,
 not a Basalt speedup or a replacement for the current release leagues.
-Fidelity, cold start, payload, heap and edit measurements remain unqualified
-for this candidate. Drawing label observations are retained with their limits;
+Fidelity observations are retained with unreviewed-view gaps; cold start,
+payload, heap and edit measurements remain unqualified for this candidate. Drawing label observations are retained with their limits;
 structure and layout observations are retained below with explicit unassessed
 geometry and observer-profile limits. Node SVG, Chromium SVG/converted PNG
 and public terminal output are retained as separate boundaries. G5–G8 and
@@ -362,3 +362,62 @@ could not create its sockets; replay outside that sandbox completed. This is an
 environmental invocation correction, with no renderer or timing recollection.
 Full G2/G3/G5/G6 and family cutover readiness remain unestablished by these
 bounded observer panels alone.
+
+
+## Fidelity: retained execution, incomplete semantic coverage
+
+The original Mermaid Vitest control and all five candidate executions finished
+on 21 December 2026. The final collection was written at `2026-12-21T12:50:33.113Z`.
+It uses the pinned Mermaid source `2086904e76c692331e34a45d7cc3bc30860d040e`,
+the prepared original-AM archive above and the frozen six-entry catalog.
+All six targets observed all 352 selected test-file environments (jsdom),
+with no runner-error or unobserved environment. The control collected 7,364
+callbacks: 7,346 passed and 18 skipped. Each retained target has the same
+7,364 callback positions, including explicit missing-file and adapter-gap
+records; equal retained population does not mean complete candidate coverage.
+
+The recorded `fidelity-scored-population-v3` public-parse scope selects 4,844
+reference-qualified callbacks. Another 2,502 reference-qualified callbacks
+are inventory. The full source inventory has 408 files; 56 files outside the
+selected core-package runner remain outside this collection. These are
+parser/model obligations, not rendering or drawing-quality results.
+
+| Entry | Passed | Failed | Unsupported (retained) | Trident-blocked |
+|---|---:|---:|---:|---:|
+| Mermaid 12 control | 4844 | 0 | 0 | 0 |
+| Original AM 0.6.0 | 0 | 0 | 0 | 4844 |
+| Zombie Mermaid 5.18.0 | 1233 | 1264 | 1281 | 1066 |
+| Beautiful Mermaid 1.1.3 | 237 | 1656 | 1893 | 1058 |
+| Pele 1.13.0 | 3392 | 94 | 243 | 1115 |
+| Mermaid 13.0.0 | 0 | 0 | 244 | 4600 |
+
+These are the file's retained scored dispositions, not a percentage ranking.
+The recorded v3 definition and unsupported provenance govern which refusals
+are known nonpasses or unassessed; native Vitest pass/fail totals cannot
+substitute for that classification.
+
+**AM's exact 0.6.0 archive has no reviewed Trident Fidelity view.** Its 4,844
+scored callbacks are blocked with `view not reviewed for adewale/agentic-mermaid
+0.6.0`; this is missing harness coverage, not zero parser correctness.
+Mermaid 13 also retains substantial view/binding gaps. Missing-file reasons,
+no-call records, unsupported assessments and faults remain in the raw files.
+The baseline cannot establish AM's Fidelity count or G5 until the exact
+archive's view is reviewed and affected classifications are qualified. No
+collection was repeated to erase a nonpass.
+
+The executing Trident checkout was restored to `180b0f0` after the separately
+recorded 12:02:09–12:02:29 UTC switch to `001425d`. It was **not immutable for
+the whole run**. All actual control/target/observer dependency bytes were
+identical across that switch. Final recomputed control identity
+`7e2392a9135e0a186bb523647e8c8f2b7f48344ec9af1f1877466f8a922ce4f1`,
+control receipt digests, prepared artifact bytes, environment populations
+and retained audit checks passed. Unaffected observations are preserved with
+the incident and per-worker record limits explicit; semantic gaps remain.
+
+`fidelity.json.gz` retains the final result. `fidelity-captures.tar.gz` retains
+all six jobs, raw Vitest reports, API/environment audits, runner logs, control
+receipt and launch log. Archives were read back and checked for six unique
+projects, complete membership, unchanged raw files and equal retained callback
+populations. `fidelity-final-audit.jsonl` records final identity/environment
+checks; `fidelity-checkout-incident.json` retains the incident and final outcome.
+No speed measurements or current release league files changed.
