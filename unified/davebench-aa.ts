@@ -21,6 +21,10 @@ export function davebenchAa(a0: any, a1: any, project: string) {
   if (!own[0]!.length || !own[1]!.length) throw Error('A/A requires measured runs in both collections')
   const left = own[0]!.map(run => JSON.stringify([run.format, run.boundary])).sort(), right = own[1]!.map(run => JSON.stringify([run.format, run.boundary])).sort()
   if (JSON.stringify(left) !== JSON.stringify(right)) throw Error('A/A collections use different public boundaries')
+  if (own[0]!.some(run => /persistent (?:Node|Bun)/.test(run.boundary))) {
+    const runtimes = [a0, a1].map(collection => [...new Set((collection.workerIdentities ?? []).filter((worker: any) => worker.project === project).map((worker: any) => JSON.stringify(worker.runtime)))].sort())
+    if (runtimes.some(values => values.length !== 1) || runtimes.some(values => values.includes(undefined)) || JSON.stringify(runtimes[0]) !== JSON.stringify(runtimes[1])) throw Error('A/A renderer worker runtimes differ or are unrecorded')
+  }
   const common = davebenchCommonSuccess([...own[0]!, ...own[1]!], a0.plan.cases, a0.corpus.families)
   if (common.some(table => table.unavailable.length || table.projects.length !== 2)) throw Error('A/A requires per-input durations and three complete runs for each replica')
   const families = common.flatMap(table => [...new Set(table.rows.map(row => row.family))].map(family => {

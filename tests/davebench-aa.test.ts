@@ -3,7 +3,7 @@ import { davebenchAa, renderDavebenchAa } from '../unified/davebench-aa.ts'
 import { campaignPlan, planDigest } from '../unified/campaign-plan.ts'
 
 const project = 'peer', cases = ['one', 'two']
-const collection = (offset: number) => ({ schema: 'fixture', state: 'complete', plan: campaignPlan([{ project, format: 'svg', version: '1' }], cases, 3, { sources: ['flowchart TD\nA-->B', 'sequenceDiagram\nA->>B:hi'] }), corpus: { occurrences: 2, families: ['flowchart', 'sequence'] }, method: { admission: 'same', clock: 'API' }, environment: { engine: 'node', version: '24' }, artifactIdentities: [{ project, version: '1', identity: planDigest({ bytes: { module: 'b'.repeat(64), closure: 'c'.repeat(64) }, invocation: { adapter: 'fixture' } }), bytes: { module: 'b'.repeat(64), closure: 'c'.repeat(64) }, invocation: { adapter: 'fixture' } }], blocked: [], runs: [1, 2, 3].map(run => ({ project, version: '1', format: 'svg', run, boundary: 'persistent Node public SVG API', attempted: 2, completed: 2, failed: 0, timeouts: 0, totalMs: 10 + offset, failures: {}, inputMs: [run + offset, 10 + run + offset] })) })
+const collection = (offset: number) => ({ schema: 'fixture', state: 'complete', plan: campaignPlan([{ project, format: 'svg', version: '1' }], cases, 3, { sources: ['flowchart TD\nA-->B', 'sequenceDiagram\nA->>B:hi'] }), corpus: { occurrences: 2, families: ['flowchart', 'sequence'] }, method: { admission: 'same', clock: 'API' }, environment: { engine: 'bun', version: '1.4.4' }, workerIdentities: [{ project, runtime: { engine: 'node', version: '24', executable: '/node' } }], artifactIdentities: [{ project, version: '1', identity: planDigest({ bytes: { module: 'b'.repeat(64), closure: 'c'.repeat(64) }, invocation: { adapter: 'fixture' } }), bytes: { module: 'b'.repeat(64), closure: 'c'.repeat(64) }, invocation: { adapter: 'fixture' } }], blocked: [], runs: [1, 2, 3].map(run => ({ project, version: '1', format: 'svg', run, boundary: 'persistent Node public SVG API', attempted: 2, completed: 2, failed: 0, timeouts: 0, totalMs: 10 + offset, failures: {}, inputMs: [run + offset, 10 + run + offset] })) })
 
 test('A/A reports both replica rows and observed noise on equal inputs without merging boundaries', () => {
   const report = davebenchAa(collection(0), collection(1), project)
@@ -18,7 +18,10 @@ test('a changed artifact, runtime, public boundary, planned input, or legacy tim
     (b: any) => { b.artifactIdentities[0].identity = 'b'.repeat(64) },
     (b: any) => { delete b.artifactIdentities },
     (b: any) => { b.artifactIdentities[0].bytes.module = 'd'.repeat(64) },
-    (b: any) => { b.environment.engine = 'bun' },
+    (b: any) => { b.environment.engine = 'node' },
+    (b: any) => { b.workerIdentities[0].runtime.version = '25' },
+    (b: any) => { delete b.workerIdentities },
+    (b: any) => { b.workerIdentities.push({ project, runtime: { engine: 'node', version: '25', executable: '/node' } }) },
     (b: any) => { for (const run of b.runs) run.boundary = 'Chromium public SVG API' },
     (b: any) => { b.plan = campaignPlan([{ project, format: 'svg', version: '1' }], cases, 3, { sources: ['changed', 'source'] }) },
     (b: any) => { for (const run of b.runs) delete run.inputMs },
