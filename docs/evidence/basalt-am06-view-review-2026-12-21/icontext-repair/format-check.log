@@ -1,0 +1,172 @@
+tests/fidelity-schema-views.test.ts format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+     23  23 │     const { hooks } = verdicts()
+     24  24 │     const grok = {
+     25     │ - ····nodes:·[{·label:·'Start',·shape:·'Rect'·},·{·label:·'Round',·shape:·'Round'·},·{·label:·'Decide',·shape:·'Diamond'·}],
+         25 │ + ····nodes:·[
+         26 │ + ······{·label:·'Start',·shape:·'Rect'·},
+         27 │ + ······{·label:·'Round',·shape:·'Round'·},
+         28 │ + ······{·label:·'Decide',·shape:·'Diamond'·},
+         29 │ + ····],
+     26  30 │       edges: [
+     27  31 │         { from: 0, to: 1, label: 'yes', head_to: 'Arrow', head_from: 'None', line: 'Solid' },
+    ······· │ 
+     60  64 │     const { hooks } = verdicts()
+     61  65 │     const ascii = {
+     62     │ - ····Entities:·[{·Name:·'CUSTOMER',·Display:·'CUSTOMER',·Attributes:·[{·Type:·'string',·Name:·'name',·Keys:·['PK'],·Comment:·'the·name'·}]·},·{·Name:·'ORDER',·Display:·'ORDER',·Attributes:·[]·}],
+         66 │ + ····Entities:·[
+         67 │ + ······{·Name:·'CUSTOMER',·Display:·'CUSTOMER',·Attributes:·[{·Type:·'string',·Name:·'name',·Keys:·['PK'],·Comment:·'the·name'·}]·},
+         68 │ + ······{·Name:·'ORDER',·Display:·'ORDER',·Attributes:·[]·},
+         69 │ + ····],
+     63  70 │       Relationships: [{ Left: 'CUSTOMER', Right: 'ORDER', LeftCard: 'OnlyOne', RightCard: 'ZeroOrMore', Identifying: true, Label: 'places' }],
+     64  71 │     }
+    ······· │ 
+     89  96 │     expect(() => nativeSchemaView('wevm/ondine', 'flowchart', {}, hooks).whole.getVertices()).toThrow('unsupported')
+     90  97 │     expect(log.at(-1)).toContain('Ondine exposes no parsed model')
+     91     │ - ··const·radar·=·nativeAstView('crabtalk/bezel',·'Radar',·{·title:·'T',·accTitle:·null,·accDescr:·null,·axes:·[{·name:·'a',·label:·'Axis·A'·},·{·name:·'b',·label:·'b'·}],·curves:·[{·name:·'c',·label:·'c',·entries:·[1,·2]·}],·options:·{·showLegend:·true·}·},·hooks)
+         98 │ + ··const·radar·=·nativeAstView(
+         99 │ + ····'crabtalk/bezel',
+        100 │ + ····'Radar',
+        101 │ + ····{
+        102 │ + ······title:·'T',
+        103 │ + ······accTitle:·null,
+        104 │ + ······accDescr:·null,
+        105 │ + ······axes:·[
+        106 │ + ········{·name:·'a',·label:·'Axis·A'·},
+        107 │ + ········{·name:·'b',·label:·'b'·},
+        108 │ + ······],
+        109 │ + ······curves:·[{·name:·'c',·label:·'c',·entries:·[1,·2]·}],
+        110 │ + ······options:·{·showLegend:·true·},
+        111 │ + ····},
+        112 │ + ····hooks,
+        113 │ + ··)
+     92 114 │     expect(radar.$type).toBe('Radar')
+     93 115 │     expect(radar.axes[0].label).toBe('Axis A')
+     94 116 │     expect(() => radar.axes[1].label).toThrow('unsupported')
+     95     │ - ··expect(radar.curves[0].entries.map((e:·any)·=>·[e.$type,·e.value])).toEqual([['Entry',·1],·['Entry',·2]])
+        117 │ + ··expect(radar.curves[0].entries.map((e:·any)·=>·[e.$type,·e.value])).toEqual([
+        118 │ + ····['Entry',·1],
+        119 │ + ····['Entry',·2],
+        120 │ + ··])
+     96 121 │     expect(() => radar.options).toThrow('unsupported')
+     97 122 │     // Without a reviewed view an accepted parse is an AST of the right type whose fields are gaps.
+    ······· │ 
+    100 125 │     expect(() => bare.axes).toThrow('gap')
+    101 126 │     const tree = nativeAstView('obsidianmd/pele', 'TreeView', { root: { level: -1, children: [{ level: 0, name: 'Root', children: [{ level: 4, name: 'a', cssClass: 'hl', children: [] }] }] } }, hooks)
+    102     │ - ··expect(tree.nodes.map((n:·any)·=>·[n.name,·n.indent])).toEqual([['Root',·undefined],·['a',·4]])
+        127 │ + ··expect(tree.nodes.map((n:·any)·=>·[n.name,·n.indent])).toEqual([
+        128 │ + ····['Root',·undefined],
+        129 │ + ····['a',·4],
+        130 │ + ··])
+    103 131 │     expect(tree.nodes[1].classAnnotation).toBe('hl')
+    104 132 │   })
+    105 133 │   
+    106     │ - test('zombie-mermaid:·crow\'s-foot·words·map·to·Mermaid·cardinalities;·beautiful-mermaid\'s·association·is·not·a·recorded·marker',·()·=>·{
+        134 │ + test("zombie-mermaid:·crow's-foot·words·map·to·Mermaid·cardinalities;·beautiful-mermaid's·association·is·not·a·recorded·marker",·()·=>·{
+    107 135 │     const { hooks, log } = verdicts()
+    108     │ - ··const·er·=·nativeSchemaView('dfadler/zombie-mermaid',·'er',·{·entities:·[{·id:·'A',·label:·'A',·attributes:·[]·},·{·id:·'B',·label:·'B',·attributes:·[]·}],·relationships:·[{·entity1:·'A',·entity2:·'B',·cardinality1:·'one',·cardinality2:·'zero-many',·label:·'has',·identifying:·false·}]·},·hooks)
+        136 │ + ··const·er·=·nativeSchemaView(
+        137 │ + ····'dfadler/zombie-mermaid',
+        138 │ + ····'er',
+        139 │ + ····{
+        140 │ + ······entities:·[
+        141 │ + ········{·id:·'A',·label:·'A',·attributes:·[]·},
+        142 │ + ········{·id:·'B',·label:·'B',·attributes:·[]·},
+        143 │ + ······],
+        144 │ + ······relationships:·[{·entity1:·'A',·entity2:·'B',·cardinality1:·'one',·cardinality2:·'zero-many',·label:·'has',·identifying:·false·}],
+        145 │ + ····},
+        146 │ + ····hooks,
+        147 │ + ··)
+    109 148 │     expect(er.getRelationships()[0].relSpec).toEqual({ cardA: 'ZERO_OR_MORE', cardB: 'ONLY_ONE', relType: 'NON_IDENTIFYING' })
+    110     │ - ··const·relationships·=·[{·from:·'A',·to:·'B',·type:·'realization',·markerAt:·'to'·},·{·from:·'C',·to:·'D',·type:·'association',·markerAt:·'to'·},·{·from:·'E',·to:·'F',·type:·'composition',·markerAt:·'from'·}]
+        149 │ + ··const·relationships·=·[
+        150 │ + ····{·from:·'A',·to:·'B',·type:·'realization',·markerAt:·'to'·},
+        151 │ + ····{·from:·'C',·to:·'D',·type:·'association',·markerAt:·'to'·},
+        152 │ + ····{·from:·'E',·to:·'F',·type:·'composition',·markerAt:·'from'·},
+        153 │ + ··]
+    111 154 │     // zombie-mermaid 5.16+ names -- 'link', so its 'association' is -->; a type solid by default is solid unless `dashed`.
+    112 155 │     const cls = nativeSchemaView('dfadler/zombie-mermaid', 'class', { classes: [], relationships }, hooks)
+    ······· │ 
+    135 178 │     const { hooks, log } = verdicts()
+    136 179 │     const raw = {
+    137     │ - ····type:·'flowchart',·direction:·'TD',
+    138     │ - ····nodes:·[{·id:·'A',·label:·'Start',·shape:·'rect',·classes:·[]·},·{·id:·'B',·label:·null,·shape:·'rect',·classes:·['hl']·},·{·id:·'C',·label:·'Decide',·shape:·'diamond',·classes:·[]·}],
+        180 │ + ····type:·'flowchart',
+        181 │ + ····direction:·'TD',
+        182 │ + ····nodes:·[
+        183 │ + ······{·id:·'A',·label:·'Start',·shape:·'rect',·classes:·[]·},
+        184 │ + ······{·id:·'B',·label:·null,·shape:·'rect',·classes:·['hl']·},
+        185 │ + ······{·id:·'C',·label:·'Decide',·shape:·'diamond',·classes:·[]·},
+        186 │ + ····],
+    139 187 │       edges: [
+    140 188 │         { from: 'A', to: 'B', style: 'arrow', label: 'yes', min_length: 1 },
+    ······· │ 
+    154 202 │       ['double_arrow_cross', 'normal', 1, '', undefined],
+    155 203 │     ])
+    156     │ - ··expect(view.getSubGraphs().map((g:·any)·=>·[g.id,·g.nodes])).toEqual([['inner',·['C']],·['outer',·['B',·'inner']]])
+        204 │ + ··expect(view.getSubGraphs().map((g:·any)·=>·[g.id,·g.nodes])).toEqual([
+        205 │ + ····['inner',·['C']],
+        206 │ + ····['outer',·['B',·'inner']],
+        207 │ + ··])
+    157 208 │     expect(view.getDirection()).toBe('TB')
+    158 209 │     expect(() => vertices.get('A').styles).toThrow('unsupported')
+    ······· │ 
+    164 215 │     const raw = {
+    165 216 │       kind: 'class',
+    166     │ - ····classes:·[{·id:·'Animal',·members:·[]·},·{·id:·'P',·generic:·'T',·members:·[]·}],
+        217 │ + ····classes:·[
+        218 │ + ······{·id:·'Animal',·members:·[]·},
+        219 │ + ······{·id:·'P',·generic:·'T',·members:·[]·},
+        220 │ + ····],
+    167 221 │       relations: [
+    168 222 │         { from: 'Animal', to: 'Duck', kind: 'inheritance', label: 'extends', markerAt: 'from' },
+    ······· │ 
+    189 243 │   test('VitePress relations keep no marker side; Merslim ER keeps keys but not cardinalities', () => {
+    190 244 │     const { hooks, log } = verdicts()
+    191     │ - ··const·vp·=·nativeSchemaView('KlangHaus/vitepress-plugin-diagram',·'class',·{·classes:·{·Animal:·{·id:·'Animal',·members:·[{·name:·'int·age',·isMethod:·false·},·{·name:·'eat',·isMethod:·true·}],·annotation:·'interface'·}·},·relationships:·[{·from:·'A',·to:·'B',·type:·'inheritance',·label:·'x'·}]·},·hooks)
+        245 │ + ··const·vp·=·nativeSchemaView(
+        246 │ + ····'KlangHaus/vitepress-plugin-diagram',
+        247 │ + ····'class',
+        248 │ + ····{
+        249 │ + ······classes:·{
+        250 │ + ········Animal:·{
+        251 │ + ··········id:·'Animal',
+        252 │ + ··········members:·[
+        253 │ + ············{·name:·'int·age',·isMethod:·false·},
+        254 │ + ············{·name:·'eat',·isMethod:·true·},
+        255 │ + ··········],
+        256 │ + ··········annotation:·'interface',
+        257 │ + ········},
+        258 │ + ······},
+        259 │ + ······relationships:·[{·from:·'A',·to:·'B',·type:·'inheritance',·label:·'x'·}],
+        260 │ + ····},
+        261 │ + ····hooks,
+        262 │ + ··)
+    192 263 │     expect([vp.getClass('Animal').members.length, vp.getClass('Animal').methods.length, vp.getClass('Animal').annotations]).toEqual([1, 1, ['interface']])
+    193 264 │     expect([vp.getRelations()[0].id1, vp.getRelations()[0].title]).toEqual(['A', 'x'])
+    ······· │ 
+    205 276 │     const { hooks, log } = verdicts()
+    206 277 │     const ir = {
+    207     │ - ····diagram_type:·'Flowchart',·direction:·'LR',·labels:·[{·text:·'Start'·},·{·text:·'yes'·},·{·text:·'Outer'·},·{·text:·'inner'·}],
+    208     │ - ····nodes:·[{·id:·'A',·label:·0,·shape:·'Rect',·classes:·['has-link'],·interaction:·{·href:·'http://x'·}·},·{·id:·'B',·shape:·'Rect',·classes:·[]·},·{·id:·'C',·shape:·'Asymmetric',·classes:·[]·}],
+    209     │ - ····edges:·[{·from:·{·Node:·0·},·to:·{·Node:·1·},·arrow:·'Arrow',·label:·1·},·{·from:·{·Node:·1·},·to:·{·Node:·2·},·arrow:·'DoubleDottedArrow'·},·{·from:·{·Node:·0·},·to:·{·Node:·2·},·arrow:·'ThickCircle'·}],
+    210     │ - ····style_refs:·[{·target:·{·Node:·0·},·style:·'fill:#f00,stroke:#333'·},·{·target:·{·Link:·1·},·style:·'stroke:red'·}],
+    211     │ - ····graph:·{·subgraphs:·[{·id:·0,·key:·'outer',·title:·2,·children:·[1],·members:·[1,·2],·direction:·'TB'·},·{·id:·1,·key:·'inner',·title:·3,·parent:·0,·children:·[],·members:·[2]·}]·},
+        278 │ + ····diagram_type:·'Flowchart',
+        279 │ + ····direction:·'LR',
+        280 │ + ····labels:·[{·text:·'Start'·},·{·text:·'yes'·},·{·text:·'Outer'·},·{·text:·'inner'·}],
+        281 │ + ····nodes:·[
+        282 │ + ······{·id:·'A',·label:·0,·shape:·'Rect',·classes:·['has-link'],·interaction:·{·href:·'http://x'·}·},
+        283 │ + ······{·id:·'B',·shape:·'Rect',·classes:·[]·},
+  226 more lines truncated
+  
+
+Checked 1 file in 45ms. No fixes applied.
+Found 1 error.
+check ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Some errors were emitted while running checks.
+  
+

@@ -1,0 +1,556 @@
+{
+  "protocol": "trident-exact-agentic-architecture-absence-review-v1",
+  "artifact": {
+    "version": "0.6.0",
+    "revision": "9dd3e47360a3a96c0c10aabb943b342bb650a5bb",
+    "archiveSha256": "465da08702279d5f5812cbd74cf5edf32abc67f9437cecedd450638d4ea377e1",
+    "installedClosureSha256": "700ad8f622464690a140aadabcdd265ee3334d0bc4311a16b9dd37d699eb08ac"
+  },
+  "rows": [
+    {
+      "id": "written-icon-text",
+      "source": "architecture-beta\nservice api \"API\"[Application]",
+      "public": {
+        "outcome": "returned",
+        "value": {
+          "ok": true,
+          "value": {
+            "kind": "architecture",
+            "meta": {
+              "initDirectives": [],
+              "comments": [],
+              "accessibility": {},
+              "wrapperSource": ""
+            },
+            "body": {
+              "kind": "architecture",
+              "title": {
+                "$undefined": true
+              },
+              "accessibilityTitle": {
+                "$undefined": true
+              },
+              "accessibilityDescription": {
+                "$undefined": true
+              },
+              "groups": [],
+              "services": [
+                {
+                  "id": "api",
+                  "label": "Application",
+                  "icon": {
+                    "$undefined": true
+                  },
+                  "iconText": "API",
+                  "parentId": {
+                    "$undefined": true
+                  }
+                }
+              ],
+              "junctions": [],
+              "edges": [],
+              "alignments": []
+            },
+            "source": {
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              },
+              "spans": {
+                "preserved": {
+                  "source": {
+                    "start": {
+                      "offset": 0,
+                      "line": 1,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 48,
+                      "line": 2,
+                      "col": 31
+                    }
+                  },
+                  "header": {
+                    "start": {
+                      "offset": 0,
+                      "line": 1,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 17,
+                      "line": 1,
+                      "col": 18
+                    }
+                  },
+                  "body": {
+                    "start": {
+                      "offset": 18,
+                      "line": 2,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 48,
+                      "line": 2,
+                      "col": 31
+                    }
+                  }
+                },
+                "nodes": {
+                  "$map": []
+                },
+                "edges": {
+                  "$map": []
+                },
+                "groups": {
+                  "$map": []
+                },
+                "labels": {
+                  "$map": []
+                }
+              }
+            },
+            "canonicalSource": "architecture-beta\nservice api \"API\"[Application]"
+          }
+        }
+      },
+      "native": {
+        "kind": "architecture",
+        "title": {
+          "$undefined": true
+        },
+        "accessibilityTitle": {
+          "$undefined": true
+        },
+        "accessibilityDescription": {
+          "$undefined": true
+        },
+        "groups": [],
+        "services": [
+          {
+            "id": "api",
+            "label": "Application",
+            "icon": {
+              "$undefined": true
+            },
+            "iconText": "API",
+            "parentId": {
+              "$undefined": true
+            }
+          }
+        ],
+        "junctions": [],
+        "edges": [],
+        "alignments": [],
+        "nativeLayout": {
+          "$undefined": true
+        },
+        "nativeParserObservation": {
+          "$undefined": true
+        },
+        "readNativeParserObservation": {
+          "$undefined": true
+        },
+        "readNativeClassActions": {
+          "$undefined": true
+        }
+      },
+      "nativeService": {
+        "outcome": "returned",
+        "value": {
+          "id": "api",
+          "label": "Application",
+          "icon": {
+            "$undefined": true
+          },
+          "iconText": "API",
+          "parentId": {
+            "$undefined": true
+          }
+        }
+      },
+      "viewIconText": {
+        "outcome": "returned",
+        "value": "API"
+      },
+      "viewIcon": {
+        "outcome": "returned",
+        "value": {
+          "$undefined": true
+        }
+      },
+      "viewEdges": {
+        "outcome": "threw",
+        "name": "Error",
+        "message": "UNSUPPORTED: agentic-mermaid keeps architecture edges as a diagram list, not per service"
+      }
+    },
+    {
+      "id": "no-icon-text",
+      "source": "architecture-beta\nservice api[Application]",
+      "public": {
+        "outcome": "returned",
+        "value": {
+          "ok": true,
+          "value": {
+            "kind": "architecture",
+            "meta": {
+              "initDirectives": [],
+              "comments": [],
+              "accessibility": {},
+              "wrapperSource": ""
+            },
+            "body": {
+              "kind": "architecture",
+              "title": {
+                "$undefined": true
+              },
+              "accessibilityTitle": {
+                "$undefined": true
+              },
+              "accessibilityDescription": {
+                "$undefined": true
+              },
+              "groups": [],
+              "services": [
+                {
+                  "id": "api",
+                  "label": "Application",
+                  "icon": {
+                    "$undefined": true
+                  },
+                  "parentId": {
+                    "$undefined": true
+                  }
+                }
+              ],
+              "junctions": [],
+              "edges": [],
+              "alignments": []
+            },
+            "source": {
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              },
+              "spans": {
+                "preserved": {
+                  "source": {
+                    "start": {
+                      "offset": 0,
+                      "line": 1,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 42,
+                      "line": 2,
+                      "col": 25
+                    }
+                  },
+                  "header": {
+                    "start": {
+                      "offset": 0,
+                      "line": 1,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 17,
+                      "line": 1,
+                      "col": 18
+                    }
+                  },
+                  "body": {
+                    "start": {
+                      "offset": 18,
+                      "line": 2,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 42,
+                      "line": 2,
+                      "col": 25
+                    }
+                  }
+                },
+                "nodes": {
+                  "$map": []
+                },
+                "edges": {
+                  "$map": []
+                },
+                "groups": {
+                  "$map": []
+                },
+                "labels": {
+                  "$map": []
+                }
+              }
+            },
+            "canonicalSource": "architecture-beta\nservice api[Application]"
+          }
+        }
+      },
+      "native": {
+        "kind": "architecture",
+        "title": {
+          "$undefined": true
+        },
+        "accessibilityTitle": {
+          "$undefined": true
+        },
+        "accessibilityDescription": {
+          "$undefined": true
+        },
+        "groups": [],
+        "services": [
+          {
+            "id": "api",
+            "label": "Application",
+            "icon": {
+              "$undefined": true
+            },
+            "parentId": {
+              "$undefined": true
+            }
+          }
+        ],
+        "junctions": [],
+        "edges": [],
+        "alignments": [],
+        "nativeLayout": {
+          "$undefined": true
+        },
+        "nativeParserObservation": {
+          "$undefined": true
+        },
+        "readNativeParserObservation": {
+          "$undefined": true
+        },
+        "readNativeClassActions": {
+          "$undefined": true
+        }
+      },
+      "nativeService": {
+        "outcome": "returned",
+        "value": {
+          "id": "api",
+          "label": "Application",
+          "icon": {
+            "$undefined": true
+          },
+          "parentId": {
+            "$undefined": true
+          }
+        }
+      },
+      "viewIconText": {
+        "outcome": "returned",
+        "value": {
+          "$undefined": true
+        }
+      },
+      "viewIcon": {
+        "outcome": "returned",
+        "value": {
+          "$undefined": true
+        }
+      },
+      "viewEdges": {
+        "outcome": "threw",
+        "name": "Error",
+        "message": "UNSUPPORTED: agentic-mermaid keeps architecture edges as a diagram list, not per service"
+      }
+    },
+    {
+      "id": "icon-name",
+      "source": "architecture-beta\nservice api(server)[Application]",
+      "public": {
+        "outcome": "returned",
+        "value": {
+          "ok": true,
+          "value": {
+            "kind": "architecture",
+            "meta": {
+              "initDirectives": [],
+              "comments": [],
+              "accessibility": {},
+              "wrapperSource": ""
+            },
+            "body": {
+              "kind": "architecture",
+              "title": {
+                "$undefined": true
+              },
+              "accessibilityTitle": {
+                "$undefined": true
+              },
+              "accessibilityDescription": {
+                "$undefined": true
+              },
+              "groups": [],
+              "services": [
+                {
+                  "id": "api",
+                  "label": "Application",
+                  "icon": "server",
+                  "parentId": {
+                    "$undefined": true
+                  }
+                }
+              ],
+              "junctions": [],
+              "edges": [],
+              "alignments": []
+            },
+            "source": {
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              },
+              "spans": {
+                "preserved": {
+                  "source": {
+                    "start": {
+                      "offset": 0,
+                      "line": 1,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 50,
+                      "line": 2,
+                      "col": 33
+                    }
+                  },
+                  "header": {
+                    "start": {
+                      "offset": 0,
+                      "line": 1,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 17,
+                      "line": 1,
+                      "col": 18
+                    }
+                  },
+                  "body": {
+                    "start": {
+                      "offset": 18,
+                      "line": 2,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 50,
+                      "line": 2,
+                      "col": 33
+                    }
+                  }
+                },
+                "nodes": {
+                  "$map": []
+                },
+                "edges": {
+                  "$map": []
+                },
+                "groups": {
+                  "$map": []
+                },
+                "labels": {
+                  "$map": []
+                }
+              }
+            },
+            "canonicalSource": "architecture-beta\nservice api(server)[Application]"
+          }
+        }
+      },
+      "native": {
+        "kind": "architecture",
+        "title": {
+          "$undefined": true
+        },
+        "accessibilityTitle": {
+          "$undefined": true
+        },
+        "accessibilityDescription": {
+          "$undefined": true
+        },
+        "groups": [],
+        "services": [
+          {
+            "id": "api",
+            "label": "Application",
+            "icon": "server",
+            "parentId": {
+              "$undefined": true
+            }
+          }
+        ],
+        "junctions": [],
+        "edges": [],
+        "alignments": [],
+        "nativeLayout": {
+          "$undefined": true
+        },
+        "nativeParserObservation": {
+          "$undefined": true
+        },
+        "readNativeParserObservation": {
+          "$undefined": true
+        },
+        "readNativeClassActions": {
+          "$undefined": true
+        }
+      },
+      "nativeService": {
+        "outcome": "returned",
+        "value": {
+          "id": "api",
+          "label": "Application",
+          "icon": "server",
+          "parentId": {
+            "$undefined": true
+          }
+        }
+      },
+      "viewIconText": {
+        "outcome": "returned",
+        "value": {
+          "$undefined": true
+        }
+      },
+      "viewIcon": {
+        "outcome": "returned",
+        "value": "server"
+      },
+      "viewEdges": {
+        "outcome": "threw",
+        "name": "Error",
+        "message": "UNSUPPORTED: agentic-mermaid keeps architecture edges as a diagram list, not per service"
+      }
+    }
+  ]
+}

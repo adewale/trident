@@ -1483,15 +1483,17 @@ const ARCH_MODELS = {
   'pub:mermaid_flutter': raw => dartArchitecture(raw),
   // agentic-mermaid 0.5.6: services, junctions and groups with parentId, alignments with an
   // axis; title and acc kept.
-  'adewale/agentic-mermaid': raw => ({
-    services: () => (raw.services ?? []).map(item => ({ id: item.id, type: 'service', icon: item.icon ?? undefined, title: item.label ?? undefined, in: item.parentId ?? undefined })),
+  'adewale/agentic-mermaid': (raw, hooks) => ({
+    // Exact0.6 public ArchitectureService retains optional decoded iconText.
+    // Other versions stay unmapped pending their own field review.
+    services: () => (raw.services ?? []).map(item => ({ id: item.id, type: 'service', icon: item.icon ?? undefined, ...(hooks.version === '0.6.0' ? { iconText: item.iconText === undefined || typeof item.iconText === 'string' ? item.iconText : hooks.unavailable('Unreviewed Agentic native service.iconText encoding') } : {}), title: item.label ?? undefined, in: item.parentId ?? undefined })),
     junctions: () => (raw.junctions ?? []).map(item => ({ id: item.id, type: 'junction', in: item.parentId ?? undefined })),
     groups: () => (raw.groups ?? []).map(item => ({ id: item.id, icon: item.icon ?? undefined, title: item.label ?? undefined, in: item.parentId ?? undefined })),
     layoutHints: () => (raw.alignments ?? []).map(item => ({ direction: item.axis, members: [...item.members] })),
     getDiagramTitle: raw.title ?? '',
     getAccTitle: raw.accessibilityTitle ?? '',
     getAccDescription: raw.accessibilityDescription ?? '',
-    absent: { service: { iconText: "agentic-mermaid's architecture service keeps no icon text", ...NO_EDGE_LISTS('agentic-mermaid') }, junction: NO_EDGE_LISTS('agentic-mermaid') },
+    absent: { service: NO_EDGE_LISTS('agentic-mermaid'), junction: NO_EDGE_LISTS('agentic-mermaid') },
   }),
   // zombie-mermaid: services, junctions and groups with parent; align directives are
   // dropped and title is rejected.
@@ -1552,7 +1554,7 @@ function dartArchitecture(raw) {
     absent: { service: NO_EDGE_LISTS('mermaid_core'), junction: NO_EDGE_LISTS('mermaid_core'), ...archAcc('mermaid_core') },
   }
 }
-const architectureSchema = Object.fromEntries(Object.entries(ARCH_MODELS).map(([project, model]) => [project, (raw, hooks) => architectureView(model(raw), hooks)]))
+const architectureSchema = Object.fromEntries(Object.entries(ARCH_MODELS).map(([project, model]) => [project, (raw, hooks) => architectureView(model(raw, hooks), hooks)]))
 
 // ---------------------------------------------------------------------------------------
 // Pie, packet and user journey. Each model's title is kept when written on its own line

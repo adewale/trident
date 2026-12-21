@@ -1,0 +1,1086 @@
+{
+  "protocol": "trident-agentic-exact-native-schema-review-v1",
+  "date": "2026-12-21",
+  "corpus": {
+    "sha256": "aa50de1e73f619c872e92b4a32716f8cec4ea24fb56d10406f462fd0275cb71a",
+    "entries": 1087,
+    "distinctSources": 1084,
+    "families": [
+      "flowchart",
+      "sequence",
+      "class",
+      "er",
+      "state",
+      "timeline",
+      "journey",
+      "architecture",
+      "xychart",
+      "pie",
+      "quadrant",
+      "gantt",
+      "mindmap",
+      "gitgraph",
+      "radar",
+      "sankey",
+      "c4",
+      "packet",
+      "kanban",
+      "requirement",
+      "treemap",
+      "ishikawa",
+      "block",
+      "venn",
+      "treeview",
+      "wardley",
+      "eventmodeling",
+      "cynefin",
+      "railroad",
+      "swimlane",
+      "agentflow",
+      "usecase",
+      "zenuml"
+    ]
+  },
+  "snapshotControls": 6,
+  "artifacts": [
+    {
+      "artifact": {
+        "label": "base9069",
+        "version": "0.5.7",
+        "revision": "9069a4a54702e2a6e22d24f622bd7fc567eccaf2",
+        "archiveSha256": "69334b2ab5c432658546a161d81e0a5e4017812b7c49439c49cac7b5710a5985",
+        "installedClosureSha256": "cb71897096eac5cafa6b87400f257ad064e5344ea9a5aabf989015df22aa0a60",
+        "verifiedInstalledClosure": true,
+        "rootEntry": "./dist/index.js",
+        "coreEntry": "./dist/agent-core.js"
+      },
+      "exports": {
+        "parseRegisteredMermaid": {
+          "root": "function",
+          "core": "function"
+        },
+        "parseClassDiagram": {
+          "root": "function",
+          "core": "function"
+        },
+        "parseSequenceDiagram": {
+          "root": "function",
+          "core": "function"
+        },
+        "parseErDiagram": {
+          "root": "function",
+          "core": "function"
+        },
+        "parseUsecaseModel": {
+          "root": "function",
+          "core": "function"
+        },
+        "parseAgentflowModel": {
+          "root": "function",
+          "core": "function"
+        },
+        "parseRailroad": {
+          "root": "undefined",
+          "core": "undefined"
+        },
+        "withParserObservation": {
+          "root": "function",
+          "core": "undefined"
+        },
+        "renderMermaidASCII": {
+          "root": "function",
+          "core": "function"
+        }
+      },
+      "declarations": [
+        {
+          "file": "./dist/index.d.ts",
+          "sha256": "c67193638746e9391add069cde7c85c42a369424107d585a0a8c6e50dcabaeb9"
+        },
+        {
+          "file": "./dist/agent-core.d.ts",
+          "sha256": "4e4fdc0437e42553caf6bd8ad32af621907e1c5c0180e1861c7920ca4dae7a7e"
+        }
+      ],
+      "counts": {
+        "parseRegisteredMermaid": {
+          "compared": 1087,
+          "equal": 1087,
+          "mismatches": 0,
+          "rootReturned": 1087,
+          "rootThrew": 0
+        },
+        "parseSequenceDiagram": {
+          "compared": 130,
+          "equal": 130,
+          "mismatches": 0,
+          "rootReturned": 130,
+          "rootThrew": 0
+        },
+        "parseClassDiagram": {
+          "compared": 43,
+          "equal": 43,
+          "mismatches": 0,
+          "rootReturned": 43,
+          "rootThrew": 0
+        },
+        "parseErDiagram": {
+          "compared": 69,
+          "equal": 69,
+          "mismatches": 0,
+          "rootReturned": 69,
+          "rootThrew": 0
+        },
+        "parseAgentflowModel": {
+          "compared": 12,
+          "equal": 12,
+          "mismatches": 0,
+          "rootReturned": 12,
+          "rootThrew": 0
+        },
+        "parseUsecaseModel": {
+          "compared": 24,
+          "equal": 24,
+          "mismatches": 0,
+          "rootReturned": 24,
+          "rootThrew": 0
+        }
+      },
+      "reviewProbes": 53,
+      "strictFixtures": 5,
+      "runtimeCounts": {
+        "sources": 1145,
+        "nativeModels": 1114,
+        "nativeRefusals": 31,
+        "selectedViews": 86,
+        "selectedFamilies": [
+          "flowchart",
+          "sequence",
+          "class",
+          "er",
+          "state",
+          "timeline",
+          "journey",
+          "architecture",
+          "xychart",
+          "pie",
+          "quadrant",
+          "gantt",
+          "mindmap",
+          "gitgraph",
+          "radar",
+          "sankey",
+          "c4",
+          "packet",
+          "kanban",
+          "requirement",
+          "treemap",
+          "ishikawa",
+          "block",
+          "venn",
+          "treeview",
+          "wardley",
+          "eventmodeling",
+          "cynefin",
+          "railroad",
+          "swimlanes",
+          "agentflow",
+          "usecase",
+          "zenuml"
+        ]
+      }
+    },
+    {
+      "artifact": {
+        "label": "original9dd",
+        "version": "0.6.0",
+        "revision": "9dd3e47360a3a96c0c10aabb943b342bb650a5bb",
+        "archiveSha256": "465da08702279d5f5812cbd74cf5edf32abc67f9437cecedd450638d4ea377e1",
+        "installedClosureSha256": "700ad8f622464690a140aadabcdd265ee3334d0bc4311a16b9dd37d699eb08ac",
+        "verifiedInstalledClosure": true,
+        "rootEntry": "./dist/index.js",
+        "coreEntry": "./dist/agent-core.js"
+      },
+      "exports": {
+        "parseRegisteredMermaid": {
+          "root": "function",
+          "core": "function"
+        },
+        "parseClassDiagram": {
+          "root": "function",
+          "core": "function"
+        },
+        "parseSequenceDiagram": {
+          "root": "function",
+          "core": "function"
+        },
+        "parseErDiagram": {
+          "root": "function",
+          "core": "function"
+        },
+        "parseUsecaseModel": {
+          "root": "function",
+          "core": "function"
+        },
+        "parseAgentflowModel": {
+          "root": "function",
+          "core": "function"
+        },
+        "parseRailroad": {
+          "root": "undefined",
+          "core": "undefined"
+        },
+        "withParserObservation": {
+          "root": "function",
+          "core": "undefined"
+        },
+        "renderMermaidASCII": {
+          "root": "function",
+          "core": "function"
+        }
+      },
+      "declarations": [
+        {
+          "file": "./dist/index.d.ts",
+          "sha256": "2e517a41df419fdd208f222e7b716dcdd22042dca6090575a2d56acebf8c8658"
+        },
+        {
+          "file": "./dist/agent-core.d.ts",
+          "sha256": "7fac254d77d66029e1ae8097549f761b8b6150c69aff8f274bde68d73253006b"
+        }
+      ],
+      "counts": {
+        "parseRegisteredMermaid": {
+          "compared": 1087,
+          "equal": 1087,
+          "mismatches": 0,
+          "rootReturned": 1087,
+          "rootThrew": 0
+        },
+        "parseSequenceDiagram": {
+          "compared": 130,
+          "equal": 130,
+          "mismatches": 0,
+          "rootReturned": 130,
+          "rootThrew": 0
+        },
+        "parseClassDiagram": {
+          "compared": 43,
+          "equal": 43,
+          "mismatches": 0,
+          "rootReturned": 43,
+          "rootThrew": 0
+        },
+        "parseErDiagram": {
+          "compared": 69,
+          "equal": 69,
+          "mismatches": 0,
+          "rootReturned": 69,
+          "rootThrew": 0
+        },
+        "parseAgentflowModel": {
+          "compared": 12,
+          "equal": 12,
+          "mismatches": 0,
+          "rootReturned": 12,
+          "rootThrew": 0
+        },
+        "parseUsecaseModel": {
+          "compared": 24,
+          "equal": 24,
+          "mismatches": 0,
+          "rootReturned": 24,
+          "rootThrew": 0
+        }
+      },
+      "reviewProbes": 53,
+      "strictFixtures": 5,
+      "runtimeCounts": {
+        "sources": 1145,
+        "nativeModels": 1115,
+        "nativeRefusals": 30,
+        "selectedViews": 86,
+        "selectedFamilies": [
+          "flowchart",
+          "sequence",
+          "class",
+          "er",
+          "state",
+          "timeline",
+          "journey",
+          "architecture",
+          "xychart",
+          "pie",
+          "quadrant",
+          "gantt",
+          "mindmap",
+          "gitgraph",
+          "radar",
+          "sankey",
+          "c4",
+          "packet",
+          "kanban",
+          "requirement",
+          "treemap",
+          "ishikawa",
+          "block",
+          "venn",
+          "treeview",
+          "wardley",
+          "eventmodeling",
+          "cynefin",
+          "railroad",
+          "swimlanes",
+          "agentflow",
+          "usecase",
+          "zenuml"
+        ]
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "before": "base9069",
+      "after": "original9dd",
+      "commonCalls": 1365,
+      "addedCalls": [],
+      "changed": [
+        {
+          "id": "corpus:mermaid-upstream-suite-bench:flowchart-upstream-should-accept-swimlane-as-a-graph-keyword",
+          "family": "flowchart",
+          "method": "parseRegisteredMermaid",
+          "difference": {
+            "path": "$.value.entries.1.1.entries.0.1",
+            "before": "flowchart",
+            "after": "swimlane"
+          }
+        },
+        {
+          "id": "corpus:mermaid-upstream-suite-bench:flowchart-upstream-should-handle-a-single-diamond-node-with-html-in-it-sn3",
+          "family": "flowchart",
+          "method": "parseRegisteredMermaid",
+          "difference": {
+            "path": "$.value.entries.1.1.entries.2.1.entries.1.1.entries.1.1.entries.0.1.entries.1.1",
+            "before": "A \n end",
+            "after": "A\nend"
+          }
+        },
+        {
+          "id": "corpus:mermaid-upstream-suite-bench:flowchart-upstream-should-handle-a-single-double-circle-node-with-html-in-it-sn3",
+          "family": "flowchart",
+          "method": "parseRegisteredMermaid",
+          "difference": {
+            "path": "$.value.entries.1.1.entries.2.1.entries.1.1.entries.1.1.entries.0.1.entries.1.1",
+            "before": "A \n end",
+            "after": "A\nend"
+          }
+        },
+        {
+          "id": "corpus:mermaid-upstream-suite-bench:flowchart-upstream-should-handle-a-single-hexagon-node-with-html-in-it",
+          "family": "flowchart",
+          "method": "parseRegisteredMermaid",
+          "difference": {
+            "path": "$.value.entries.1.1.entries.2.1.entries.1.1.entries.1.1.entries.0.1.entries.1.1",
+            "before": "A \n end",
+            "after": "A\nend"
+          }
+        },
+        {
+          "id": "corpus:mermaid-upstream-suite-bench:flowchart-upstream-should-handle-a-single-round-node-with-html-in-it",
+          "family": "flowchart",
+          "method": "parseRegisteredMermaid",
+          "difference": {
+            "path": "$.value.entries.1.1.entries.2.1.entries.1.1.entries.1.1.entries.0.1.entries.1.1",
+            "before": "A \n end",
+            "after": "A\nend"
+          }
+        },
+        {
+          "id": "corpus:mermaid-upstream-suite-bench:flowchart-upstream-should-handle-with-minus-and-space-and-br",
+          "family": "flowchart",
+          "method": "parseRegisteredMermaid",
+          "difference": {
+            "path": "$.value.entries.1.1.entries.2.1.entries.1.1.entries.1.1.entries.1.1.entries.1.1",
+            "before": "Chimpansen hoppar åäö  \n -  ÅÄÖ",
+            "after": "Chimpansen hoppar åäö\n-  ÅÄÖ"
+          }
+        },
+        {
+          "id": "corpus:mermaid-upstream-suite-bench:pie-upstream-should-handle-simple-pie-with-zero-slice-value",
+          "family": "pie",
+          "method": "parseRegisteredMermaid",
+          "difference": {
+            "path": "$.value.entries.1.1.entries.2.1.entries",
+            "beforeKeys": [
+              "0",
+              "1",
+              "2"
+            ],
+            "afterKeys": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5"
+            ]
+          }
+        },
+        {
+          "id": "corpus:mermaid-upstream-suite-bench:state-upstream-state-group-name-as-stateidentifier",
+          "family": "state",
+          "method": "parseRegisteredMermaid",
+          "difference": {
+            "path": "$.value.entries.1.1.entries.2.1.entries.2.1.entries.0.1.entries.2.1",
+            "before": "should point to \nBig State 1 container",
+            "after": "should point to\nBig State 1 container"
+          }
+        },
+        {
+          "id": "authored:directionless-graph",
+          "family": "flowchart",
+          "method": "parseRegisteredMermaid",
+          "difference": {
+            "path": "$.value.entries.1.1.entries.0.1.entries",
+            "beforeKeys": [
+              "0",
+              "1",
+              "2",
+              "3"
+            ],
+            "afterKeys": [
+              "0",
+              "1",
+              "2"
+            ]
+          }
+        },
+        {
+          "id": "docs:venn:0",
+          "family": "venn",
+          "method": "parseRegisteredMermaid",
+          "difference": {
+            "path": "$.value.entries.1.1.entries.2.1.entries.1.1.entries.0.1.entries",
+            "beforeKeys": [
+              "0",
+              "1"
+            ],
+            "afterKeys": [
+              "0",
+              "1",
+              "2"
+            ]
+          }
+        },
+        {
+          "id": "docs:venn:1",
+          "family": "venn",
+          "method": "parseRegisteredMermaid",
+          "difference": {
+            "path": "$.value.entries.1.1.entries.2.1.entries.1.1.entries.0.1.entries",
+            "beforeKeys": [
+              "0",
+              "1"
+            ],
+            "afterKeys": [
+              "0",
+              "1",
+              "2"
+            ]
+          }
+        },
+        {
+          "id": "docs:venn:2",
+          "family": "venn",
+          "method": "parseRegisteredMermaid",
+          "difference": {
+            "path": "$.value.entries.1.1.entries.2.1.entries.1.1.entries.0.1.entries",
+            "beforeKeys": [
+              "0",
+              "1"
+            ],
+            "afterKeys": [
+              "0",
+              "1",
+              "2"
+            ]
+          }
+        },
+        {
+          "id": "docs:venn:3",
+          "family": "venn",
+          "method": "parseRegisteredMermaid",
+          "difference": {
+            "path": "$.value.entries.1.1.entries.2.1.entries.1.1.entries.0.1.entries",
+            "beforeKeys": [
+              "0",
+              "1",
+              "2"
+            ],
+            "afterKeys": [
+              "0",
+              "1",
+              "2",
+              "3"
+            ]
+          }
+        },
+        {
+          "id": "docs:venn:4",
+          "family": "venn",
+          "method": "parseRegisteredMermaid",
+          "difference": {
+            "path": "$.value.entries.1.1.entries.2.1.entries.1.1.entries.0.1.entries",
+            "beforeKeys": [
+              "0",
+              "1"
+            ],
+            "afterKeys": [
+              "0",
+              "1",
+              "2"
+            ]
+          }
+        },
+        {
+          "id": "docs:venn:6",
+          "family": "venn",
+          "method": "parseRegisteredMermaid",
+          "difference": {
+            "path": "$.value.entries.1.1.entries.2.1.entries.1.1.entries.0.1.entries",
+            "beforeKeys": [
+              "0",
+              "1",
+              "2"
+            ],
+            "afterKeys": [
+              "0",
+              "1",
+              "2",
+              "3"
+            ]
+          }
+        },
+        {
+          "id": "docs:railroad:12",
+          "family": "railroad",
+          "method": "parseRegisteredMermaid",
+          "difference": {
+            "path": "$.value.entries.1.1.entries.3.1.entries.0.1.entries",
+            "beforeKeys": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10"
+            ],
+            "afterKeys": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9"
+            ]
+          }
+        }
+      ],
+      "changedProbes": [],
+      "changedFixtures": [],
+      "runtimeChanged": [
+        {
+          "id": "core:flow5",
+          "family": "flowchart",
+          "differences": {
+            "view": {
+              "path": "$.entries.0.1.$called.$map.0.1.entries",
+              "beforeKeys": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ],
+              "afterKeys": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6"
+              ]
+            }
+          }
+        },
+        {
+          "id": "registry:architecture",
+          "family": "architecture",
+          "differences": {
+            "view": {
+              "path": "$.entries.0.1.$called.entries.0.1.entries",
+              "beforeKeys": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "afterKeys": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ]
+            }
+          }
+        },
+        {
+          "id": "corpus:mermaid-upstream-suite-bench:flowchart-upstream-should-accept-swimlane-as-a-graph-keyword",
+          "family": "flowchart",
+          "differences": {
+            "raw": {
+              "path": "$.kind",
+              "before": "flowchart",
+              "after": "swimlane"
+            }
+          }
+        },
+        {
+          "id": "corpus:mermaid-upstream-suite-bench:flowchart-upstream-should-handle-a-single-diamond-node-with-html-in-it-sn3",
+          "family": "flowchart",
+          "differences": {
+            "raw": {
+              "path": "$.graph.nodes.$map.0.1.label",
+              "before": "A \n end",
+              "after": "A\nend"
+            }
+          }
+        },
+        {
+          "id": "corpus:mermaid-upstream-suite-bench:flowchart-upstream-should-handle-a-single-double-circle-node-with-html-in-it-sn3",
+          "family": "flowchart",
+          "differences": {
+            "raw": {
+              "path": "$.graph.nodes.$map.0.1.label",
+              "before": "A \n end",
+              "after": "A\nend"
+            }
+          }
+        },
+        {
+          "id": "corpus:mermaid-upstream-suite-bench:flowchart-upstream-should-handle-a-single-hexagon-node-with-html-in-it",
+          "family": "flowchart",
+          "differences": {
+            "raw": {
+              "path": "$.graph.nodes.$map.0.1.label",
+              "before": "A \n end",
+              "after": "A\nend"
+            }
+          }
+        },
+        {
+          "id": "corpus:mermaid-upstream-suite-bench:flowchart-upstream-should-handle-a-single-round-node-with-html-in-it",
+          "family": "flowchart",
+          "differences": {
+            "raw": {
+              "path": "$.graph.nodes.$map.0.1.label",
+              "before": "A \n end",
+              "after": "A\nend"
+            }
+          }
+        },
+        {
+          "id": "corpus:mermaid-upstream-suite-bench:flowchart-upstream-should-handle-with-minus-and-space-and-br",
+          "family": "flowchart",
+          "differences": {
+            "raw": {
+              "path": "$.graph.nodes.$map.1.1.label",
+              "before": "Chimpansen hoppar åäö  \n -  ÅÄÖ",
+              "after": "Chimpansen hoppar åäö\n-  ÅÄÖ"
+            }
+          }
+        },
+        {
+          "id": "corpus:mermaid-upstream-suite-bench:pie-upstream-should-handle-simple-pie-with-zero-slice-value",
+          "family": "pie",
+          "differences": {
+            "raw": {
+              "path": "$",
+              "after": {
+                "kind": "pie",
+                "title": "Default text position: Animal adoption",
+                "showData": false,
+                "slices": [
+                  {
+                    "id": "slice-0",
+                    "label": "dogs",
+                    "value": 0
+                  },
+                  {
+                    "id": "slice-1",
+                    "label": "rats",
+                    "value": 40.12
+                  }
+                ],
+                "accessibilityTitle": "simple pie char demo",
+                "accessibilityDescription": "pie chart with 3 sections: dogs, cats, rats. Most are dogs.",
+                "nativeLayout": {
+                  "$undefined": true
+                },
+                "nativeParserObservation": {
+                  "$undefined": true
+                },
+                "readNativeParserObservation": {
+                  "$undefined": true
+                },
+                "readNativeClassActions": {
+                  "$undefined": true
+                }
+              }
+            },
+            "error": {
+              "path": "$",
+              "before": {
+                "name": "Error",
+                "message": "Native semantic support unavailable"
+              }
+            }
+          }
+        },
+        {
+          "id": "corpus:mermaid-upstream-suite-bench:state-upstream-state-group-name-as-stateidentifier",
+          "family": "state",
+          "differences": {
+            "raw": {
+              "path": "$.transitions.0.label",
+              "before": "should point to \nBig State 1 container",
+              "after": "should point to\nBig State 1 container"
+            }
+          }
+        },
+        {
+          "id": "docs:venn:0",
+          "family": "venn",
+          "differences": {
+            "raw": {
+              "path": "$.subsets.0",
+              "beforeKeys": [
+                "sets",
+                "size"
+              ],
+              "afterKeys": [
+                "sets",
+                "size",
+                "defaultSize"
+              ]
+            },
+            "view": {
+              "path": "$.entries.3.1.$called.entries.0.1.entries",
+              "beforeKeys": [
+                "0",
+                "1",
+                "2"
+              ],
+              "afterKeys": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ]
+            }
+          }
+        },
+        {
+          "id": "docs:venn:1",
+          "family": "venn",
+          "differences": {
+            "raw": {
+              "path": "$.subsets.0",
+              "beforeKeys": [
+                "sets",
+                "size"
+              ],
+              "afterKeys": [
+                "sets",
+                "size",
+                "defaultSize"
+              ]
+            }
+          }
+        },
+        {
+          "id": "docs:venn:2",
+          "family": "venn",
+          "differences": {
+            "raw": {
+              "path": "$.subsets.0",
+              "beforeKeys": [
+                "sets",
+                "size"
+              ],
+              "afterKeys": [
+                "sets",
+                "size",
+                "defaultSize"
+              ]
+            }
+          }
+        },
+        {
+          "id": "docs:venn:3",
+          "family": "venn",
+          "differences": {
+            "raw": {
+              "path": "$.subsets.0",
+              "beforeKeys": [
+                "sets",
+                "size",
+                "label"
+              ],
+              "afterKeys": [
+                "sets",
+                "size",
+                "label",
+                "defaultSize"
+              ]
+            }
+          }
+        },
+        {
+          "id": "docs:venn:4",
+          "family": "venn",
+          "differences": {
+            "raw": {
+              "path": "$.subsets.0",
+              "beforeKeys": [
+                "sets",
+                "size"
+              ],
+              "afterKeys": [
+                "sets",
+                "size",
+                "defaultSize"
+              ]
+            }
+          }
+        },
+        {
+          "id": "docs:venn:6",
+          "family": "venn",
+          "differences": {
+            "raw": {
+              "path": "$.subsets.0",
+              "beforeKeys": [
+                "sets",
+                "size",
+                "label"
+              ],
+              "afterKeys": [
+                "sets",
+                "size",
+                "label",
+                "defaultSize"
+              ]
+            }
+          }
+        },
+        {
+          "id": "docs:eventmodeling:0",
+          "family": "eventmodeling",
+          "differences": {
+            "view": {
+              "path": "$.entries.3.1.$called.entries.0.1.entries.0.1.entries.0.1",
+              "before": 184,
+              "after": 193
+            }
+          }
+        },
+        {
+          "id": "docs:agentflow:0",
+          "family": "agentflow",
+          "differences": {
+            "view": {
+              "path": "$.entries.7.1.$called.entries.0.1.entries.0.1.entries.8.1",
+              "before": 156.057,
+              "after": 160.65625
+            }
+          }
+        },
+        {
+          "id": "review:agentflow-flow",
+          "family": "agentflow",
+          "differences": {
+            "view": {
+              "path": "$.entries.7.1.$called.entries.0.1.entries.0.1.entries.9.1",
+              "before": 36.900000000000006,
+              "after": 36.90625
+            }
+          }
+        },
+        {
+          "id": "review:agentflow-flow-layout",
+          "family": "agentflow",
+          "differences": {
+            "view": {
+              "path": "$.entries.7.1.$called.entries.0.1.entries.0.1.entries.9.1",
+              "before": 36.900000000000006,
+              "after": 36.90625
+            }
+          }
+        },
+        {
+          "id": "review:agentflow-collapsed",
+          "family": "agentflow",
+          "differences": {
+            "view": {
+              "path": "$.entries.7.1.$called.entries.0.1.entries.0.1.entries.8.1",
+              "before": 70.108,
+              "after": 71.53125
+            }
+          }
+        },
+        {
+          "id": "review:agentflow-collapsed-layout",
+          "family": "agentflow",
+          "differences": {
+            "view": {
+              "path": "$.entries.7.1.$called.entries.0.1.entries.0.1.entries.8.1",
+              "before": 70.108,
+              "after": 71.53125
+            }
+          }
+        },
+        {
+          "id": "review:agentflow-global",
+          "family": "agentflow",
+          "differences": {
+            "view": {
+              "path": "$.entries.7.1.$called.entries.0.1.entries.0.1.entries.9.1",
+              "before": 36.900000000000006,
+              "after": 36.90625
+            }
+          }
+        },
+        {
+          "id": "review:agentflow-self-reference",
+          "family": "agentflow",
+          "differences": {
+            "view": {
+              "path": "$.entries.7.1.$called.entries.0.1.entries.0.1.entries.9.1",
+              "before": 36.900000000000006,
+              "after": 36.90625
+            }
+          }
+        },
+        {
+          "id": "review:agentflow-mutual-reference",
+          "family": "agentflow",
+          "differences": {
+            "view": {
+              "path": "$.entries.7.1.$called.entries.0.1.entries.0.1.entries.8.1",
+              "before": 87.15100000000001,
+              "after": 90.171875
+            }
+          }
+        },
+        {
+          "id": "review:flow-edge-unset-step",
+          "family": "flowchart",
+          "differences": {
+            "view": {
+              "path": "$.entries.0.1.$called.$map.0.1.entries",
+              "beforeKeys": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "afterKeys": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ]
+            }
+          }
+        },
+        {
+          "id": "review:flow-dropped",
+          "family": "flowchart",
+          "differences": {
+            "view": {
+              "path": "$.entries.0.1.$called.$map.0.1.entries",
+              "beforeKeys": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "afterKeys": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ]
+            }
+          }
+        },
+        {
+          "id": "review:flow-no-dropped",
+          "family": "flowchart",
+          "differences": {
+            "view": {
+              "path": "$.entries.0.1.$called.$map.0.1.entries",
+              "beforeKeys": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "afterKeys": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ]
+            }
+          }
+        },
+        {
+          "id": "review:eventmodeling-reset-sources",
+          "family": "eventmodeling",
+          "differences": {
+            "view": {
+              "path": "$.entries.3.1.$called.entries.0.1.entries.0.1.entries.0.1",
+              "before": 184,
+              "after": 193
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -374,3 +374,34 @@ test('Agentic href binding leaves other schema versions and malformed encodings 
     expect(() => nativeSchemaView('adewale/agentic-mermaid', 'flowchart', raw(href), { ...hooks, version: '0.6.0' }).getVertices().get('A').link).toThrow('gap')
   }
 })
+
+test('Agentic 0.6 architecture consumes native optional icon text independently of named icons', () => {
+  // Trimmed exact public/runtime carriers; full observations and source inputs:
+  // docs/evidence/basalt-am06-view-review-2026-12-21/architecture-absence/observations.json.
+  for (const fixture of [{ iconText: 'API', icon: undefined }, { iconText: undefined, icon: undefined }, { iconText: undefined, icon: 'server' }]) {
+    const { hooks } = verdicts()
+    const raw = { kind: 'architecture', services: [{ id: 'api', label: 'Application', icon: fixture.icon, ...(fixture.iconText !== undefined ? { iconText: fixture.iconText } : {}) }], groups: [], junctions: [], edges: [] }
+    const service = nativeSchemaView('adewale/agentic-mermaid', 'architecture', raw, { ...hooks, version: '0.6.0' }).getServices()[0]
+    expect(service.iconText).toBe(fixture.iconText)
+    expect(Object.hasOwn(service, 'iconText')).toBe(true)
+    expect(service.icon).toBe(fixture.icon)
+    expect(service.title).toBe('Application')
+    expect(() => service.edges).toThrow('unsupported')
+  }
+})
+
+test('Agentic architecture icon text leaves unreviewed schemas and malformed encodings as gaps', () => {
+  const raw = (iconText: unknown) => ({ kind: 'architecture', services: [{ id: 'api', label: 'Application', iconText }], groups: [], junctions: [], edges: [] })
+  for (const version of [undefined, '0.5.6', '0.5.7', '0.7.0']) {
+    const { hooks, log } = verdicts()
+    const service = nativeSchemaView('adewale/agentic-mermaid', 'architecture', raw('API'), { ...hooks, version }).getServices()[0]
+    expect(service.title).toBe('Application')
+    expect(() => service.iconText).toThrow('gap')
+    expect(log.at(-1)).toBe('gap: architecture service.iconText')
+  }
+  for (const iconText of [null, 4, { text: 'API' }]) {
+    const { hooks, log } = verdicts()
+    expect(() => nativeSchemaView('adewale/agentic-mermaid', 'architecture', raw(iconText), { ...hooks, version: '0.6.0' }).getServices()[0].iconText).toThrow('gap')
+    expect(log.at(-1)).toContain('Unreviewed Agentic native service.iconText encoding')
+  }
+})
