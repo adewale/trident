@@ -40,3 +40,88 @@ Worktree `/workspace/basalt-lanes/baseline`, branch `basalt/baseline`, Trident b
 - 2026-12-21T12:18:42+00:00 — layout replay complete432retained rows, no renderer invoked. Most six-entry common geometry sets empty because M13 unassessed; label-overlap48 and label/group-border45 common cases count0 for all. Full per-row limits retained, no universal G6 quality claim. Structure800/1270 and Fidelity AM263environment records still progressing. No timing collection active; collection checkouts immutable after recorded incident.
 
 - 2026-12-21T12:22:29+00:00 — structure replay complete1270rows + repaired M13 terminal127. Same corpus/profile/observer sources matched; combined view unique1270identities, existing aggregateStructure used. Full original replays/source obligations/controls and bounded counts archived; no rendering/timing rerun. Fidelity control receipt exists; AM target raw Vitest finished352files, Zombie target now running. Final semantic Fidelity classification and executed-input identity/audit check still pending; checkout incident remains explicit/conditional.
+
+## Fidelity ownership handoff — 2026-12-21T12:33Z
+
+Root takes over monitoring/publication of the existing job; do not restart, stop, move, checkout, install, build or edit anything under its executing inputs. No further timing collection is authorized while writers are active. Full B0, G1–G8 and cutover remain unqualified.
+
+Executing Trident worktree: `/workspace/basalt-lanes/measurement`, detached `180b0f0bda6b6057704a990e13dc353882e7befc`. It is immutable **after** the separately retained 12:02:09–12:02:29 UTC checkout incident; never call the whole run an immutable-180 execution. `results/basalt/fidelity-checkout-incident.json` records temporary `001425d0997f9e42541daa2ecfb239da807732b2`, restoration, unchanged 33/2/1-module actual dependency maps and the conditional review. Final normal identity/audit acceptance remains required. Drawing replay checkout `/workspace/basalt-lanes/drawing-repair` at001425d is separate and idle; leave it untouched too.
+
+Other immutable inputs: Mermaid source `/workspace/basalt-tools/mermaid-fidelity-source` at `2086904e76c692331e34a45d7cc3bc30860d040e`; pinned oracle `/workspace/basalt-tools/mermaid-oracle` (Mermaid12.3.0/parser2.0.1/jsdom26.1.0); qualified Vitest/realCanvas runtime `/workspace/basalt-tools/mermaid-fidelity-runtime` (`preparation.json`); prepared peers `/workspace/basalt-tools/reference-A0/community-prepared.json`; frozen catalog `/workspace/basalt-tools/baseline-versions/catalog.json`. Original AM source9dd3e47360a3a96c0c10aabb943b342bb650a5bb, tarball `/workspace/basalt-tools/reference-pack/agentic-mermaid-0.6.0.tgz` SHA256 `465da08702279d5f5812cbd74cf5edf32abc67f9437cecedd450638d4ea377e1`.
+
+Live unified exec session **70923**; shell PID15814, dispatcher PID15817, collector PID15825. Current Vitest runner PID70135 started12:27:18UTC for Beautiful Mermaid; worker PIDs change per file. Do not signal any of them. Session may be agent-local: if root cannot poll70923, process liveness + logs/final `results.json` are sufficient; do not reattach by restarting. Log `/workspace/basalt-tools/fidelity.log`; raw output `/workspace/basalt-tools/collections/fidelity`. Target order is control Mermaid12.3 → original AM0.6 candidate → Zombie5.18 → Beautiful1.1.3 → Pele1.13 → Mermaid13.0.0. One worker,20-minute bound **per target**, no timing/speed claims from this concurrent functional run.
+
+Exact launch, already running from measurement (do not rerun):
+
+```sh
+MERMAID_REFERENCE_DIR=/workspace/basalt-tools/mermaid-oracle PATH=/workspace/basalt-tools/node_modules/@oven/bun-linux-x64/bin:$PATH bun commands.ts mermaid:fidelity --upstream /workspace/basalt-tools/mermaid-fidelity-source --reference /workspace/basalt-tools/mermaid-oracle --runtime /workspace/basalt-tools/mermaid-fidelity-runtime --prepared /workspace/basalt-tools/reference-A0/community-prepared.json --catalog /workspace/basalt-tools/baseline-versions/catalog.json --projects mermaid-js/mermaid,mermaid-js/mermaid@13,obsidianmd/pele,adewale/agentic-mermaid,lukilabs/beautiful-mermaid,dfadler/zombie-mermaid --workers 1 --timeout-minutes 20 --out /workspace/basalt-tools/collections/fidelity > /workspace/basalt-tools/fidelity.log 2>&1
+```
+
+Progress snapshot12:31UTC: control352files/7364native tests (7346passed,0failed,16pending plus2other skipped); AM352files/6439native tests (3074passed,3290failed,73pending); Zombie352files/6360native tests (1246passed,5039failed,73pending). These native dispositions are **not** semantic Fidelity verdicts. Each completed target has352 consolidated environment records. Beautiful had203 environment fragments. Fragment disappearance after completion is normal: `combineAudit` concatenates into `environments.jsonl`/`audit.jsonl` and deletes parts. Next Pele and M13. Check at sensible intervals; no need to poll every second:
+
+```sh
+ps -p 15814,15817,15825 -o pid,ppid,etime,args
+tail -n 12 /workspace/basalt-tools/fidelity.log
+python3 - <<'PY'
+import json,pathlib
+for d in sorted(pathlib.Path('/workspace/basalt-tools/collections/fidelity').iterdir()):
+ if not d.is_dir() or not (d/'job.json').exists(): continue
+ j=json.loads((d/'job.json').read_text()); p=d/'vitest.json'
+ v=json.loads(p.read_text()) if p.exists() else None
+ e=d/'environments.jsonl'
+ print(j['target']['project'], {k:v.get(k) for k in ['numTotalTests','numPassedTests','numFailedTests','numPendingTests']} if v else 'running', 'environment parts',len(list(d.glob('environments.jsonl.*'))), 'consolidated',sum(1 for _ in e.open()) if e.exists() else None)
+PY
+```
+
+### Final acceptance (after collector exits, read-only)
+
+A successful exit must leave top-level `results.json`; final source identity is recomputed by `unified/mermaid-fidelity.ts:341` before writing it. Each target also rechecks parser bridge recipe/Bun bytes/prepared artifact after its runner. Collector output errors, absent final output, `runner-error.txt`, `blocked`, missing/unobserved files, adapters/view gaps and unsupported assessments remain explicit. Timeout/resource failure is unqualified and never automatically a renderer defect. Do not rerun just to remove bad scores. If identity/audit fails, retain everything, identify the affected scope, request independent review and rerun only demonstrated affected work into a fresh directory.
+
+Run the following from **measurement**, keeping the original locale/environment (no NODE_OPTIONS/TZ/LANG changes). It recomputes actual execution identity, validates control evidence byte digests, validates every target's observed environment and retained case population, rechecks actual prepared artifact bytes and prints bounded semantic/scored dispositions. Expected control identity `7e2392a9135e0a186bb523647e8c8f2b7f48344ec9af1f1877466f8a922ce4f1`. These checks do not convert adapter gaps into passes or erase the checkout incident.
+
+```sh
+/workspace/basalt-tools/node_modules/@oven/bun-linux-x64/bin/bun --eval '
+import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { join } from "node:path";
+import { fidelityControlIdentity, assertReusableControl } from "./unified/fidelity-control.ts";
+import { environmentSummary } from "./unified/mermaid-fidelity/environments.ts";
+import { verifyBenchmarkArtifact } from "./unified/benchmark-versions.ts";
+import { runtimeIdentity } from "./portable/artifacts.ts";
+const root="/workspace/basalt-tools/collections/fidelity";
+const read=p=>JSON.parse(readFileSync(p,"utf8"));
+const lines=p=>readFileSync(p,"utf8").trim().split("\n").filter(Boolean).map(JSON.parse);
+const result=read(join(root,"results.json"));
+const controlDir=join(root,encodeURIComponent("mermaid-js/mermaid"));
+const controlJob=read(join(controlDir,"job.json"));
+const actual=fidelityControlIdentity(controlJob.upstream,controlJob.reference,controlJob.runtime,controlJob.files,controlJob.pin,runtimeIdentity(process.env.NODE_BIN??"node"));
+if(actual!==controlJob.controlIdentity||actual!==result.controlIdentity)throw Error("Final execution identity mismatch");
+assertReusableControl(controlDir,actual);
+if(result.selectedFiles!==352||result.results.length!==6)throw Error("Unexpected selected files/targets; inspect before qualification");
+const population=result.results[0].cases.length;
+for(const row of result.results){
+ const dir=join(root,encodeURIComponent(row.project)); const job=read(join(dir,"job.json"));
+ const env=environmentSummary(job.files,lines(job.environmentAudit),job.target.tool==="mermaid");
+ if(env.unobserved||row.cases.length!==population)throw Error("Incomplete observed population: "+row.project);
+ if(job.target.peer?.artifact)verifyBenchmarkArtifact(job.target.peer,job.target.peer.node);
+ console.log(JSON.stringify({project:row.project,environments:env,missingFiles:row.missingFiles,counts:row.counts,scored:row.scored,runnerError:existsSync(join(dir,"runner-error.txt"))}));
+}
+console.log(JSON.stringify({controlIdentity:actual,blocked:result.blocked,notApplicable:result.notApplicable,population,selectedFiles:result.selectedFiles}));
+'
+```
+
+Also review raw `audit.jsonl` records and final cases: retained `gaps`, `faults`, unsupported provenance and no-call records are expected to remain classified, not hand-waved. Existing reducers in `unified/mermaid-fidelity.ts` and scoring.ts own those semantics; don't derive a score from native Vitest counts. Top-level `scoring`, inventory, outsideSelectedRunner and missingFiles delimit what the qualification covers. View review for newly separate Mermaid13 may leave it unassessed; preserve that fact.
+
+### Publication without changing executing source
+
+Only edit `/workspace/basalt-lanes/baseline`, branch `basalt/baseline`; do not checkout or edit measurement/runtime/source/reference paths. Confirm the process has exited and no raw files are changing before copying. Preserve all six target job/control/native/audit/environment/runner records, top-level results and launch log. Suggested deterministic archives from baseline:
+
+```sh
+python3 - <<'PY'
+import gzip,pathlib
+p=pathlib.Path('/workspace/basalt-tools/collections/fidelity/results.json')
+pathlib.Path('results/basalt/fidelity.json.gz').write_bytes(gzip.compress(p.read_bytes(),mtime=0))
+PY
+tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner -czf results/basalt/fidelity-captures.tar.gz -C /workspace/basalt-tools/collections fidelity -C /workspace/basalt-tools fidelity.log
+```
+
+Verify gzip JSON readback, tar membership, all six unique project identities, equal retained control callback populations and environment/control checks above. Archive all raw failures; do not silently drop blocked/out-of-runner rows. Update `results/basalt/README.md` with exact source identity, raw/scored dispositions, admission/scope, failed/unverified/not-run gates and the incident's final conditional outcome. Update the incident JSON qualification only when supported by final checks, retaining original window/revisions/record limits. Add final command/result/UTC/next actions here, then coherent data-only commit and `git push origin basalt/baseline` (escalate network if needed). Data-only evidence commits do not change collector pin001425d or original capture source180b0f0. Do not create a PR or overwrite release league files. Parent AM integration progress log can link the final pushed SHA.
