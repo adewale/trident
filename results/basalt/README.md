@@ -4,8 +4,8 @@
 not a Basalt speedup or a replacement for the current release leagues.
 Fidelity, cold start, payload, heap and edit measurements remain unqualified
 for this candidate. Drawing label observations are retained with their limits;
-structure replay is in progress; layout observations are retained below with
-explicit unassessed geometry. Node SVG, Chromium SVG/converted PNG
+structure and layout observations are retained below with explicit unassessed
+geometry and observer-profile limits. Node SVG, Chromium SVG/converted PNG
 and public terminal output are retained as separate boundaries. G5–G8 and
 family cutover readiness are not established.
 
@@ -319,3 +319,46 @@ socket restrictions (`setsockopt: Operation not permitted`, SIGTRAP). Replaying
 the same retained bytes outside that sandbox completed; the launch failure is
 an environment limitation rather than a renderer failure. No rendered input was
 recollected and no performance number was rerun.
+
+
+## Retained-output structure and source obligations
+
+The `drawing-structure-v2` observer replayed all **1,270 original retained rows**,
+then the **127 repaired M13 terminal rows**, without renderer calls or timing
+collection. The combined view replaces only that formerly unrun lane after
+checking identical corpus ids, authored contract, profile and observer sources;
+all 1,270 project/format/case identities remain unique. Both original replays,
+source-obligation observations and qualification controls remain in
+`structure-replays.tar.gz`; `structure-observations.json.gz` is their combined
+view through the existing `aggregateStructure` helper.
+
+Counts below are **passed / failed / unassessed / not applicable** per 127 cases,
+for the bounded topology and layout observer profiles. They are not an overall
+quality score or a complete certification of every family:
+
+| Entry | Output | Topology | Layout |
+|---|---|---|---|
+| adewale/agentic-mermaid 0.6.0 | svg | 41 / 1 / 73 / 12 | 90 / 1 / 35 / 1 |
+| adewale/agentic-mermaid 0.6.0 | terminal | 66 / 2 / 47 / 12 | 29 / 1 / 96 / 1 |
+| dfadler/zombie-mermaid 5.18.0 | svg | 56 / 10 / 49 / 12 | 88 / 5 / 33 / 1 |
+| dfadler/zombie-mermaid 5.18.0 | terminal | 58 / 13 / 44 / 12 | 26 / 3 / 97 / 1 |
+| lukilabs/beautiful-mermaid 1.1.3 | svg | 37 / 29 / 49 / 12 | 81 / 33 / 12 / 1 |
+| lukilabs/beautiful-mermaid 1.1.3 | terminal | 41 / 36 / 38 / 12 | 21 / 31 / 74 / 1 |
+| mermaid-js/mermaid 12.3.0 | svg | 70 / 3 / 42 / 12 | 88 / 3 / 35 / 1 |
+| mermaid-js/mermaid@13 13.0.0 | svg | 0 / 1 / 114 / 12 | 84 / 1 / 41 / 1 |
+| mermaid-js/mermaid@13 13.0.0 | terminal | 52 / 13 / 50 / 12 | 25 / 0 / 101 / 1 |
+| obsidianmd/pele 1.13.0 | svg | 67 / 2 / 46 / 12 | 90 / 1 / 35 / 1 |
+
+The graph topology profiles cover flowchart, class, state, ER and sequence, with
+additional bounded SVG quadrant layout observations. Other families and
+unsupported representations remain unassessed. A missing/inadmissible drawing
+is a known nonpass; a failed profile is not automatically a new renderer defect,
+and an unassessed observation is never a pass. Per-case checks and reasons in
+the retained raw files are the authority. No baseline runtime defect was
+silently repaired to improve this table.
+
+The initial sandbox launch attempts failed before assessment because Chromium
+could not create its sockets; replay outside that sandbox completed. This is an
+environmental invocation correction, with no renderer or timing recollection.
+Full G2/G3/G5/G6 and family cutover readiness remain unestablished by these
+bounded observer panels alone.
