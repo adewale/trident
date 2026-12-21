@@ -1,0 +1,76 @@
+[
+  {
+    "id": "safe-url",
+    "nativeNode": {
+      "outcome": "returned",
+      "value": {
+        "id": "A",
+        "label": "Alpha",
+        "shape": "rectangle",
+        "href": "https://example.test"
+      }
+    },
+    "viewLink": {
+      "outcome": "threw",
+      "name": "Error",
+      "message": "UNSUPPORTED: agentic-mermaid's graph keeps no click links"
+    },
+    "viewTarget": {
+      "outcome": "threw",
+      "name": "Error",
+      "message": "GAP: vertex.linkTarget"
+    },
+    "viewTooltip": {
+      "outcome": "threw",
+      "name": "Error",
+      "message": "UNSUPPORTED: agentic-mermaid's graph keeps no tooltips"
+    }
+  },
+  {
+    "id": "no-url",
+    "nativeNode": {
+      "outcome": "returned",
+      "value": {
+        "id": "A",
+        "label": "Alpha",
+        "shape": "rectangle"
+      }
+    },
+    "viewLink": {
+      "outcome": "threw",
+      "name": "Error",
+      "message": "UNSUPPORTED: agentic-mermaid's graph keeps no click links"
+    },
+    "viewTarget": {
+      "outcome": "threw",
+      "name": "Error",
+      "message": "GAP: vertex.linkTarget"
+    },
+    "viewTooltip": {
+      "outcome": "threw",
+      "name": "Error",
+      "message": "UNSUPPORTED: agentic-mermaid's graph keeps no tooltips"
+    }
+  },
+  {
+    "id": "url-tooltip-target",
+    "nativeError": {
+      "name": "Error",
+      "message": "Native semantic support unavailable"
+    }
+  },
+  {
+    "id": "callback",
+    "nativeError": {
+      "name": "Error",
+      "message": "Native semantic support unavailable"
+    }
+  },
+  {
+    "id": "unsafe-url",
+    "nativeError": {
+      "name": "Error",
+      "message": "Native semantic support unavailable"
+    }
+  }
+]
