@@ -10,6 +10,8 @@ export interface CommunityBenchmarkConfig {
   /** Outputs available in the non-DOM module host; other outputs use their declared transport. */
   moduleOutputs?: string[]
   version?: string
+  /** Resolve the newest stable release within this major line, independently of the oracle. */
+  versionMajor?: number
   /** Do not acquire or benchmark this known-broken pinned release. */
   skip?: { version: string; reason: string }
   versionPolicy?: string

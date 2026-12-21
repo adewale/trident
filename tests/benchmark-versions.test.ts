@@ -156,3 +156,17 @@ test('a packed candidate is admitted at its own version while measured bytes and
   expect(() => preparationCandidate(new Map([['--candidate-tarball', tarball]]), ['one', 'two'])).toThrow('exactly one')
   expect(() => preparationCandidate(new Map([['--candidate-source-revision', revision]]), ['one'])).toThrow('requires')
 })
+
+test('Mermaid 13 resolves its own npm major line without moving or aliasing the syntax oracle', async () => {
+  const { MERMAID_ORACLE_PIN } = await import('../portable/mermaid-oracle.ts')
+  const { assertBenchmarkSetVersions } = await import('../tool-versions.ts')
+  const { projectSupport } = await import('../unified/support.ts')
+  const catalog = { nodes: [node('mermaid-js/mermaid', { adapter: 'mermaid', package: 'mermaid' }), node('mermaid-js/mermaid@13', { adapter: 'mermaid', package: 'mermaid', version: '13.0.0', versionMajor: 13 }, { relation: 'release-line' })] }
+  const registry = { 'dist-tags': { latest: '14.0.0' }, versions: Object.fromEntries([MERMAID_ORACLE_PIN.version, '13.0.0', '13.1.0', '13.2.0-beta.1', '14.0.0'].map(version => [version, { dist: { integrity: 'sha512-' + version } }])) }
+  const result = await refreshBenchmarkVersions(catalog, catalog.nodes.map(n => n.id), { json: async () => registry, refs: async () => { throw Error('Unexpected source call') } })
+  expect(result.report.complete).toBe(true)
+  expect(result.catalog.nodes.map(n => n.benchmark.version)).toEqual([MERMAID_ORACLE_PIN.version, '13.1.0'])
+  expect(assertBenchmarkSetVersions(result.catalog.nodes.map(n => ({ tool: n.id, version: n.benchmark.version, source: 'frozen selection' })))).toHaveLength(2)
+  expect(() => assertBenchmarkSetVersions([{ tool: 'mermaid', version: '13.1.0', source: 'wrong package-keyed oracle claim' }])).toThrow('Benchmark set requires')
+  expect(projectSupport(result.catalog.nodes[1]!).suites['upstream-original'].state).toBe('reference-only')
+})

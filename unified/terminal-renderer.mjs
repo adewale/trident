@@ -31,7 +31,12 @@ export async function terminalRenderer(peer) {
     const imported = await import(pathToFileURL(entry).href), api = imported.default && typeof imported.default === 'object' ? { ...imported.default, ...imported } : imported
     if (peer.node.id === 'dfadler/zombie-mermaid' && typeof api.registerElk === 'function') { const elk = require('elkjs/lib/elk.bundled.js'); api.registerElk(elk.default ?? elk) }
     const name = ['renderMermaidASCII', 'renderMermaidAscii'].find(key => typeof api[key] === 'function')
-    if (name) invoke = source => api[name](source, { useAscii: false, colorMode: 'none' })
+    if (config.adapter === 'mermaid' && peer.node.id !== 'mermaid-js/mermaid') {
+      if (typeof api.initialize !== 'function' || typeof api.render !== 'function') throw Error('Mermaid public initialize/render API is absent')
+      api.initialize({ startOnLoad: false, securityLevel: 'strict' })
+      let sequence = 0
+      invoke = source => api.render('davebench_' + sequence++, source, { format: 'ascii' })
+    } else if (name) invoke = source => api[name](source, { useAscii: false, colorMode: 'none' })
     else if (config.adapter === 'declared' && config.api?.terminal) {
       const { declaredRenderer } = await import('./declared-adapter.mjs')
       invoke = declaredRenderer(api, config.api.terminal, 'terminal')

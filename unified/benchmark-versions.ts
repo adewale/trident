@@ -56,7 +56,10 @@ export async function refreshBenchmarkVersions<T extends { nodes: CommunityNode[
   const refs = (repo: string, pattern: string) => { const key = repo + ':' + pattern; if (!refsCache.has(key)) refsCache.set(key, io.refs(repo, pattern)); return refsCache.get(key)! }
   const npm = async (node: CommunityNode, name: string, previousVersion: string | undefined, component: string) => {
     const source = 'https://registry.npmjs.org/' + encodeURIComponent(name), data = await json(source)
-    const version = data['dist-tags']?.latest, selected = data.versions?.[version]
+    const major = component === 'primary' ? node.benchmark?.versionMajor : undefined
+    if (major !== undefined && (!Number.isSafeInteger(major) || major < 0)) throw Error('Invalid npm release major: ' + node.id)
+    const version = major === undefined ? data['dist-tags']?.latest : Object.keys(data.versions ?? {}).filter(version => stable(version) && Number(version.split('.')[0]) === major && !data.versions[version].deprecated).sort(compareVersions).at(-1)
+    const selected = data.versions?.[version]
     if (!version || !stable(version) || !selected || selected.deprecated) throw Error(`No current stable npm latest for ${name}`)
     rows.push({ project: node.id, component, registry: 'npm', package: name, version, previousVersion, source, integrity: selected.dist?.integrity, publishedAt: data.time?.[version] })
     for (const pkg of node.packages ?? []) if (pkg.name === name) {
