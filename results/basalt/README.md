@@ -4,7 +4,8 @@
 not a Basalt speedup or a replacement for the current release leagues.
 Fidelity, cold start, payload, heap and edit measurements remain unqualified
 for this candidate. Drawing label observations are retained with their limits;
-structure/layout replay is in progress. Node SVG, Chromium SVG/converted PNG
+structure replay is in progress; layout observations are retained below with
+explicit unassessed geometry. Node SVG, Chromium SVG/converted PNG
 and public terminal output are retained as separate boundaries. G5–G8 and
 family cutover readiness are not established.
 
@@ -295,3 +296,26 @@ run. Mixed or unrecorded execution identity stays unqualified; only a
 demonstrated affected scope should be rerun. This incident does not overlap any
 Node, browser or terminal timing window, nor the completed initial Drawing
 capture. The repaired Drawing subset used its separate clean checkout.
+
+
+## Layout observations from retained SVG
+
+The observer replayed **432 rows: 72 flowchart cases × six entries**, without
+invoking any renderer. [layout-observations.md](layout-observations.md) and
+`layout-observations.json.gz` retain every row and its assessed/unassessed
+geometry. The replay used the frozen `001425d` observer against the original
+Drawing capture; it is not a new rendering or timing collection.
+
+The six-entry common set is empty for crossings, shared/crowded paths, node
+overlaps, edge/node or edge/label intersections, and most group/marker metrics:
+Mermaid 13 geometry is unassessed in those profiles. Their counts are **n/a**,
+not zero. Two profiles have common observations: label overlaps on 48 cases
+and label/group-border intersections on 45 cases; each counts zero events for
+all six entries. Those narrow observations do not establish overall quality,
+complete topology or a universal comparison with Mermaid 13.
+
+The first replay attempt was blocked before assessment by sandbox Chromium
+socket restrictions (`setsockopt: Operation not permitted`, SIGTRAP). Replaying
+the same retained bytes outside that sandbox completed; the launch failure is
+an environment limitation rather than a renderer failure. No rendered input was
+recollected and no performance number was rerun.
