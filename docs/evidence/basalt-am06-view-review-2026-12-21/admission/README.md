@@ -59,3 +59,5 @@ callback populations/failures/refusals, not forced historical counts. Keep the
 fresh two-row panel separate from the historical original campaign; existing
 refusal/absence verification still applies. Raw native counts are not Fidelity
 coverage or a score. No old control identity is relabelled or merged.
+
+Frozen preparation: [inputs and exact command](preflight/inputs.json), collector dbf2015 in clean detached /workspace/basalt-lanes/view-qualified. Owning runtime/artifact/control-identity preflight passed; initial sandbox child stdout EOF is retained separately, identical scoped escalation passed. Output remains nonexistent and launched=false; wait root quiet GO. This data-only publication does not move the frozen source.

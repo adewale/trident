@@ -1,0 +1,12 @@
+140 | 
+141 | export function qualifyOriginalRuntime(source: string, runtime: string, node: string, observedClosure?: InstalledDependencyClosure) {
+142 |   const plan = upstreamRuntimePlan(source)
+143 |   const { preparation, npmLock } = verifySealedUpstreamRuntime(source, runtime, plan, observedClosure)
+144 |   const runnerVersion = upstreamRunnerVersion(runtime, plan.dependencies.vitest!)
+145 |   const canvas = preflightUpstreamCanvas(runtime, node)
+                       ^
+SyntaxError: JSON Parse error: Unexpected EOF
+      at qualifyOriginalRuntime (/workspace/basalt-lanes/view-qualified/unified/upstream-runtime-qualification.ts:145:18)
+      at /workspace/basalt-tools/am06-reviewed-preflight.mjs:27:1
+
+Bun v1.4.4 (Linux x64)
