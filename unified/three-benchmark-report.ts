@@ -1,3 +1,4 @@
+import { davebenchCommonSuccess, renderDavebenchCommon } from './davebench-common.ts'
 import { reserveResultDirectory } from './result-storage.ts'
 import { fidelityPopulation, synthesiseBenchmarks, type ScoreBounds } from './overall-score.ts'
 import { fidelityScoring } from './mermaid-fidelity/scoring.ts'
@@ -35,7 +36,7 @@ export function threeBenchmarkReport(images: any, terminal: any, versions?: any)
     ...(plans ? { scope: images.plan?.scope === 'subset' || terminal.plan?.scope === 'subset' ? 'subset' : 'full', plans } : {}),
     collection: { images: { startedAt: images.startedAt, finishedAt: images.updatedAt, environment: images.environment, method: images.method, consolidation: images.consolidation }, terminal: { startedAt: terminal.startedAt, finishedAt: terminal.updatedAt, environment: terminal.environment, method: terminal.method, consolidation: terminal.consolidation } },
     measurements: { davebench: { status: runs.some(row => row.attempted > 0) ? 'measured' : 'unmeasured', runs: runs.length, attemptedCalls: runs.reduce((sum, row) => sum + row.attempted, 0) }, drawing: { status: 'not-supplied' }, fidelity: { status: 'not-supplied' } },
-    runs, rankings, blocked: [...images.blocked, ...terminal.blocked] }
+    runs, rankings, commonSuccess: plans && images.corpus.families ? [...davebenchCommonSuccess(images.runs, plans.images.cases, images.corpus.families, plans.images.lanes), ...(plans.terminal && terminal.corpus.families ? davebenchCommonSuccess(terminal.runs, plans.terminal.cases, terminal.corpus.families, plans.terminal.lanes) : [])] : [], blocked: [...images.blocked, ...terminal.blocked] }
 }
 
 export function renderThreeBenchmarkReport(report: ReturnType<typeof threeBenchmarkReport>) {
@@ -52,6 +53,7 @@ export function renderThreeBenchmarkReport(report: ReturnType<typeof threeBenchm
     }
     lines.push('')
   }
+  if (report.commonSuccess.length) lines.push(renderDavebenchCommon(report.commonSuccess))
   lines.push('', '## Blocked or incomplete execution', '')
   for (const row of report.blocked) lines.push('- **' + row.project + ':** ' + row.reason.replaceAll('\n', ' ').replaceAll('|', '\|'))
   for (const row of report.rankings.unranked) lines.push('- **' + row.project + ' (' + row.format + '):** ' + row.reason)

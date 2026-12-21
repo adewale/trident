@@ -5,6 +5,8 @@ export interface DavebenchRun {
   project: string; version: string; format: string; run: number; boundary: string
   attempted: number; completed: number; failed: number; timeouts: number; totalMs: number
   /** Worker crashes/timeouts have no API duration. totalMs sums known durations only. */
+  /** Public API duration in plan.cases order; null means no worker duration. Admission stays outside the clock. */
+  inputMs?: (number | null)[]
   untimedCalls?: number
   /** New collectors record the boundary explicitly; legacy rows use their prose. */
   boundaryKind?: 'fresh-process' | 'persistent-api'
@@ -56,6 +58,9 @@ export function recordFailure(run: Run, position: number, reason: string) {
 /** Count one measured call on a run: completion, failure counters and reasons, the
  * per-input failure record and the strict-XML diagnostic. Counting rules are unchanged. */
 export function recordOutcome(run: Run, position: number, id: string, value: { outcome: string; ms: number | null; error?: string; invalid?: string; strictXmlInvalid?: string }) {
+  const durations = run.inputMs ??= []
+  if (position !== durations.length || value.ms !== null && (!Number.isFinite(value.ms) || value.ms < 0)) throw Error('DaveBench timing must be finite, nonnegative and recorded in plan order')
+  durations.push(value.ms)
   run.attempted++
   if (value.ms === null) run.untimedCalls = (run.untimedCalls ?? 0) + 1; else run.totalMs += value.ms
   if (value.outcome === 'completed') run.completed++; else run.failed++
