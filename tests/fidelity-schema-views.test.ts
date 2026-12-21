@@ -342,3 +342,35 @@ test("Loom's mindmap maps each node's text and nesting; its ids and shapes stay 
   expect(root.children[0].descr).toBe('Child')
   expect(() => root.nodeId).toThrow('gap')
 })
+
+test('Agentic 0.6 native href is a link value without inventing target, tooltip or callbacks', () => {
+  // Trimmed actual public/production carriers from the exact9dd archive:
+  // docs/evidence/basalt-am06-view-review-2026-12-21/absence-observations.json.
+  for (const href of ['https://example.test', undefined]) {
+    const { hooks } = verdicts()
+    const raw = { kind: 'flowchart', graph: { direction: 'TB', nodes: new Map([['A', { id: 'A', label: 'Alpha', shape: 'rectangle', ...(href !== undefined ? { href } : {}) }]]), edges: [], subgraphs: [], classDefs: new Map(), classAssignments: new Map(), nodeStyles: new Map(), linkStyles: new Map() } }
+    const view = nativeSchemaView('adewale/agentic-mermaid', 'flowchart', raw, { ...hooks, version: '0.6.0' })
+    const vertex = view.getVertices().get('A')
+    expect(vertex.link).toBe(href)
+    expect(vertex.text).toBe('Alpha')
+    expect(() => vertex.linkTarget).toThrow('gap')
+    expect(() => vertex.haveCallback).toThrow('gap')
+    expect(() => vertex.tooltip).toThrow('unsupported')
+  }
+})
+
+test('Agentic href binding leaves other schema versions and malformed encodings unassessed', () => {
+  const raw = (href: unknown) => ({ kind: 'flowchart', graph: { direction: 'TB', nodes: new Map([['A', { id: 'A', label: 'Alpha', shape: 'rectangle', href }]]), edges: [], subgraphs: [], classDefs: new Map(), classAssignments: new Map(), nodeStyles: new Map(), linkStyles: new Map() } })
+  // A new-schema capture cannot establish an old/future schema's optional
+  // field semantics; no version inherits this field review from its name.
+  for (const version of [undefined, '0.5.6', '0.5.7', '0.7.0']) {
+    const { hooks } = verdicts()
+    const vertex = nativeSchemaView('adewale/agentic-mermaid', 'flowchart', raw('https://example.test'), { ...hooks, version }).getVertices().get('A')
+    expect(vertex.text).toBe('Alpha')
+    expect(() => vertex.link).toThrow('gap')
+  }
+  for (const href of [null, 4, { href: 'https://example.test' }]) {
+    const { hooks } = verdicts()
+    expect(() => nativeSchemaView('adewale/agentic-mermaid', 'flowchart', raw(href), { ...hooks, version: '0.6.0' }).getVertices().get('A').link).toThrow('gap')
+  }
+})

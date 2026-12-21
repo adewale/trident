@@ -1821,6 +1821,7 @@ function beautifulGraph(graph, name, keeps, hooks) {
         ...(typeof node.authoredShape === 'string' ? { type: node.authoredShape } : node.shape === 'rectangle' && typeof node.borders === 'string' ? { type: 'rect', props: { borders: node.borders } } : node.shape === 'rectangle' && node.label === id ? { [VERTEX_ABSENT]: { type: ambiguous } } : shape ? { type: shape } : {}),
         classes: classes(id),
         styles: styleStrings(get(graph.nodeStyles, id)),
+        ...(keeps.nativeHref ? { link: node.href === undefined || typeof node.href === 'string' ? node.href : hooks.unavailable('Unreviewed Agentic native node.href encoding') } : {}),
       }]
     }),
     edges: () => {
@@ -1845,7 +1846,7 @@ function beautifulGraph(graph, name, keeps, hooks) {
     subgraphs: () => flat.map(group => ({ ...group, classes: classes(group.id) })),
     direction: directionWord(graph.direction),
     absent: {
-      vertex: { link: `${name}'s graph keeps no click links`, tooltip: `${name}'s graph keeps no tooltips` },
+      vertex: { ...(keeps.nativeHref === undefined ? { link: `${name}'s graph keeps no click links` } : {}), tooltip: `${name}'s graph keeps no tooltips` },
       edge: { ...(keeps.length ? {} : { length: `${name}'s edge model keeps no link length` }), ...(graph.linkStyles instanceof Map ? {} : { style: `${name}'s graph keeps no link styles` }), ...(keeps.markers ? {} : { interpolate: `${name}'s edge model keeps no curve` }), ...(keeps.animate ? {} : { animate: `${name}'s edge model keeps no animation` }) },
       subgraph: { labelType: `${name} keeps a subgraph title's text without recording whether it was written as markdown` },
     },
@@ -1857,7 +1858,10 @@ function beautifulGraph(graph, name, keeps, hooks) {
 }
 flowchartSchema['adewale/agentic-mermaid'] = (raw, hooks) => {
   if (hooks[BASE_ONLY] || !raw.graph) return undefined
-  return { ...beautifulGraph(raw.graph, 'agentic-mermaid', { markers: true, length: true, animate: true, typedFlowchart: raw.kind === 'flowchart' }, hooks), getAccTitle: () => raw.accessibilityTitle ?? '', getAccDescription: () => raw.accessibilityDescription ?? '' }
+  // The exact 0.6 review observed optional href on the public native node.
+  // This field binding does not admit an archive in reviewed-versions.mjs.
+  // Other AM schemas stay unmapped instead of asserting a false absence.
+  return { ...beautifulGraph(raw.graph, 'agentic-mermaid', { markers: true, length: true, animate: true, nativeHref: hooks.version === '0.6.0', typedFlowchart: raw.kind === 'flowchart' }, hooks), getAccTitle: () => raw.accessibilityTitle ?? '', getAccDescription: () => raw.accessibilityDescription ?? '' }
 }
 flowchartSchema['crafter-station/mermaid'] = (raw, hooks) => {
   if (hooks[BASE_ONLY]) return undefined

@@ -1,0 +1,30 @@
+{
+  "artifactIdentical": true,
+  "rows": [
+    {
+      "id": "safe-url",
+      "changedFields": [
+        "viewLink"
+      ]
+    },
+    {
+      "id": "no-url",
+      "changedFields": [
+        "viewLink"
+      ]
+    },
+    {
+      "id": "url-tooltip-target",
+      "changedFields": []
+    },
+    {
+      "id": "callback",
+      "changedFields": []
+    },
+    {
+      "id": "unsafe-url",
+      "changedFields": []
+    }
+  ],
+  "scope": "Only existing schema getter result changes; raw public/native carriers and negative controls remain byte-equivalent as JSON observations."
+}

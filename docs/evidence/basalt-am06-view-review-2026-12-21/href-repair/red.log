@@ -1,0 +1,35 @@
+bun test v1.4.4 (38afee6c8)
+
+tests/fidelity-schema-views.test.ts:
+11 |         log.push('gap: ' + reason)
+12 |         throw Error('gap')
+13 |       },
+14 |       unsupported: (reason: string) => {
+15 |         log.push('unsupported: ' + reason)
+16 |         throw Error('unsupported')
+                                      ^
+error: unsupported
+      at unsupported (/workspace/basalt-lanes/view-review/tests/fidelity-schema-views.test.ts:16:34)
+      at get (/workspace/basalt-lanes/view-review/unified/mermaid-fidelity/view-core.mjs:41:46)
+      at <anonymous> (/workspace/basalt-lanes/view-review/tests/fidelity-schema-views.test.ts:354:12)
+(fail) Agentic 0.6 native href is a link value without inventing target, tooltip or callbacks [1.65ms]
+365 |   // field semantics; no version inherits this field review from its name.
+366 |   for (const version of [undefined, '0.5.6', '0.5.7', '0.7.0']) {
+367 |     const { hooks } = verdicts()
+368 |     const vertex = nativeSchemaView('adewale/agentic-mermaid', 'flowchart', raw('https://example.test'), { ...hooks, version }).getVertices().get('A')
+369 |     expect(vertex.text).toBe('Alpha')
+370 |     expect(() => vertex.link).toThrow('gap')
+                                    ^
+error: expect(received).toThrow(expected)
+
+Expected substring: "gap"
+Received message: "unsupported"
+
+      at <anonymous> (/workspace/basalt-lanes/view-review/tests/fidelity-schema-views.test.ts:370:31)
+(fail) Agentic href binding leaves other schema versions and malformed encodings unassessed [0.41ms]
+
+ 0 pass
+ 20 filtered out
+ 2 fail
+ 2 expect() calls
+Ran 2 tests across 1 file. [43.00ms]
