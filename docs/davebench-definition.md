@@ -141,8 +141,9 @@ bun commands.ts davebench:aa --a A0/results.json --b A1/results.json \
   --project adewale/agentic-mermaid --out FRESH_DIRECTORY
 ```
 
-The report includes both A0 and A1 rows per family, their three run medians,
-the A1/A0 ratio and observed range, plus per-input ranges for detecting a slower
+The report includes both A0 and A1 rows per family using the same median of
+per-input three-run medians as the equal-work tables, plus diagnostic per-run
+family medians, the A1/A0 ratio and observed range, and per-input ranges for detecting a slower
 real diagram. The range is `min(A1)/max(A0)` through `max(A1)/min(A0)` over the
 recorded repeats, an observed spread rather than a statistical confidence
 interval. No ratio is inferred from a zero denominator. Different artifacts,

@@ -30,3 +30,16 @@ test('a changed artifact, runtime, public boundary, planned input, or legacy tim
     expect(() => davebenchAa(collection(0), b, project)).toThrow()
   }
 })
+
+test('A/A uses the same median of per-input repeats as equal-work speed rows', () => {
+  const a: any = collection(0), b: any = collection(0)
+  const c = ['first', 'second', 'third']
+  for (const item of [a, b]) {
+    item.plan = campaignPlan([{ project, format: 'svg', version: '1' }], c, 3, { sources: ['a', 'b', 'c'] })
+    item.corpus = { occurrences: 3, families: ['flowchart', 'flowchart', 'flowchart'] }
+    for (const run of item.runs) { run.attempted = 3; run.completed = 3 }
+  }
+  a.runs[0].inputMs = [1, 1, 100]; a.runs[1].inputMs = [100, 1, 1]; a.runs[2].inputMs = [100, 100, 100]
+  for (const run of b.runs) run.inputMs = [2, 2, 2]
+  expect(davebenchAa(a, b, project).families[0]).toMatchObject({ ratio: 0.02, replicas: [{ replica: 'A0', medianMs: 100 }, { replica: 'A1', medianMs: 2 }] })
+})

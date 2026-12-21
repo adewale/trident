@@ -30,15 +30,16 @@ export function davebenchAa(a0: any, a1: any, project: string) {
   const families = common.flatMap(table => [...new Set(table.rows.map(row => row.family))].map(family => {
     const ids = table.cases.filter(id => a0.corpus.families[a0.plan.cases.indexOf(id)] === family)
     const values = [own[0]!, own[1]!].map(runs => runs.filter(run => run.format === table.format && run.boundary === table.boundary).map(run => ids.length ? median(ids.map(id => run.inputMs![a0.plan.cases.indexOf(id)]!)) : null))
+    const center = ['A0', 'A1'].map(replica => table.rows.find(row => row.project === replica && row.family === family)!.medianMs)
     return { format: table.format, boundary: table.boundary, family, inputs: ids.length,
-      replicas: ['A0', 'A1'].map((replica, index) => ({ replica, version: identities[index].version, medianMs: ids.length ? median(values[index] as number[]) : null, repeatsMs: values[index] })),
-      ...(ids.length ? ratio(values[0] as number[], values[1] as number[]) : { ratio: null, range: null }) }
+      replicas: ['A0', 'A1'].map((replica, index) => ({ replica, version: identities[index].version, medianMs: center[index] ?? null, repeatsMs: values[index] })),
+      ...(ids.length ? { ...ratio(values[0] as number[], values[1] as number[]), ratio: center[0]! > 0 ? center[1]! / center[0]! : null } : { ratio: null, range: null }) }
   }))
   const inputs = common.flatMap(table => table.cases.map(id => {
     const values = [own[0]!, own[1]!].map(runs => runs.filter(run => run.format === table.format && run.boundary === table.boundary).map(run => run.inputMs![a0.plan.cases.indexOf(id)]!))
     return { id, format: table.format, boundary: table.boundary, a0Ms: values[0], a1Ms: values[1], ...ratio(values[0]!, values[1]!) }
   }))
-  return { schema: 'davebench-aa-v1', project, artifactIdentity: identities[0].identity, method: 'Two independent preparations and collections of one artifact. A1/A0 ratio over common successes; observed range is min(A1)/max(A0) through max(A1)/min(A0), not a confidence interval. Zero denominator produces no ratio.', families, inputs }
+  return { schema: 'davebench-aa-v1', project, artifactIdentity: identities[0].identity, method: 'Two independent preparations and collections of one artifact. A1/A0 ratio uses the median of per-input three-run medians on common successes, as the equal-work tables do; observed range is min(A1)/max(A0) through max(A1)/min(A0), not a confidence interval. Zero denominator produces no ratio.', families, inputs }
 }
 
 export function renderDavebenchAa(report: ReturnType<typeof davebenchAa>) {
