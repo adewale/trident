@@ -105,7 +105,7 @@ for (const [label, flag] of [['original9dd', '--prepared']]) {
   // A fresh process uses the production runtime's real parse/carrier selection.
   // These local job paths are replay inputs, not portable artifact attestations.
   writeFileSync(jobFile, JSON.stringify({ reference: resolve(options.get('--reference')), files: [], audit: resolve(out, label + '-audit.jsonl'), target: { tool: 'agentic', project: 'adewale/agentic-mermaid', version: artifact.version, entry: resolve(artifact.root, coreEntry), observationEntry: resolve(artifact.root, rootEntry) } }))
-  const child = spawnSync(process.execPath, [resolve(previousDirectory, 'runtime-probe.mjs'), trident, jobFile, runtimeFile], { encoding: 'utf8', env: process.env })
+  const child = spawnSync(process.execPath, [resolve(import.meta.dirname, 'runtime-probe.mjs'), trident, jobFile, runtimeFile], { encoding: 'utf8', env: process.env })
   if (child.status !== 0) throw Error('Native runtime probe failed: ' + child.stdout + child.stderr)
   console.log(label, child.stdout.trim())
   report.runtime = JSON.parse(gunzipSync(readFileSync(runtimeFile)))

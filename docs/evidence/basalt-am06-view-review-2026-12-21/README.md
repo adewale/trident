@@ -1,5 +1,7 @@
 # Original AM 0.6.0 model review — blocked on a false absence claim
 
+Follow-up: [actual 0.6 selector replay and second absence counterexample](qualification-follow-up.md). The href adapter repair is retained separately; Architecture iconText now independently blocks complete admission. Historical captures below are unchanged.
+
 This checkpoint **does not admit** the archive to reviewed Fidelity views and
 **does not reclassify** any original Fidelity result. It establishes an exact
 native-model comparison and a repairable adapter blocker. The registry, SDK,

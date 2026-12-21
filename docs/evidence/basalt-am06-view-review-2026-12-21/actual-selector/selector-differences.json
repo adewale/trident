@@ -1,0 +1,2351 @@
+{
+  "selectorVersion": "0.6.0",
+  "historicalSelectorVersion": "0.5.7",
+  "samePublicCapture": true,
+  "sameEveryRawCarrier": true,
+  "changedSelectedViews": [
+    {
+      "id": "core:flow5",
+      "before": {
+        "$type": "Object",
+        "entries": [
+          [
+            "getVertices",
+            {
+              "$called": {
+                "$map": [
+                  [
+                    "A",
+                    {
+                      "$type": "Object",
+                      "entries": [
+                        [
+                          "id",
+                          "A"
+                        ],
+                        [
+                          "labelType",
+                          "text"
+                        ],
+                        [
+                          "text",
+                          "Start"
+                        ],
+                        [
+                          "type",
+                          "square"
+                        ],
+                        [
+                          "classes",
+                          {
+                            "$type": "Array",
+                            "entries": []
+                          }
+                        ],
+                        [
+                          "styles",
+                          {
+                            "$type": "Array",
+                            "entries": []
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    "B",
+                    {
+                      "$type": "Object",
+                      "entries": [
+                        [
+                          "id",
+                          "B"
+                        ],
+                        [
+                          "labelType",
+                          "text"
+                        ],
+                        [
+                          "text",
+                          "Check"
+                        ],
+                        [
+                          "type",
+                          "diamond"
+                        ],
+                        [
+                          "classes",
+                          {
+                            "$type": "Array",
+                            "entries": []
+                          }
+                        ],
+                        [
+                          "styles",
+                          {
+                            "$type": "Array",
+                            "entries": []
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    "C",
+                    {
+                      "$type": "Object",
+                      "entries": [
+                        [
+                          "id",
+                          "C"
+                        ],
+                        [
+                          "labelType",
+                          "text"
+                        ],
+                        [
+                          "text",
+                          "Do it"
+                        ],
+                        [
+                          "type",
+                          "square"
+                        ],
+                        [
+                          "classes",
+                          {
+                            "$type": "Array",
+                            "entries": []
+                          }
+                        ],
+                        [
+                          "styles",
+                          {
+                            "$type": "Array",
+                            "entries": []
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    "D",
+                    {
+                      "$type": "Object",
+                      "entries": [
+                        [
+                          "id",
+                          "D"
+                        ],
+                        [
+                          "labelType",
+                          "text"
+                        ],
+                        [
+                          "text",
+                          "Skip"
+                        ],
+                        [
+                          "type",
+                          "square"
+                        ],
+                        [
+                          "classes",
+                          {
+                            "$type": "Array",
+                            "entries": []
+                          }
+                        ],
+                        [
+                          "styles",
+                          {
+                            "$type": "Array",
+                            "entries": []
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    "E",
+                    {
+                      "$type": "Object",
+                      "entries": [
+                        [
+                          "id",
+                          "E"
+                        ],
+                        [
+                          "labelType",
+                          "text"
+                        ],
+                        [
+                          "text",
+                          "End"
+                        ],
+                        [
+                          "type",
+                          "square"
+                        ],
+                        [
+                          "classes",
+                          {
+                            "$type": "Array",
+                            "entries": []
+                          }
+                        ],
+                        [
+                          "styles",
+                          {
+                            "$type": "Array",
+                            "entries": []
+                          }
+                        ]
+                      ]
+                    }
+                  ]
+                ]
+              }
+            }
+          ],
+          [
+            "getEdges",
+            {
+              "$called": {
+                "$type": "Array",
+                "entries": [
+                  [
+                    "0",
+                    {
+                      "$type": "Object",
+                      "entries": [
+                        [
+                          "text",
+                          ""
+                        ],
+                        [
+                          "labelType",
+                          "text"
+                        ],
+                        [
+                          "start",
+                          "A"
+                        ],
+                        [
+                          "end",
+                          "B"
+                        ],
+                        [
+                          "type",
+                          "arrow_point"
+                        ],
+                        [
+                          "stroke",
+                          "normal"
+                        ],
+                        [
+                          "id",
+                          "L_A_B_0"
+                        ],
+                        [
+                          "isUserDefinedId",
+                          false
+                        ],
+                        [
+                          "classes",
+                          {
+                            "$undefined": true
+                          }
+                        ],
+                        [
+                          "length",
+                          1
+                        ],
+                        [
+                          "interpolate",
+                          {
+                            "$undefined": true
+                          }
+                        ],
+                        [
+                          "style",
+                          {
+                            "$undefined": true
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    "1",
+                    {
+                      "$type": "Object",
+                      "entries": [
+                        [
+                          "text",
+                          "yes"
+                        ],
+                        [
+                          "labelType",
+                          "text"
+                        ],
+                        [
+                          "start",
+                          "B"
+                        ],
+                        [
+                          "end",
+                          "C"
+                        ],
+                        [
+                          "type",
+                          "arrow_point"
+                        ],
+                        [
+                          "stroke",
+                          "normal"
+                        ],
+                        [
+                          "id",
+                          "L_B_C_0"
+                        ],
+                        [
+                          "isUserDefinedId",
+                          false
+                        ],
+                        [
+                          "classes",
+                          {
+                            "$undefined": true
+                          }
+                        ],
+                        [
+                          "length",
+                          1
+                        ],
+                        [
+                          "interpolate",
+                          {
+                            "$undefined": true
+                          }
+                        ],
+                        [
+                          "style",
+                          {
+                            "$undefined": true
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    "2",
+                    {
+                      "$type": "Object",
+                      "entries": [
+                        [
+                          "text",
+                          "no"
+                        ],
+                        [
+                          "labelType",
+                          "text"
+                        ],
+                        [
+                          "start",
+                          "B"
+                        ],
+                        [
+                          "end",
+                          "D"
+                        ],
+                        [
+                          "type",
+                          "arrow_point"
+                        ],
+                        [
+                          "stroke",
+                          "normal"
+                        ],
+                        [
+                          "id",
+                          "L_B_D_0"
+                        ],
+                        [
+                          "isUserDefinedId",
+                          false
+                        ],
+                        [
+                          "classes",
+                          {
+                            "$undefined": true
+                          }
+                        ],
+                        [
+                          "length",
+                          1
+                        ],
+                        [
+                          "interpolate",
+                          {
+                            "$undefined": true
+                          }
+                        ],
+                        [
+                          "style",
+                          {
+                            "$undefined": true
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    "3",
+                    {
+                      "$type": "Object",
+                      "entries": [
+                        [
+                          "text",
+                          ""
+                        ],
+                        [
+                          "labelType",
+                          "text"
+                        ],
+                        [
+                          "start",
+                          "C"
+                        ],
+                        [
+                          "end",
+                          "E"
+                        ],
+                        [
+                          "type",
+                          "arrow_point"
+                        ],
+                        [
+                          "stroke",
+                          "normal"
+                        ],
+                        [
+                          "id",
+                          "L_C_E_0"
+                        ],
+                        [
+                          "isUserDefinedId",
+                          false
+                        ],
+                        [
+                          "classes",
+                          {
+                            "$undefined": true
+                          }
+                        ],
+                        [
+                          "length",
+                          1
+                        ],
+                        [
+                          "interpolate",
+                          {
+                            "$undefined": true
+                          }
+                        ],
+                        [
+                          "style",
+                          {
+                            "$undefined": true
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    "4",
+                    {
+                      "$type": "Object",
+                      "entries": [
+                        [
+                          "text",
+                          ""
+                        ],
+                        [
+                          "labelType",
+                          "text"
+                        ],
+                        [
+                          "start",
+                          "D"
+                        ],
+                        [
+                          "end",
+                          "E"
+                        ],
+                        [
+                          "type",
+                          "arrow_point"
+                        ],
+                        [
+                          "stroke",
+                          "normal"
+                        ],
+                        [
+                          "id",
+                          "L_D_E_0"
+                        ],
+                        [
+                          "isUserDefinedId",
+                          false
+                        ],
+                        [
+                          "classes",
+                          {
+                            "$undefined": true
+                          }
+                        ],
+                        [
+                          "length",
+                          1
+                        ],
+                        [
+                          "interpolate",
+                          {
+                            "$undefined": true
+                          }
+                        ],
+                        [
+                          "style",
+                          {
+                            "$undefined": true
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    "defaultInterpolate",
+                    {
+                      "$undefined": true
+                    }
+                  ],
+                  [
+                    "defaultStyle",
+                    {
+                      "$undefined": true
+                    }
+                  ]
+                ]
+              }
+            }
+          ],
+          [
+            "getSubGraphs",
+            {
+              "$called": {
+                "$type": "Array",
+                "entries": []
+              }
+            }
+          ],
+          [
+            "getDirection",
+            {
+              "$called": "TB"
+            }
+          ],
+          [
+            "getClasses",
+            {
+              "$called": {
+                "$map": []
+              }
+            }
+          ],
+          [
+            "getAccTitle",
+            {
+              "$called": ""
+            }
+          ],
+          [
+            "getAccDescription",
+            {
+              "$called": ""
+            }
+          ]
+        ]
+      },
+      "after": {
+        "$type": "Object",
+        "entries": [
+          [
+            "getVertices",
+            {
+              "$called": {
+                "$map": [
+                  [
+                    "A",
+                    {
+                      "$type": "Object",
+                      "entries": [
+                        [
+                          "id",
+                          "A"
+                        ],
+                        [
+                          "labelType",
+                          "text"
+                        ],
+                        [
+                          "text",
+                          "Start"
+                        ],
+                        [
+                          "type",
+                          "square"
+                        ],
+                        [
+                          "classes",
+                          {
+                            "$type": "Array",
+                            "entries": []
+                          }
+                        ],
+                        [
+                          "styles",
+                          {
+                            "$type": "Array",
+                            "entries": []
+                          }
+                        ],
+                        [
+                          "link",
+                          {
+                            "$undefined": true
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    "B",
+                    {
+                      "$type": "Object",
+                      "entries": [
+                        [
+                          "id",
+                          "B"
+                        ],
+                        [
+                          "labelType",
+                          "text"
+                        ],
+                        [
+                          "text",
+                          "Check"
+                        ],
+                        [
+                          "type",
+                          "diamond"
+                        ],
+                        [
+                          "classes",
+                          {
+                            "$type": "Array",
+                            "entries": []
+                          }
+                        ],
+                        [
+                          "styles",
+                          {
+                            "$type": "Array",
+                            "entries": []
+                          }
+                        ],
+                        [
+                          "link",
+                          {
+                            "$undefined": true
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    "C",
+                    {
+                      "$type": "Object",
+                      "entries": [
+                        [
+                          "id",
+                          "C"
+                        ],
+                        [
+                          "labelType",
+                          "text"
+                        ],
+                        [
+                          "text",
+                          "Do it"
+                        ],
+                        [
+                          "type",
+                          "square"
+                        ],
+                        [
+                          "classes",
+                          {
+                            "$type": "Array",
+                            "entries": []
+                          }
+                        ],
+                        [
+                          "styles",
+                          {
+                            "$type": "Array",
+                            "entries": []
+                          }
+                        ],
+                        [
+                          "link",
+                          {
+                            "$undefined": true
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    "D",
+                    {
+                      "$type": "Object",
+                      "entries": [
+                        [
+                          "id",
+                          "D"
+                        ],
+                        [
+                          "labelType",
+                          "text"
+                        ],
+                        [
+                          "text",
+                          "Skip"
+                        ],
+                        [
+                          "type",
+                          "square"
+                        ],
+                        [
+                          "classes",
+                          {
+                            "$type": "Array",
+                            "entries": []
+                          }
+                        ],
+                        [
+                          "styles",
+                          {
+                            "$type": "Array",
+                            "entries": []
+                          }
+                        ],
+                        [
+                          "link",
+                          {
+                            "$undefined": true
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    "E",
+                    {
+                      "$type": "Object",
+                      "entries": [
+                        [
+                          "id",
+                          "E"
+                        ],
+                        [
+                          "labelType",
+                          "text"
+                        ],
+                        [
+                          "text",
+                          "End"
+                        ],
+                        [
+                          "type",
+                          "square"
+                        ],
+                        [
+                          "classes",
+                          {
+                            "$type": "Array",
+                            "entries": []
+                          }
+                        ],
+                        [
+                          "styles",
+                          {
+                            "$type": "Array",
+                            "entries": []
+                          }
+                        ],
+                        [
+                          "link",
+                          {
+                            "$undefined": true
+                          }
+                        ]
+                      ]
+                    }
+                  ]
+                ]
+              }
+            }
+          ],
+          [
+            "getEdges",
+            {
+              "$called": {
+                "$type": "Array",
+                "entries": [
+                  [
+                    "0",
+                    {
+                      "$type": "Object",
+                      "entries": [
+                        [
+                          "text",
+                          ""
+                        ],
+                        [
+                          "labelType",
+                          "text"
+                        ],
+                        [
+                          "start",
+                          "A"
+                        ],
+                        [
+                          "end",
+                          "B"
+                        ],
+                        [
+                          "type",
+                          "arrow_point"
+                        ],
+                        [
+                          "stroke",
+                          "normal"
+                        ],
+                        [
+                          "id",
+                          "L_A_B_0"
+                        ],
+                        [
+                          "isUserDefinedId",
+                          false
+                        ],
+                        [
+                          "classes",
+                          {
+                            "$undefined": true
+                          }
+                        ],
+                        [
+                          "length",
+                          1
+                        ],
+                        [
+                          "interpolate",
+                          {
+                            "$undefined": true
+                          }
+                        ],
+                        [
+                          "style",
+                          {
+                            "$undefined": true
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    "1",
+                    {
+                      "$type": "Object",
+                      "entries": [
+                        [
+                          "text",
+                          "yes"
+                        ],
+                        [
+                          "labelType",
+                          "text"
+                        ],
+                        [
+                          "start",
+                          "B"
+                        ],
+                        [
+                          "end",
+                          "C"
+                        ],
+                        [
+                          "type",
+                          "arrow_point"
+                        ],
+                        [
+                          "stroke",
+                          "normal"
+                        ],
+                        [
+                          "id",
+                          "L_B_C_0"
+                        ],
+                        [
+                          "isUserDefinedId",
+                          false
+                        ],
+                        [
+                          "classes",
+                          {
+                            "$undefined": true
+                          }
+                        ],
+                        [
+                          "length",
+                          1
+                        ],
+                        [
+                          "interpolate",
+                          {
+                            "$undefined": true
+                          }
+                        ],
+                        [
+                          "style",
+                          {
+                            "$undefined": true
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    "2",
+                    {
+                      "$type": "Object",
+                      "entries": [
+                        [
+                          "text",
+                          "no"
+                        ],
+                        [
+                          "labelType",
+                          "text"
+                        ],
+                        [
+                          "start",
+                          "B"
+                        ],
+                        [
+                          "end",
+                          "D"
+                        ],
+                        [
+                          "type",
+                          "arrow_point"
+                        ],
+                        [
+                          "stroke",
+                          "normal"
+                        ],
+                        [
+                          "id",
+                          "L_B_D_0"
+                        ],
+                        [
+                          "isUserDefinedId",
+                          false
+                        ],
+                        [
+                          "classes",
+                          {
+                            "$undefined": true
+                          }
+                        ],
+                        [
+                          "length",
+                          1
+                        ],
+                        [
+                          "interpolate",
+                          {
+                            "$undefined": true
+                          }
+                        ],
+                        [
+                          "style",
+                          {
+                            "$undefined": true
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    "3",
+                    {
+                      "$type": "Object",
+                      "entries": [
+                        [
+                          "text",
+                          ""
+                        ],
+                        [
+                          "labelType",
+                          "text"
+                        ],
+                        [
+                          "start",
+                          "C"
+                        ],
+                        [
+                          "end",
+                          "E"
+                        ],
+                        [
+                          "type",
+                          "arrow_point"
+                        ],
+                        [
+                          "stroke",
+                          "normal"
+                        ],
+                        [
+                          "id",
+                          "L_C_E_0"
+                        ],
+                        [
+                          "isUserDefinedId",
+                          false
+                        ],
+                        [
+                          "classes",
+                          {
+                            "$undefined": true
+                          }
+                        ],
+                        [
+                          "length",
+                          1
+                        ],
+                        [
+                          "interpolate",
+                          {
+                            "$undefined": true
+                          }
+                        ],
+                        [
+                          "style",
+                          {
+                            "$undefined": true
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    "4",
+                    {
+                      "$type": "Object",
+                      "entries": [
+                        [
+                          "text",
+                          ""
+                        ],
+                        [
+                          "labelType",
+                          "text"
+                        ],
+                        [
+                          "start",
+                          "D"
+                        ],
+                        [
+                          "end",
+                          "E"
+                        ],
+                        [
+                          "type",
+                          "arrow_point"
+                        ],
+                        [
+                          "stroke",
+                          "normal"
+                        ],
+                        [
+                          "id",
+                          "L_D_E_0"
+                        ],
+                        [
+                          "isUserDefinedId",
+                          false
+                        ],
+                        [
+                          "classes",
+                          {
+                            "$undefined": true
+                          }
+                        ],
+                        [
+                          "length",
+                          1
+                        ],
+                        [
+                          "interpolate",
+                          {
+                            "$undefined": true
+                          }
+                        ],
+                        [
+                          "style",
+                          {
+                            "$undefined": true
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    "defaultInterpolate",
+                    {
+                      "$undefined": true
+                    }
+                  ],
+                  [
+                    "defaultStyle",
+                    {
+                      "$undefined": true
+                    }
+                  ]
+                ]
+              }
+            }
+          ],
+          [
+            "getSubGraphs",
+            {
+              "$called": {
+                "$type": "Array",
+                "entries": []
+              }
+            }
+          ],
+          [
+            "getDirection",
+            {
+              "$called": "TB"
+            }
+          ],
+          [
+            "getClasses",
+            {
+              "$called": {
+                "$map": []
+              }
+            }
+          ],
+          [
+            "getAccTitle",
+            {
+              "$called": ""
+            }
+          ],
+          [
+            "getAccDescription",
+            {
+              "$called": ""
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "review:flow-edge-unset-step",
+      "before": {
+        "$type": "Object",
+        "entries": [
+          [
+            "getVertices",
+            {
+              "$called": {
+                "$map": [
+                  [
+                    "a",
+                    {
+                      "$type": "Object",
+                      "entries": [
+                        [
+                          "id",
+                          "a"
+                        ],
+                        [
+                          "labelType",
+                          "text"
+                        ],
+                        [
+                          "text",
+                          "a"
+                        ],
+                        [
+                          "classes",
+                          {
+                            "$type": "Array",
+                            "entries": []
+                          }
+                        ],
+                        [
+                          "styles",
+                          {
+                            "$type": "Array",
+                            "entries": []
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    "b",
+                    {
+                      "$type": "Object",
+                      "entries": [
+                        [
+                          "id",
+                          "b"
+                        ],
+                        [
+                          "labelType",
+                          "text"
+                        ],
+                        [
+                          "text",
+                          "b"
+                        ],
+                        [
+                          "classes",
+                          {
+                            "$type": "Array",
+                            "entries": []
+                          }
+                        ],
+                        [
+                          "styles",
+                          {
+                            "$type": "Array",
+                            "entries": []
+                          }
+                        ]
+                      ]
+                    }
+                  ]
+                ]
+              }
+            }
+          ],
+          [
+            "getEdges",
+            {
+              "$called": {
+                "$type": "Array",
+                "entries": [
+                  [
+                    "0",
+                    {
+                      "$type": "Object",
+                      "entries": [
+                        [
+                          "text",
+                          ""
+                        ],
+                        [
+                          "labelType",
+                          "text"
+                        ],
+                        [
+                          "start",
+                          "a"
+                        ],
+                        [
+                          "end",
+                          "b"
+                        ],
+                        [
+                          "type",
+                          "arrow_point"
+                        ],
+                        [
+                          "stroke",
+                          "normal"
+                        ],
+                        [
+                          "id",
+                          "e1"
+                        ],
+                        [
+                          "isUserDefinedId",
+                          true
+                        ],
+                        [
+                          "classes",
+                          {
+                            "$undefined": true
+                          }
+                        ],
+                        [
+                          "length",
+                          1
+                        ],
+                        [
+                          "interpolate",
+                          {
+                            "$undefined": true
+                          }
+                        ],
+                        [
+                          "style",
+                          {
+                            "$undefined": true
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    "defaultInterpolate",
+                    {
+                      "$undefined": true
+                    }
+                  ],
+                  [
+                    "defaultStyle",
+                    {
+                      "$undefined": true
+                    }
+                  ]
+                ]
+              }
+            }
+          ],
+          [
+            "getSubGraphs",
+            {
+              "$called": {
+                "$type": "Array",
+                "entries": []
+              }
+            }
+          ],
+          [
+            "getDirection",
+            {
+              "$called": "TB"
+            }
+          ],
+          [
+            "getClasses",
+            {
+              "$called": {
+                "$map": []
+              }
+            }
+          ],
+          [
+            "getAccTitle",
+            {
+              "$called": ""
+            }
+          ],
+          [
+            "getAccDescription",
+            {
+              "$called": ""
+            }
+          ]
+        ]
+      },
+      "after": {
+        "$type": "Object",
+        "entries": [
+          [
+            "getVertices",
+            {
+              "$called": {
+                "$map": [
+                  [
+                    "a",
+                    {
+                      "$type": "Object",
+                      "entries": [
+                        [
+                          "id",
+                          "a"
+                        ],
+                        [
+                          "labelType",
+                          "text"
+                        ],
+                        [
+                          "text",
+                          "a"
+                        ],
+                        [
+                          "classes",
+                          {
+                            "$type": "Array",
+                            "entries": []
+                          }
+                        ],
+                        [
+                          "styles",
+                          {
+                            "$type": "Array",
+                            "entries": []
+                          }
+                        ],
+                        [
+                          "link",
+                          {
+                            "$undefined": true
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    "b",
+                    {
+                      "$type": "Object",
+                      "entries": [
+                        [
+                          "id",
+                          "b"
+                        ],
+                        [
+                          "labelType",
+                          "text"
+                        ],
+                        [
+                          "text",
+                          "b"
+                        ],
+                        [
+                          "classes",
+                          {
+                            "$type": "Array",
+                            "entries": []
+                          }
+                        ],
+                        [
+                          "styles",
+                          {
+                            "$type": "Array",
+                            "entries": []
+                          }
+                        ],
+                        [
+                          "link",
+                          {
+                            "$undefined": true
+                          }
+                        ]
+                      ]
+                    }
+                  ]
+                ]
+              }
+            }
+          ],
+          [
+            "getEdges",
+            {
+              "$called": {
+                "$type": "Array",
+                "entries": [
+                  [
+                    "0",
+                    {
+                      "$type": "Object",
+                      "entries": [
+                        [
+                          "text",
+                          ""
+                        ],
+                        [
+                          "labelType",
+                          "text"
+                        ],
+                        [
+                          "start",
+                          "a"
+                        ],
+                        [
+                          "end",
+                          "b"
+                        ],
+                        [
+                          "type",
+                          "arrow_point"
+                        ],
+                        [
+                          "stroke",
+                          "normal"
+                        ],
+                        [
+                          "id",
+                          "e1"
+                        ],
+                        [
+                          "isUserDefinedId",
+                          true
+                        ],
+                        [
+                          "classes",
+                          {
+                            "$undefined": true
+                          }
+                        ],
+                        [
+                          "length",
+                          1
+                        ],
+                        [
+                          "interpolate",
+                          {
+                            "$undefined": true
+                          }
+                        ],
+                        [
+                          "style",
+                          {
+                            "$undefined": true
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    "defaultInterpolate",
+                    {
+                      "$undefined": true
+                    }
+                  ],
+                  [
+                    "defaultStyle",
+                    {
+                      "$undefined": true
+                    }
+                  ]
+                ]
+              }
+            }
+          ],
+          [
+            "getSubGraphs",
+            {
+              "$called": {
+                "$type": "Array",
+                "entries": []
+              }
+            }
+          ],
+          [
+            "getDirection",
+            {
+              "$called": "TB"
+            }
+          ],
+          [
+            "getClasses",
+            {
+              "$called": {
+                "$map": []
+              }
+            }
+          ],
+          [
+            "getAccTitle",
+            {
+              "$called": ""
+            }
+          ],
+          [
+            "getAccDescription",
+            {
+              "$called": ""
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "review:flow-dropped",
+      "before": {
+        "$type": "Object",
+        "entries": [
+          [
+            "getVertices",
+            {
+              "$called": {
+                "$map": [
+                  [
+                    "a",
+                    {
+                      "$type": "Object",
+                      "entries": [
+                        [
+                          "id",
+                          "a"
+                        ],
+                        [
+                          "labelType",
+                          "text"
+                        ],
+                        [
+                          "text",
+                          "a"
+                        ],
+                        [
+                          "classes",
+                          {
+                            "$type": "Array",
+                            "entries": []
+                          }
+                        ],
+                        [
+                          "styles",
+                          {
+                            "$type": "Array",
+                            "entries": []
+                          }
+                        ]
+                      ]
+                    }
+                  ]
+                ]
+              }
+            }
+          ],
+          [
+            "getEdges",
+            {
+              "$called": {
+                "$type": "Array",
+                "entries": [
+                  [
+                    "defaultInterpolate",
+                    {
+                      "$undefined": true
+                    }
+                  ],
+                  [
+                    "defaultStyle",
+                    {
+                      "$undefined": true
+                    }
+                  ]
+                ]
+              }
+            }
+          ],
+          [
+            "getSubGraphs",
+            {
+              "$called": {
+                "$type": "Array",
+                "entries": [
+                  [
+                    "0",
+                    {
+                      "$type": "Object",
+                      "entries": [
+                        [
+                          "id",
+                          "one"
+                        ],
+                        [
+                          "title",
+                          "one"
+                        ],
+                        [
+                          "nodes",
+                          {
+                            "$type": "Array",
+                            "entries": [
+                              [
+                                "0",
+                                "a"
+                              ]
+                            ]
+                          }
+                        ],
+                        [
+                          "dir",
+                          {
+                            "$undefined": true
+                          }
+                        ],
+                        [
+                          "classes",
+                          {
+                            "$type": "Array",
+                            "entries": []
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    "1",
+                    {
+                      "$type": "Object",
+                      "entries": [
+                        [
+                          "id",
+                          "two"
+                        ],
+                        [
+                          "title",
+                          "two"
+                        ],
+                        [
+                          "nodes",
+                          {
+                            "$type": "Array",
+                            "entries": []
+                          }
+                        ],
+                        [
+                          "dir",
+                          {
+                            "$undefined": true
+                          }
+                        ],
+                        [
+                          "classes",
+                          {
+                            "$type": "Array",
+                            "entries": []
+                          }
+                        ]
+                      ]
+                    }
+                  ]
+                ]
+              }
+            }
+          ],
+          [
+            "getDirection",
+            {
+              "$called": "LR"
+            }
+          ],
+          [
+            "getClasses",
+            {
+              "$called": {
+                "$map": []
+              }
+            }
+          ],
+          [
+            "getAccTitle",
+            {
+              "$called": ""
+            }
+          ],
+          [
+            "getAccDescription",
+            {
+              "$called": ""
+            }
+          ]
+        ]
+      },
+      "after": {
+        "$type": "Object",
+        "entries": [
+          [
+            "getVertices",
+            {
+              "$called": {
+                "$map": [
+                  [
+                    "a",
+                    {
+                      "$type": "Object",
+                      "entries": [
+                        [
+                          "id",
+                          "a"
+                        ],
+                        [
+                          "labelType",
+                          "text"
+                        ],
+                        [
+                          "text",
+                          "a"
+                        ],
+                        [
+                          "classes",
+                          {
+                            "$type": "Array",
+                            "entries": []
+                          }
+                        ],
+                        [
+                          "styles",
+                          {
+                            "$type": "Array",
+                            "entries": []
+                          }
+                        ],
+                        [
+                          "link",
+                          {
+                            "$undefined": true
+                          }
+                        ]
+                      ]
+                    }
+                  ]
+                ]
+              }
+            }
+          ],
+          [
+            "getEdges",
+            {
+              "$called": {
+                "$type": "Array",
+                "entries": [
+                  [
+                    "defaultInterpolate",
+                    {
+                      "$undefined": true
+                    }
+                  ],
+                  [
+                    "defaultStyle",
+                    {
+                      "$undefined": true
+                    }
+                  ]
+                ]
+              }
+            }
+          ],
+          [
+            "getSubGraphs",
+            {
+              "$called": {
+                "$type": "Array",
+                "entries": [
+                  [
+                    "0",
+                    {
+                      "$type": "Object",
+                      "entries": [
+                        [
+                          "id",
+                          "one"
+                        ],
+                        [
+                          "title",
+                          "one"
+                        ],
+                        [
+                          "nodes",
+                          {
+                            "$type": "Array",
+                            "entries": [
+                              [
+                                "0",
+                                "a"
+                              ]
+                            ]
+                          }
+                        ],
+                        [
+                          "dir",
+                          {
+                            "$undefined": true
+                          }
+                        ],
+                        [
+                          "classes",
+                          {
+                            "$type": "Array",
+                            "entries": []
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    "1",
+                    {
+                      "$type": "Object",
+                      "entries": [
+                        [
+                          "id",
+                          "two"
+                        ],
+                        [
+                          "title",
+                          "two"
+                        ],
+                        [
+                          "nodes",
+                          {
+                            "$type": "Array",
+                            "entries": []
+                          }
+                        ],
+                        [
+                          "dir",
+                          {
+                            "$undefined": true
+                          }
+                        ],
+                        [
+                          "classes",
+                          {
+                            "$type": "Array",
+                            "entries": []
+                          }
+                        ]
+                      ]
+                    }
+                  ]
+                ]
+              }
+            }
+          ],
+          [
+            "getDirection",
+            {
+              "$called": "LR"
+            }
+          ],
+          [
+            "getClasses",
+            {
+              "$called": {
+                "$map": []
+              }
+            }
+          ],
+          [
+            "getAccTitle",
+            {
+              "$called": ""
+            }
+          ],
+          [
+            "getAccDescription",
+            {
+              "$called": ""
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "review:flow-no-dropped",
+      "before": {
+        "$type": "Object",
+        "entries": [
+          [
+            "getVertices",
+            {
+              "$called": {
+                "$map": [
+                  [
+                    "a",
+                    {
+                      "$type": "Object",
+                      "entries": [
+                        [
+                          "id",
+                          "a"
+                        ],
+                        [
+                          "labelType",
+                          "text"
+                        ],
+                        [
+                          "text",
+                          "a"
+                        ],
+                        [
+                          "classes",
+                          {
+                            "$type": "Array",
+                            "entries": []
+                          }
+                        ],
+                        [
+                          "styles",
+                          {
+                            "$type": "Array",
+                            "entries": []
+                          }
+                        ]
+                      ]
+                    }
+                  ]
+                ]
+              }
+            }
+          ],
+          [
+            "getEdges",
+            {
+              "$called": {
+                "$type": "Array",
+                "entries": [
+                  [
+                    "defaultInterpolate",
+                    {
+                      "$undefined": true
+                    }
+                  ],
+                  [
+                    "defaultStyle",
+                    {
+                      "$undefined": true
+                    }
+                  ]
+                ]
+              }
+            }
+          ],
+          [
+            "getSubGraphs",
+            {
+              "$called": {
+                "$type": "Array",
+                "entries": [
+                  [
+                    "0",
+                    {
+                      "$type": "Object",
+                      "entries": [
+                        [
+                          "id",
+                          "one"
+                        ],
+                        [
+                          "title",
+                          "one"
+                        ],
+                        [
+                          "nodes",
+                          {
+                            "$type": "Array",
+                            "entries": [
+                              [
+                                "0",
+                                "a"
+                              ]
+                            ]
+                          }
+                        ],
+                        [
+                          "dir",
+                          {
+                            "$undefined": true
+                          }
+                        ],
+                        [
+                          "classes",
+                          {
+                            "$type": "Array",
+                            "entries": []
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    "1",
+                    {
+                      "$type": "Object",
+                      "entries": [
+                        [
+                          "id",
+                          "two"
+                        ],
+                        [
+                          "title",
+                          "two"
+                        ],
+                        [
+                          "nodes",
+                          {
+                            "$type": "Array",
+                            "entries": []
+                          }
+                        ],
+                        [
+                          "dir",
+                          {
+                            "$undefined": true
+                          }
+                        ],
+                        [
+                          "classes",
+                          {
+                            "$type": "Array",
+                            "entries": []
+                          }
+                        ]
+                      ]
+                    }
+                  ]
+                ]
+              }
+            }
+          ],
+          [
+            "getDirection",
+            {
+              "$called": "LR"
+            }
+          ],
+          [
+            "getClasses",
+            {
+              "$called": {
+                "$map": []
+              }
+            }
+          ],
+          [
+            "getAccTitle",
+            {
+              "$called": ""
+            }
+          ],
+          [
+            "getAccDescription",
+            {
+              "$called": ""
+            }
+          ]
+        ]
+      },
+      "after": {
+        "$type": "Object",
+        "entries": [
+          [
+            "getVertices",
+            {
+              "$called": {
+                "$map": [
+                  [
+                    "a",
+                    {
+                      "$type": "Object",
+                      "entries": [
+                        [
+                          "id",
+                          "a"
+                        ],
+                        [
+                          "labelType",
+                          "text"
+                        ],
+                        [
+                          "text",
+                          "a"
+                        ],
+                        [
+                          "classes",
+                          {
+                            "$type": "Array",
+                            "entries": []
+                          }
+                        ],
+                        [
+                          "styles",
+                          {
+                            "$type": "Array",
+                            "entries": []
+                          }
+                        ],
+                        [
+                          "link",
+                          {
+                            "$undefined": true
+                          }
+                        ]
+                      ]
+                    }
+                  ]
+                ]
+              }
+            }
+          ],
+          [
+            "getEdges",
+            {
+              "$called": {
+                "$type": "Array",
+                "entries": [
+                  [
+                    "defaultInterpolate",
+                    {
+                      "$undefined": true
+                    }
+                  ],
+                  [
+                    "defaultStyle",
+                    {
+                      "$undefined": true
+                    }
+                  ]
+                ]
+              }
+            }
+          ],
+          [
+            "getSubGraphs",
+            {
+              "$called": {
+                "$type": "Array",
+                "entries": [
+                  [
+                    "0",
+                    {
+                      "$type": "Object",
+                      "entries": [
+                        [
+                          "id",
+                          "one"
+                        ],
+                        [
+                          "title",
+                          "one"
+                        ],
+                        [
+                          "nodes",
+                          {
+                            "$type": "Array",
+                            "entries": [
+                              [
+                                "0",
+                                "a"
+                              ]
+                            ]
+                          }
+                        ],
+                        [
+                          "dir",
+                          {
+                            "$undefined": true
+                          }
+                        ],
+                        [
+                          "classes",
+                          {
+                            "$type": "Array",
+                            "entries": []
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    "1",
+                    {
+                      "$type": "Object",
+                      "entries": [
+                        [
+                          "id",
+                          "two"
+                        ],
+                        [
+                          "title",
+                          "two"
+                        ],
+                        [
+                          "nodes",
+                          {
+                            "$type": "Array",
+                            "entries": []
+                          }
+                        ],
+                        [
+                          "dir",
+                          {
+                            "$undefined": true
+                          }
+                        ],
+                        [
+                          "classes",
+                          {
+                            "$type": "Array",
+                            "entries": []
+                          }
+                        ]
+                      ]
+                    }
+                  ]
+                ]
+              }
+            }
+          ],
+          [
+            "getDirection",
+            {
+              "$called": "LR"
+            }
+          ],
+          [
+            "getClasses",
+            {
+              "$called": {
+                "$map": []
+              }
+            }
+          ],
+          [
+            "getAccTitle",
+            {
+              "$called": ""
+            }
+          ],
+          [
+            "getAccDescription",
+            {
+              "$called": ""
+            }
+          ]
+        ]
+      }
+    }
+  ],
+  "interpretation": "The four selected Flowchart views now contain own link:undefined from the reviewed href binding. Historical captures are preserved. No absent URL is reconstructed."
+}
