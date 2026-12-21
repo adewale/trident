@@ -25,4 +25,4 @@ bun commands.ts results:snapshot --check
 Superseded collections and the legacy results snapshot remain in Git history.
 
 [Basalt baseline](basalt/README.md) retains separate, explicitly partial Node SVG
-and Chromium SVG/PNG campaigns for the proposed pipeline. It does not replace the release leagues.
+and Chromium SVG/PNG and public terminal campaigns for the proposed pipeline. It does not replace the release leagues.

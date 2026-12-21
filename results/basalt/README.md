@@ -1,10 +1,10 @@
-# Basalt baseline — Node and Chromium collections
+# Basalt baseline — rendering collections
 
 **Partial baseline.** This is the original pipeline before Basalt implementation,
 not a Basalt speedup or a replacement for the current release leagues.
-Terminal, Drawing Correctness, Fidelity, cold start, payload, heap and edit
-measurements remain uncollected for this candidate. Node SVG and Chromium
-SVG/converted PNG are retained as separate boundaries. G5–G8 and
+Drawing Correctness, Fidelity, cold start, payload, heap and edit measurements
+remain unqualified for this candidate. Node SVG, Chromium SVG/converted PNG
+and public terminal output are retained as separate boundaries. G5–G8 and
 family cutover readiness are not established.
 
 Node collector: clean detached Trident
@@ -161,3 +161,56 @@ this collection independently of the Node files. The equal-work panels are
 recomputed with `davebenchCommonSuccess` over the respective compared project
 set. `davebench:aa` replays calibration after decompression without invoking any
 renderer. The current release league files remain unchanged.
+
+
+## Public terminal output
+
+The four-entry A0 collection ran 11:50:09–11:51:26 UTC on 21 December 2026;
+the original-AM A1 ran 11:51:38–11:52:20 UTC. Collector and reader were clean
+Trident `180b0f0`. All 15 runs completed without timeouts or blocked lanes.
+The four public bindings use persistent Node 24.19.0 workers. Same 1,342 raw
+documentation occurrences, first 30 warmups, three repeats and post-clock
+terminal admission; 1,338 occurrences are accepted by the pinned source oracle.
+
+Counts below were identical in all three repeats:
+
+| Entry | Artifact | Raw completed / 1342 | Accepted completed / 1338 |
+|---|---|---:|---:|
+| Original Agentic Mermaid | `9dd3e4736`, package 0.6.0 | 1334 | 1334 |
+| Mermaid 13 | 13.0.0 | 1338 | 1338 |
+| Beautiful Mermaid | 1.1.3 | 513 | 511 |
+| Zombie Mermaid | 5.18.0 | 1120 | 1118 |
+| Mermaid 12 | 12.3.0 | n/a | n/a |
+| Pele | 1.13.0 | n/a | n/a |
+
+Mermaid 12 and Pele declare no public terminal binding for this collection;
+they were not passed to the terminal collector. Missing bindings remain n/a.
+
+- [Four-entry family panel](terminal-four-entries.md): 505 common-success
+  inputs across all three runs of the four projects. The terminal common set
+  is separate from either graphical common set, even where counts coincide.
+- [AM / Mermaid 13 supplementary panel](terminal-am-mermaid13-common.md):
+  1,334 common-success inputs, 33 families; `other` is n/a.
+- [Terminal A/A calibration](terminal-aa.md): independent preparations and
+  captures of the same original-AM bytes. Actual selected worker runtimes,
+  source plan, public invocation and controller environment match.
+
+Flowchart A1/A0 is 0.9173 with observed envelope 0.6052–1.3512. This is a
+noise measurement over the same estimator, not a Basalt speedup or a confidence
+interval. The per-input and per-run values are retained. No timing collection
+was repeated to seek a better number.
+
+```sh
+bun commands.ts davebench:terminal --catalog FROZEN_CATALOG \
+  --prepared A0/community-prepared.json --upstream PINNED_MERMAID_CHECKOUT \
+  --projects adewale/agentic-mermaid,mermaid-js/mermaid@13,lukilabs/beautiful-mermaid,dfadler/zombie-mermaid \
+  --out FRESH_A0_DIRECTORY
+bun commands.ts davebench:terminal --catalog FROZEN_CATALOG \
+  --prepared A1/community-prepared.json --upstream PINNED_MERMAID_CHECKOUT \
+  --projects adewale/agentic-mermaid --out FRESH_A1_DIRECTORY
+```
+
+`terminal-a0.json.gz`, `terminal-a1.json.gz` and `terminal-aa.json.gz` decode
+with standard gzip; replay A/A with `davebench:aa` without rendering. The
+source/output obligations and drawing correspondence still require the separate
+functional collections; these timings alone do not establish G2 or G5.
