@@ -48,3 +48,17 @@ test('a local Siren archive is reviewed only at the verified digest and matching
   expect(unreviewedViewGap('adewale/siren', pkg.version, commit, undefined, digest)).toContain('not reviewed')
   expect(unreviewedViewGap('adewale/siren', pkg.version, commit)).toContain('not reviewed')
 })
+
+test('Siren gitGraph observations retain Map identity, commit data and branch lane order', () => {
+  const head = { id: 'c', seq: 7, type: 0 }
+  const raw = {
+    commits: new Map([['c', head]]), branches: new Map([['main', 'c'], ['feature', null]]),
+    lanes: ['feature', 'main'], currentBranch: 'main', head, direction: 'TB',
+  }
+  const reject = (reason: string) => { throw Error(reason) }
+  const view = projectPublicDatabase('siren', 'gitgraph', raw, reject, reject, 'adewale/siren', pkg.version)
+  expect(view.getCommits()).toBe(raw.commits)
+  expect(view.getBranches()).toBe(raw.branches)
+  expect(view.getHead()).toBe(head)
+  expect(view.getBranchesAsObjArray()).toEqual([{ name: 'feature' }, { name: 'main' }])
+})
