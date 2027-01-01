@@ -229,3 +229,18 @@ test('sanitized SVG control labels use complete visible paint evidence and keep 
     expect((await assessSvgLabels(example, page, missingOther)).status).toBe('incorrect')
   } finally { await page.close(); await browser.close() }
 })
+
+test('later text can obscure an earlier caption even with both DOM labels present', async () => {
+  const browser = await chromium.launch({ headless: true, executablePath: defaultChromium(chromium) })
+  try {
+    const page = await browser.newPage()
+    const input = { ...flow, source: 'flowchart LR\nA -->|retry 1| A\nA -->|retry 2| A', expected: { labels: ['retry 1', 'retry 2'] } }
+    for (const [y, expected] of [[30, 'unknown'], [72, 'correct']] as const) {
+      const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="220" height="100"><g stroke="white" stroke-width="5" paint-order="stroke"><text x="20" y="30">retry 1</text><text x="20" y="' + y + '">retry 2</text></g></svg>'
+      await page.setContent(svg)
+      const result = await assessSvgLabels(input, page, svg)
+      expect(result.status).toBe(expected)
+      if (expected === 'unknown') expect(result.evidence?.checks.find(c => c.criterion === 'unclipped-authored-labels')?.status).toBe('unavailable')
+    }
+  } finally { await browser.close() }
+})
