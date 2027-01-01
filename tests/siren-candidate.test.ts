@@ -41,12 +41,19 @@ test('Siren projects only its own supplied model and cannot inherit Pele archive
 })
 
 test('a local Siren archive is reviewed only at the verified digest and matching source revision', () => {
-  const sha = 'e23be98c5f0e2c051a3c30d5ab095e56c75402ec451bc9de23a61be1fef1614b'
-  const commit = '9134a70d9b19d9623b2e4f630064312d4d40022c'
-  expect(unreviewedViewGap('adewale/siren', pkg.version, commit, undefined, sha)).toBeUndefined()
-  expect(unreviewedViewGap('adewale/siren', pkg.version, revision, undefined, sha)).toContain('not reviewed')
-  expect(unreviewedViewGap('adewale/siren', pkg.version, commit, undefined, digest)).toContain('not reviewed')
-  expect(unreviewedViewGap('adewale/siren', pkg.version, commit)).toContain('not reviewed')
+  const archived = [
+    ['9134a70d9b19d9623b2e4f630064312d4d40022c', 'e23be98c5f0e2c051a3c30d5ab095e56c75402ec451bc9de23a61be1fef1614b'],
+    ['0711abfa2145df35a96c5cb02c936ec080789085', 'ad3ac55594df2f34fb828465f27a8a461e5c170aa1832e9d7fbbd6e460f3485d'],
+  ] as const
+  for (const [commit, sha] of archived) {
+    expect(unreviewedViewGap('adewale/siren', pkg.version, commit, undefined, sha)).toBeUndefined()
+    expect(unreviewedViewGap('adewale/siren', pkg.version, revision, undefined, sha)).toContain('not reviewed')
+    expect(unreviewedViewGap('adewale/siren', pkg.version, commit, undefined, digest)).toContain('not reviewed')
+    expect(unreviewedViewGap('adewale/siren', pkg.version, commit)).toContain('not reviewed')
+    for (const [other] of archived) {
+      if (other !== commit) expect(unreviewedViewGap('adewale/siren', pkg.version, other, undefined, sha)).toContain('not reviewed')
+    }
+  }
 })
 
 test('Siren gitGraph observations retain Map identity, commit data and branch lane order', () => {
