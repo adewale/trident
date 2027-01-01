@@ -21,6 +21,17 @@
 // Versions of the 0.3.0 release (results/release/mermaid-fidelity.json) are the ones the
 // views were written and audited against. Later versions record their review below.
 export const REVIEWED_VIEW_VERSIONS = {
+  'adewale/siren': {
+    '0.1.0-dev.0': {
+      note: 'Siren shares the published 1.13.0 model grammar. Only the verified local archive below is reviewed.',
+      archives: {
+        '1d57661f1c3f932cf8cc2bb91061815156969a21a6f75e16728b2fae775660e8': {
+          revision: 'b863686c61850053848e9072d712d45ca3f72c5e',
+          note: 'All 33 families checked with Siren tests/models.mjs. Structural field comparison includes Maps, Sets, dates and undefined across 5,790 inputs and checks matching parser rejections.',
+        },
+      },
+    },
+  },
   'Dicklesworthstone/frankenmermaid': {
     "0.7.0": {"note": "2026-11-29: All 1,084 successful IRs compared with reviewed 0.5.0: 813 identical, no removed paths or field type changes. New native kanban_meta.cards indexed by node provides ticket/priority/assigned; sequence edges.extras.sequence_central_connection provides to/from/both. Both are now bound without source reconstruction. Remaining changes are source spans, diagnostics, style provenance, host configuration and a gantt duration variant the view does not consume. Evidence: docs/evidence/parser-version-review-2026-11-29/review.json.", "revisions": {"8008746f7164fb5aa79a0eb259bfc488915d5b40": "the exact source artifact reviewed above"}},
     '0.4.0': 'views written against the 0.4.0 IR',

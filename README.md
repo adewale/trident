@@ -350,7 +350,7 @@ Bindings accept dotted public export paths, an optional JSON `options` argument 
 ```sh
 RUN=$(mktemp -d)
 REV=$(git -C ../siren rev-parse HEAD)
-(cd ../siren && npm ci --ignore-scripts && npm run build && npm run web && npm pack --ignore-scripts --pack-destination "$RUN")
+(cd ../siren && npm ci --ignore-scripts && npm run upstream && npm run build && npm run web && npm pack --ignore-scripts --pack-destination "$RUN")
 bun scripts/prepare-siren.ts --tarball "$RUN"/adewale-siren-*.tgz --revision "$REV" --out "$RUN/selection"
 bun commands.ts drawing:correctness --projects adewale/siren --formats svg --catalog "$RUN/selection/catalog.json" --prepared "$RUN/selection/artifacts/community-browser-prepared.json" --terminal-prepared "$RUN/selection/artifacts/community-prepared.json" --out "$RUN/draw"
 bun commands.ts drawing:structure --run "$RUN/draw" --out "$RUN/structure"
@@ -358,7 +358,7 @@ bun commands.ts layout:observe --run "$RUN/draw" --out "$RUN/layout"
 bun commands.ts davebench --projects adewale/siren --catalog "$RUN/selection/catalog.json" --prepared "$RUN/selection/artifacts/community-browser-prepared.json" --upstream ../mermaid --out "$RUN/results"
 ```
 
-Preparation checks the archive name, installs a retained copy and verifies the browser bundle. The local version report records the tarball digest and the supplied source revision. The digest identifies the measured bytes. The revision is supplied by the builder. Pele appears only as a lineage parent. This procedure leaves the release catalog and published results unchanged. Drawing Correctness checks visible labels. Run the structure and layout diagnostics against those retained SVGs to examine relationships, arrowheads and crossings. DaveBench counts completed renders and measures time. Compare runs on an otherwise idle host. Use Siren’s differential tests for byte equality with Pele. The candidate provides an SVG API. The parser-specific Mermaid Fidelity suite still requires a separate integration.
+Preparation checks the archive name, installs a retained copy and verifies the browser bundle. The local version report records the tarball digest and the supplied source revision. The digest identifies the measured bytes. The revision is supplied by the builder. Pele appears only as a lineage parent. This procedure leaves the release catalog and published results unchanged. Drawing Correctness checks visible labels. Run the structure and layout diagnostics against those retained SVGs to examine relationships, arrowheads and crossings. DaveBench counts completed renders and measures time. Compare runs on an otherwise idle host. Use Siren’s differential tests for byte equality with Pele. For Mermaid Fidelity use the candidate's own public `parse()` and the same `--catalog` and `--projects` with `--prepared "$RUN/selection/artifacts/community-prepared.json"`. The JavaScript model layer shares Pele’s grammar, so this measures the public API, independently of the Blood SVG renderer. A candidate archive needs its own reviewed revision and digest before its callbacks can receive credit.
 
 ## Limitations
 

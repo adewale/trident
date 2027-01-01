@@ -6,7 +6,7 @@ import { createRequire } from 'node:module'
 import { pathToFileURL } from 'node:url'
 import { projectPublicDatabase } from '../upstream-fidelity-projection.mjs'
 import { persistentBridge } from './bridge-client.mjs'
-import { nativeAstView, mermaidConstants } from './schema-views.mjs'
+import { nativeAstView, mermaidConstants, modelSchema } from './schema-views.mjs'
 import { importFamily } from './namespace.mjs'
 import { parseAgenticSource } from './agentic-parser.mjs'
 import { observeAgenticParse, observeAgenticRegisteredParse } from './agentic-observation.mjs'
@@ -902,7 +902,7 @@ function context(family: string) {
       if (key === 'setGen') return (version?: string) => ((version || 'gen-2') === 'gen-2' ? undefined : job.target.tool === 'mermaid' ? raw?.setGen?.(version) : gap('Native flowchart generation selector: ' + version))
       // Mermaid's enum constants a test reads before parsing (requirementDb.RiskLevel),
       // where this target receives them at all.
-      const constants = job.target.tool === 'mermaid' ? undefined : mermaidConstants(job.target.project, family, false)
+      const constants = job.target.tool === 'mermaid' ? undefined : mermaidConstants(modelSchema(job.target.project), family, false)
       if (constants && key in constants && !(key in view)) return constants[key]
       const layout = job.target.tool === 'mermaid' ? undefined : RENDERER_LAYOUT[family]?.[key]
       if (layout) {

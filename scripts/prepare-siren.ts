@@ -28,7 +28,6 @@ export function sirenCatalog(pkg: { name: string; version: string }, revision: s
     comparisonBranding: { distinct: true, name: 'Siren', evidence: 'Siren README and @adewale/siren package manifest' },
     runtime: 'Blood compiled to WebAssembly (Node and browser)',
     benchmark: { adapter: 'declared', package: name, outputs: ['svg'], version: pkg.version, versionPolicy: 'recorded',
-      notApplicable: { fidelity: 'Siren exposes rendering and detection only. It has no public parser-model API.' },
       api: { svg: { export: 'render', result: 'svg' } } },
   }
   const checkedAt = new Date().toISOString()
