@@ -12,8 +12,18 @@ equal-weight synthesis. The README lists it with the other
 
 ```sh
 bun commands.ts drawing:structure --run RETAINED_DRAWING_RUN --out FRESH_DIRECTORY
-# Optional: --projects owner/project,owner/other --case ID_FRAGMENT
+# Optional: --projects owner/project,owner/other --case ID_FRAGMENT --svg-timeout-ms 60000
 ```
+
+The optional `--svg-timeout-ms` sets the retained observer budget in
+milliseconds (default 8,000 per stage). The structure, regression geometry,
+layout and quantitative checks use independent deadlines. A later timeout
+leaves any existing structure verdict intact. Both JSON outputs record the
+budget under `method.svgTimeoutMs` and timed-out rows include `timeouts`
+with the stage, budget and elapsed milliseconds. `producerTimeout` records
+a timeout from the input row when available. These diagnostics explain
+unassessed observations and do not measure renderer speed. Replay writes to
+a new directory, leaving the original results and capture untouched.
 
 The input is a completed raw Drawing Correctness directory with `results.json`
 and `outputs/`. The command verifies each selected source and returned output's

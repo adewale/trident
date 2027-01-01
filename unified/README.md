@@ -122,8 +122,18 @@ New Drawing runs retain content-addressed, compressed outputs in their run's
 `outputs/` directory. To apply a changed observer without invoking renderers:
 
 ```sh
-bun scripts/reassess-drawing-results.ts RAW_RUN FRESH_OUTPUT [svg,terminal]
+bun scripts/reassess-drawing-results.ts RAW_RUN FRESH_OUTPUT [svg,terminal,png]
+bun scripts/reassess-drawing-results.ts RAW_RUN FRESH_OUTPUT svg --svg-timeout-ms 60000
 ```
+
+The optional `--svg-timeout-ms` sets the retained SVG label observer budget
+(default 8,000 ms). It does not change renderer invocation limits. Replayed
+SVG rows keep the collected verdict under `originalAssessment`. A timeout on
+the current row carries `timeout.stage`, `timeout.budgetMs` and
+`timeout.elapsedMs`. Earlier captures with only a reason string retain that
+reason. The run records the replay budget under `reassessment.svgTimeoutMs`
+and includes it in the SVG assessment profile so a partial merge cannot mix
+budgets within one format. The output directory must be new.
 
 Reassessment verifies output bytes and the reviewed source contract. It preserves
 collection times and records a separate assessment time. Historical runs without

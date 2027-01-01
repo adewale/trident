@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { evidenceBytesDigest, evidenceDigest } from '../../portable/evidence-contract.ts'
 import type { DrawingCase } from './corpus.ts'
 import { assessSvgLabels, assessTerminalLabels, labelPolicy, terminalLabelWorkBudget } from './labels.ts'
+import { svgObserverMs } from './deadline.ts'
 import { svgLabelProfile } from './svg-label-observer.ts'
 import { assessPngLabels, pngControlCanvas, pngControlCase, pngControls, pngLabelProfile, pngWordConfidence } from './png-labels.ts'
 import type { PngTextReader } from './png-reader.ts'
@@ -39,15 +40,15 @@ const fontControls = [
   { name: 'absent-font-clipping-environment-dependent', family: '"Trident Absent Control Face", monospace', status: 'unknown' },
   { name: 'generic-font-clipping-fails', family: 'monospace', status: 'incorrect' },
 ] as const
-export function drawingAssessmentProfiles(formats: readonly string[]) {
+export function drawingAssessmentProfiles(formats: readonly string[], svgTimeoutMs = svgObserverMs) {
   return Object.fromEntries(formats.map(format => [format, format === 'png'
     ? evidenceDigest({ policy: labelPolicy, profile: pngLabelProfile, wordConfidence: pngWordConfidence, controls: pngControls, canvas: pngControlCanvas, missingLabelsUnknown: true, rawSyntaxAbsenceProved: false })
-    : evidenceDigest({ policy: labelPolicy, controls: format === 'svg' ? [...controls, ...htmlControls, ...fontControls] : [...controls, ...terminalControls], ...(format === 'svg' ? { profile: svgLabelProfile, svgControlLabels, visiblePaintRequired: true, glyphWitnessRequiredForOutlines: true } : { terminalRectangleWork: terminalLabelWorkBudget, displayCells: true }) })]))
+    : evidenceDigest({ policy: labelPolicy, controls: format === 'svg' ? [...controls, ...htmlControls, ...fontControls] : [...controls, ...terminalControls], ...(format === 'svg' ? { profile: svgLabelProfile, svgControlLabels, svgTimeoutMs, visiblePaintRequired: true, glyphWitnessRequiredForOutlines: true } : { terminalRectangleWork: terminalLabelWorkBudget, displayCells: true }) })]))
 }
 /** Producer bytes are provenance, separate from the observable assessment policy. */
 export function drawingObserverSources(formats: readonly string[]) {
   const common = ['labels.ts', 'observer-contract.ts']
-  return Object.fromEntries(formats.map(format => [format, Object.fromEntries([...common, ...(format === 'svg' ? ['svg-label-observer.ts', 'svg-glyph-witness.ts', 'empty.ts', '../paint.ts'] : format === 'png' ? ['png-labels.ts', 'png-reader.ts', 'png_text_reader.py'] : ['../terminal-display.ts', '../terminal-rectangles.ts'])].map(file => [file, evidenceBytesDigest(readFileSync(new URL(file, import.meta.url)))]))]))
+  return Object.fromEntries(formats.map(format => [format, Object.fromEntries([...common, ...(format === 'svg' ? ['deadline.ts', 'svg-label-observer.ts', 'svg-glyph-witness.ts', 'empty.ts', '../paint.ts'] : format === 'png' ? ['png-labels.ts', 'png-reader.ts', 'png_text_reader.py'] : ['../terminal-display.ts', '../terminal-rectangles.ts'])].map(file => [file, evidenceBytesDigest(readFileSync(new URL(file, import.meta.url)))]))]))
 }
 /** Every PNG control, read by the collection's own reader and judged by the
  * collection's own judge. Rendered by Chromium from fixed SVG at 1x. */
