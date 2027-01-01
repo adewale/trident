@@ -343,6 +343,20 @@ Declare the project and its public bindings in `catalog/mermaid-community.json`.
 
 Bindings accept dotted public export paths, an optional JSON `options` argument and an optional returned field. Promises are awaited. Other outputs, source builds, WASM and native tools use their declared adapters. An installed Node CLI can additionally declare `benchmark.cli`: its npm `bin` name, arguments with `{format}`, and outputs. No project gets an implicit local native executable.
 
+### Test an unreleased Siren build
+
+[Siren](https://github.com/adewale/siren) is a Blood port of Pele. Its local candidate uses the declared SVG adapter to call `render(source).svg` in the packaged WebAssembly module. The following commands assume clean, adjacent Siren and Trident checkouts. Use the standard Trident setup for Mermaid and Chromium first.
+
+```sh
+RUN=$(mktemp -d)
+REV=$(git -C ../siren rev-parse HEAD)
+(cd ../siren && npm ci --ignore-scripts && npm run build && npm run web && npm pack --ignore-scripts --pack-destination "$RUN")
+bun scripts/prepare-siren.ts --tarball "$RUN"/adewale-siren-*.tgz --revision "$REV" --out "$RUN/selection"
+bun commands.ts davebench --projects adewale/siren --catalog "$RUN/selection/catalog.json" --prepared "$RUN/selection/artifacts/community-browser-prepared.json" --upstream ../mermaid --out "$RUN/results"
+```
+
+Preparation checks the archive name, installs a retained copy and verifies the browser bundle. The local version report records the tarball digest and the supplied source revision. The digest identifies the measured bytes. The revision is supplied by the builder. Pele appears only as a lineage parent. This procedure leaves the release catalog and published results unchanged. DaveBench counts completed renders and measures time. Use Siren’s differential tests to assess agreement with Pele.
+
 ## Limitations
 
 - The maintainer of Trident also maintains Agentic Mermaid, one of the
