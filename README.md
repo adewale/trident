@@ -138,6 +138,9 @@ a rank or the overall synthesis.
   outputs and checks qualified flowchart, class, state, ER and sequence topology,
   SVG quadrant box clearance and explicit graph layout constraints, with its own
   coverage and verdicts.
+- [`drawing:visibility`](docs/drawing-visibility.md) checks whether removing an
+  owned route or marker changes the final SVG pixels. It records overlap warnings,
+  missing content and observer failures separately.
 - [`layout:observe`](docs/layout-observer.md) measures edge crossings and overlaps
   in retained flowchart SVG outputs, with explicit coverage and per-case evidence.
   It does not establish layout quality for unassessed cases.
