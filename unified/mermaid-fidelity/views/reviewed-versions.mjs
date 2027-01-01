@@ -25,8 +25,8 @@ export const REVIEWED_VIEW_VERSIONS = {
     '0.1.0-dev.0': {
       note: 'Siren shares the published 1.13.0 model grammar. Only the verified local archive below is reviewed.',
       archives: {
-        '1d57661f1c3f932cf8cc2bb91061815156969a21a6f75e16728b2fae775660e8': {
-          revision: 'b863686c61850053848e9072d712d45ca3f72c5e',
+        'e23be98c5f0e2c051a3c30d5ab095e56c75402ec451bc9de23a61be1fef1614b': {
+          revision: '9134a70d9b19d9623b2e4f630064312d4d40022c',
           note: 'All 33 families checked with Siren tests/models.mjs. Structural field comparison includes Maps, Sets, dates and undefined across 5,790 inputs and checks matching parser rejections.',
         },
       },

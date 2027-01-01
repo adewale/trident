@@ -41,8 +41,8 @@ test('Siren projects only its own supplied model and cannot inherit Pele archive
 })
 
 test('a local Siren archive is reviewed only at the verified digest and matching source revision', () => {
-  const sha = '1d57661f1c3f932cf8cc2bb91061815156969a21a6f75e16728b2fae775660e8'
-  const commit = 'b863686c61850053848e9072d712d45ca3f72c5e'
+  const sha = 'e23be98c5f0e2c051a3c30d5ab095e56c75402ec451bc9de23a61be1fef1614b'
+  const commit = '9134a70d9b19d9623b2e4f630064312d4d40022c'
   expect(unreviewedViewGap('adewale/siren', pkg.version, commit, undefined, sha)).toBeUndefined()
   expect(unreviewedViewGap('adewale/siren', pkg.version, revision, undefined, sha)).toContain('not reviewed')
   expect(unreviewedViewGap('adewale/siren', pkg.version, commit, undefined, digest)).toContain('not reviewed')
