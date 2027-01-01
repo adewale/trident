@@ -1,6 +1,6 @@
 import { inspectFidelityPaint } from '../paint.ts'
 
-export const svgLabelProfile = 'svg-label-paint-v9'
+export const svgLabelProfile = 'svg-label-paint-v10'
 export const labelPaintCriteria = ['visible-authored-labels', 'labels-within-canvas', 'unclipped-authored-labels', 'paint-opacity-and-color'] as const
 type Status = 'passed' | 'failed' | 'unavailable'
 export interface SvgLabelEvidence { criterion: typeof labelPaintCriteria[number]; status: Status; actual?: unknown; scope?: string }
@@ -71,8 +71,102 @@ async function scopeFontDependentClipping(page: any, checks: SvgLabelEvidence[])
   return checks.map((check, n) => n === index ? scoped : check)
 }
 
-export async function observeSvgLabelEvidence(page: any, family: string, labels: readonly string[]): Promise<SvgLabelEvidence[]> {
-  return scopeFontDependentClipping(page, await observePaintEvidence(page, family, labels))
+/** Exclude paths as alternative text only in a narrow, geometrically
+ * confirmed case. Every path must belong to a simple open connector between
+ * distinct labelled boxes, or be a triangular tip attached to its stem.
+ * Class names and IDs supply no evidence. Other path alphabets stay unknown. */
+export function pathsAreConnectors(edgeCount: number): boolean {
+  const svg = document.querySelector('svg')
+  if (!svg || !edgeCount || edgeCount > 256 || svg.querySelector('image,use,foreignObject,animate,animateMotion,animateTransform,pattern')) return false
+  const paths = [...svg.querySelectorAll('path')].filter(p => !p.closest('defs,marker,clipPath,mask,symbol'))
+  if (paths.length < edgeCount || paths.length > 3 * edgeCount) return false
+  // Bound the search for a label within each outline. Extra marker artwork
+  // may be lettering too, so only plain triangular marker paths qualify.
+  if (svg.querySelectorAll('rect').length > 512 || svg.querySelectorAll('text').length > 1024) return false
+  for (const marker of svg.querySelectorAll('marker')) {
+    const [tip] = marker.children
+    if (marker.children.length !== 1 || !(tip instanceof SVGPathElement)) return false
+    const d = /^path\("([^"]+)"\)$/.exec(getComputedStyle(tip).d)?.[1]
+    if (d?.replace(/[-.,\d\s]/g, '') !== 'MLLZ') return false
+  }
+  const boxes = [...svg.querySelectorAll('rect')].filter(r => {
+    if (r.closest('defs,marker,clipPath,mask,symbol')) return false
+    const matrix = r.getScreenCTM(), box = r.getBoundingClientRect(), css = getComputedStyle(r)
+    if (!matrix || matrix.b || matrix.c || !box.width || !box.height || css.visibility !== 'visible' || css.display === 'none') return false
+    if (css.fill === 'none' && css.stroke === 'none') return false
+    return [...(r.parentElement?.querySelectorAll('text') ?? [])].some(text => {
+      const t = text.getBoundingClientRect()
+      return t.width > 0 && t.height > 0 && t.left >= box.left - 1 && t.right <= box.right + 1 && t.top >= box.top - 1 && t.bottom <= box.bottom + 1
+    })
+  }).map(r => r.getBoundingClientRect())
+  if (boxes.length < 2) return false
+  const distance = (p: DOMPoint, q: DOMPoint) => Math.hypot(p.x - q.x, p.y - q.y)
+  const owner = (p: DOMPoint) => {
+    const candidates = boxes.filter(b => {
+      const dx = Math.max(b.left - p.x, p.x - b.right), dy = Math.max(b.top - p.y, p.y - b.bottom)
+      return Math.abs(Math.max(dx, dy)) <= 2
+    })
+    return candidates.length === 1 ? candidates[0] : undefined
+  }
+  const stems: DOMPoint[][] = [], tips: DOMPoint[][] = []
+  for (const path of paths) {
+    const css = getComputedStyle(path), matrix = path.getScreenCTM()
+    const d = /^path\("([^"]+)"\)$/.exec(css.d)?.[1]
+    if (!matrix || !d || css.visibility !== 'visible' || css.display === 'none' || d.match(/m/gi)?.length !== 1) return false
+    if (css.fill !== 'none') {
+      if (d.replace(/[-.,\d\s]/g, '') !== 'MLLZ') return false
+      const numbers = d.match(/-?(?:\d*\.)?\d+/g)?.map(Number)
+      if (numbers?.length !== 6) return false
+      tips.push([0, 2, 4].map(i => new DOMPoint(numbers[i], numbers[i + 1]).matrixTransform(matrix)))
+      continue
+    }
+    if (css.stroke === 'none' || /z/i.test(d) || d.length > 2048) return false
+    const length = path.getTotalLength()
+    const pts = Array.from({ length: 13 }, (_, i) => path.getPointAtLength(length * i / 12).matrixTransform(matrix))
+    const start = pts[0]!, end = pts.at(-1)!, chord = distance(start, end)
+    if (chord < 8) return false
+    // A letter outline may have a long stroke. Require progress between
+    // the owners throughout the path and reject loops and double-backs.
+    let along = -1
+    for (const point of pts) {
+      const projection = ((point.x - start.x) * (end.x - start.x) + (point.y - start.y) * (end.y - start.y)) / chord
+      if (projection < along - .1) return false
+      along = projection
+    }
+    stems.push(pts)
+  }
+  if (stems.length !== edgeCount) return false
+  const used = new Set<DOMPoint[]>()
+  function endpoint(end: DOMPoint, adjacent: DOMPoint) {
+    const direct = owner(end)
+    if (direct) return direct
+    for (const triangle of tips) {
+      if (used.has(triangle)) continue
+      for (let i = 0; i < 3; i++) {
+        const point = triangle[i]!, a = triangle[(i + 1) % 3]!, b = triangle[(i + 2) % 3]!
+        const base = new DOMPoint((a.x + b.x) / 2, (a.y + b.y) / 2), reach = distance(base, point)
+        if (reach < 2 || reach > 24 || distance(a, b) > 2 * reach || distance(base, end) > 2) continue
+        const alignment = ((point.x - base.x) * (end.x - adjacent.x) + (point.y - base.y) * (end.y - adjacent.y)) / (reach * distance(end, adjacent))
+        const box = owner(point)
+        if (box && alignment > .95) { used.add(triangle); return box }
+      }
+    }
+    return undefined
+  }
+  return stems.every(pts => {
+    const left = endpoint(pts[0]!, pts[1]!), right = endpoint(pts.at(-1)!, pts.at(-2)!)
+    return left && right && left !== right
+  }) && used.size === tips.length
+}
+
+export async function observeSvgLabelEvidence(page: any, family: string, labels: readonly string[], edgeCount = 0): Promise<SvgLabelEvidence[]> {
+  const checks = await scopeFontDependentClipping(page, await observePaintEvidence(page, family, labels))
+  const visible = checks.find(c => c.criterion === 'visible-authored-labels')
+  if (edgeCount && visible?.status === 'unavailable' && Array.isArray(visible.actual) && visible.actual.some(item => item.count === 0) && await page.evaluate(pathsAreConnectors, edgeCount)) {
+    visible.status = 'failed'
+    visible.scope = 'A required label is absent. All alternative paths are attached connectors or marker tips between labelled boxes.'
+  }
+  return checks
 }
 async function observePaintEvidence(page: any, family: string, labels: readonly string[]): Promise<SvgLabelEvidence[]> {
   const observer = await labelObserverSource()

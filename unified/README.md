@@ -31,7 +31,13 @@ not invalidate terminal observation. A changed observer cannot be merged into
 only some projects of an existing format. Historical scores remain at their original commits. Current published results
 record the policy and observer profiles used for their collection.
 
-SVG label profile `svg-label-paint-v8` can qualify a flat opaque label against an
+SVG label profile `svg-label-paint-v10` checks for later text covering earlier
+captions, including stroked captions. Missing labels alongside paths remain
+unassessed unless the paths can all be attributed to simple connectors between
+distinct labelled rectangles and attached triangular tips. A path class or ID
+alone is insufficient.
+
+The observer can qualify a flat opaque label against an
 opaque static gradient with ordinary sRGB stops and sRGB/linearRGB interpolation
 when a colour channel separates that label
 from every stop's channel range. It retains canvas, clipping and occlusion checks.
