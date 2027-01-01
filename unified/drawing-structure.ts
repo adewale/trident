@@ -16,15 +16,62 @@ import { atomicWrite } from './result-storage.ts'
 import { defaultChromium } from './benchmark-context.ts'
 import { assertBenchmarkExecutionAllowed } from '../ci-policy.ts'
 
-export function aggregateStructure(rows: (StructureAssessment & { project: string; version: string; format: string })[]) {
-  const groups = new Map<string, any>()
+type DrawingStatus = 'correct' | 'incorrect' | 'unknown' | 'renderer-failure' | 'invalid-format' | 'unrun'
+type StructureRow = StructureAssessment & { project: string; version: string; format: string; caseId: string; producerStatus: DrawingStatus }
+const axisCounts = () => ({ passed: 0, failed: 0, unassessed: 0, 'not-applicable': 0 })
+const measured = () => ({ assessed: 0, failed: 0, failedNoDrawing: 0, withCorrectLabels: axisCounts(), failedWithCorrectLabels: [] as string[] })
+function groupFor({ project, version, format }: StructureRow) {
+  return { project, version, format, topology: axisCounts(), layout: axisCounts(), coverage: {
+    cases: 0, noDrawing: 0, labels: { correct: 0, incorrect: 0, unknown: 0, 'renderer-failure': 0, 'invalid-format': 0, unrun: 0 },
+    topology: measured(), layout: measured(),
+  } }
+}
+export function aggregateStructure(rows: StructureRow[]) {
+  const groups = new Map<string, ReturnType<typeof groupFor>>()
   for (const row of rows) {
     const key = JSON.stringify([row.project, row.version, row.format])
-    if (!groups.has(key)) groups.set(key, { project: row.project, version: row.version, format: row.format, topology: { passed: 0, failed: 0, unassessed: 0, 'not-applicable': 0 }, layout: { passed: 0, failed: 0, unassessed: 0, 'not-applicable': 0 } })
-    const group = groups.get(key)
-    for (const axis of ['topology', 'layout'] as const) group[axis][row[axis].status]++
+    const group = groups.get(key) ?? groupFor(row)
+    groups.set(key, group)
+    const { coverage } = group
+    if (!Object.hasOwn(coverage.labels, row.producerStatus)) throw Error('Unknown producer status for ' + row.caseId)
+    coverage.cases++
+    coverage.labels[row.producerStatus]++
+    const absent = row.producerStatus === 'renderer-failure' || row.producerStatus === 'invalid-format'
+    if (absent) coverage.noDrawing++
+    for (const axis of ['topology', 'layout'] as const) {
+      const status = row[axis].status, counts = coverage[axis]
+      group[axis][status]++
+      if (absent && status === 'failed') counts.failedNoDrawing++
+      if (absent || row.producerStatus === 'unrun') continue
+      if (status === 'passed' || status === 'failed') counts.assessed++
+      if (status === 'failed') counts.failed++
+      if (row.producerStatus === 'correct') {
+        counts.withCorrectLabels[status]++
+        if (status === 'failed') counts.failedWithCorrectLabels.push(row.caseId)
+      }
+    }
   }
   return [...groups.values()].sort((a, b) => a.project.localeCompare(b.project) || a.format.localeCompare(b.format))
+}
+
+export function structureReport(rows: StructureRow[]) {
+  const results = aggregateStructure(rows)
+  const lines = ['# Rendered structure diagnostics', '',
+    'Label verdicts and structure refer to the same selected cases. Assessed counts include passes and failures on actual drawings. No drawing counts renderer failures and invalid outputs. Unrun cases remain separate. The profile covers flowchart, class, state, ER and sequence topology plus SVG quadrant clearance. These diagnostics leave the overall score unchanged.', '',
+    '| Project | Version | Format | Cases | Correct labels | No drawing | Unrun | Topology assessed | Measured failures | Layout assessed | Measured failures |',
+    '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |']
+  for (const { project, version, format, coverage: c } of results) {
+    lines.push('| ' + [project, version, format, c.cases, c.labels.correct, c.noDrawing, c.labels.unrun, c.topology.assessed, c.topology.failed, c.layout.assessed, c.layout.failed].join(' | ') + ' |')
+  }
+  lines.push('', 'Counts below are passed / failed / unassessed / not applicable. The all-cases column includes missing drawings as failures on applicable axes. The second column restricts each axis to the same cases that passed labels.', '',
+    '| Project | Version | Format | Axis | All cases | Among correct labels | Failed despite correct labels |',
+    '| --- | --- | --- | --- | --- | --- | --- |')
+  const counts = (v: ReturnType<typeof axisCounts>) => [v.passed, v.failed, v.unassessed, v['not-applicable']].join(' / ')
+  for (const row of results) for (const axis of ['topology', 'layout'] as const) {
+    const subset = row.coverage[axis]
+    lines.push('| ' + [row.project, row.version, row.format, axis, counts(row[axis]), counts(subset.withCorrectLabels), subset.failedWithCorrectLabels.join(', ') || '—'].join(' | ') + ' |')
+  }
+  return lines.join('\n') + '\n'
 }
 export async function main(args = process.argv.slice(2)) {
   if (args.includes('--help')) { console.log('drawing:structure --run RETAINED_DRAWING_RUN --out FRESH_DIRECTORY [--projects IDS] [--case ID_FRAGMENT]\nReplay captured SVG/terminal drawings for qualified flowchart, class, state, ER and sequence topology; SVG quadrant point/caption box clearance and graph layout constraints. Other representations remain unassessed. No renderers, timing collection or overall-score changes.'); return }
@@ -98,10 +145,7 @@ export async function main(args = process.argv.slice(2)) {
     }
     if (JSON.stringify(sources) !== JSON.stringify(fidelityHarnessSources(resolve(import.meta.dirname, '..'), ['unified/drawing-structure.ts']))) throw Error('Observer source changed during replay')
     save('complete')
-    const lines = ['# Rendered structure diagnostics', '', 'Counts are passed / failed / unassessed / not applicable. The profile covers flowchart, class, state, ER and sequence topology, plus SVG quadrant point/caption box clearance. Other families and representations remain explicit gaps. These axes do not change the existing overall score.', '', '| Project | Version | Format | Topology | Layout constraints |', '| --- | --- | --- | --- | --- |']
-    const counts = (v: any) => ['passed', 'failed', 'unassessed', 'not-applicable'].map(s => v[s]).join(' / ')
-    for (const row of aggregateStructure(rows)) lines.push(`| ${row.project} | ${row.version} | ${row.format} | ${counts(row.topology)} | ${counts(row.layout)} |`)
-    writeFileSync(join(out, 'report.md'), lines.join('\n') + '\n')
+    writeFileSync(join(out, 'report.md'), structureReport(rows))
   } finally { await context.close(); await layoutContext.close(); await browser.close() }
 }
 if (import.meta.main) await main()

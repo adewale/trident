@@ -2,7 +2,7 @@
 
 `drawing:structure` measures topology and explicit layout constraints on actual
 retained SVG and terminal drawings. It invokes no renderer and collects no new
-timings. The current profile, `drawing-structure-v2`, qualifies flowchart, class,
+timings. The current profile, `drawing-structure-v3`, qualifies flowchart, class,
 state, ER and sequence topology in SVG and terminal output, plus SVG quadrant
 point/caption box clearance. Other families and unsupported representations remain unassessed.
 `drawing:structure` is an optional diagnostic, not a benchmark. It never changes a
@@ -23,12 +23,19 @@ per-case checks, observer source identities and qualification receipts, plus
 time remain separate. Each axis reports passed, failed, unassessed and not
 applicable; unsupported observation does not earn a pass or become a failure.
 Renderer failures and invalid outputs remain known nonpasses on applicable axes.
+The report puts correct labels beside the assessed topology and layout counts.
+Each axis separates failures on measured drawings from missing or inadmissible
+drawings. Its paired table also shows the outcomes restricted to cases with
+correct labels, including IDs of measured failures. The corresponding JSON
+fields live under each result's `coverage` key.
 
 ## Topology
 
 SVG evidence requires visible node ownership, connected endpoints, exact edge
 multiplicity, declared arrow/circle/cross marker semantics and caption ownership.
-Node and route ink must independently qualify as visible; labels above a hidden
+An explicitly edgeless graph must still have an empty relationship inventory.
+Route visibility is required only when the source expects a relationship.
+Node and route ink must independently qualify as visible. Labels above a hidden
 or occluded connector cannot establish a topology pass. Non-flowchart graph
 families also require the planned family-specific structural facts, including
 participant/message order and declared cardinalities where applicable.
