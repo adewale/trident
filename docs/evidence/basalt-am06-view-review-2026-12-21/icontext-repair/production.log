@@ -1,0 +1,96 @@
+[
+  {
+    "id": "written-icon-text",
+    "nativeService": {
+      "outcome": "returned",
+      "value": {
+        "id": "api",
+        "label": "Application",
+        "icon": {
+          "$undefined": true
+        },
+        "iconText": "API",
+        "parentId": {
+          "$undefined": true
+        }
+      }
+    },
+    "viewIconText": {
+      "outcome": "returned",
+      "value": "API"
+    },
+    "viewIcon": {
+      "outcome": "returned",
+      "value": {
+        "$undefined": true
+      }
+    },
+    "viewEdges": {
+      "outcome": "threw",
+      "name": "Error",
+      "message": "UNSUPPORTED: agentic-mermaid keeps architecture edges as a diagram list, not per service"
+    }
+  },
+  {
+    "id": "no-icon-text",
+    "nativeService": {
+      "outcome": "returned",
+      "value": {
+        "id": "api",
+        "label": "Application",
+        "icon": {
+          "$undefined": true
+        },
+        "parentId": {
+          "$undefined": true
+        }
+      }
+    },
+    "viewIconText": {
+      "outcome": "returned",
+      "value": {
+        "$undefined": true
+      }
+    },
+    "viewIcon": {
+      "outcome": "returned",
+      "value": {
+        "$undefined": true
+      }
+    },
+    "viewEdges": {
+      "outcome": "threw",
+      "name": "Error",
+      "message": "UNSUPPORTED: agentic-mermaid keeps architecture edges as a diagram list, not per service"
+    }
+  },
+  {
+    "id": "icon-name",
+    "nativeService": {
+      "outcome": "returned",
+      "value": {
+        "id": "api",
+        "label": "Application",
+        "icon": "server",
+        "parentId": {
+          "$undefined": true
+        }
+      }
+    },
+    "viewIconText": {
+      "outcome": "returned",
+      "value": {
+        "$undefined": true
+      }
+    },
+    "viewIcon": {
+      "outcome": "returned",
+      "value": "server"
+    },
+    "viewEdges": {
+      "outcome": "threw",
+      "name": "Error",
+      "message": "UNSUPPORTED: agentic-mermaid keeps architecture edges as a diagram list, not per service"
+    }
+  }
+]

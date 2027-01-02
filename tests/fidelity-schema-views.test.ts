@@ -342,3 +342,126 @@ test("Loom's mindmap maps each node's text and nesting; its ids and shapes stay 
   expect(root.children[0].descr).toBe('Child')
   expect(() => root.nodeId).toThrow('gap')
 })
+
+test('Agentic 0.6 native href is a link value without inventing target, tooltip or callbacks', () => {
+  // Trimmed actual public/production carriers from the exact9dd archive:
+  // docs/evidence/basalt-am06-view-review-2026-12-21/absence-observations.json.
+  for (const href of ['https://example.test', undefined]) {
+    const { hooks } = verdicts()
+    const raw = { kind: 'flowchart', graph: { direction: 'TB', nodes: new Map([['A', { id: 'A', label: 'Alpha', shape: 'rectangle', ...(href !== undefined ? { href } : {}) }]]), edges: [], subgraphs: [], classDefs: new Map(), classAssignments: new Map(), nodeStyles: new Map(), linkStyles: new Map() } }
+    const view = nativeSchemaView('adewale/agentic-mermaid', 'flowchart', raw, { ...hooks, version: '0.6.0' })
+    const vertex = view.getVertices().get('A')
+    expect(vertex.link).toBe(href)
+    expect(vertex.text).toBe('Alpha')
+    expect(() => vertex.linkTarget).toThrow('gap')
+    expect(() => vertex.haveCallback).toThrow('gap')
+    expect(() => vertex.tooltip).toThrow('unsupported')
+  }
+})
+
+test('Agentic href binding leaves other schema versions and malformed encodings unassessed', () => {
+  const raw = (href: unknown) => ({ kind: 'flowchart', graph: { direction: 'TB', nodes: new Map([['A', { id: 'A', label: 'Alpha', shape: 'rectangle', href }]]), edges: [], subgraphs: [], classDefs: new Map(), classAssignments: new Map(), nodeStyles: new Map(), linkStyles: new Map() } })
+  // A new-schema capture cannot establish an old/future schema's optional
+  // field semantics; no version inherits this field review from its name.
+  for (const version of [undefined, '0.5.6', '0.5.7', '0.7.0']) {
+    const { hooks } = verdicts()
+    const vertex = nativeSchemaView('adewale/agentic-mermaid', 'flowchart', raw('https://example.test'), { ...hooks, version }).getVertices().get('A')
+    expect(vertex.text).toBe('Alpha')
+    expect(() => vertex.link).toThrow('gap')
+  }
+  for (const href of [null, 4, { href: 'https://example.test' }]) {
+    const { hooks } = verdicts()
+    expect(() => nativeSchemaView('adewale/agentic-mermaid', 'flowchart', raw(href), { ...hooks, version: '0.6.0' }).getVertices().get('A').link).toThrow('gap')
+  }
+})
+
+test('Agentic 0.6 architecture consumes native optional icon text independently of named icons', () => {
+  // Trimmed exact public/runtime carriers; full observations and source inputs:
+  // docs/evidence/basalt-am06-view-review-2026-12-21/architecture-absence/observations.json.
+  for (const fixture of [{ iconText: 'API', icon: undefined }, { iconText: undefined, icon: undefined }, { iconText: undefined, icon: 'server' }]) {
+    const { hooks } = verdicts()
+    const raw = { kind: 'architecture', services: [{ id: 'api', label: 'Application', icon: fixture.icon, ...(fixture.iconText !== undefined ? { iconText: fixture.iconText } : {}) }], groups: [], junctions: [], edges: [] }
+    const service = nativeSchemaView('adewale/agentic-mermaid', 'architecture', raw, { ...hooks, version: '0.6.0' }).getServices()[0]
+    expect(service.iconText).toBe(fixture.iconText)
+    expect(Object.hasOwn(service, 'iconText')).toBe(true)
+    expect(service.icon).toBe(fixture.icon)
+    expect(service.title).toBe('Application')
+    expect(() => service.edges).toThrow('unsupported')
+  }
+})
+
+test('Agentic architecture icon text leaves unreviewed schemas and malformed encodings as gaps', () => {
+  const raw = (iconText: unknown) => ({ kind: 'architecture', services: [{ id: 'api', label: 'Application', iconText }], groups: [], junctions: [], edges: [] })
+  for (const version of [undefined, '0.5.6', '0.5.7', '0.7.0']) {
+    const { hooks, log } = verdicts()
+    const service = nativeSchemaView('adewale/agentic-mermaid', 'architecture', raw('API'), { ...hooks, version }).getServices()[0]
+    expect(service.title).toBe('Application')
+    expect(() => service.iconText).toThrow('gap')
+    expect(log.at(-1)).toBe('gap: architecture service.iconText')
+  }
+  for (const iconText of [null, 4, { text: 'API' }]) {
+    const { hooks, log } = verdicts()
+    expect(() => nativeSchemaView('adewale/agentic-mermaid', 'architecture', raw(iconText), { ...hooks, version: '0.6.0' }).getServices()[0].iconText).toThrow('gap')
+    expect(log.at(-1)).toContain('Unreviewed Agentic native service.iconText encoding')
+  }
+})
+
+test('Agentic Eventmodeling frame encodings stay gaps while actual native names remain readable', () => {
+  const { hooks, log } = verdicts()
+  // Exact0.6 production carrier's docs:eventmodeling:0 fields. The native layout
+  // is the existing consumer boundary; its coordinates do not reconstruct an AST.
+  const raw = {
+    kind: 'eventmodeling',
+    frames: [{ id: '01', reset: false, type: 'ui', entity: 'CartUI', sources: [] }],
+    nativeLayout: () => ({ nodes: [{ id: '01', x: 0, y: 0, w: 100, h: 40 }], edges: [] }),
+  }
+  const state = nativeSchemaView('adewale/agentic-mermaid', 'eventmodeling', raw, { ...hooks, version: '0.6.0' }).getState()
+  const frame = state.boxes[0].frame
+  expect(frame.name).toBe('01')
+  expect(frame.modelEntityType).toBe('ui')
+  expect(frame.entityIdentifier).toBe('CartUI')
+  // Native reset/sources/dataReference/data retain meaning, but they do not
+  // authenticate Mermaid's Langium object types/references/raw delimiters.
+  for (const key of ['$type', 'sourceFrames', 'dataReference', 'dataInlineValue']) {
+    expect(() => frame[key]).toThrow('gap')
+    expect(log.at(-1)).toBe('gap: Eventmodeling frame.' + key)
+  }
+  expect(() => state.boxes[0].visual).toThrow('unsupported')
+  expect(() => state.swimlanes).toThrow('unsupported')
+})
+
+test('Agentic authored edge presentation stays unmapped at semantic and both layout consumers', () => {
+  // The real production counterexample retains linkStyles/linkCurves. Grouped
+  // and ungrouped carriers exercise the two distinct consumers without turning
+  // those authored fields into Mermaid renderer encodings.
+  for (const grouped of [false, true]) {
+    const { hooks, log } = verdicts()
+    const raw = {
+      kind: 'agentflow',
+      graph: {
+        direction: 'TB',
+        nodes: new Map([['a', { id: 'a', label: 'A', shape: 'rectangle' }], ['b', { id: 'b', label: 'B', shape: 'rectangle' }]]),
+        edges: [{ source: 'a', target: 'b', id: 'e1', style: 'solid', hasArrowStart: false, hasArrowEnd: true, endMarker: 'arrow' }],
+        subgraphs: grouped ? [{ id: 'G', label: 'Group', nodeIds: ['a', 'b'], children: [] }] : [],
+        nodeStyles: new Map(), classAssignments: new Map(),
+        linkStyles: new Map([[0, { stroke: 'red', 'stroke-width': '3px' }]]), linkCurves: new Map([[0, 'basis']]),
+      },
+      metadata: new Map(), roles: new Map([['a', 'task'], ['b', 'task']]), connectors: new Set(), mappings: [],
+      nativeLayout: () => ({ nodes: [], groups: [{ id: 'G', label: 'Group', x: 0, y: 0, w: 100, h: 40 }], edges: [{ id: 'e1', from: 'a', to: 'b', path: [[0, 0], [1, 1]] }] }),
+    }
+    const view = nativeSchemaView('adewale/agentic-mermaid', 'agentflow', raw, { ...hooks, version: '0.6.0' })
+    const semanticEdge = view.getEdges()[0]
+    const layoutEdge = view.getData().edges[0]
+    expect(semanticEdge.start).toBe('a')
+    expect(layoutEdge.start).toBe('a')
+    for (const edge of [semanticEdge, layoutEdge]) {
+      for (const key of ['style', 'interpolate']) {
+        expect(() => edge[key]).toThrow('gap')
+        expect(log.at(-1)).toContain('gap: Agentflow')
+        expect(log.at(-1)).toEndWith('.' + key)
+      }
+    }
+    expect(() => view.getDiagnostics()).toThrow('unsupported')
+    expect(() => layoutEdge.animation).toThrow('unsupported')
+  }
+})

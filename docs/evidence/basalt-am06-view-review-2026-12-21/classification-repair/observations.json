@@ -1,0 +1,226 @@
+{
+  "adapter": {
+    "revision": "5c915d2a0189856b7beb6ad5457a7b2339377841",
+    "dirty": "M tests/fidelity-schema-views.test.ts\n M unified/mermaid-fidelity/views/agentic.mjs",
+    "qualified": false
+  },
+  "artifact": {
+    "version": "0.6.0",
+    "revision": "9dd3e47360a3a96c0c10aabb943b342bb650a5bb",
+    "sha256": "465da08702279d5f5812cbd74cf5edf32abc67f9437cecedd450638d4ea377e1",
+    "installedClosureSha256": "700ad8f622464690a140aadabcdd265ee3334d0bc4311a16b9dd37d699eb08ac"
+  },
+  "rows": [
+    {
+      "id": "event-data",
+      "family": "eventmodeling",
+      "source": "eventmodeling\ntf 01 ui UI\ntf 02 cmd Command ->> 01 [[Payload]]\nrf 03 evt Event ->> 02 { value: 7 }\ndata Payload\n{\nvalue: 9\n}",
+      "result": {
+        "outcome": "returned",
+        "value": {
+          "frames": [
+            {
+              "id": "01",
+              "reset": false,
+              "type": "ui",
+              "entity": "UI",
+              "sources": []
+            },
+            {
+              "id": "02",
+              "reset": false,
+              "type": "command",
+              "entity": "Command",
+              "sources": [
+                "01"
+              ],
+              "dataReference": "Payload"
+            },
+            {
+              "id": "03",
+              "reset": true,
+              "type": "event",
+              "entity": "Event",
+              "sources": [
+                "02"
+              ],
+              "data": {
+                "text": " value: 7 "
+              }
+            }
+          ],
+          "fields": [
+            {
+              "$type": {
+                "outcome": "threw",
+                "name": "Error",
+                "message": "GAP: Eventmodeling frame.$type"
+              },
+              "sourceFrames": {
+                "outcome": "threw",
+                "name": "Error",
+                "message": "GAP: Eventmodeling frame.sourceFrames"
+              },
+              "dataReference": {
+                "outcome": "threw",
+                "name": "Error",
+                "message": "GAP: Eventmodeling frame.dataReference"
+              },
+              "dataInlineValue": {
+                "outcome": "threw",
+                "name": "Error",
+                "message": "GAP: Eventmodeling frame.dataInlineValue"
+              }
+            },
+            {
+              "$type": {
+                "outcome": "threw",
+                "name": "Error",
+                "message": "GAP: Eventmodeling frame.$type"
+              },
+              "sourceFrames": {
+                "outcome": "threw",
+                "name": "Error",
+                "message": "GAP: Eventmodeling frame.sourceFrames"
+              },
+              "dataReference": {
+                "outcome": "threw",
+                "name": "Error",
+                "message": "GAP: Eventmodeling frame.dataReference"
+              },
+              "dataInlineValue": {
+                "outcome": "threw",
+                "name": "Error",
+                "message": "GAP: Eventmodeling frame.dataInlineValue"
+              }
+            },
+            {
+              "$type": {
+                "outcome": "threw",
+                "name": "Error",
+                "message": "GAP: Eventmodeling frame.$type"
+              },
+              "sourceFrames": {
+                "outcome": "threw",
+                "name": "Error",
+                "message": "GAP: Eventmodeling frame.sourceFrames"
+              },
+              "dataReference": {
+                "outcome": "threw",
+                "name": "Error",
+                "message": "GAP: Eventmodeling frame.dataReference"
+              },
+              "dataInlineValue": {
+                "outcome": "threw",
+                "name": "Error",
+                "message": "GAP: Eventmodeling frame.dataInlineValue"
+              }
+            }
+          ],
+          "renderer": {
+            "outcome": "threw",
+            "name": "Error",
+            "message": "UNSUPPORTED: Agentic public Eventmodeling layout does not retain this Mermaid renderer field"
+          }
+        }
+      }
+    },
+    {
+      "id": "agent-style",
+      "family": "agentflow",
+      "source": "agentflow-beta TB\na[A] e1@--> b[B]\nlinkStyle 0 interpolate basis stroke:red,stroke-width:3px\ne1@{ curve: basis }",
+      "result": {
+        "outcome": "returned",
+        "value": {
+          "edges": [
+            {
+              "source": "a",
+              "target": "b",
+              "id": "e1",
+              "label": {
+                "$undefined": true
+              },
+              "style": "solid",
+              "hasArrowStart": false,
+              "hasArrowEnd": true,
+              "startMarker": {
+                "$undefined": true
+              },
+              "endMarker": "arrow"
+            }
+          ],
+          "styles": {
+            "$map": [
+              [
+                0,
+                {
+                  "stroke": "red",
+                  "stroke-width": "3px"
+                }
+              ]
+            ]
+          },
+          "curves": {
+            "$map": [
+              [
+                0,
+                "basis"
+              ]
+            ]
+          },
+          "fields": {
+            "style": {
+              "outcome": "threw",
+              "name": "Error",
+              "message": "GAP: Agentflow edge.style"
+            },
+            "interpolate": {
+              "outcome": "threw",
+              "name": "Error",
+              "message": "GAP: Agentflow edge.interpolate"
+            }
+          },
+          "diagnostics": {
+            "outcome": "threw",
+            "name": "Error",
+            "message": "UNSUPPORTED: Agentic AgentflowBody does not retain a diagnostic list"
+          },
+          "mappings": [
+            {
+              "id": "a",
+              "type": "vertex",
+              "line": 2,
+              "col": 1,
+              "endLine": 2,
+              "endCol": 5
+            },
+            {
+              "id": "e1",
+              "type": "edge",
+              "line": 2,
+              "col": 1,
+              "endLine": 2,
+              "endCol": 17
+            },
+            {
+              "id": "b",
+              "type": "vertex",
+              "line": 2,
+              "col": 13,
+              "endLine": 2,
+              "endCol": 17
+            },
+            {
+              "id": "e1",
+              "type": "attachment",
+              "line": 4,
+              "col": 1,
+              "endLine": 4,
+              "endCol": 20
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

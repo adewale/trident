@@ -1,0 +1,16 @@
+{
+  "adewale/agentic-mermaid": {
+    "0.6.0": {
+      "note": "2026-12-21: Exact original9dd source/archive reviewed against retained reviewed9069 captures: 1365 public root/core pairs agree, 53 probes and five strict fixtures retain consumed encodings, 16 public native-value/provenance records differ. Actual0.6 job selector used for 1145 production native attempts (1115 carriers,30 refusals/errors),86 selected views; actual native href and optional Architecture iconText now bound with unknown-version/malformed guards. Existing source/parser/observation/layout consumers and declared absences reviewed. Eventmodeling frame Langium/reference/raw-inline encodings and Agentflow authored style/interpolate remain explicit adapter GAPs; no values reconstructed. Native parser/string/layout value changes remain observations for fresh unchanged upstream assertions. Partial reviewed-view admission only, not complete family coverage or original blocked-result promotion. Exact evidence: docs/evidence/basalt-am06-view-review-2026-12-21/; source behavior checkpoint478f88d31f1a4b52517afb74128faeb074fd8461 independently replayed from clean source.",
+      "revisions": {
+        "9dd3e47360a3a96c0c10aabb943b342bb650a5bb": "exact original0.6.0 native public/parser source reviewed above; no other source revision inherits this review"
+      },
+      "archives": {
+        "465da08702279d5f5812cbd74cf5edf32abc67f9437cecedd450638d4ea377e1": {
+          "revision": "9dd3e47360a3a96c0c10aabb943b342bb650a5bb",
+          "note": "verified original npm-packed archive; installed closure700ad8f622464690a140aadabcdd265ee3334d0bc4311a16b9dd37d699eb08ac; current consumed field encodings/absence classifications reviewed with known adapter GAPs"
+        }
+      }
+    }
+  }
+}

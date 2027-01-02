@@ -1,0 +1,765 @@
+{
+  "protocol": "trident-exact-agentic-absence-review-v1",
+  "artifact": {
+    "version": "0.6.0",
+    "revision": "9dd3e47360a3a96c0c10aabb943b342bb650a5bb",
+    "archiveSha256": "465da08702279d5f5812cbd74cf5edf32abc67f9437cecedd450638d4ea377e1",
+    "installedClosureSha256": "700ad8f622464690a140aadabcdd265ee3334d0bc4311a16b9dd37d699eb08ac"
+  },
+  "rows": [
+    {
+      "id": "safe-url",
+      "source": "flowchart TB\nA[Alpha]\nclick A \"https://example.test\"",
+      "public": {
+        "outcome": "returned",
+        "value": {
+          "ok": true,
+          "value": {
+            "kind": "flowchart",
+            "meta": {
+              "initDirectives": [],
+              "comments": [],
+              "accessibility": {},
+              "wrapperSource": ""
+            },
+            "body": {
+              "kind": "flowchart",
+              "graph": {
+                "direction": "TB",
+                "nodes": {
+                  "$map": [
+                    [
+                      "A",
+                      {
+                        "id": "A",
+                        "label": "Alpha",
+                        "shape": "rectangle",
+                        "href": "https://example.test"
+                      }
+                    ]
+                  ]
+                },
+                "edges": [],
+                "subgraphs": [],
+                "classDefs": {
+                  "$map": []
+                },
+                "classAssignments": {
+                  "$map": []
+                },
+                "nodeStyles": {
+                  "$map": []
+                },
+                "linkStyles": {
+                  "$map": []
+                }
+              }
+            },
+            "source": {
+              "nodes": {
+                "$map": [
+                  [
+                    "A",
+                    {
+                      "line": 2,
+                      "col": 1
+                    }
+                  ]
+                ]
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": [
+                  [
+                    "node:A",
+                    {
+                      "line": 2,
+                      "col": 3
+                    }
+                  ]
+                ]
+              },
+              "spans": {
+                "preserved": {
+                  "source": {
+                    "start": {
+                      "offset": 0,
+                      "line": 1,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 52,
+                      "line": 3,
+                      "col": 31
+                    }
+                  },
+                  "header": {
+                    "start": {
+                      "offset": 0,
+                      "line": 1,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 12,
+                      "line": 1,
+                      "col": 13
+                    }
+                  },
+                  "body": {
+                    "start": {
+                      "offset": 13,
+                      "line": 2,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 52,
+                      "line": 3,
+                      "col": 31
+                    }
+                  }
+                },
+                "nodes": {
+                  "$map": [
+                    [
+                      "A",
+                      {
+                        "start": {
+                          "offset": 13,
+                          "line": 2,
+                          "col": 1
+                        },
+                        "end": {
+                          "offset": 21,
+                          "line": 2,
+                          "col": 9
+                        }
+                      }
+                    ]
+                  ]
+                },
+                "edges": {
+                  "$map": []
+                },
+                "groups": {
+                  "$map": []
+                },
+                "labels": {
+                  "$map": [
+                    [
+                      "node:A",
+                      {
+                        "start": {
+                          "offset": 15,
+                          "line": 2,
+                          "col": 3
+                        },
+                        "end": {
+                          "offset": 20,
+                          "line": 2,
+                          "col": 8
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            },
+            "canonicalSource": "flowchart TB\nA[Alpha]\nclick A \"https://example.test\""
+          }
+        }
+      },
+      "native": {
+        "kind": "flowchart",
+        "graph": {
+          "direction": "TB",
+          "nodes": {
+            "$map": [
+              [
+                "A",
+                {
+                  "id": "A",
+                  "label": "Alpha",
+                  "shape": "rectangle",
+                  "href": "https://example.test"
+                }
+              ]
+            ]
+          },
+          "edges": [],
+          "subgraphs": [],
+          "classDefs": {
+            "$map": []
+          },
+          "classAssignments": {
+            "$map": []
+          },
+          "nodeStyles": {
+            "$map": []
+          },
+          "linkStyles": {
+            "$map": []
+          }
+        },
+        "nativeLayout": {
+          "$undefined": true
+        },
+        "nativeParserObservation": {
+          "$undefined": true
+        },
+        "readNativeParserObservation": {
+          "$undefined": true
+        },
+        "readNativeClassActions": {
+          "$undefined": true
+        }
+      },
+      "nativeNode": {
+        "outcome": "returned",
+        "value": {
+          "id": "A",
+          "label": "Alpha",
+          "shape": "rectangle",
+          "href": "https://example.test"
+        }
+      },
+      "viewLink": {
+        "outcome": "returned",
+        "value": "https://example.test"
+      },
+      "viewTarget": {
+        "outcome": "threw",
+        "name": "Error",
+        "message": "GAP: vertex.linkTarget"
+      },
+      "viewTooltip": {
+        "outcome": "threw",
+        "name": "Error",
+        "message": "UNSUPPORTED: agentic-mermaid's graph keeps no tooltips"
+      }
+    },
+    {
+      "id": "no-url",
+      "source": "flowchart TB\nA[Alpha]",
+      "public": {
+        "outcome": "returned",
+        "value": {
+          "ok": true,
+          "value": {
+            "kind": "flowchart",
+            "meta": {
+              "initDirectives": [],
+              "comments": [],
+              "accessibility": {},
+              "wrapperSource": ""
+            },
+            "body": {
+              "kind": "flowchart",
+              "graph": {
+                "direction": "TB",
+                "nodes": {
+                  "$map": [
+                    [
+                      "A",
+                      {
+                        "id": "A",
+                        "label": "Alpha",
+                        "shape": "rectangle"
+                      }
+                    ]
+                  ]
+                },
+                "edges": [],
+                "subgraphs": [],
+                "classDefs": {
+                  "$map": []
+                },
+                "classAssignments": {
+                  "$map": []
+                },
+                "nodeStyles": {
+                  "$map": []
+                },
+                "linkStyles": {
+                  "$map": []
+                }
+              }
+            },
+            "source": {
+              "nodes": {
+                "$map": [
+                  [
+                    "A",
+                    {
+                      "line": 2,
+                      "col": 1
+                    }
+                  ]
+                ]
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": [
+                  [
+                    "node:A",
+                    {
+                      "line": 2,
+                      "col": 3
+                    }
+                  ]
+                ]
+              },
+              "spans": {
+                "preserved": {
+                  "source": {
+                    "start": {
+                      "offset": 0,
+                      "line": 1,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 21,
+                      "line": 2,
+                      "col": 9
+                    }
+                  },
+                  "header": {
+                    "start": {
+                      "offset": 0,
+                      "line": 1,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 12,
+                      "line": 1,
+                      "col": 13
+                    }
+                  },
+                  "body": {
+                    "start": {
+                      "offset": 13,
+                      "line": 2,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 21,
+                      "line": 2,
+                      "col": 9
+                    }
+                  }
+                },
+                "nodes": {
+                  "$map": [
+                    [
+                      "A",
+                      {
+                        "start": {
+                          "offset": 13,
+                          "line": 2,
+                          "col": 1
+                        },
+                        "end": {
+                          "offset": 21,
+                          "line": 2,
+                          "col": 9
+                        }
+                      }
+                    ]
+                  ]
+                },
+                "edges": {
+                  "$map": []
+                },
+                "groups": {
+                  "$map": []
+                },
+                "labels": {
+                  "$map": [
+                    [
+                      "node:A",
+                      {
+                        "start": {
+                          "offset": 15,
+                          "line": 2,
+                          "col": 3
+                        },
+                        "end": {
+                          "offset": 20,
+                          "line": 2,
+                          "col": 8
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            },
+            "canonicalSource": "flowchart TB\nA[Alpha]"
+          }
+        }
+      },
+      "native": {
+        "kind": "flowchart",
+        "graph": {
+          "direction": "TB",
+          "nodes": {
+            "$map": [
+              [
+                "A",
+                {
+                  "id": "A",
+                  "label": "Alpha",
+                  "shape": "rectangle"
+                }
+              ]
+            ]
+          },
+          "edges": [],
+          "subgraphs": [],
+          "classDefs": {
+            "$map": []
+          },
+          "classAssignments": {
+            "$map": []
+          },
+          "nodeStyles": {
+            "$map": []
+          },
+          "linkStyles": {
+            "$map": []
+          }
+        },
+        "nativeLayout": {
+          "$undefined": true
+        },
+        "nativeParserObservation": {
+          "$undefined": true
+        },
+        "readNativeParserObservation": {
+          "$undefined": true
+        },
+        "readNativeClassActions": {
+          "$undefined": true
+        }
+      },
+      "nativeNode": {
+        "outcome": "returned",
+        "value": {
+          "id": "A",
+          "label": "Alpha",
+          "shape": "rectangle"
+        }
+      },
+      "viewLink": {
+        "outcome": "returned",
+        "value": {
+          "$undefined": true
+        }
+      },
+      "viewTarget": {
+        "outcome": "threw",
+        "name": "Error",
+        "message": "GAP: vertex.linkTarget"
+      },
+      "viewTooltip": {
+        "outcome": "threw",
+        "name": "Error",
+        "message": "UNSUPPORTED: agentic-mermaid's graph keeps no tooltips"
+      }
+    },
+    {
+      "id": "url-tooltip-target",
+      "source": "flowchart TB\nA[Alpha]\nclick A \"https://example.test\" \"Hover text\" _blank",
+      "public": {
+        "outcome": "returned",
+        "value": {
+          "ok": true,
+          "value": {
+            "kind": "flowchart",
+            "meta": {
+              "initDirectives": [],
+              "comments": [],
+              "accessibility": {},
+              "wrapperSource": ""
+            },
+            "body": {
+              "kind": "opaque",
+              "family": "flowchart",
+              "source": "flowchart TB\nA[Alpha]\nclick A \"https://example.test\" \"Hover text\" _blank"
+            },
+            "source": {
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              },
+              "spans": {
+                "preserved": {
+                  "source": {
+                    "start": {
+                      "offset": 0,
+                      "line": 1,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 72,
+                      "line": 3,
+                      "col": 51
+                    }
+                  },
+                  "header": {
+                    "start": {
+                      "offset": 0,
+                      "line": 1,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 12,
+                      "line": 1,
+                      "col": 13
+                    }
+                  },
+                  "body": {
+                    "start": {
+                      "offset": 13,
+                      "line": 2,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 72,
+                      "line": 3,
+                      "col": 51
+                    }
+                  }
+                },
+                "nodes": {
+                  "$map": []
+                },
+                "edges": {
+                  "$map": []
+                },
+                "groups": {
+                  "$map": []
+                },
+                "labels": {
+                  "$map": []
+                }
+              }
+            },
+            "canonicalSource": "flowchart TB\nA[Alpha]\nclick A \"https://example.test\" \"Hover text\" _blank"
+          }
+        }
+      },
+      "nativeError": {
+        "name": "Error",
+        "message": "Native semantic support unavailable"
+      }
+    },
+    {
+      "id": "callback",
+      "source": "flowchart TB\nA[Alpha]\nclick A call handler()",
+      "public": {
+        "outcome": "returned",
+        "value": {
+          "ok": true,
+          "value": {
+            "kind": "flowchart",
+            "meta": {
+              "initDirectives": [],
+              "comments": [],
+              "accessibility": {},
+              "wrapperSource": ""
+            },
+            "body": {
+              "kind": "opaque",
+              "family": "flowchart",
+              "source": "flowchart TB\nA[Alpha]\nclick A call handler()"
+            },
+            "source": {
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              },
+              "spans": {
+                "preserved": {
+                  "source": {
+                    "start": {
+                      "offset": 0,
+                      "line": 1,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 44,
+                      "line": 3,
+                      "col": 23
+                    }
+                  },
+                  "header": {
+                    "start": {
+                      "offset": 0,
+                      "line": 1,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 12,
+                      "line": 1,
+                      "col": 13
+                    }
+                  },
+                  "body": {
+                    "start": {
+                      "offset": 13,
+                      "line": 2,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 44,
+                      "line": 3,
+                      "col": 23
+                    }
+                  }
+                },
+                "nodes": {
+                  "$map": []
+                },
+                "edges": {
+                  "$map": []
+                },
+                "groups": {
+                  "$map": []
+                },
+                "labels": {
+                  "$map": []
+                }
+              }
+            },
+            "canonicalSource": "flowchart TB\nA[Alpha]\nclick A call handler()"
+          }
+        }
+      },
+      "nativeError": {
+        "name": "Error",
+        "message": "Native semantic support unavailable"
+      }
+    },
+    {
+      "id": "unsafe-url",
+      "source": "flowchart TB\nA[Alpha]\nclick A \"javascript:alert(1)\"",
+      "public": {
+        "outcome": "returned",
+        "value": {
+          "ok": true,
+          "value": {
+            "kind": "flowchart",
+            "meta": {
+              "initDirectives": [],
+              "comments": [],
+              "accessibility": {},
+              "wrapperSource": ""
+            },
+            "body": {
+              "kind": "opaque",
+              "family": "flowchart",
+              "source": "flowchart TB\nA[Alpha]\nclick A \"javascript:alert(1)\""
+            },
+            "source": {
+              "nodes": {
+                "$map": []
+              },
+              "edges": {
+                "$map": []
+              },
+              "groups": {
+                "$map": []
+              },
+              "labels": {
+                "$map": []
+              },
+              "spans": {
+                "preserved": {
+                  "source": {
+                    "start": {
+                      "offset": 0,
+                      "line": 1,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 51,
+                      "line": 3,
+                      "col": 30
+                    }
+                  },
+                  "header": {
+                    "start": {
+                      "offset": 0,
+                      "line": 1,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 12,
+                      "line": 1,
+                      "col": 13
+                    }
+                  },
+                  "body": {
+                    "start": {
+                      "offset": 13,
+                      "line": 2,
+                      "col": 1
+                    },
+                    "end": {
+                      "offset": 51,
+                      "line": 3,
+                      "col": 30
+                    }
+                  }
+                },
+                "nodes": {
+                  "$map": []
+                },
+                "edges": {
+                  "$map": []
+                },
+                "groups": {
+                  "$map": []
+                },
+                "labels": {
+                  "$map": []
+                }
+              }
+            },
+            "canonicalSource": "flowchart TB\nA[Alpha]\nclick A \"javascript:alert(1)\""
+          }
+        }
+      },
+      "nativeError": {
+        "name": "Error",
+        "message": "Native semantic support unavailable"
+      }
+    }
+  ]
+}

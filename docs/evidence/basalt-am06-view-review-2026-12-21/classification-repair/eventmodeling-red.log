@@ -1,0 +1,64 @@
+bun test v1.4.4 (38afee6c8)
+
+tests/fidelity-schema-views.test.ts:
+(pass) an index-addressed graph maps identities, markers and strokes into Mermaid vocabulary [1.85ms]
+(pass) a concept the native model does not carry is unsupported; an unmapped expected field is a gap [0.37ms]
+(pass) ER cardinalities follow Mermaid: cardA from the right-hand marker, IDENTIFYING for a solid line [0.77ms]
+(pass) class relations, notes and absent notes [1.93ms]
+(pass) Ondine has no model, and an AST view claims only what a resolved database can tell apart [1.15ms]
+(pass) zombie-mermaid: crow's-foot words map to Mermaid cardinalities; beautiful-mermaid's association is not a recorded marker [1.49ms]
+(pass) XMermaid: exactly_one is ONLY_ONE, and normalized class relations are unsupported [0.95ms]
+(pass) XMermaid flowchart: a null label is the id on a bare node; style words and markers make the edge type [1.12ms]
+(pass) agentic-mermaid class relations: markerAt and kind give each end; notes keep their class [0.83ms]
+(pass) VitePress relations keep no marker side; Merslim ER keeps keys but not cardinalities [1.36ms]
+(pass) Frankenmermaid flowchart IR: arrow words name both ends and the line; subgraphs come out innermost first [2.92ms]
+(pass) C4 views: Mermaid shape types, the global boundary, and what each model keeps [1.49ms]
+(pass) sequence: block events flatten into Mermaid start, section and end markers in source order [2.51ms]
+(pass) ports: kanban sections and getData nodes; treeView root [1.74ms]
+(pass) Pele and Bezel event modeling relations expose only each endpoint's frame id [0.38ms]
+(pass) Pele's XY chart keeps axes and plots; a plot's colour is Mermaid's theme [0.22ms]
+(pass) Pele's requirement edges follow Mermaid's id translation; their styling is the renderer's [0.27ms]
+(pass) a bridged port's requirements are a Map, and its Kanban section keeps its icon [0.81ms]
+(pass) a tree view AST gets a directory's trailing slash back; an ambiguous icon is not guessed [0.27ms]
+(pass) Loom's mindmap maps each node's text and nesting; its ids and shapes stay unmapped [0.25ms]
+(pass) Agentic 0.6 native href is a link value without inventing target, tooltip or callbacks [2.90ms]
+(pass) Agentic href binding leaves other schema versions and malformed encodings unassessed [1.05ms]
+(pass) Agentic 0.6 architecture consumes native optional icon text independently of named icons [0.44ms]
+(pass) Agentic architecture icon text leaves unreviewed schemas and malformed encodings as gaps [0.96ms]
+421 |   expect(frame.modelEntityType).toBe('ui')
+422 |   expect(frame.entityIdentifier).toBe('CartUI')
+423 |   // Native reset/sources/dataReference/data retain meaning, but they do not
+424 |   // authenticate Mermaid's Langium object types/references/raw delimiters.
+425 |   for (const key of ['$type', 'sourceFrames', 'dataReference', 'dataInlineValue']) {
+426 |     expect(() => frame[key]).toThrow('gap')
+                                   ^
+error: expect(received).toThrow(expected)
+
+Expected substring: "gap"
+Received message: "unsupported"
+
+      at <anonymous> (/workspace/basalt-lanes/view-review/tests/fidelity-schema-views.test.ts:426:30)
+(fail) Agentic Eventmodeling frame encodings stay gaps while actual native names remain readable [0.98ms]
+
+tests/fidelity-views-version-review.test.ts:
+(pass) zombie-mermaid 5.16's note -> state edge is a note, never a transition, and its side is not inferred [2.93ms]
+(pass) Frankenmermaid 0.5.0 keeps a later concurrency region's start without Mermaid's divider id [3.15ms]
+(pass) zombie-mermaid 5.16 messages translate a recorded wrap; an unrecorded one stays absent [0.74ms]
+(pass) Agentic requirement direction is read as recorded, with no default filled in by the view [0.10ms]
+(pass) zombie-mermaid 5.17 participants translate a recorded wrap: / nowrap:; an unrecorded one stays absent [0.32ms]
+(pass) mermaid_core LabelText is read as native semantic text without flattening ordinary text records [0.48ms]
+(pass) Frankenmermaid 0.7 kanban reads retained card metadata without inventing fields for older IR [0.93ms]
+(pass) Frankenmermaid central connections come only from recorded message metadata [1.08ms]
+(pass) Agentic unreleased model review requires captured archive bytes as well as the declared HEAD revision [0.12ms]
+(pass) candidate bytes cannot inherit a stable registry version review from their package label [0.05ms]
+(pass) two reviewed archives cannot swap their declared revisions [0.03ms]
+(pass) the documentation compatibility build is reviewed only at its verified archive and revision pair [0.02ms]
+(pass) unmodified upstream is reviewed and the closed SDK experiment is not admitted [0.28ms]
+
+1 tests failed:
+(fail) Agentic Eventmodeling frame encodings stay gaps while actual native names remain readable [0.98ms]
+
+ 37 pass
+ 1 fail
+ 218 expect() calls
+Ran 38 tests across 2 files. [89.00ms]
