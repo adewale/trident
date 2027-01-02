@@ -4,7 +4,9 @@ import { spawnSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { assertBenchmarkExecutionAllowed } from '../ci-policy.ts'
 
+assertBenchmarkExecutionAllowed(process.env, { mermaidOracle: false })
 const dirs = process.argv.slice(2)
 if (!dirs.length) throw Error('Usage: node ports/check.mjs BUILD_DIRECTORY ...')
 const flow = 'flowchart LR\n A --> B'

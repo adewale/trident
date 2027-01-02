@@ -7,7 +7,7 @@ import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 
 export function releasedRenderer(key,directory,now){
-  assert.ok(['Nimaki','MoonBit'].includes(key))
+  assert.ok(['Nimaki','MoonBit','Typst'].includes(key))
   const hash=x=>createHash('sha256').update(x).digest('hex')
   function bytes(file,expected){
     const data=readFileSync(join(directory,file));
@@ -25,10 +25,13 @@ export function releasedRenderer(key,directory,now){
     return source=>context.nimaki.render(source,{now});
   }
 
-  function moonbit(){
+  function plugin(){
     // v0.2.0 Typst plugin. Reproduce the two byte arguments and decode the
-    // result of try_render before any Typst theme or image transformations.
-    const mod=new WebAssembly.Module(bytes('plugin.wasm','4c574ec0cf068db066b8e9b54dc3d8ffac722189654dbb6e43a117a590835974'));
+    // result of try_render. vini-fda returns standalone styled SVG from render.
+    const typst=key==='Typst';
+    const mod=new WebAssembly.Module(bytes('plugin.wasm',typst
+      ? '375d29d16bbf474d3fefa019ba03b98a5f1033bb440b0b9fa781f9479889a996'
+      : '4c574ec0cf068db066b8e9b54dc3d8ffac722189654dbb6e43a117a590835974'));
     let args,result,api;
     const reset=()=>api=new WebAssembly.Instance(mod,{typst_env:{
       wasm_minimal_protocol_write_args_to_buffer(p){
@@ -44,14 +47,14 @@ export function releasedRenderer(key,directory,now){
       args=Buffer.concat([data,options]);
       result=undefined;
       try {
-        const ret=api.try_render(data.length,options.length);
+        const ret=(typst ? api.render : api.try_render)(data.length,options.length);
         if(ret!==0)throw Error('Typst protocol error '+ret);
-        return JSON.parse(result);
+        return typst ? {svg:result} : JSON.parse(result);
       } catch(e){
         reset();
         throw e;
       }
     };
   }
-  return key==='Nimaki'?nimaki():moonbit()
+  return key==='Nimaki'?nimaki():plugin()
 }

@@ -1,4 +1,4 @@
-// Native Rust comparisons, same framing and timing as probes/worker.rs.
+// Native Rust comparisons. The shared protocol uses little-endian UTF-8 byte lengths.
 use std::io::{self, Read, Write};
 
 #[cfg(feature = "limurs")]
@@ -30,16 +30,6 @@ fn renderer() -> impl Fn(&str) -> Result<String, pele_rs::Error> {
     move |text| pele_rs::render(text, &options).map(|rendered| rendered.svg)
 }
 
-#[cfg(feature = "typst")]
-fn renderer() -> impl Fn(&str) -> Result<String, pele_rs::PeleError> {
-    let options = pele_rs::RenderOptions {
-        now: Some(NOW_MS as f64),
-        time_zone: Some("UTC".into()),
-        ..Default::default()
-    };
-    move |text| pele_rs::render(text, &options).map(|rendered| rendered.svg)
-}
-
 #[cfg(feature = "limurs")]
 fn renderer() -> impl Fn(&str) -> Result<String, limu::Error> {
     let options = limu::layout::Options {
@@ -61,18 +51,6 @@ fn renderer() -> impl Fn(&str) -> Result<String, zebra_mermaid::Error> {
         ..Default::default()
     };
     move |text| zebra_mermaid::render(text, &options).map(|rendered| rendered.svg)
-}
-
-#[cfg(feature = "vijay")]
-fn renderer() -> impl Fn(&str) -> Result<String, pele::compat::PeleError> {
-    use pele::compat::{Engine, RenderOptions, text::MetricsResources};
-    let engine = Engine::with_builtins();
-    let mut options = RenderOptions::default();
-    options.render.now = Some(NOW_MS as f64);
-    move |text| {
-        engine.render_source(text, &options, &mut MetricsResources)
-            .map(|result| result.rendered.svg)
-    }
 }
 
 #[cfg(feature = "pelago")]

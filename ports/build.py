@@ -17,9 +17,9 @@ INVENTORY = json.loads((ROOT / 'inventory.json').read_text())
 RUST = {
     'pelago': ('pelago', 'pelago'), 'pelers': ('pelers', 'pelers'),
     'subset': ('pele', 'pele'), 'hexuria': ('pele', 'pele'),
-    'rune': ('pele-core', 'pele_core'), 'typst': ('pele_rs', 'pele_rs'),
+    'rune': ('pele-core', 'pele_core'),
     'fermaid': ('fermaid', 'fermaid'), 'limurs': ('limu', 'limu'),
-    'nexmoe': ('pele-rs', 'pele_rs'), 'vijay': ('pele-rs', 'pele'),
+    'nexmoe': ('pele-rs', 'pele_rs'),
     'zebra': ('zebra-mermaid', 'zebra_mermaid'),
 }
 
@@ -33,38 +33,72 @@ def run(*args, cwd, **env):
     subprocess.run(args, check=True, cwd=cwd, env={**os.environ, 'TZ': 'UTC', **env})
 
 
-def rust_worker(key, src, dest, target):
-    package, lib = RUST[key]
-    if not target:
-        args = ['cargo', 'build', '--release', '--lib', '-p', package, '-j2']
-        if key != 'pelago':  # No upstream lock or dependencies.
-            args.append('--locked')
-        target = dest / 'target'
-        run(*args, '--manifest-path', src / 'Cargo.toml', cwd=dest, CARGO_TARGET_DIR=str(target), CARGO_PROFILE_RELEASE_LTO='false',
-            CARGO_PROFILE_RELEASE_CODEGEN_UNITS='16', CARGO_PROFILE_RELEASE_PANIC='abort',
-            CARGO_PROFILE_RELEASE_STRIP='symbols')
-    libdir = target / 'release'
+def rust_paths(libdir):
     # Cargo 1.101 places dependencies in individual build/*/*/out directories.
     paths = [libdir / 'deps', *sorted(libdir.glob('build/*/*/out'))]
-    search = [arg for path in paths for arg in ('-L', f'dependency={path}')]
+    return [arg for path in paths for arg in ('-L', f'dependency={path}')]
+
+
+def rust_check(key, src, dest):
+    package, lib = RUST[key]
+    target = dest / 'target'
+    args = ['cargo', 'check', '--lib', '-p', package, '-j2', '--message-format=json',
+            '--manifest-path', src / 'Cargo.toml']
+    if key != 'pelago':
+        args.append('--locked')
+    result = subprocess.run(args, cwd=dest, stdout=subprocess.PIPE, text=True,
+                            env={**os.environ, 'CARGO_TARGET_DIR': str(target),
+                                 'CARGO_PROFILE_DEV_DEBUG': '0'})
+    artifacts = []
+    for line in result.stdout.splitlines():
+        record = json.loads(line)
+        if record['reason'] == 'compiler-message':
+            print(record['message']['rendered'], file=sys.stderr)
+        if record.get('target', {}).get('name') == lib:
+            artifacts.extend(f for f in record.get('filenames', []) if f.endswith('.rmeta'))
+    result.check_returncode()
+    metadata, = artifacts
+    run('rustc', '--emit=metadata', '--edition=2021', '--cfg', f'feature="{key}"',
+        '--extern', f'{lib}={metadata}', *rust_paths(target / 'debug'),
+        WORKERS / 'worker.rs', '-o', 'worker.rmeta', cwd=dest)
+
+
+def rust_worker(key, src, dest):
+    package, _ = RUST[key]
+    args = ['cargo', 'build', '--release', '--lib', '-p', package, '-j2']
+    if key != 'pelago':  # No upstream lock or dependencies.
+        args.append('--locked')
+    target = dest / 'target'
+    run(*args, '--manifest-path', src / 'Cargo.toml', cwd=dest,
+        CARGO_TARGET_DIR=str(target), CARGO_PROFILE_RELEASE_LTO='false',
+        CARGO_PROFILE_RELEASE_CODEGEN_UNITS='16', CARGO_PROFILE_RELEASE_PANIC='abort',
+        CARGO_PROFILE_RELEASE_STRIP='symbols')
+    link_rust_worker(key, dest, target)
+
+
+def link_rust_worker(key, dest, target):
+    _, lib = RUST[key]
+    libdir = target / 'release'
     run('cc', '-O2', '-c', WORKERS / 'extra-clock.c', '-o', 'clock.o', cwd=dest)
     run('rustc', '--edition=2021', '-Copt-level=3', '-Cpanic=abort', '-Cstrip=symbols',
         '--cfg', f'feature="{key}"', '--extern', f'{lib}={libdir}/lib{lib}.rlib',
-        *search, '-Clink-arg=clock.o',
+        *rust_paths(libdir), '-Clink-arg=clock.o',
         '-Clink-arg=-Wl,--wrap=clock_gettime', WORKERS / 'worker.rs', '-o', 'worker', cwd=dest)
 
 
-def prepare(row, dest, archive):
+def prepare(row, dest, archive, check_only=False):
     dest.mkdir(parents=True)
     start = time.monotonic()
     key, kind = row['key'], row['adapter']
+    if check_only and kind not in ('rust', 'zig'):
+        raise ValueError('Type checking is only available for Rust and Zig')
     if not archive:
         archive = dest / 'download'
-        run('curl', '--fail', '--location', '--silent', '--show-error', '--retry', '2',
+        run('curl', '--proto', '=https', '--proto-redir', '=https', '--fail', '--location', '--silent', '--show-error', '--retry', '2',
             '--max-time', '240', row['url'], '-o', archive, cwd=dest)
     if sha(archive) != row['sha256']:
         raise ValueError('Archive digest differs from pinned input')
-    if kind in ('javascript', 'wasm', 'kotlin') and key != 'reaziii':
+    if key in ('nimaki', 'moonbit', 'tnorbye'):
         if key == 'nimaki':
             shutil.copyfile(archive, dest / 'nimaki.js')
         elif key == 'moonbit':
@@ -77,8 +111,10 @@ def prepare(row, dest, archive):
             tar.extractall(dest / 'source', filter='data')
         src, = (dest / 'source').iterdir()
     files = ['worker']
-    if kind == 'rust':
-        rust_worker(key, src, dest, None)
+    if kind == 'rust' and check_only:
+        rust_check(key, src, dest)
+    elif kind == 'rust':
+        rust_worker(key, src, dest)
     elif kind == 'go':
         run('go', 'build', '-p', '2', '-mod=readonly', '-trimpath', '-ldflags=-s -w',
             '-o', dest / 'worker', WORKERS / 'worker.go', WORKERS / f'{key}.go',
@@ -93,7 +129,7 @@ def prepare(row, dest, archive):
     elif kind == 'zig':
         run('zig', 'build-exe', '-O', 'ReleaseSafe', '-fstrip', '--dep', 'pele',
             f'-Mroot={WORKERS}/worker.zig', '-O', 'ReleaseSafe',
-            f'-Mpele={src}/src/root.zig', '-femit-bin=worker', cwd=dest)
+            f'-Mpele={src}/src/root.zig', '-fno-emit-bin' if check_only else '-femit-bin=worker', cwd=dest)
     elif kind == 'kotlin':
         compiler = os.environ.get('KOTLINC', 'kotlinc')
         if key == 'reaziii':
@@ -127,10 +163,18 @@ let package = Package(
             shutil.copyfile(WORKERS / Path(name).name, dest / name)
     elif kind == 'javascript':
         files = ['nimaki.js']
+    elif key == 'vijay':
+        files = sorted(str(f.relative_to(dest)) for f in src.rglob('*')
+                       if f.suffix in ('.js', '.json', '.wasm'))
     elif kind == 'wasm':
+        if key == 'typst':
+            shutil.copyfile(src / 'pele.wasm', dest / 'plugin.wasm')
         files = ['plugin.wasm']
     else:
         raise ValueError('Host-specific port requires its host adapter')
+    if check_only:
+        print(json.dumps({'id': row['id'], 'revision': row['revision'], 'typechecked': True}))
+        return
     receipt = {**row, 'files': {f: sha(dest / f) for f in files},
                'preparationSeconds': time.monotonic() - start}
     (dest / 'receipt.json').write_text(json.dumps(receipt, indent=2) + '\n')
@@ -142,13 +186,15 @@ def main():
     parser.add_argument('project', choices=[r['id'] for r in INVENTORY])
     parser.add_argument('directory', type=Path)
     parser.add_argument('--archive', type=Path, help='Offline copy of the exact pinned archive')
+    parser.add_argument('--check-only', action='store_true',
+                        help='Check Rust or Zig interfaces without emitting a runnable worker')
     args = parser.parse_args()
     if any(os.getenv(name, '').lower() not in ('', '0', 'false', 'no') for name in (
             'CI', 'GITHUB_ACTIONS', 'GITLAB_CI', 'BUILDKITE', 'CIRCLECI', 'TF_BUILD',
             'JENKINS_URL', 'TEAMCITY_VERSION')):
         sys.exit('Port preparation is excluded from CI')
     row = next(item for item in INVENTORY if item['id'] == args.project)
-    prepare(row, args.directory.resolve(), args.archive)
+    prepare(row, args.directory.resolve(), args.archive, args.check_only)
 
 
 if __name__ == '__main__':

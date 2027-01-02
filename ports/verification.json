@@ -141,6 +141,107 @@
         "worker.jar": "17f5a81cb2db2cb4341a050842c97dcfa2c79c46f8a28f4445669c971562b874",
         "renderer.jar": "e536ba705b866429ef79554ae9c56b660ff7333b7082eae3acb3a7116c376188"
       }
+    },
+    {
+      "id": "Reaziii/pele_kotlin",
+      "revision": "ed0b6d25e0293c62c9195b73e404e2e25682c7e7",
+      "inputs": 522,
+      "wallSeconds": 23.372371493,
+      "svgCount": 522,
+      "exact": 522,
+      "malformed": 0,
+      "errors": {},
+      "files": {
+        "worker.jar": "78d2d0e299453dcc48b9e1f3f98f9e97a528c4f2454bb74ac79f354545619172",
+        "renderer.jar": "06b60a6ba23f1da90eb2358b2959e338ba8e369d82d5c623476b5a993ae80f24"
+      }
+    },
+    {
+      "id": "vini-fda/pele_typst",
+      "revision": "e9da75f741a4b3b27b6a398dd4a8ccc374fa9ce7",
+      "inputs": 522,
+      "wallSeconds": 11.301343052,
+      "svgCount": 522,
+      "exact": 0,
+      "malformed": 0,
+      "errors": {},
+      "files": {
+        "plugin.wasm": "375d29d16bbf474d3fefa019ba03b98a5f1033bb440b0b9fa781f9479889a996"
+      }
+    },
+    {
+      "id": "vijayksingh/pele-rs",
+      "revision": "7a8b958d813a7aad99f3912f840d2280a568e005",
+      "inputs": 522,
+      "wallSeconds": 7.593509300000002,
+      "svgCount": 522,
+      "exact": 460,
+      "malformed": 0,
+      "errors": {},
+      "files": {
+        "source/package/full.js": "3d79d8fb908db6024d596b44e3b28a7f0bf3a891a3b9a1b74af7e2997cafbe31",
+        "source/package/pkg/pele_bg.wasm": "01e4d358014885d8d12330562760d1f0380ee4b14e379329a7f0666a32205d3c"
+      }
+    },
+    {
+      "id": "osmelmora/rune-pele",
+      "revision": "71fa218847177b2a09d2b602e840238c1660be73",
+      "inputs": 522,
+      "wallSeconds": 3.1592339700000003,
+      "svgCount": 522,
+      "exact": 522,
+      "malformed": 0,
+      "errors": {},
+      "files": {
+        "worker": "c11eb5fa9988721a6a1b63366a436829b8aaafc58824cf13adacb3d4fe19df9e"
+      }
+    }
+  ],
+  "unverified": [
+    {
+      "id": "hougaard/AL-Mermaid",
+      "revision": "5477ed765775dfb70e293a63ad7bb963870bd253",
+      "reason": "Requires a Business Central deployment."
+    },
+    {
+      "id": "tenyi/fermaid",
+      "revision": "5abaf15c8811d75b32640e6d50d3b9dc629d0cdd",
+      "reason": "Type-check passed. Runtime unverified."
+    },
+    {
+      "id": "hexuria/pele-rs",
+      "revision": "9af923e41c031b8c7644940685afc201df4f340f",
+      "reason": "Type-check passed. Runtime unverified."
+    },
+    {
+      "id": "firede/limu-rs",
+      "revision": "b0dbfe647709fc8da0f7cd6e87c66f45f6579dad",
+      "reason": "Type-check passed. Runtime unverified."
+    },
+    {
+      "id": "nexmoe/pele-rs",
+      "revision": "06674734b52c31275659d2a38bfadf621210eb98",
+      "reason": "Type-check passed. Runtime unverified."
+    },
+    {
+      "id": "farhnkrnapratma/pelers",
+      "revision": "9e8234557001bc6cd48fcaa7e5e128bc84c9dc5d",
+      "reason": "Type-check passed. Runtime unverified."
+    },
+    {
+      "id": "Graphite-Note/MermaidDiagrams",
+      "revision": "b7d193333cd248d14e20fc58ca891b3bcd19ec5f",
+      "reason": "Requires Apple frameworks and macOS 26."
+    },
+    {
+      "id": "entropysniper-app/zebra-mermaid",
+      "revision": "4f38aceb7b5e3af10d64ab89d5a8ba2ba5bbe7c7",
+      "reason": "Build and execution unverified in the available run window."
+    },
+    {
+      "id": "DivyanshGolyan/pele-zig",
+      "revision": "adf1f2b90af0e0fc616c0e01419bff219e7da648",
+      "reason": "Type-check passed. Runtime unverified."
     }
   ]
 }

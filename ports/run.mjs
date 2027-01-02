@@ -1,5 +1,5 @@
 // Local candidate bridge. One process per build, one outstanding input per worker.
-import { readFileSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { spawn } from 'node:child_process'
 import { delimiter, join, resolve } from 'node:path'
@@ -19,7 +19,14 @@ function verify(dir) {
     throw Error('Unknown or stale port identity')
   }
   const files = { al: ['extension/Trident.Codeunit.al', 'extension/app.json'], javascript: ['nimaki.js'], wasm: ['plugin.wasm'], kotlin: ['worker.jar', 'renderer.jar'] }
-  for (const file of files[project.adapter] ?? ['worker']) {
+  const expected = project.key === 'vijay'
+    ? readdirSync(join(dir, 'source/package'), { recursive: true })
+      .filter(name => /\.(js|json|wasm)$/.test(name)).map(name => join('source/package', name))
+    : files[project.adapter] ?? ['worker']
+  if (project.key === 'vijay' && expected.length !== Object.keys(receipt.files).length) {
+    throw Error('Port package changed')
+  }
+  for (const file of expected) {
     if (receipt.files[file] !== digest(join(dir, file))) throw Error('Port build changed: ' + file)
   }
   return project
@@ -107,12 +114,30 @@ function businessCentral() {
   }
 }
 
+function compatibilityRenderer(dir) {
+  const root = join(dir, 'source/package')
+  let api
+  return {
+    async render(source) {
+      if (!api) {
+        const { loadRenderer } = await import(pathToFileURL(join(root, 'full.js')))
+        api = await loadRenderer(readFileSync(join(root, 'pkg/pele_bg.wasm')))
+      }
+      return api.render(source, { now }).svg
+    },
+    close() {}
+  }
+}
+
 export function createRenderer(path) {
   const dir = resolve(path)
   const project = verify(dir)
-  const js = ['nimaki', 'moonbit'].includes(project.key)
-  const draw = js ? releasedRenderer(project.key === 'nimaki' ? 'Nimaki' : 'MoonBit', dir, now) : null
-  const worker = js ? null : project.adapter === 'al' ? businessCentral() : native(dir, project)
+  const plugin = { nimaki: 'Nimaki', moonbit: 'MoonBit', typst: 'Typst' }[project.key]
+  const draw = plugin ? releasedRenderer(plugin, dir, now) : null
+  let worker
+  if (project.key === 'vijay') worker = compatibilityRenderer(dir)
+  else if (project.adapter === 'al') worker = businessCentral()
+  else if (!plugin) worker = native(dir, project)
   let closed = false
   return {
     project,

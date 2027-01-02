@@ -2,11 +2,11 @@
 
 [Inventory](inventory.json) contains 23 additional adapter targets. The source revisions, archive URLs and SHA-256 hashes pin each input. See [what the projects test](RESEARCH.md) and [the local verification run](VERIFICATION.md) for coverage, exact matches, limitations and unverified builds.
 
-We started with [Siren's comparison](https://github.com/adewale/siren/blob/dabb458e8f9ea4f94098627c8e195bc2a58246ba/docs/PORTS.md), checked GitHub releases, tags and default branch commits, and searched for independent implementations. A latest release takes precedence over unreleased changes. A tag is identified separately when there is no GitHub release. Pelers has an alpha pin. Projects without either use an immutable source revision. This is a survey of identifiable public ports as of 2 January 2027. It excludes duplicate forks and bindings that run Pele itself, such as [pele-r](https://github.com/eli-daniels/pele-r). Trident handles Pele, Siren, Bezel and Ondine separately.
+We started with [Siren's comparison](https://github.com/adewale/siren/blob/dabb458e8f9ea4f94098627c8e195bc2a58246ba/docs/PORTS.md), checked GitHub releases, tags and default branch commits, and searched for independent implementations. A latest release takes precedence over unreleased changes. A tag is identified separately when there is no GitHub release. Pelers has a prerelease tag. Projects without either use an immutable source revision. This is a survey of identifiable public ports as of 2 January 2027. It excludes duplicate forks and bindings that run Pele itself, such as [pele-r](https://github.com/eli-daniels/pele-r). Trident handles Pele, Siren, Bezel and Ondine separately.
 
 ## Prepare and use a worker
 
-These opt-in builds execute third-party code. Use a clean local environment without credentials. The build script checks the archive against the inventory before extraction. It expects Python 3.12+, curl, a new destination directory and the compiler for the selected row. Keep the build outside the repository. Preparation may download additional dependencies. The optional `--archive FILE` uses an existing copy of the pinned input.
+These opt-in builds execute third-party code. Use a clean local environment without credentials. The build script checks the archive against the inventory before extraction. Compile-time validation alone is available with `--check-only` for Rust and Zig. This produces no runnable receipt. It expects Python 3.12+, curl, a new destination directory and the compiler for the selected row. Keep the build outside the repository. Preparation may download additional dependencies. The optional `--archive FILE` uses an existing copy of the pinned input.
 
 ```sh
 ports_root="$(mktemp -d)"
@@ -16,7 +16,7 @@ printf '%s\n' '{"source":"flowchart LR\n A --> B"}' | node ports/run.mjs "$ports
 node --test ports/run.test.mjs
 ```
 
-* **JavaScript and WASM** use Node 24+ to load the released Nimaki classic script and the MoonBit Typst WASM plugin directly. No compiler is needed.
+* **JavaScript and WASM** use Node 24+ to load the Nimaki classic script and two Typst WASM plugins from MoonBit and vini-fda. The Vijay adapter loads the release archive’s full JavaScript and WASM renderer with built-in metrics on its first invocation. No compiler is needed.
 * **Go** uses the selected project's module and a local Go toolchain. The verification host used Go 1.27.5.
 * **Rust** needs Linux, Cargo, rustc, a C compiler and a GNU-compatible linker. Tested toolchain for the completed builds was Rust 1.101.0. Release builds use the upstream lock when present and the same panic, strip, LTO and code generation settings. Pelago has no third-party dependencies. Rune's workspace may fetch the large Rune Git dependency even for its core library.
 * **Dart** needs a Dart 3.13+ SDK and compiles an AOT executable. The run used 3.14.5.
@@ -39,6 +39,6 @@ Workers keep their library state for the session. The clock is set to 1768478400
 node ports/docs.mjs /path/to/tests/corpus /path/to/package/dist/pele.js "$ports_root/moonbit"
 ```
 
-The script checks both input hashes, takes one externally timed pass per supplied directory and emits JSON lines. It reports process launch through exit, covering identity checks, startup, IPC, SVG production and JSON transport. Parsing XML and comparing the resulting bytes with Pele happen after the timer. This sweep does not replace a full Trident benchmark.
+Pass `--details` before the corpus path to include each mismatch by filename and zero-based index. The script checks both input hashes, takes one externally timed pass per supplied directory and emits JSON lines. It reports process launch through exit, covering identity checks, startup, IPC, SVG production and JSON transport. Parsing XML and comparing the resulting bytes with Pele happen after the timer. This sweep does not replace a full Trident benchmark.
 
 Some worker interfaces and the released artifact loaders adapt [Siren's evaluation code](https://github.com/adewale/siren/tree/dabb458e8f9ea4f94098627c8e195bc2a58246ba/evaluation/ports) under [its MIT license](LICENSE.siren).

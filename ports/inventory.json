@@ -197,7 +197,7 @@
     "tag": null,
     "url": "https://codeload.github.com/vini-fda/pele_typst/tar.gz/e9da75f741a4b3b27b6a398dd4a8ccc374fa9ce7",
     "sha256": "b1387d4af7fd1e8e1ff6c10112be079f338ba853f2cc8fbf72d5e0339da44086",
-    "adapter": "rust"
+    "adapter": "wasm"
   },
   {
     "id": "vijayksingh/pele-rs",
@@ -205,9 +205,9 @@
     "revision": "7a8b958d813a7aad99f3912f840d2280a568e005",
     "kind": "release",
     "tag": "v0.2.0",
-    "url": "https://codeload.github.com/vijayksingh/pele-rs/tar.gz/7a8b958d813a7aad99f3912f840d2280a568e005",
-    "sha256": "abdd70cd817b2305b9bc0082be10cfe6e056676177f8644e071bde54d635624d",
-    "adapter": "rust"
+    "url": "https://github.com/vijayksingh/pele-rs/releases/download/v0.2.0/unlocalhosted-pele-rs-0.2.0.tgz",
+    "sha256": "a8e47d3b87d842b4534d62d060417787ee686200d6cfa58141af0053645fe6e3",
+    "adapter": "wasm"
   },
   {
     "id": "entropysniper-app/zebra-mermaid",

@@ -6,12 +6,16 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { SaxesParser } from 'saxes'
+import { assertBenchmarkExecutionAllowed } from '../ci-policy.ts'
 
-const [corpus, bundle, ...dirs] = process.argv.slice(2)
-if (!dirs.length) throw Error('Usage: node ports/docs.mjs tests/corpus dist/pele.js BUILD_DIRECTORY ...')
+assertBenchmarkExecutionAllowed(process.env, { mermaidOracle: false })
+const details = process.argv[2] === '--details'
+const [corpus, bundle, ...dirs] = process.argv.slice(details ? 3 : 2)
+if (!dirs.length) throw Error('Usage: node ports/docs.mjs [--details] tests/corpus dist/pele.js BUILD_DIRECTORY ...')
 const sha = bytes => createHash('sha256').update(bytes).digest('hex')
-const docs = readdirSync(corpus).filter(file => file.endsWith('-docs.json')).sort()
-  .flatMap(file => JSON.parse(readFileSync(join(corpus, file))))
+const cases = readdirSync(corpus).filter(file => file.endsWith('-docs.json')).sort()
+  .flatMap(file => JSON.parse(readFileSync(join(corpus, file))).map((source, index) => ({file, index, source})))
+const docs = cases.map(item => item.source)
 assert.equal(docs.length, 522)
 assert.equal(sha(JSON.stringify(docs)), '146d86507dcef8f4a66e2f9baeb3a7c69303ee6c56da339a98bbea17ad408a36')
 assert.equal(sha(readFileSync(bundle)), '37bea5005aa6d2dde929032ced5d2958cf642667cbc1fe675f9dfacf4ba15a51')
@@ -35,18 +39,24 @@ for (const dir of dirs) {
     assert.equal(rows.length, docs.length)
     let svgCount = 0, exact = 0, malformed = 0
     const errors = {}
+    const differences = []
+    function record(i, outcome) {
+      if (details) differences.push({file: cases[i].file, index: cases[i].index, outcome})
+    }
     for (const [i, {svg, error}] of rows.entries()) {
       if (error) {
+        record(i, 'error')
         const reason = error.slice(0, 100)
         errors[reason] = (errors[reason] ?? 0) + 1
         continue
       }
       try { new SaxesParser({xmlns: true}).write(svg).close() }
-      catch { malformed++; continue }
+      catch { record(i, 'malformed'); malformed++; continue }
       svgCount++
       if (svg === expected[i]) exact++
+      else record(i, 'different')
     }
-    console.log(JSON.stringify({id, revision, inputs: rows.length, wallSeconds, svgCount, exact, malformed, errors}))
+    console.log(JSON.stringify({id, revision, inputs: rows.length, wallSeconds, svgCount, exact, malformed, errors, differences: details ? differences : undefined}))
   } catch (error) {
     process.exitCode = 1
     console.error(JSON.stringify({dir, error: String(error).slice(0, 512)}))
