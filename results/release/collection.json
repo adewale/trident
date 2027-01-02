@@ -1,7 +1,10 @@
 {
   "protocol": "trident-release-campaign-v2",
   "version": "0.5.0",
-  "status": "prepared",
+  "status": "published",
+  "releaseTag": "v0.5.0",
+  "releaseDate": "2027-01-02",
+  "releaseCommit": "https://github.com/adewale/trident/commit/v0.5.0",
   "preparedAt": "2026-12-02T18:06:41.233Z",
   "publicationCodeBase": "781662ee2f70200e4e3670f0dfbd5a7d702a4ea1",
   "method": "Publish the completed frozen November public-artifact campaign. Select unchanged measured Agentic 0.5.6 rows and preserve all original peer rows, collection dates and executing plan identities. Aggregate publication plans bind source plans and do not assert a fresh execution. Local product candidates remain historical. Diagnostics replay retained outputs without invoking producers.",

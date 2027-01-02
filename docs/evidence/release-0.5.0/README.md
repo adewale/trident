@@ -1,9 +1,9 @@
-# 0.5.0 publication preparation
+# 0.5.0 publication evidence
 
 The [current collection receipt](../../../results/release/collection.json) binds
 the numeric files, frozen public operands, selected source plans, archive and
 complete source-obligation replay. Collection and assessment timestamps remain
-separate from publication preparation. No tag or GitHub release is created here.
+separate from the [release date](https://github.com/adewale/trident/releases/tag/v0.5.0).
 
 The two `*-original.ts.txt` files are the executed selection/assembly snapshots,
 retained for provenance. Their absolute workspace paths identify the actual

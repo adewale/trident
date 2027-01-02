@@ -17,7 +17,7 @@ counts differ. Trident runs frozen versions through three benchmarks and records
 every case each one passes or fails, so a builder can see what to fix and a chooser
 can see which diagrams will fail.
 
-Release preparation: [0.5.0 notes](docs/release-0.5.0.md) describe the current public-artifact baseline and remaining gaps. The separate [unmodified upstream comparison](docs/parser-gap-closure-2026-11-30.md) retains the Agentic HEAD measurement and historical experiments.
+The [Trident 0.5.0 release notes](docs/release-0.5.0.md) describe the current public-artifact baseline and remaining gaps. The separate [unmodified upstream comparison](docs/parser-gap-closure-2026-11-30.md) retains the Agentic HEAD measurement and historical experiments.
 
 ## The three benchmarks
 

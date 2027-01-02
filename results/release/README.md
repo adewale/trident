@@ -1,8 +1,8 @@
-# Current benchmark collection — prepared for 0.5.0
+# Current benchmark collection — Trident 0.5.0
 
 The current tables use the completed **29–30 November 2026 campaign**, with
-Mermaid 12.3.0 and the [frozen public-artifact catalog](catalog.json). This is
-release preparation; no 0.5.0 tag or GitHub release has been published.
+Mermaid 12.3.0 and the [frozen public-artifact catalog](catalog.json). The
+[0.5.0 release](https://github.com/adewale/trident/releases/tag/v0.5.0) preserves the original collection dates.
 [Collection and publication receipt](collection.json) binds the selected numeric
 files, actual executing collection plans, artifact selection and retained capture.
 The [current facts page](../../docs/current-benchmark-facts.md) is generated from

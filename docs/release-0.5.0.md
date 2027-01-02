@@ -1,10 +1,16 @@
-# Trident 0.5.0 release preparation
+# Trident 0.5.0
 
-Status: **prepared for review, not tagged or published**. This preparation uses
-the completed November campaign and its final adapter/evidence corrections;
-it does not claim to measure releases available on the preparation date.
+[Released 2 January 2027](https://github.com/adewale/trident/releases/tag/v0.5.0) · [Tagged source](https://github.com/adewale/trident/tree/v0.5.0)
 
-The [changelog](../CHANGELOG.md#unreleased) describes all work since 0.4.0.
+Trident now supports local Siren archives and a separate Mermaid 13 comparison.
+The [visibility replay](drawing-visibility.md) checks retained SVGs for covered
+or missing ink without changing the original scores. The [Basalt baseline](../results/basalt/README.md)
+and [Agentic 0.6.0 review](evidence/basalt-am06-view-review-2026-12-21/admission/README.md)
+document candidate behavior separately from the public rankings.
+
+The rankings use the completed 29–30 November 2026 campaign.
+
+The [changelog](../CHANGELOG.md#050--2-january-2027) describes all work since 0.4.0.
 [Current tables](../RESULTS.md), [generated facts](current-benchmark-facts.md),
 [collection notes](../results/release/README.md) and the
 [receipt](../results/release/collection.json) share the same public-artifact baseline.
@@ -32,20 +38,10 @@ contract differences are not silently excluded. Native PNG's OCR proof remains
 weaker than SVG proof. Missing private parser access stays n/a. See the current
 [unassessed list](fidelity-unassessed.md) and [methods](benchmark-results-details.md).
 
-Historical source candidates are not release blockers and supply no missing
-public artifact. Release preparation does not publish a new Agentic version,
-claim new renderer behavior, or rerun already qualified timings.
+## Reproduce the report
 
-## Cutting the release
-
-After the preparation PR is reviewed and all required checks pass:
-
-1. Merge the preparation and verify the final commit on `main`.
-2. Date the 0.5.0 changelog section and mark this preparation and its receipt
-   published for that exact commit.
-3. Tag the verified commit `v0.5.0` and publish GitHub release notes from the
-   changelog, linking the current numeric evidence and retained Drawing archive.
-
-Those publication steps remain the release action; this preparation creates no
-public tag or release. The package manifest sets `private: true`; there is no npm publishing step. No new benchmark or runtime download is needed to regenerate
-the report from its retained numeric inputs.
+Run `bun install --frozen-lockfile` followed by `bun commands.ts results:snapshot --check`
+from the tagged checkout. This checks the retained results without running a new campaign.
+The [Drawing archive](../results/release/captures/drawing-capture-2026-11-29.tar.gz)
+and [obligation evidence](../results/release/evidence/drawing-obligations.json.gz)
+are covered by the collection receipt.

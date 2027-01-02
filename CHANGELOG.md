@@ -1,8 +1,23 @@
 # Changelog
 
-## Unreleased
+## 0.5.0 — 2 January 2027
 
-Prepared for **0.5.0**. No 0.5.0 tag or GitHub release has been published.
+### Candidate comparisons and drawing checks
+
+- Compare local Siren packages using a verified archive and source revision.
+  Only reviewed pairs qualify for Fidelity scoring. Siren remains outside the
+  public rankings.
+- Replay retained SVGs to check whether paths, markers and labels are visible.
+  The replay records observer timeouts separately and leaves ranked results
+  intact. Matching foreground and outline layers on Sankey labels count as
+  one caption.
+- Add a separate Mermaid 13 comparison and retain the pre-Basalt Agentic
+  Mermaid 0.6.0 baseline. Compare timings on inputs that all selected projects
+  complete, keeping Node, browser and terminal measurements separate.
+- Correct Agentic hyperlink and Architecture icon observations, preserve
+  explicit sequence fragment wrapping and report invalid statement positions.
+  The 0.6.0 model review applies only to the recorded candidate. The public
+  baseline still uses Agentic Mermaid 0.5.6.
 
 ### Current public-artifact collection
 
