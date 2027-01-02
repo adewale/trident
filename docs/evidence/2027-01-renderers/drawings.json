@@ -1,0 +1,222 @@
+[
+  {
+    "project": "obsidianmd/pele",
+    "version": "1.13.0",
+    "format": "svg",
+    "counts": {
+      "correct": 124,
+      "unknown": 2,
+      "renderer-failure": 1
+    },
+    "wallSeconds": 279.554,
+    "contract": "69d7a83197c4fadad5c5cb9f361c504db37a70ff52da6fdd4fc7eebd41cfb3dc",
+    "exceptions": [
+      {
+        "id": "drawing:90e78c1ed707e7e4",
+        "status": "unknown",
+        "reason": "Unresolved SVG label evidence: unclipped-authored-labels; glyph proof-unavailable during prepare: Label text boxes overlap"
+      },
+      {
+        "id": "drawing:d7362afef7c26051",
+        "status": "renderer-failure",
+        "reason": "Error: evaluate: PeleError: No diagram type detected for the given text.\n    at Wm (<anonymous>:43:3954)\n    at $_ (<anonymous>:45:68)\n    at <anonymous>:45:620\n    at Pm (<anonymo"
+      },
+      {
+        "id": "drawing:dbc553f665d05c10",
+        "status": "unknown",
+        "reason": "SVG label observer could not assess this output: Error: SVG label assessment deadline exceeded after 8086 ms (budget 8000 ms)"
+      }
+    ]
+  },
+  {
+    "project": "adewale/siren",
+    "version": "0.0.1",
+    "format": "svg",
+    "counts": {
+      "correct": 125,
+      "renderer-failure": 1,
+      "unknown": 1
+    },
+    "wallSeconds": 255.174,
+    "contract": "69d7a83197c4fadad5c5cb9f361c504db37a70ff52da6fdd4fc7eebd41cfb3dc",
+    "exceptions": [
+      {
+        "id": "drawing:d7362afef7c26051",
+        "status": "renderer-failure",
+        "reason": "Error: evaluate: PeleError: No diagram type detected for the given text.\n    at _ (<anonymous>:18:530)\n    at <anonymous>:19:1410\n    at le (<anonymous>:17:1814)\n    at Object.Re ["
+      },
+      {
+        "id": "drawing:dbc553f665d05c10",
+        "status": "unknown",
+        "reason": "SVG label observer could not assess this output: Error: SVG label assessment deadline exceeded after 8188 ms (budget 8000 ms)"
+      }
+    ]
+  },
+  {
+    "project": "adewale/agentic-mermaid",
+    "version": "0.5.6",
+    "format": "svg",
+    "counts": {
+      "correct": 122,
+      "unknown": 1,
+      "incorrect": 1,
+      "renderer-failure": 3
+    },
+    "wallSeconds": 454.477,
+    "contract": "69d7a83197c4fadad5c5cb9f361c504db37a70ff52da6fdd4fc7eebd41cfb3dc",
+    "exceptions": [
+      {
+        "id": "drawing:25e166249d24378d",
+        "status": "unknown",
+        "reason": "Unresolved SVG label evidence: unclipped-authored-labels; glyph proof-unavailable during prepare: Text paint, visibility or typography is outside the glyph profile"
+      },
+      {
+        "id": "drawing:89e9eb6aebb72128",
+        "status": "incorrect",
+        "reason": "visible-authored-labels; labels-within-canvas"
+      },
+      {
+        "id": "drawing:9e4e5a5e072642e8",
+        "status": "renderer-failure",
+        "reason": "Error: evaluate: MermaidSyntaxError: Unsupported state syntax: \"[*] --> \u05e9\u05b8\u05dc\u05d5\u05b9\u05dd\" \u2014 expected a state declaration, transition, composite, note, direction, or paint directive, e.g. A -"
+      },
+      {
+        "id": "drawing:ef20265c9ef84973",
+        "status": "renderer-failure",
+        "reason": "Error: evaluate: Error: ER_UNSUPPORTED_STATEMENT: line 2: \u9867\u5ba2 ||--o{ \u6ce8\u6587 : \u767a\u6ce8\n    at tke (<anonymous>:747:2109)\n    at Object.layout (<anonymous>:948:8339)\n    at <anonymous>:1006:17"
+      },
+      {
+        "id": "regression:68230bdf498c2525",
+        "status": "renderer-failure",
+        "reason": "Error: evaluate: MermaidSyntaxError: Invalid flowchart statement \"subgraph\": a subgraph needs an id or a title (upstream fails on one with neither) \u2014 expected subgraph id, subgraph"
+      }
+    ]
+  },
+  {
+    "project": "adewale/agentic-mermaid",
+    "version": "0.5.6",
+    "format": "terminal",
+    "counts": {
+      "correct": 124,
+      "renderer-failure": 3
+    },
+    "wallSeconds": null,
+    "contract": "69d7a83197c4fadad5c5cb9f361c504db37a70ff52da6fdd4fc7eebd41cfb3dc",
+    "exceptions": [
+      {
+        "id": "drawing:9e4e5a5e072642e8",
+        "status": "renderer-failure",
+        "reason": "MermaidSyntaxError: Unsupported state syntax: \"[*] --> \u05e9\u05b8\u05dc\u05d5\u05b9\u05dd\" \u2014 expected a state declaration, transition, composite, note, direction, or paint directive, e.g. A --> B : continue"
+      },
+      {
+        "id": "drawing:ef20265c9ef84973",
+        "status": "renderer-failure",
+        "reason": "Error: ER_UNSUPPORTED_STATEMENT: line 2: \u9867\u5ba2 ||--o{ \u6ce8\u6587 : \u767a\u6ce8"
+      },
+      {
+        "id": "regression:68230bdf498c2525",
+        "status": "renderer-failure",
+        "reason": "MermaidSyntaxError: Invalid flowchart statement \"subgraph\": a subgraph needs an id or a title (upstream fails on one with neither) \u2014 expected subgraph id, subgraph id[Title] or sub"
+      }
+    ]
+  },
+  {
+    "project": "wevm/ondine",
+    "version": "0.0.3",
+    "format": "svg",
+    "counts": {
+      "correct": 124,
+      "unknown": 2,
+      "renderer-failure": 1
+    },
+    "wallSeconds": 581.735,
+    "contract": "69d7a83197c4fadad5c5cb9f361c504db37a70ff52da6fdd4fc7eebd41cfb3dc",
+    "exceptions": [
+      {
+        "id": "drawing:2295dae5ca33addf",
+        "status": "unknown",
+        "reason": "Unresolved SVG label evidence: unclipped-authored-labels; glyph proof-unavailable during prepare: Label text boxes overlap"
+      },
+      {
+        "id": "drawing:90e78c1ed707e7e4",
+        "status": "unknown",
+        "reason": "Unresolved SVG label evidence: unclipped-authored-labels; glyph proof-unavailable during prepare: Label text boxes overlap"
+      },
+      {
+        "id": "drawing:d7362afef7c26051",
+        "status": "renderer-failure",
+        "reason": "Error: evaluate: Render.RenderError: No diagram type detected for the given text.\n    at p (<anonymous>:1:2058)\n    at Object.render (<anonymous>:1:1943)\n    at Object.render (eval"
+      }
+    ]
+  },
+  {
+    "project": "wevm/ondine",
+    "version": "0.0.3",
+    "format": "terminal",
+    "counts": {
+      "correct": 116,
+      "unknown": 5,
+      "incorrect": 5,
+      "renderer-failure": 1
+    },
+    "wallSeconds": null,
+    "contract": "69d7a83197c4fadad5c5cb9f361c504db37a70ff52da6fdd4fc7eebd41cfb3dc",
+    "exceptions": [
+      {
+        "id": "drawing:0dbd28f2f1c494cc",
+        "status": "unknown",
+        "reason": "Label \"Sends emails using\": its words are present in reading order on successive rows but not contiguous, so ownership cannot be established"
+      },
+      {
+        "id": "drawing:2295dae5ca33addf",
+        "status": "incorrect",
+        "reason": "Missing labels: init, scaffold, feature-api, ui-draft, ui-polish, hotfix, v1.0.1, v1.1.0"
+      },
+      {
+        "id": "drawing:25e166249d24378d",
+        "status": "incorrect",
+        "reason": "Missing labels: Low value, High value"
+      },
+      {
+        "id": "drawing:29fc1dab07164509",
+        "status": "unknown",
+        "reason": "Label \"first pointerenter or focus\": its words are present in reading order on successive rows but not contiguous, so ownership cannot be established"
+      },
+      {
+        "id": "drawing:89e9eb6aebb72128",
+        "status": "unknown",
+        "reason": "Label \"Small\\ncircle\": its words are present in reading order on successive rows but not contiguous, so ownership cannot be established; Label \"Small\\ndouble\\ncircle\": its words ar"
+      },
+      {
+        "id": "drawing:90e78c1ed707e7e4",
+        "status": "incorrect",
+        "reason": "Missing labels: retry 1, retry 2, retry 3, retry 4, retry 5, retry 6, retry 7"
+      },
+      {
+        "id": "drawing:9cdc849ecf29b4d2",
+        "status": "unknown",
+        "reason": "Label \"Which path is shorter?\": its words are present in reading order on successive rows but not contiguous, so ownership cannot be established"
+      },
+      {
+        "id": "drawing:c64d9c102f509905",
+        "status": "incorrect",
+        "reason": "Missing labels: A"
+      },
+      {
+        "id": "drawing:cd771fca2659a460",
+        "status": "unknown",
+        "reason": "Label \"Space up, focus lost / tap\": its words are present in reading order on successive rows but not contiguous, so ownership cannot be established"
+      },
+      {
+        "id": "drawing:d7362afef7c26051",
+        "status": "renderer-failure",
+        "reason": "Error: <stdin>: No diagram type detected for the given text.\n"
+      },
+      {
+        "id": "drawing:de6e8bf0fd559efc",
+        "status": "incorrect",
+        "reason": "Missing labels: a"
+      }
+    ]
+  }
+]

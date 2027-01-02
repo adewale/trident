@@ -17,7 +17,13 @@ test('regular campaigns are reproducible subsets with explicit overrides', () =>
     expect(ids.length).toBeGreaterThan(0)
     for (const id of ids) {
       expect(regular as readonly string[]).toContain(id)
-      if (command.startsWith('davebench')) expect(communityDeclaresOutput(catalog.nodes.find((n: any) => n.id === id), command.endsWith(':terminal') ? 'terminal' : 'svg')).toBe(true)
+      if (command.startsWith('davebench'))
+        expect(
+          communityDeclaresOutput(
+            catalog.nodes.find((n: any) => n.id === id),
+            command.endsWith(':terminal') ? 'terminal' : 'svg',
+          ),
+        ).toBe(true)
     }
     expect(campaignArgs(command, ['--all-projects', '--out', 'fresh'])).toEqual(['--out', 'fresh'])
     expect(campaignArgs(command, ['--projects', 'x'])).toEqual(['--projects', 'x'])
@@ -28,10 +34,10 @@ test('regular campaigns are reproducible subsets with explicit overrides', () =>
 })
 
 test('profiles preserve exact source differences and exclude unmatched failures from both clocks', () => {
-  expect(uniqueSources([{ source:'a' }, { source:'a ' }, { source:'a' }])).toEqual([{ source:'a' }, { source:'a ' }])
-  const row = { id:'x', family:'flowchart', sourceHash:'x', first:{ ms:5, digest:'a' }, repeat:{ ms:2, digest:'b' } }
-  const failed = { ...row, repeat:{ ms:0, error:'unsupported' } }
-  expect(pairedSummary([row, failed])).toEqual({ attempted:2, paired:1, firstMs:5, repeatMs:2, changedBytes:1, changedAdmission:1 })
+  expect(uniqueSources([{ source: 'a' }, { source: 'a ' }, { source: 'a' }])).toEqual([{ source: 'a' }, { source: 'a ' }])
+  const row = { id: 'x', family: 'flowchart', sourceHash: 'x', first: { ms: 5, digest: 'a' }, repeat: { ms: 2, digest: 'b' } }
+  const failed = { ...row, repeat: { ms: 0, error: 'unsupported' } }
+  expect(pairedSummary([row, failed])).toEqual({ attempted: 2, paired: 1, firstMs: 5, repeatMs: 2, changedBytes: 1, changedAdmission: 1 })
   expect(pairedSummary([failed]).repeatMs).toBeNull()
 })
 

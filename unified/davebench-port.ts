@@ -12,19 +12,36 @@ import { tridentDirectory } from './trident-paths.ts'
 
 export async function main(args = process.argv.slice(2)) {
   const usage = 'davebench:port --port BUILD_DIR --out FRESH_DIR [--upstream MERMAID_CHECKOUT]'
-  if (args.includes('--help')) { console.log(usage); return }
+  if (args.includes('--help')) {
+    console.log(usage)
+    return
+  }
   assertBenchmarkExecutionAllowed()
   const { values } = parseArgs({ args, options: { port: { type: 'string' }, upstream: { type: 'string' }, out: { type: 'string' } } })
   if (!values.out || !values.port) throw Error(usage)
-  const out = resolve(values.out), dir = resolve(values.port)
-  const receipt = portIdentity(dir), project = receipt.id, version = receipt.tag ?? receipt.revision
-  const start = performance.now(), startedAt = new Date().toISOString()
+  const out = resolve(values.out),
+    dir = resolve(values.port)
+  const receipt = portIdentity(dir),
+    project = receipt.id,
+    version = receipt.tag ?? receipt.revision
+  const start = performance.now(),
+    startedAt = new Date().toISOString()
   const inputs = davebenchInputs(resolve(values.upstream ?? join(tridentDirectory, '../mermaid')))
   const referenceRejected = await davebenchReferenceRejected(inputs.cases)
   const boundary = 'Persistent port adapter including any native transport'
-  const plan = campaignPlan([{ project, version, format: 'svg', operand: { revision: receipt.revision, filesSha256: planDigest(receipt.files) } }], inputs.cases.map(x => x.id), 3, {
-    commit: inputs.commit, sources: inputs.cases, admission: davebenchAdmission, admissionProfile: davebenchAdmissionProfile, boundary,
-  }, 'subset')
+  const plan = campaignPlan(
+    [{ project, version, format: 'svg', operand: { revision: receipt.revision, filesSha256: planDigest(receipt.files) } }],
+    inputs.cases.map(x => x.id),
+    3,
+    {
+      commit: inputs.commit,
+      sources: inputs.cases,
+      admission: davebenchAdmission,
+      admissionProfile: davebenchAdmissionProfile,
+      boundary,
+    },
+    'subset',
+  )
   using measurement = timingSession()
   reserveResultDirectory(out)
   const runs: DavebenchRun[] = []
@@ -54,7 +71,9 @@ export async function main(args = process.argv.slice(2)) {
       }
       console.log(project, run, row.completed, row.totalMs)
       save('running')
-    } finally { await worker.close() }
+    } finally {
+      await worker.close()
+    }
   }
   save('complete')
 }

@@ -2,6 +2,8 @@
 
 Trident resolved 62 components in 47 catalog selections, including two Mermaid lines. The survey added [19 projects](renderer-discovery.md) and refreshed [28 incumbents](renderer-updates.md). The [23 additional Pele adapters](../ports/README.md) run separately because the build, runtime and transport differ. [Siren 0.0.1](evidence/siren-0.0.1-model-review.md) is a separately pinned GitHub preview. A selection can represent an engine version, a port or a binding. Summing those counts would overstate the number of independent engines.
 
+[Local evidence and wall times](evidence/2027-01-renderers/README.md) include all 3,302 admission attempts across 26 new interfaces, individual label assessments and repeat profiles. See [the port sweep](../ports/VERIFICATION.md) for the separate fixed-time, 522-input Pele comparison. Timings in these reports are diagnostic. Several processes shared this host.
+
 ## What runs by default
 
 The public CLI uses reviewed results from [Trident 0.5.0](../RESULTS.md) and the separate [Basalt panel](../results/basalt/README.md). Scores below belong to those tested versions. Upgrading a package does not confer a win on its new build. Revisit this shortlist after a complete comparison of the expanded field. New entries need the same qualification and common-input tests as incumbents.

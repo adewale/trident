@@ -12,7 +12,7 @@ export const regularCategories = [
   ['Native PNG', 'pub:mermaid_flutter', 'Only native PNG drawing lane. Retain as a control, with 64 unassessed cases.'],
 ] as const
 
-const selectionCommands = new Set(['versions','prepare','davebench','davebench:node','davebench:terminal','drawing:correctness','mermaid:fidelity'])
+const selectionCommands = new Set(['versions', 'prepare', 'davebench', 'davebench:node', 'davebench:terminal', 'drawing:correctness', 'mermaid:fidelity'])
 
 export function campaignArgs(command: string, args: string[]) {
   if (!selectionCommands.has(command) || args.includes('--help') || args.includes('--port')) return args
@@ -23,8 +23,8 @@ export function campaignArgs(command: string, args: string[]) {
   if (args.includes('--projects')) return args
   if (args.includes('--candidate-tarball')) throw Error('Specify --projects ID for a candidate archive')
   let ids: string[] = regularCategories.map(([, id]) => id)
-  if (command === 'davebench:terminal') ids = ['Dicklesworthstone/frankenmermaid','adewale/agentic-mermaid','mermaid-js/mermaid@13']
-  if (command === 'davebench:node') ids = ['mermaid-js/mermaid@13','wevm/ondine','obsidianmd/pele','adewale/agentic-mermaid']
+  if (command === 'davebench:terminal') ids = ['Dicklesworthstone/frankenmermaid', 'adewale/agentic-mermaid', 'mermaid-js/mermaid@13']
+  if (command === 'davebench:node') ids = ['mermaid-js/mermaid@13', 'wevm/ondine', 'obsidianmd/pele', 'adewale/agentic-mermaid']
   // The syntax oracle and the native Flutter bundle have dedicated entry points.
   if (command === 'davebench') ids = ids.filter(id => id !== 'pub:mermaid_flutter')
   // An explicit project list keeps every regular plan scoped to a subset and

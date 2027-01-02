@@ -6,6 +6,10 @@ export class ProjectClock {
   measure(project: string) {
     if (Object.hasOwn(this.projectWallMs, project)) throw Error('Repeated project clock for ' + project)
     const start = performance.now()
-    return { [Symbol.dispose]: () => { this.projectWallMs[project] = performance.now() - start } }
+    return {
+      [Symbol.dispose]: () => {
+        this.projectWallMs[project] = performance.now() - start
+      },
+    }
   }
 }
