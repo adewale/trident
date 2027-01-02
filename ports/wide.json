@@ -1,0 +1,2441 @@
+{
+  "date": "2027-01-02",
+  "node": "24.22.3",
+  "platform": "Linux x86_64",
+  "reference": "pele@1.13.0",
+  "sirenRevision": "dabb458e8f9ea4f94098627c8e195bc2a58246ba",
+  "clockUtcMilliseconds": 1768478400000,
+  "docsSha256": "146d86507dcef8f4a66e2f9baeb3a7c69303ee6c56da339a98bbea17ad408a36",
+  "sources": {
+    "drawing": {
+      "commit": "a75ffc7679f6c71bbdb69730ec926e495836d421",
+      "total": 127,
+      "unique": 127,
+      "sha256": "49b39b1f8ab32276ac690fd199a9c4c35b28d44d3b199570baf3ba953a9426e6"
+    },
+    "trident": {
+      "commit": "370c4af57f43cb0bda05f4a9fe2d99c912ba16dd",
+      "total": 1342,
+      "unique": 662,
+      "sha256": "8e75d75a145757e41641ec4cb977c3d878edc5bfb39966ebd38bc8abf65b927e"
+    },
+    "mermaid13": {
+      "commit": "4a8460282dc6802e8c818d04d4be116b79d7d48a",
+      "total": 3799,
+      "unique": 3795,
+      "sha256": "3a38169aeb41c047da762d15ab3efbed3eea72ec57121202ad36d5cbb7ea2d03"
+    }
+  },
+  "core": [
+    {
+      "id": "obsidianmd/pele",
+      "version": "1.13.0",
+      "moduleSha256": "37bea5005aa6d2dde929032ced5d2958cf642667cbc1fe675f9dfacf4ba15a51",
+      "closure": "919d60d656edf0d7069d380ad2016c69895c1e6078f0ec790d1f2887534e5273",
+      "inputs": 5790,
+      "wallSeconds": 27.783247583,
+      "svgCount": 5634,
+      "exact": 5634,
+      "malformed": 0,
+      "errors": {
+        "PeleError unsupported-diagram": 122,
+        "PeleError syntax": 33,
+        "PeleError semantic": 1
+      },
+      "suites": {
+        "docs": {
+          "inputs": 522,
+          "pele": 522,
+          "returned": 522,
+          "exact": 522,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 0,
+          "faults": 0
+        },
+        "drawing": {
+          "inputs": 127,
+          "pele": 126,
+          "returned": 126,
+          "exact": 126,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 1,
+          "faults": 0
+        },
+        "trident": {
+          "inputs": 1342,
+          "pele": 1306,
+          "returned": 1306,
+          "exact": 1306,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 36,
+          "faults": 0
+        },
+        "mermaid13": {
+          "inputs": 3799,
+          "pele": 3680,
+          "returned": 3680,
+          "exact": 3680,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 119,
+          "faults": 0
+        }
+      },
+      "repeatAudit": {
+        "wallSeconds": 12.565755259999998,
+        "inputs": 4585,
+        "pele": 4447,
+        "returned": 4447,
+        "exact": 4447,
+        "differentByFamily": {},
+        "changedRepeats": 0,
+        "missesByFamily": {}
+      },
+      "missesByFamily": {}
+    },
+    {
+      "id": "adewale/siren",
+      "version": "0.0.1",
+      "revision": "dabb458e8f9ea4f94098627c8e195bc2a58246ba",
+      "moduleSha256": "f25cb66fca574c0569946c72a982862e555a3d52ceba02c2a94c361c255c9bd4",
+      "closure": "bf3a90abf9531c1427131bc273b4a2d7ad418ddc7058fd74149c9796eefec964",
+      "inputs": 5790,
+      "wallSeconds": 16.184927925999997,
+      "svgCount": 5634,
+      "exact": 5522,
+      "malformed": 0,
+      "errors": {
+        "PeleError unsupported-diagram": 122,
+        "PeleError syntax": 33,
+        "PeleError semantic": 1
+      },
+      "suites": {
+        "docs": {
+          "inputs": 522,
+          "pele": 522,
+          "returned": 522,
+          "exact": 519,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 0,
+          "faults": 0
+        },
+        "drawing": {
+          "inputs": 127,
+          "pele": 126,
+          "returned": 126,
+          "exact": 117,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 1,
+          "faults": 0
+        },
+        "trident": {
+          "inputs": 1342,
+          "pele": 1306,
+          "returned": 1306,
+          "exact": 1290,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 36,
+          "faults": 0
+        },
+        "mermaid13": {
+          "inputs": 3799,
+          "pele": 3680,
+          "returned": 3680,
+          "exact": 3596,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 119,
+          "faults": 0
+        }
+      },
+      "repeatAudit": {
+        "wallSeconds": 11.790695643000003,
+        "inputs": 4585,
+        "pele": 4447,
+        "returned": 4447,
+        "exact": 4346,
+        "differentByFamily": {
+          "mindmap": 2,
+          "sankey": 10,
+          "treeView": 6,
+          "flowchart": 33,
+          "pie": 1,
+          "er": 7,
+          "gantt": 27,
+          "architecture": 10,
+          "class": 1,
+          "cynefin": 1,
+          "kanban": 2,
+          "state": 1
+        },
+        "changedRepeats": 0,
+        "missesByFamily": {}
+      },
+      "missesByFamily": {}
+    },
+    {
+      "id": "wevm/ondine",
+      "version": "0.0.3",
+      "moduleSha256": "57edf049d726b8f4dd86443c75e0a18eff7fc18c3b3655d1fbb9fc5bb788834b",
+      "closure": "4ca7b18a6b9c11534f5baffca910fdf5d01150a8d625b472628026e39b0c1e2b",
+      "inputs": 5790,
+      "wallSeconds": 15.279059137000004,
+      "svgCount": 5634,
+      "exact": 0,
+      "malformed": 0,
+      "errors": {
+        "Render.RenderError unsupported-diagram": 122,
+        "Render.RenderError syntax": 33,
+        "Render.RenderError semantic": 1
+      },
+      "suites": {
+        "docs": {
+          "inputs": 522,
+          "pele": 522,
+          "returned": 522,
+          "exact": 0,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 0,
+          "faults": 0
+        },
+        "drawing": {
+          "inputs": 127,
+          "pele": 126,
+          "returned": 126,
+          "exact": 0,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 1,
+          "faults": 0
+        },
+        "trident": {
+          "inputs": 1342,
+          "pele": 1306,
+          "returned": 1306,
+          "exact": 0,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 36,
+          "faults": 0
+        },
+        "mermaid13": {
+          "inputs": 3799,
+          "pele": 3680,
+          "returned": 3680,
+          "exact": 0,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 119,
+          "faults": 0
+        }
+      },
+      "repeatAudit": {
+        "wallSeconds": 9.935265469000003,
+        "inputs": 4585,
+        "pele": 4447,
+        "returned": 4447,
+        "exact": 0,
+        "differentByFamily": {
+          "agentflow": 89,
+          "architecture": 63,
+          "block": 129,
+          "c4": 84,
+          "class": 394,
+          "cynefin": 41,
+          "er": 280,
+          "eventmodeling": 63,
+          "flowchart": 835,
+          "gantt": 120,
+          "gitGraph": 241,
+          "info": 20,
+          "ishikawa": 59,
+          "journey": 46,
+          "kanban": 67,
+          "mindmap": 136,
+          "packet": 38,
+          "pie": 66,
+          "quadrantChart": 41,
+          "radar": 35,
+          "railroad": 74,
+          "requirement": 213,
+          "sankey": 41,
+          "sequence": 291,
+          "state": 242,
+          "swimlane": 103,
+          "timeline": 81,
+          "treemap": 69,
+          "treeView": 121,
+          "usecase": 94,
+          "venn": 97,
+          "wardley": 93,
+          "xychart": 81
+        },
+        "changedRepeats": 0,
+        "missesByFamily": {}
+      },
+      "missesByFamily": {}
+    },
+    {
+      "id": "adewale/agentic-mermaid",
+      "version": "0.5.6",
+      "moduleSha256": "01c277a6b3e55bf99d313e9ce0aea0860f46f80f5a09f74913007d0915028fdf",
+      "closure": "604863783f631426536d2bd88af964ec61f280e951acbe17c137828791fa9915",
+      "inputs": 5790,
+      "wallSeconds": 296.182084887,
+      "svgCount": 4563,
+      "exact": 0,
+      "malformed": 0,
+      "errors": {
+        "MermaidFamilyDetectionError UNSUPPORTED_FAMILY": 948,
+        "RenderConfigError": 4,
+        "MermaidFamilyDetectionError UNKNOWN_HEADER": 99,
+        "MermaidSyntaxError": 24,
+        "Error": 62,
+        "LayoutCertificationError LAYOUT_CERTIFICATION_FAILED": 20,
+        "GanttError GANTT_BAD_DATE": 17,
+        "ErRouteGeometryError ER_ROUTE_BLOCKED": 4,
+        "MermaidFamilyDetectionError FAMILY_DESCRIPTOR_MISMATCH": 3,
+        "AuthoredStyleColorError INVALID_STYLE_COLOR": 1,
+        "GanttError GANTT_BAD_TASK": 2,
+        "GanttError GANTT_UNKNOWN_TASK_REF": 3,
+        "GanttError GANTT_DUPLICATE_TASK_ID": 1,
+        "GitGraphParseError": 22,
+        "SceneValidationError SCENE_VALIDATION_FAILED": 3,
+        "MindmapParseError MINDMAP_DUPLICATE_ID": 7,
+        "FamilyConfigColorError INVALID_CONFIG_COLOR": 2,
+        "MindmapParseError": 3,
+        "QuadrantStyleColorError INVALID_STYLE_COLOR": 2
+      },
+      "suites": {
+        "docs": {
+          "inputs": 522,
+          "pele": 522,
+          "returned": 413,
+          "exact": 0,
+          "onlyPele": 108,
+          "onlyPort": 0,
+          "bothRejected": 0,
+          "faults": 1,
+          "firstFault": {
+            "file": "gantt-docs.json",
+            "index": 10
+          }
+        },
+        "drawing": {
+          "inputs": 127,
+          "pele": 126,
+          "returned": 124,
+          "exact": 0,
+          "onlyPele": 0,
+          "onlyPort": 1,
+          "bothRejected": 0,
+          "faults": 3,
+          "firstFault": {
+            "file": "drawing.jsonl",
+            "index": 75
+          }
+        },
+        "trident": {
+          "inputs": 1342,
+          "pele": 1306,
+          "returned": 1066,
+          "exact": 0,
+          "onlyPele": 268,
+          "onlyPort": 32,
+          "bothRejected": 2,
+          "faults": 6,
+          "firstFault": {
+            "file": "trident.jsonl",
+            "index": 11
+          }
+        },
+        "mermaid13": {
+          "inputs": 3799,
+          "pele": 3680,
+          "returned": 2960,
+          "exact": 0,
+          "onlyPele": 659,
+          "onlyPort": 16,
+          "bothRejected": 75,
+          "faults": 105,
+          "firstFault": {
+            "file": "mermaid13.jsonl",
+            "index": 76
+          }
+        }
+      },
+      "repeatAudit": {
+        "wallSeconds": 426.679472062,
+        "inputs": 4585,
+        "pele": 4447,
+        "returned": 3603,
+        "exact": 0,
+        "differentByFamily": {
+          "architecture": 59,
+          "block": 128,
+          "c4": 81,
+          "class": 385,
+          "er": 267,
+          "eventmodeling": 56,
+          "flowchart": 818,
+          "gantt": 98,
+          "gitGraph": 217,
+          "ishikawa": 58,
+          "journey": 42,
+          "kanban": 64,
+          "mindmap": 126,
+          "packet": 38,
+          "pie": 64,
+          "quadrantChart": 36,
+          "radar": 33,
+          "requirement": 212,
+          "sankey": 40,
+          "sequence": 283,
+          "state": 235,
+          "timeline": 81,
+          "treemap": 68,
+          "xychart": 81
+        },
+        "changedRepeats": 0,
+        "missesByFamily": {
+          "treeView": 121,
+          "swimlane": 103,
+          "venn": 97,
+          "usecase": 94,
+          "wardley": 93,
+          "agentflow": 89,
+          "railroad": 74,
+          "cynefin": 41,
+          "gantt": 21,
+          "info": 20,
+          "flowchart": 16,
+          "mindmap": 7,
+          "class": 5,
+          "er": 4,
+          "eventmodeling": 2,
+          "gitGraph": 2,
+          "quadrantChart": 2,
+          "ishikawa": 1,
+          "journey": 1,
+          "radar": 1,
+          "sankey": 1
+        }
+      },
+      "missesByFamily": {
+        "treeView": 152,
+        "usecase": 146,
+        "wardley": 135,
+        "swimlane": 129,
+        "venn": 115,
+        "agentflow": 113,
+        "railroad": 110,
+        "cynefin": 49,
+        "gantt": 23,
+        "info": 20,
+        "flowchart": 17,
+        "mindmap": 7,
+        "class": 5,
+        "er": 4,
+        "eventmodeling": 2,
+        "gitGraph": 2,
+        "quadrantChart": 2,
+        "ishikawa": 1,
+        "journey": 1,
+        "radar": 1,
+        "sankey": 1
+      }
+    }
+  ],
+  "ports": [
+    {
+      "id": "Broderick-Westrope/pele-go",
+      "revision": "72158c71b817c6ca40c847a1e5e09f4232a98035",
+      "inputs": 5790,
+      "wallSeconds": 29.43686944400001,
+      "svgCount": 5634,
+      "exact": 5276,
+      "malformed": 0,
+      "suites": {
+        "docs": {
+          "inputs": 522,
+          "pele": 522,
+          "returned": 522,
+          "exact": 492,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 0,
+          "faults": 0
+        },
+        "drawing": {
+          "inputs": 127,
+          "pele": 126,
+          "returned": 126,
+          "exact": 124,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 1,
+          "faults": 0
+        },
+        "trident": {
+          "inputs": 1342,
+          "pele": 1306,
+          "returned": 1306,
+          "exact": 1238,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 36,
+          "faults": 0
+        },
+        "mermaid13": {
+          "inputs": 3799,
+          "pele": 3680,
+          "returned": 3680,
+          "exact": 3422,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 119,
+          "faults": 0
+        }
+      },
+      "files": {
+        "worker": "5f7e4b9da32bf0b2c8be7a4ba4000a89d559e532db268c9ab132f1486276a29e"
+      },
+      "errors": {
+        "Error: No drawing returned": 156
+      },
+      "repeatAudit": {
+        "wallSeconds": 49.452404099000006,
+        "inputs": 4585,
+        "pele": 4447,
+        "returned": 4447,
+        "exact": 4151,
+        "differentByFamily": {
+          "block": 29,
+          "class": 27,
+          "er": 10,
+          "flowchart": 77,
+          "gitGraph": 2,
+          "info": 20,
+          "radar": 3,
+          "requirement": 8,
+          "sequence": 23,
+          "state": 31,
+          "timeline": 4,
+          "treemap": 18,
+          "xychart": 4,
+          "mindmap": 3,
+          "agentflow": 6,
+          "c4": 3,
+          "pie": 1,
+          "quadrantChart": 2,
+          "swimlane": 2,
+          "usecase": 17,
+          "venn": 6
+        },
+        "changedRepeats": 0,
+        "missesByFamily": {}
+      },
+      "missesByFamily": {}
+    },
+    {
+      "id": "tkinnis/pele_dart",
+      "revision": "e4483e35907cf36d77a75649a77e8471655c69aa",
+      "inputs": 5790,
+      "wallSeconds": 32.057136184,
+      "svgCount": 5626,
+      "exact": 5622,
+      "malformed": 0,
+      "suites": {
+        "docs": {
+          "inputs": 522,
+          "pele": 522,
+          "returned": 522,
+          "exact": 522,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 0,
+          "faults": 0
+        },
+        "drawing": {
+          "inputs": 127,
+          "pele": 126,
+          "returned": 126,
+          "exact": 126,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 1,
+          "faults": 0
+        },
+        "trident": {
+          "inputs": 1342,
+          "pele": 1306,
+          "returned": 1304,
+          "exact": 1304,
+          "onlyPele": 2,
+          "onlyPort": 0,
+          "bothRejected": 36,
+          "faults": 0
+        },
+        "mermaid13": {
+          "inputs": 3799,
+          "pele": 3680,
+          "returned": 3674,
+          "exact": 3670,
+          "onlyPele": 4,
+          "onlyPort": 0,
+          "bothRejected": 119,
+          "faults": 2,
+          "firstFault": {
+            "file": "mermaid13.jsonl",
+            "index": 1715
+          }
+        }
+      },
+      "files": {
+        "worker": "ec31933471925a3804d3ef8729eeea6a55a277f4fa6cf04c2677342a72dc34f7"
+      },
+      "errors": {
+        "Error: No drawing returned": 162,
+        "Error: Worker exited: 255": 2
+      },
+      "repeatAudit": {
+        "wallSeconds": 27.494166615000008,
+        "inputs": 4585,
+        "pele": 4447,
+        "returned": 4440,
+        "exact": 4436,
+        "differentByFamily": {
+          "kanban": 1,
+          "venn": 1,
+          "wardley": 2
+        },
+        "changedRepeats": 0,
+        "missesByFamily": {
+          "gantt": 4,
+          "eventmodeling": 1
+        }
+      },
+      "missesByFamily": {
+        "gantt": 5,
+        "eventmodeling": 1
+      },
+      "faultCases": [
+        {
+          "file": "mermaid13.jsonl",
+          "index": 1715,
+          "outcome": "fault"
+        },
+        {
+          "file": "mermaid13.jsonl",
+          "index": 1786,
+          "outcome": "fault"
+        }
+      ]
+    },
+    {
+      "id": "elvis972602/pele-go",
+      "revision": "e7dbd6e60672bf634677912f32ab7df7d349f450",
+      "inputs": 5790,
+      "wallSeconds": 24.48275131200001,
+      "svgCount": 5629,
+      "exact": 5628,
+      "malformed": 0,
+      "suites": {
+        "docs": {
+          "inputs": 522,
+          "pele": 522,
+          "returned": 522,
+          "exact": 522,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 0,
+          "faults": 0
+        },
+        "drawing": {
+          "inputs": 127,
+          "pele": 126,
+          "returned": 126,
+          "exact": 126,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 1,
+          "faults": 0
+        },
+        "trident": {
+          "inputs": 1342,
+          "pele": 1306,
+          "returned": 1304,
+          "exact": 1304,
+          "onlyPele": 2,
+          "onlyPort": 0,
+          "bothRejected": 36,
+          "faults": 0
+        },
+        "mermaid13": {
+          "inputs": 3799,
+          "pele": 3680,
+          "returned": 3677,
+          "exact": 3676,
+          "onlyPele": 3,
+          "onlyPort": 0,
+          "bothRejected": 119,
+          "faults": 0
+        }
+      },
+      "files": {
+        "worker": "d74f13fea33a27b07b9324679764ae4ddea2635fadbb961935a3a3b765b1935b"
+      },
+      "errors": {
+        "Error: No drawing returned": 161
+      },
+      "repeatAudit": {
+        "wallSeconds": 85.40666287099998,
+        "inputs": 4585,
+        "pele": 4447,
+        "returned": 4443,
+        "exact": 4442,
+        "differentByFamily": {
+          "venn": 1
+        },
+        "changedRepeats": 0,
+        "missesByFamily": {
+          "gantt": 4
+        }
+      },
+      "missesByFamily": {
+        "gantt": 5
+      }
+    },
+    {
+      "id": "tenyi/fermaid",
+      "revision": "5abaf15c8811d75b32640e6d50d3b9dc629d0cdd",
+      "inputs": 5790,
+      "wallSeconds": 17.907144473000006,
+      "svgCount": 5633,
+      "exact": 0,
+      "malformed": 0,
+      "suites": {
+        "docs": {
+          "inputs": 522,
+          "pele": 522,
+          "returned": 522,
+          "exact": 0,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 0,
+          "faults": 0
+        },
+        "drawing": {
+          "inputs": 127,
+          "pele": 126,
+          "returned": 126,
+          "exact": 0,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 1,
+          "faults": 0
+        },
+        "trident": {
+          "inputs": 1342,
+          "pele": 1306,
+          "returned": 1306,
+          "exact": 0,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 36,
+          "faults": 0
+        },
+        "mermaid13": {
+          "inputs": 3799,
+          "pele": 3680,
+          "returned": 3679,
+          "exact": 0,
+          "onlyPele": 2,
+          "onlyPort": 1,
+          "bothRejected": 118,
+          "faults": 0
+        }
+      },
+      "files": {
+        "worker": "49e55896c559501ebdad016d7bdad93a6e842724d59866b79716a8f6eaf565ef"
+      },
+      "errors": {
+        "Error: No drawing returned": 157
+      },
+      "repeatAudit": {
+        "wallSeconds": 25.70318754100002,
+        "inputs": 4585,
+        "pele": 4447,
+        "returned": 4446,
+        "exact": 0,
+        "differentByFamily": {
+          "agentflow": 89,
+          "architecture": 63,
+          "block": 129,
+          "c4": 84,
+          "class": 394,
+          "cynefin": 41,
+          "er": 280,
+          "eventmodeling": 62,
+          "flowchart": 835,
+          "gantt": 120,
+          "gitGraph": 240,
+          "info": 20,
+          "ishikawa": 59,
+          "journey": 46,
+          "kanban": 67,
+          "mindmap": 136,
+          "packet": 38,
+          "pie": 66,
+          "quadrantChart": 41,
+          "radar": 35,
+          "railroad": 74,
+          "requirement": 213,
+          "sankey": 41,
+          "sequence": 291,
+          "state": 242,
+          "swimlane": 103,
+          "timeline": 81,
+          "treemap": 69,
+          "treeView": 121,
+          "usecase": 94,
+          "venn": 97,
+          "wardley": 93,
+          "xychart": 81
+        },
+        "changedRepeats": 0,
+        "missesByFamily": {
+          "eventmodeling": 1,
+          "gitGraph": 1
+        }
+      },
+      "missesByFamily": {
+        "eventmodeling": 1,
+        "gitGraph": 1
+      }
+    },
+    {
+      "id": "hexuria/pele-rs",
+      "revision": "9af923e41c031b8c7644940685afc201df4f340f",
+      "inputs": 5790,
+      "wallSeconds": 23.240122174000003,
+      "svgCount": 5631,
+      "exact": 5564,
+      "malformed": 0,
+      "suites": {
+        "docs": {
+          "inputs": 522,
+          "pele": 522,
+          "returned": 522,
+          "exact": 516,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 0,
+          "faults": 0
+        },
+        "drawing": {
+          "inputs": 127,
+          "pele": 126,
+          "returned": 126,
+          "exact": 126,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 1,
+          "faults": 0
+        },
+        "trident": {
+          "inputs": 1342,
+          "pele": 1306,
+          "returned": 1306,
+          "exact": 1294,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 36,
+          "faults": 0
+        },
+        "mermaid13": {
+          "inputs": 3799,
+          "pele": 3680,
+          "returned": 3677,
+          "exact": 3628,
+          "onlyPele": 3,
+          "onlyPort": 0,
+          "bothRejected": 119,
+          "faults": 0
+        }
+      },
+      "files": {
+        "worker": "5b7ca54fb8ade85f8cf3812f7e8fa0f3ee3a585c6bfe28e8d6f847392cdfbdfe"
+      },
+      "errors": {
+        "Error: No drawing returned": 159
+      },
+      "repeatAudit": {
+        "wallSeconds": 13.613926964999992,
+        "inputs": 4585,
+        "pele": 4447,
+        "returned": 4444,
+        "exact": 4387,
+        "differentByFamily": {
+          "gitGraph": 2,
+          "info": 20,
+          "radar": 3,
+          "timeline": 4,
+          "xychart": 4,
+          "mindmap": 3,
+          "block": 1,
+          "flowchart": 3,
+          "pie": 1,
+          "quadrantChart": 2,
+          "treemap": 1,
+          "usecase": 13
+        },
+        "changedRepeats": 0,
+        "missesByFamily": {
+          "gantt": 3
+        }
+      },
+      "missesByFamily": {
+        "gantt": 3
+      }
+    },
+    {
+      "id": "imuxin/pele-go",
+      "revision": "9265974e0c16940d596befd7d8d68c60a0e65ec3",
+      "inputs": 5790,
+      "wallSeconds": 44.102837337000004,
+      "svgCount": 5601,
+      "exact": 0,
+      "malformed": 0,
+      "suites": {
+        "docs": {
+          "inputs": 522,
+          "pele": 522,
+          "returned": 522,
+          "exact": 0,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 0,
+          "faults": 0
+        },
+        "drawing": {
+          "inputs": 127,
+          "pele": 126,
+          "returned": 126,
+          "exact": 0,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 1,
+          "faults": 0
+        },
+        "trident": {
+          "inputs": 1342,
+          "pele": 1306,
+          "returned": 1304,
+          "exact": 0,
+          "onlyPele": 2,
+          "onlyPort": 0,
+          "bothRejected": 36,
+          "faults": 0
+        },
+        "mermaid13": {
+          "inputs": 3799,
+          "pele": 3680,
+          "returned": 3649,
+          "exact": 0,
+          "onlyPele": 38,
+          "onlyPort": 7,
+          "bothRejected": 112,
+          "faults": 0
+        }
+      },
+      "files": {
+        "worker": "fed0c76438edecb8e478f9ae17d4963daa74dec3c65ebcd8d7c9e64f188d6862"
+      },
+      "errors": {
+        "Error: No drawing returned": 189
+      },
+      "repeatAudit": {
+        "wallSeconds": 108.29333638299995,
+        "inputs": 4585,
+        "pele": 4447,
+        "returned": 4415,
+        "exact": 0,
+        "differentByFamily": {
+          "agentflow": 89,
+          "architecture": 63,
+          "block": 129,
+          "c4": 83,
+          "class": 393,
+          "cynefin": 41,
+          "er": 274,
+          "eventmodeling": 63,
+          "flowchart": 826,
+          "gantt": 117,
+          "gitGraph": 239,
+          "info": 20,
+          "ishikawa": 58,
+          "journey": 46,
+          "kanban": 66,
+          "mindmap": 133,
+          "packet": 38,
+          "pie": 66,
+          "quadrantChart": 41,
+          "radar": 35,
+          "railroad": 74,
+          "requirement": 211,
+          "sankey": 41,
+          "sequence": 289,
+          "state": 238,
+          "swimlane": 103,
+          "timeline": 81,
+          "treemap": 68,
+          "treeView": 120,
+          "usecase": 94,
+          "venn": 95,
+          "wardley": 93,
+          "xychart": 81
+        },
+        "changedRepeats": 0,
+        "missesByFamily": {
+          "flowchart": 9,
+          "er": 6,
+          "state": 4,
+          "gantt": 3,
+          "mindmap": 3,
+          "gitGraph": 2,
+          "requirement": 2,
+          "sequence": 2,
+          "venn": 2,
+          "c4": 1,
+          "class": 1,
+          "ishikawa": 1,
+          "kanban": 1,
+          "treeView": 1,
+          "treemap": 1
+        }
+      },
+      "missesByFamily": {
+        "flowchart": 9,
+        "er": 6,
+        "gantt": 4,
+        "state": 4,
+        "mindmap": 3,
+        "gitGraph": 2,
+        "requirement": 2,
+        "sequence": 2,
+        "venn": 2,
+        "c4": 1,
+        "class": 1,
+        "ishikawa": 1,
+        "kanban": 1,
+        "treeView": 1,
+        "treemap": 1
+      }
+    },
+    {
+      "id": "firede/limu",
+      "revision": "29b75c0437623a97c59b88e839e18ecd214dd1e6",
+      "inputs": 5790,
+      "wallSeconds": 19.011556542000005,
+      "svgCount": 5634,
+      "exact": 0,
+      "malformed": 0,
+      "suites": {
+        "docs": {
+          "inputs": 522,
+          "pele": 522,
+          "returned": 522,
+          "exact": 0,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 0,
+          "faults": 0
+        },
+        "drawing": {
+          "inputs": 127,
+          "pele": 126,
+          "returned": 126,
+          "exact": 0,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 1,
+          "faults": 0
+        },
+        "trident": {
+          "inputs": 1342,
+          "pele": 1306,
+          "returned": 1306,
+          "exact": 0,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 36,
+          "faults": 0
+        },
+        "mermaid13": {
+          "inputs": 3799,
+          "pele": 3680,
+          "returned": 3680,
+          "exact": 0,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 119,
+          "faults": 0
+        }
+      },
+      "files": {
+        "worker": "fba2f1a393eff36b834db0287acf6a7ee3d5afd59faeeef16a96fac138a7a88a"
+      },
+      "errors": {
+        "Error: No drawing returned": 156
+      },
+      "repeatAudit": {
+        "wallSeconds": 26.401916112999956,
+        "inputs": 4585,
+        "pele": 4447,
+        "returned": 4447,
+        "exact": 0,
+        "differentByFamily": {
+          "agentflow": 89,
+          "architecture": 63,
+          "block": 129,
+          "c4": 84,
+          "class": 394,
+          "cynefin": 41,
+          "er": 280,
+          "eventmodeling": 63,
+          "flowchart": 835,
+          "gantt": 120,
+          "gitGraph": 241,
+          "info": 20,
+          "ishikawa": 59,
+          "journey": 46,
+          "kanban": 67,
+          "mindmap": 136,
+          "packet": 38,
+          "pie": 66,
+          "quadrantChart": 41,
+          "radar": 35,
+          "railroad": 74,
+          "requirement": 213,
+          "sankey": 41,
+          "sequence": 291,
+          "state": 242,
+          "swimlane": 103,
+          "timeline": 81,
+          "treemap": 69,
+          "treeView": 121,
+          "usecase": 94,
+          "venn": 97,
+          "wardley": 93,
+          "xychart": 81
+        },
+        "changedRepeats": 0,
+        "missesByFamily": {}
+      },
+      "missesByFamily": {}
+    },
+    {
+      "id": "firede/limu-rs",
+      "revision": "b0dbfe647709fc8da0f7cd6e87c66f45f6579dad",
+      "inputs": 5790,
+      "wallSeconds": 11.366274099999998,
+      "svgCount": 5634,
+      "exact": 0,
+      "malformed": 0,
+      "suites": {
+        "docs": {
+          "inputs": 522,
+          "pele": 522,
+          "returned": 522,
+          "exact": 0,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 0,
+          "faults": 0
+        },
+        "drawing": {
+          "inputs": 127,
+          "pele": 126,
+          "returned": 126,
+          "exact": 0,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 1,
+          "faults": 0
+        },
+        "trident": {
+          "inputs": 1342,
+          "pele": 1306,
+          "returned": 1306,
+          "exact": 0,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 36,
+          "faults": 0
+        },
+        "mermaid13": {
+          "inputs": 3799,
+          "pele": 3680,
+          "returned": 3680,
+          "exact": 0,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 119,
+          "faults": 0
+        }
+      },
+      "files": {
+        "worker": "c017aaec70e8c56871440e7b43f08649ee622195a401ad160cfe5e1b80288e19"
+      },
+      "errors": {
+        "Error: No drawing returned": 156
+      },
+      "repeatAudit": {
+        "wallSeconds": 10.040204843,
+        "inputs": 4585,
+        "pele": 4447,
+        "returned": 4447,
+        "exact": 0,
+        "differentByFamily": {
+          "agentflow": 89,
+          "architecture": 63,
+          "block": 129,
+          "c4": 84,
+          "class": 394,
+          "cynefin": 41,
+          "er": 280,
+          "eventmodeling": 63,
+          "flowchart": 835,
+          "gantt": 120,
+          "gitGraph": 241,
+          "info": 20,
+          "ishikawa": 59,
+          "journey": 46,
+          "kanban": 67,
+          "mindmap": 136,
+          "packet": 38,
+          "pie": 66,
+          "quadrantChart": 41,
+          "radar": 35,
+          "railroad": 74,
+          "requirement": 213,
+          "sankey": 41,
+          "sequence": 291,
+          "state": 242,
+          "swimlane": 103,
+          "timeline": 81,
+          "treemap": 69,
+          "treeView": 121,
+          "usecase": 94,
+          "venn": 97,
+          "wardley": 93,
+          "xychart": 81
+        },
+        "changedRepeats": 0,
+        "missesByFamily": {}
+      },
+      "missesByFamily": {}
+    },
+    {
+      "id": "Omochice/pele.mbt",
+      "revision": "e15a52b17488e8503b1c2a66a517923442f0c7b8",
+      "inputs": 5790,
+      "wallSeconds": 23.843981618999997,
+      "svgCount": 5634,
+      "exact": 5634,
+      "malformed": 0,
+      "suites": {
+        "docs": {
+          "inputs": 522,
+          "pele": 522,
+          "returned": 522,
+          "exact": 522,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 0,
+          "faults": 0
+        },
+        "drawing": {
+          "inputs": 127,
+          "pele": 126,
+          "returned": 126,
+          "exact": 126,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 1,
+          "faults": 0
+        },
+        "trident": {
+          "inputs": 1342,
+          "pele": 1306,
+          "returned": 1306,
+          "exact": 1306,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 36,
+          "faults": 0
+        },
+        "mermaid13": {
+          "inputs": 3799,
+          "pele": 3680,
+          "returned": 3680,
+          "exact": 3680,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 119,
+          "faults": 0
+        }
+      },
+      "files": {
+        "plugin.wasm": "4c574ec0cf068db066b8e9b54dc3d8ffac722189654dbb6e43a117a590835974"
+      },
+      "errors": {
+        "Error: No drawing returned": 156
+      },
+      "repeatAudit": {
+        "wallSeconds": 20.111508052999998,
+        "inputs": 4585,
+        "pele": 4447,
+        "returned": 4447,
+        "exact": 4447,
+        "differentByFamily": {},
+        "changedRepeats": 0,
+        "missesByFamily": {}
+      },
+      "missesByFamily": {}
+    },
+    {
+      "id": "nexmoe/pele-rs",
+      "revision": "06674734b52c31275659d2a38bfadf621210eb98",
+      "inputs": 5790,
+      "wallSeconds": 8.145120572999998,
+      "svgCount": 5633,
+      "exact": 5370,
+      "malformed": 0,
+      "suites": {
+        "docs": {
+          "inputs": 522,
+          "pele": 522,
+          "returned": 522,
+          "exact": 504,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 0,
+          "faults": 0
+        },
+        "drawing": {
+          "inputs": 127,
+          "pele": 126,
+          "returned": 126,
+          "exact": 118,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 1,
+          "faults": 0
+        },
+        "trident": {
+          "inputs": 1342,
+          "pele": 1306,
+          "returned": 1306,
+          "exact": 1260,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 36,
+          "faults": 0
+        },
+        "mermaid13": {
+          "inputs": 3799,
+          "pele": 3680,
+          "returned": 3679,
+          "exact": 3488,
+          "onlyPele": 1,
+          "onlyPort": 0,
+          "bothRejected": 119,
+          "faults": 0
+        }
+      },
+      "files": {
+        "worker": "e2eeb05ca1da134d1758371d0dc01d34cd99cb83df88b334f6f36670ad357693"
+      },
+      "errors": {
+        "Error: No drawing returned": 157
+      },
+      "repeatAudit": {
+        "wallSeconds": 8.005315946999996,
+        "inputs": 4585,
+        "pele": 4447,
+        "returned": 4446,
+        "exact": 4224,
+        "differentByFamily": {
+          "block": 61,
+          "er": 149,
+          "mindmap": 4,
+          "eventmodeling": 1,
+          "gitGraph": 2,
+          "flowchart": 2,
+          "swimlane": 2,
+          "wardley": 1
+        },
+        "changedRepeats": 0,
+        "missesByFamily": {
+          "gitGraph": 1
+        }
+      },
+      "missesByFamily": {
+        "gitGraph": 1
+      }
+    },
+    {
+      "id": "pietroppeter/nimaki",
+      "revision": "a5e6ce69459b09a43db644d09d9d2948db3e8d56",
+      "inputs": 5790,
+      "wallSeconds": 129.197907557,
+      "svgCount": 5634,
+      "exact": 5633,
+      "malformed": 0,
+      "suites": {
+        "docs": {
+          "inputs": 522,
+          "pele": 522,
+          "returned": 522,
+          "exact": 522,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 0,
+          "faults": 0
+        },
+        "drawing": {
+          "inputs": 127,
+          "pele": 126,
+          "returned": 126,
+          "exact": 126,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 1,
+          "faults": 0
+        },
+        "trident": {
+          "inputs": 1342,
+          "pele": 1306,
+          "returned": 1306,
+          "exact": 1306,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 36,
+          "faults": 0
+        },
+        "mermaid13": {
+          "inputs": 3799,
+          "pele": 3680,
+          "returned": 3680,
+          "exact": 3679,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 119,
+          "faults": 0
+        }
+      },
+      "files": {
+        "nimaki.js": "15d4889f1ceeeb851100da73e243926d95a15c00e3a04cd6a3492f38d0d44b76"
+      },
+      "errors": {
+        "PeleError": 156
+      },
+      "repeatAudit": {
+        "wallSeconds": 62.63498676300002,
+        "inputs": 4585,
+        "pele": 4447,
+        "returned": 4447,
+        "exact": 4446,
+        "differentByFamily": {
+          "gitGraph": 1
+        },
+        "changedRepeats": 0,
+        "missesByFamily": {}
+      },
+      "missesByFamily": {}
+    },
+    {
+      "id": "lazy-mutex/pelago",
+      "revision": "12676af43b6e9cd5046f5af0403a3666329eb001",
+      "inputs": 5790,
+      "wallSeconds": 16.970002705,
+      "svgCount": 5258,
+      "exact": 5255,
+      "malformed": 0,
+      "suites": {
+        "docs": {
+          "inputs": 522,
+          "pele": 522,
+          "returned": 521,
+          "exact": 521,
+          "onlyPele": 1,
+          "onlyPort": 0,
+          "bothRejected": 0,
+          "faults": 0
+        },
+        "drawing": {
+          "inputs": 127,
+          "pele": 126,
+          "returned": 126,
+          "exact": 126,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 1,
+          "faults": 0
+        },
+        "trident": {
+          "inputs": 1342,
+          "pele": 1306,
+          "returned": 1304,
+          "exact": 1304,
+          "onlyPele": 2,
+          "onlyPort": 0,
+          "bothRejected": 36,
+          "faults": 0
+        },
+        "mermaid13": {
+          "inputs": 3799,
+          "pele": 3680,
+          "returned": 3307,
+          "exact": 3304,
+          "onlyPele": 373,
+          "onlyPort": 0,
+          "bothRejected": 119,
+          "faults": 0
+        }
+      },
+      "files": {
+        "worker": "369ceb73b01d244c7ee8dd1907f5a7af962c8b23f42c5d63d9b65d0df9f5805c"
+      },
+      "errors": {
+        "Error: No drawing returned": 532
+      },
+      "repeatAudit": {
+        "wallSeconds": 10.163521229000006,
+        "inputs": 4585,
+        "pele": 4447,
+        "returned": 4073,
+        "exact": 4070,
+        "differentByFamily": {
+          "flowchart": 2,
+          "venn": 1
+        },
+        "changedRepeats": 0,
+        "missesByFamily": {
+          "flowchart": 363,
+          "gantt": 3,
+          "class": 2,
+          "state": 2,
+          "agentflow": 1,
+          "requirement": 1,
+          "mindmap": 1,
+          "er": 1
+        }
+      },
+      "missesByFamily": {
+        "flowchart": 363,
+        "gantt": 5,
+        "class": 2,
+        "state": 2,
+        "agentflow": 1,
+        "requirement": 1,
+        "mindmap": 1,
+        "er": 1
+      }
+    },
+    {
+      "id": "farhnkrnapratma/pelers",
+      "revision": "9e8234557001bc6cd48fcaa7e5e128bc84c9dc5d",
+      "inputs": 5790,
+      "wallSeconds": 7.761308839000005,
+      "svgCount": 5634,
+      "exact": 0,
+      "malformed": 0,
+      "suites": {
+        "docs": {
+          "inputs": 522,
+          "pele": 522,
+          "returned": 522,
+          "exact": 0,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 0,
+          "faults": 0
+        },
+        "drawing": {
+          "inputs": 127,
+          "pele": 126,
+          "returned": 126,
+          "exact": 0,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 1,
+          "faults": 0
+        },
+        "trident": {
+          "inputs": 1342,
+          "pele": 1306,
+          "returned": 1306,
+          "exact": 0,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 36,
+          "faults": 0
+        },
+        "mermaid13": {
+          "inputs": 3799,
+          "pele": 3680,
+          "returned": 3680,
+          "exact": 0,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 119,
+          "faults": 0
+        }
+      },
+      "files": {
+        "worker": "96c4978e40ae9200db600ff4483578287e8b7694d59e85ceebf3fb4151f80896"
+      },
+      "errors": {
+        "Error: No drawing returned": 156
+      },
+      "repeatAudit": {
+        "wallSeconds": 13.808432531,
+        "inputs": 4585,
+        "pele": 4447,
+        "returned": 4447,
+        "exact": 0,
+        "differentByFamily": {
+          "agentflow": 89,
+          "architecture": 63,
+          "block": 129,
+          "c4": 84,
+          "class": 394,
+          "cynefin": 41,
+          "er": 280,
+          "eventmodeling": 63,
+          "flowchart": 835,
+          "gantt": 120,
+          "gitGraph": 241,
+          "info": 20,
+          "ishikawa": 59,
+          "journey": 46,
+          "kanban": 67,
+          "mindmap": 136,
+          "packet": 38,
+          "pie": 66,
+          "quadrantChart": 41,
+          "radar": 35,
+          "railroad": 74,
+          "requirement": 213,
+          "sankey": 41,
+          "sequence": 291,
+          "state": 242,
+          "swimlane": 103,
+          "timeline": 81,
+          "treemap": 69,
+          "treeView": 121,
+          "usecase": 94,
+          "venn": 97,
+          "wardley": 93,
+          "xychart": 81
+        },
+        "changedRepeats": 0,
+        "missesByFamily": {}
+      },
+      "missesByFamily": {}
+    },
+    {
+      "id": "Reaziii/pele_kotlin",
+      "revision": "ed0b6d25e0293c62c9195b73e404e2e25682c7e7",
+      "inputs": 5790,
+      "wallSeconds": 112.23700518699998,
+      "svgCount": 5632,
+      "exact": 5627,
+      "malformed": 0,
+      "suites": {
+        "docs": {
+          "inputs": 522,
+          "pele": 522,
+          "returned": 522,
+          "exact": 522,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 0,
+          "faults": 0
+        },
+        "drawing": {
+          "inputs": 127,
+          "pele": 126,
+          "returned": 126,
+          "exact": 126,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 1,
+          "faults": 0
+        },
+        "trident": {
+          "inputs": 1342,
+          "pele": 1306,
+          "returned": 1306,
+          "exact": 1306,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 36,
+          "faults": 0
+        },
+        "mermaid13": {
+          "inputs": 3799,
+          "pele": 3680,
+          "returned": 3678,
+          "exact": 3673,
+          "onlyPele": 2,
+          "onlyPort": 0,
+          "bothRejected": 119,
+          "faults": 0
+        }
+      },
+      "files": {
+        "worker.jar": "78d2d0e299453dcc48b9e1f3f98f9e97a528c4f2454bb74ac79f354545619172",
+        "renderer.jar": "06b60a6ba23f1da90eb2358b2959e338ba8e369d82d5c623476b5a993ae80f24"
+      },
+      "errors": {
+        "Error: No drawing returned": 158
+      },
+      "repeatAudit": {
+        "wallSeconds": 46.55115269399993,
+        "inputs": 4585,
+        "pele": 4447,
+        "returned": 4445,
+        "exact": 4440,
+        "differentByFamily": {
+          "kanban": 1,
+          "venn": 2,
+          "wardley": 2
+        },
+        "changedRepeats": 0,
+        "missesByFamily": {
+          "gantt": 2
+        }
+      },
+      "missesByFamily": {
+        "gantt": 2
+      }
+    },
+    {
+      "id": "osmelmora/rune-pele",
+      "revision": "71fa218847177b2a09d2b602e840238c1660be73",
+      "inputs": 5790,
+      "wallSeconds": 23.077520914,
+      "svgCount": 5634,
+      "exact": 5634,
+      "malformed": 0,
+      "suites": {
+        "docs": {
+          "inputs": 522,
+          "pele": 522,
+          "returned": 522,
+          "exact": 522,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 0,
+          "faults": 0
+        },
+        "drawing": {
+          "inputs": 127,
+          "pele": 126,
+          "returned": 126,
+          "exact": 126,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 1,
+          "faults": 0
+        },
+        "trident": {
+          "inputs": 1342,
+          "pele": 1306,
+          "returned": 1306,
+          "exact": 1306,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 36,
+          "faults": 0
+        },
+        "mermaid13": {
+          "inputs": 3799,
+          "pele": 3680,
+          "returned": 3680,
+          "exact": 3680,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 119,
+          "faults": 0
+        }
+      },
+      "files": {
+        "worker": "c11eb5fa9988721a6a1b63366a436829b8aaafc58824cf13adacb3d4fe19df9e"
+      },
+      "errors": {
+        "Error: No drawing returned": 156
+      },
+      "repeatAudit": {
+        "wallSeconds": 14.520714047000002,
+        "inputs": 4585,
+        "pele": 4447,
+        "returned": 4447,
+        "exact": 4447,
+        "differentByFamily": {},
+        "changedRepeats": 0,
+        "missesByFamily": {}
+      },
+      "missesByFamily": {}
+    },
+    {
+      "id": "autistic-computer/pele-rs",
+      "revision": "2be4e4a50ef557b8dd76f5cc1d005ee14e1ebf93",
+      "inputs": 5790,
+      "wallSeconds": 7.022369424999997,
+      "svgCount": 2731,
+      "exact": 0,
+      "malformed": 0,
+      "suites": {
+        "docs": {
+          "inputs": 522,
+          "pele": 522,
+          "returned": 248,
+          "exact": 0,
+          "onlyPele": 274,
+          "onlyPort": 0,
+          "bothRejected": 0,
+          "faults": 0
+        },
+        "drawing": {
+          "inputs": 127,
+          "pele": 126,
+          "returned": 107,
+          "exact": 0,
+          "onlyPele": 19,
+          "onlyPort": 0,
+          "bothRejected": 1,
+          "faults": 0
+        },
+        "trident": {
+          "inputs": 1342,
+          "pele": 1306,
+          "returned": 613,
+          "exact": 0,
+          "onlyPele": 693,
+          "onlyPort": 0,
+          "bothRejected": 36,
+          "faults": 0
+        },
+        "mermaid13": {
+          "inputs": 3799,
+          "pele": 3680,
+          "returned": 1763,
+          "exact": 0,
+          "onlyPele": 1919,
+          "onlyPort": 2,
+          "bothRejected": 117,
+          "faults": 0
+        }
+      },
+      "files": {
+        "worker": "d3a1da323b695aa60512873960d227046def0ac88f415b144d3344d29d0518d0"
+      },
+      "errors": {
+        "Error: No drawing returned": 3059
+      },
+      "repeatAudit": {
+        "wallSeconds": 7.768551200999995,
+        "inputs": 4585,
+        "pele": 4447,
+        "returned": 2169,
+        "exact": 0,
+        "differentByFamily": {
+          "class": 394,
+          "er": 280,
+          "flowchart": 792,
+          "gantt": 120,
+          "pie": 66,
+          "quadrantChart": 40,
+          "sequence": 233,
+          "state": 242
+        },
+        "changedRepeats": 0,
+        "missesByFamily": {
+          "gitGraph": 241,
+          "requirement": 213,
+          "mindmap": 136,
+          "block": 129,
+          "treeView": 121,
+          "swimlane": 103,
+          "venn": 97,
+          "usecase": 94,
+          "wardley": 93,
+          "agentflow": 89,
+          "c4": 84,
+          "timeline": 81,
+          "xychart": 81,
+          "railroad": 74,
+          "treemap": 69,
+          "kanban": 67,
+          "architecture": 63,
+          "eventmodeling": 63,
+          "ishikawa": 59,
+          "sequence": 58,
+          "journey": 46,
+          "flowchart": 43,
+          "cynefin": 41,
+          "sankey": 41,
+          "packet": 38,
+          "radar": 35,
+          "info": 20,
+          "quadrantChart": 1
+        }
+      },
+      "missesByFamily": {
+        "gitGraph": 317,
+        "requirement": 233,
+        "block": 191,
+        "mindmap": 168,
+        "treeView": 152,
+        "usecase": 146,
+        "wardley": 135,
+        "swimlane": 129,
+        "venn": 115,
+        "agentflow": 113,
+        "timeline": 112,
+        "railroad": 110,
+        "xychart": 102,
+        "c4": 98,
+        "eventmodeling": 91,
+        "treemap": 87,
+        "architecture": 79,
+        "kanban": 75,
+        "sequence": 64,
+        "ishikawa": 63,
+        "sankey": 60,
+        "journey": 54,
+        "flowchart": 50,
+        "cynefin": 49,
+        "packet": 48,
+        "radar": 43,
+        "info": 20,
+        "quadrantChart": 1
+      }
+    },
+    {
+      "id": "tnorbye/pele",
+      "revision": "298f9f93f9e8e167fd22d3db05433a3febf57ce2",
+      "inputs": 5790,
+      "wallSeconds": 82.770788817,
+      "svgCount": 5634,
+      "exact": 5634,
+      "malformed": 0,
+      "suites": {
+        "docs": {
+          "inputs": 522,
+          "pele": 522,
+          "returned": 522,
+          "exact": 522,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 0,
+          "faults": 0
+        },
+        "drawing": {
+          "inputs": 127,
+          "pele": 126,
+          "returned": 126,
+          "exact": 126,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 1,
+          "faults": 0
+        },
+        "trident": {
+          "inputs": 1342,
+          "pele": 1306,
+          "returned": 1306,
+          "exact": 1306,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 36,
+          "faults": 0
+        },
+        "mermaid13": {
+          "inputs": 3799,
+          "pele": 3680,
+          "returned": 3680,
+          "exact": 3680,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 119,
+          "faults": 0
+        }
+      },
+      "files": {
+        "worker.jar": "17f5a81cb2db2cb4341a050842c97dcfa2c79c46f8a28f4445669c971562b874",
+        "renderer.jar": "e536ba705b866429ef79554ae9c56b660ff7333b7082eae3acb3a7116c376188"
+      },
+      "errors": {
+        "Error: No drawing returned": 156
+      },
+      "repeatAudit": {
+        "wallSeconds": 70.31284872899997,
+        "inputs": 4585,
+        "pele": 4447,
+        "returned": 4447,
+        "exact": 4447,
+        "differentByFamily": {},
+        "changedRepeats": 0,
+        "missesByFamily": {}
+      },
+      "missesByFamily": {}
+    },
+    {
+      "id": "vini-fda/pele_typst",
+      "revision": "e9da75f741a4b3b27b6a398dd4a8ccc374fa9ce7",
+      "inputs": 5790,
+      "wallSeconds": 55.515482944000006,
+      "svgCount": 5634,
+      "exact": 0,
+      "malformed": 0,
+      "suites": {
+        "docs": {
+          "inputs": 522,
+          "pele": 522,
+          "returned": 522,
+          "exact": 0,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 0,
+          "faults": 0
+        },
+        "drawing": {
+          "inputs": 127,
+          "pele": 126,
+          "returned": 126,
+          "exact": 0,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 1,
+          "faults": 0
+        },
+        "trident": {
+          "inputs": 1342,
+          "pele": 1306,
+          "returned": 1306,
+          "exact": 0,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 36,
+          "faults": 0
+        },
+        "mermaid13": {
+          "inputs": 3799,
+          "pele": 3680,
+          "returned": 3680,
+          "exact": 0,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 119,
+          "faults": 0
+        }
+      },
+      "files": {
+        "plugin.wasm": "375d29d16bbf474d3fefa019ba03b98a5f1033bb440b0b9fa781f9479889a996"
+      },
+      "errors": {
+        "Error: No drawing returned": 156
+      },
+      "repeatAudit": {
+        "wallSeconds": 25.85551484399993,
+        "inputs": 4585,
+        "pele": 4447,
+        "returned": 4447,
+        "exact": 0,
+        "differentByFamily": {
+          "agentflow": 89,
+          "architecture": 63,
+          "block": 129,
+          "c4": 84,
+          "class": 394,
+          "cynefin": 41,
+          "er": 280,
+          "eventmodeling": 63,
+          "flowchart": 835,
+          "gantt": 120,
+          "gitGraph": 241,
+          "info": 20,
+          "ishikawa": 59,
+          "journey": 46,
+          "kanban": 67,
+          "mindmap": 136,
+          "packet": 38,
+          "pie": 66,
+          "quadrantChart": 41,
+          "radar": 35,
+          "railroad": 74,
+          "requirement": 213,
+          "sankey": 41,
+          "sequence": 291,
+          "state": 242,
+          "swimlane": 103,
+          "timeline": 81,
+          "treemap": 69,
+          "treeView": 121,
+          "usecase": 94,
+          "venn": 97,
+          "wardley": 93,
+          "xychart": 81
+        },
+        "changedRepeats": 0,
+        "missesByFamily": {}
+      },
+      "missesByFamily": {},
+      "faultCases": []
+    },
+    {
+      "id": "vijayksingh/pele-rs",
+      "revision": "7a8b958d813a7aad99f3912f840d2280a568e005",
+      "inputs": 5790,
+      "wallSeconds": 13.511680882,
+      "svgCount": 5634,
+      "exact": 4552,
+      "malformed": 0,
+      "suites": {
+        "docs": {
+          "inputs": 522,
+          "pele": 522,
+          "returned": 522,
+          "exact": 460,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 0,
+          "faults": 0
+        },
+        "drawing": {
+          "inputs": 127,
+          "pele": 126,
+          "returned": 126,
+          "exact": 111,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 1,
+          "faults": 0
+        },
+        "trident": {
+          "inputs": 1342,
+          "pele": 1306,
+          "returned": 1306,
+          "exact": 1131,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 36,
+          "faults": 0
+        },
+        "mermaid13": {
+          "inputs": 3799,
+          "pele": 3680,
+          "returned": 3680,
+          "exact": 2850,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 119,
+          "faults": 0
+        }
+      },
+      "files": {
+        "source/package/full.js": "3d79d8fb908db6024d596b44e3b28a7f0bf3a891a3b9a1b74af7e2997cafbe31",
+        "source/package/pkg/pele_bg.wasm": "01e4d358014885d8d12330562760d1f0380ee4b14e379329a7f0666a32205d3c"
+      },
+      "errors": {
+        "PeleError": 156
+      },
+      "repeatAudit": {
+        "wallSeconds": 8.382157130000065,
+        "inputs": 4585,
+        "pele": 4447,
+        "returned": 4447,
+        "exact": 3512,
+        "differentByFamily": {
+          "agentflow": 25,
+          "block": 30,
+          "c4": 73,
+          "class": 59,
+          "er": 23,
+          "flowchart": 215,
+          "gitGraph": 4,
+          "info": 20,
+          "kanban": 47,
+          "mindmap": 38,
+          "radar": 8,
+          "requirement": 33,
+          "sankey": 2,
+          "sequence": 73,
+          "state": 63,
+          "timeline": 45,
+          "treemap": 18,
+          "usecase": 32,
+          "xychart": 8,
+          "ishikawa": 25,
+          "journey": 15,
+          "venn": 15,
+          "wardley": 6,
+          "architecture": 13,
+          "cynefin": 6,
+          "gantt": 5,
+          "packet": 1,
+          "pie": 6,
+          "quadrantChart": 5,
+          "swimlane": 22
+        },
+        "changedRepeats": 0,
+        "missesByFamily": {}
+      },
+      "missesByFamily": {}
+    },
+    {
+      "id": "entropysniper-app/zebra-mermaid",
+      "revision": "4f38aceb7b5e3af10d64ab89d5a8ba2ba5bbe7c7",
+      "inputs": 5790,
+      "wallSeconds": 9.402128239,
+      "svgCount": 5634,
+      "exact": 5620,
+      "malformed": 0,
+      "suites": {
+        "docs": {
+          "inputs": 522,
+          "pele": 522,
+          "returned": 522,
+          "exact": 522,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 0,
+          "faults": 0
+        },
+        "drawing": {
+          "inputs": 127,
+          "pele": 126,
+          "returned": 126,
+          "exact": 126,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 1,
+          "faults": 0
+        },
+        "trident": {
+          "inputs": 1342,
+          "pele": 1306,
+          "returned": 1306,
+          "exact": 1302,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 36,
+          "faults": 0
+        },
+        "mermaid13": {
+          "inputs": 3799,
+          "pele": 3680,
+          "returned": 3680,
+          "exact": 3670,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 119,
+          "faults": 0
+        }
+      },
+      "files": {
+        "worker": "d669f4bf1f9fac95992a876d96b9f8dc4ce32ba691942188a94d389dc67d1d43"
+      },
+      "errors": {
+        "Error: No drawing returned": 156
+      },
+      "repeatAudit": {
+        "wallSeconds": 5.712464569000003,
+        "inputs": 4585,
+        "pele": 4447,
+        "returned": 4447,
+        "exact": 4435,
+        "differentByFamily": {
+          "flowchart": 6,
+          "sequence": 2,
+          "class": 1,
+          "er": 1,
+          "state": 1,
+          "treemap": 1
+        },
+        "changedRepeats": 0,
+        "missesByFamily": {}
+      },
+      "missesByFamily": {}
+    },
+    {
+      "id": "DivyanshGolyan/pele-zig",
+      "revision": "adf1f2b90af0e0fc616c0e01419bff219e7da648",
+      "inputs": 5790,
+      "wallSeconds": 2.8251620059999984,
+      "svgCount": 3117,
+      "exact": 2877,
+      "malformed": 0,
+      "suites": {
+        "docs": {
+          "inputs": 522,
+          "pele": 522,
+          "returned": 522,
+          "exact": 522,
+          "onlyPele": 0,
+          "onlyPort": 0,
+          "bothRejected": 0,
+          "faults": 0
+        },
+        "drawing": {
+          "inputs": 127,
+          "pele": 126,
+          "returned": 112,
+          "exact": 97,
+          "onlyPele": 14,
+          "onlyPort": 0,
+          "bothRejected": 1,
+          "faults": 0
+        },
+        "trident": {
+          "inputs": 1342,
+          "pele": 1306,
+          "returned": 1266,
+          "exact": 1243,
+          "onlyPele": 40,
+          "onlyPort": 0,
+          "bothRejected": 36,
+          "faults": 0
+        },
+        "mermaid13": {
+          "inputs": 3799,
+          "pele": 3680,
+          "returned": 1217,
+          "exact": 1015,
+          "onlyPele": 2463,
+          "onlyPort": 0,
+          "bothRejected": 119,
+          "faults": 0
+        }
+      },
+      "files": {
+        "worker": "f55e0b15ae76bf21d8d6b7c43f9c06158b5040abe3767524a30441b39d35a787"
+      },
+      "errors": {
+        "Error: No drawing returned": 2673
+      },
+      "repeatAudit": {
+        "wallSeconds": 2.8416797970000007,
+        "inputs": 4585,
+        "pele": 4447,
+        "returned": 1951,
+        "exact": 1722,
+        "differentByFamily": {
+          "flowchart": 13,
+          "er": 70,
+          "state": 4,
+          "class": 41,
+          "gantt": 29,
+          "usecase": 24,
+          "mindmap": 11,
+          "architecture": 1,
+          "eventmodeling": 1,
+          "journey": 4,
+          "kanban": 5,
+          "pie": 3,
+          "railroad": 2,
+          "requirement": 1,
+          "swimlane": 1,
+          "timeline": 6,
+          "treeView": 1,
+          "venn": 5,
+          "wardley": 7
+        },
+        "changedRepeats": 0,
+        "missesByFamily": {
+          "flowchart": 643,
+          "sequence": 242,
+          "state": 208,
+          "requirement": 201,
+          "gitGraph": 167,
+          "class": 103,
+          "block": 91,
+          "swimlane": 81,
+          "c4": 73,
+          "agentflow": 70,
+          "xychart": 65,
+          "treemap": 58,
+          "ishikawa": 56,
+          "treeView": 45,
+          "architecture": 42,
+          "cynefin": 36,
+          "packet": 32,
+          "pie": 31,
+          "eventmodeling": 29,
+          "sankey": 29,
+          "quadrantChart": 28,
+          "wardley": 27,
+          "er": 21,
+          "radar": 20,
+          "info": 18,
+          "railroad": 18,
+          "journey": 17,
+          "usecase": 13,
+          "venn": 10,
+          "mindmap": 8,
+          "gantt": 6,
+          "kanban": 6,
+          "timeline": 2
+        }
+      },
+      "missesByFamily": {
+        "flowchart": 658,
+        "sequence": 243,
+        "state": 208,
+        "requirement": 201,
+        "gitGraph": 167,
+        "class": 106,
+        "block": 91,
+        "swimlane": 81,
+        "c4": 73,
+        "agentflow": 70,
+        "xychart": 65,
+        "treemap": 58,
+        "ishikawa": 56,
+        "treeView": 45,
+        "architecture": 42,
+        "cynefin": 36,
+        "packet": 32,
+        "pie": 31,
+        "eventmodeling": 29,
+        "sankey": 29,
+        "quadrantChart": 28,
+        "wardley": 27,
+        "er": 22,
+        "radar": 20,
+        "journey": 18,
+        "info": 18,
+        "railroad": 18,
+        "usecase": 13,
+        "venn": 10,
+        "mindmap": 8,
+        "gantt": 6,
+        "kanban": 6,
+        "timeline": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,624 @@
+{
+  "receipt": {
+    "id": "elvis972602/pele-go",
+    "key": "elvis",
+    "revision": "e7dbd6e60672bf634677912f32ab7df7d349f450",
+    "kind": "release",
+    "tag": "v0.3.0",
+    "url": "https://codeload.github.com/elvis972602/pele-go/tar.gz/e7dbd6e60672bf634677912f32ab7df7d349f450",
+    "sha256": "ffacb1133f0394d10155485f1b9e22933a5e12b85138632b8f18f36ffd85e00a",
+    "adapter": "go",
+    "files": {
+      "worker": "d74f13fea33a27b07b9324679764ae4ddea2635fadbb961935a3a3b765b1935b"
+    }
+  },
+  "startedAt": "2027-01-02T08:00:48.399Z",
+  "commandWallMs": 207911.955288,
+  "corpus": "370c4af57f43cb0bda05f4a9fe2d99c912ba16dd",
+  "method": {
+    "runs": 3,
+    "warmupsPerRun": 30,
+    "admission": "A call completes only when it returns without error and its output passes mechanical admission after the clock stops: SVG must parse the way a browser displays it (as an SVG document, or embedded in an HTML page, where the HTML parser must yield exactly one SVG element) to an SVG namespace root with finite positive size; strict-XML validity is reported separately and does not affect completion; PNG must contain complete decodable image data with positive dimensions; terminal text must be non-empty after removing control sequences. An output that draws nothing (SVG: no painted shape with geometry and no visible text; terminal: nothing left after removing whitespace, control sequences and blank braille U+2800) is admitted only when the reviewed source draws nothing (configuration-only), and rejected when the reviewed source draws something; for inputs whose source bytes have no review, an empty sized SVG stays admitted and empty terminal text stays rejected. Error placeholders (aria-roledescription=\"error\"), outputs led by a renderer error phrase absent from the source, and terminal text that only echoes the source are failures. A cheap meaning check then rejects fallback renders: drawn SVG text or terminal text that shows the source header line verbatim, or at least three and at least half of its syntax-bearing statements (arrows, shape brackets, key: value fields), was drawn from the source text rather than from an understood diagram. Native PNG bytes are not read for text, so the check covers PNG only when it is converted from the candidate SVG. Whether the drawing is correct is judged by Drawing Correctness; outputs are not retained.",
+    "admissionProfile": "davebench-public-api-admission-v3",
+    "boundary": "Persistent port adapter including any native transport"
+  },
+  "rounds": [
+    {
+      "run": 1,
+      "attempted": 1342,
+      "completed": 1304,
+      "strictXmlInvalid": 0,
+      "renderMs": 5896.340646999991,
+      "failures": [
+        {
+          "id": "docs/config/8.6.0_docs.md:82",
+          "family": "flowchart",
+          "oracleRejected": true
+        },
+        {
+          "id": "docs/config/8.6.0_docs.md:94",
+          "family": "flowchart",
+          "oracleRejected": true
+        },
+        {
+          "id": "docs/config/directives.md:100",
+          "family": "other",
+          "oracleRejected": true
+        },
+        {
+          "id": "docs/config/directives.md:106",
+          "family": "other",
+          "oracleRejected": true
+        },
+        {
+          "id": "docs/intro/syntax-reference.md:91",
+          "family": "gantt",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/intro/syntax-reference.md:107",
+          "family": "gantt",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:14",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:22",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:39",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:48",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:61",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:70",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:86",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:95",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:117",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:126",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:140",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:146",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:156",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:162",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:172",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:190",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:210",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:226",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:246",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:254",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:270",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:279",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:306",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:314",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:338",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:348",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:370",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:379",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:404",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:412",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:438",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:450",
+          "family": "zenuml",
+          "oracleRejected": false
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "attempted": 1342,
+      "completed": 1304,
+      "strictXmlInvalid": 0,
+      "renderMs": 1649.8940929999944,
+      "failures": [
+        {
+          "id": "docs/config/8.6.0_docs.md:82",
+          "family": "flowchart",
+          "oracleRejected": true
+        },
+        {
+          "id": "docs/config/8.6.0_docs.md:94",
+          "family": "flowchart",
+          "oracleRejected": true
+        },
+        {
+          "id": "docs/config/directives.md:100",
+          "family": "other",
+          "oracleRejected": true
+        },
+        {
+          "id": "docs/config/directives.md:106",
+          "family": "other",
+          "oracleRejected": true
+        },
+        {
+          "id": "docs/intro/syntax-reference.md:91",
+          "family": "gantt",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/intro/syntax-reference.md:107",
+          "family": "gantt",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:14",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:22",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:39",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:48",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:61",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:70",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:86",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:95",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:117",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:126",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:140",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:146",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:156",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:162",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:172",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:190",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:210",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:226",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:246",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:254",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:270",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:279",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:306",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:314",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:338",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:348",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:370",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:379",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:404",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:412",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:438",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:450",
+          "family": "zenuml",
+          "oracleRejected": false
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "attempted": 1342,
+      "completed": 1304,
+      "strictXmlInvalid": 0,
+      "renderMs": 10072.669018000028,
+      "failures": [
+        {
+          "id": "docs/config/8.6.0_docs.md:82",
+          "family": "flowchart",
+          "oracleRejected": true
+        },
+        {
+          "id": "docs/config/8.6.0_docs.md:94",
+          "family": "flowchart",
+          "oracleRejected": true
+        },
+        {
+          "id": "docs/config/directives.md:100",
+          "family": "other",
+          "oracleRejected": true
+        },
+        {
+          "id": "docs/config/directives.md:106",
+          "family": "other",
+          "oracleRejected": true
+        },
+        {
+          "id": "docs/intro/syntax-reference.md:91",
+          "family": "gantt",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/intro/syntax-reference.md:107",
+          "family": "gantt",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:14",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:22",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:39",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:48",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:61",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:70",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:86",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:95",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:117",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:126",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:140",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:146",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:156",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:162",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:172",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:190",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:210",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:226",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:246",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:254",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:270",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:279",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:306",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:314",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:338",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:348",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:370",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:379",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:404",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:412",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:438",
+          "family": "zenuml",
+          "oracleRejected": false
+        },
+        {
+          "id": "docs/syntax/zenuml.md:450",
+          "family": "zenuml",
+          "oracleRejected": false
+        }
+      ]
+    }
+  ]
+}

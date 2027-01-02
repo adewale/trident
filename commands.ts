@@ -1,12 +1,19 @@
+import { campaignArgs, regularCategories } from './unified/regular-projects.ts'
 import { TRIDENT_VERSION } from './version.ts'
 import { spawnSync } from 'node:child_process'
-import { readFileSync, readdirSync } from 'node:fs'
+import { appendFileSync, readFileSync, readdirSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { assertBenchmarkExecutionAllowed } from './ci-policy.ts'
 
 const directory = dirname(fileURLToPath(import.meta.url))
 const help = `Trident — three benchmarks of Mermaid implementations
+
+Regular runs select category leaders. Use --projects IDS to select explicitly
+or --all-projects for a full campaign (repeat on setup and collection commands).
+  bun commands.ts categories
+  bun commands.ts davebench:port --port BUILD_DIR --out FRESH_DIR
+  Append --wall-log FILE to a collection to record its end-to-end duration.
 
 Setup:
   node commands.ts mermaid:install [--dir DIRECTORY]
@@ -15,6 +22,7 @@ Setup:
   bun commands.ts prepare --catalog FROZEN_CATALOG --out FRESH_DIRECTORY [--projects IDS]
 
 Benchmarks:
+  bun commands.ts profile:svg --help
   bun commands.ts davebench --out FRESH_DIRECTORY [--prepared FILE] [--projects IDS]
   bun commands.ts davebench:node --prepared FILE --out FRESH_DIRECTORY
   bun commands.ts davebench:terminal --prepared FILE --out FRESH_DIRECTORY
@@ -51,7 +59,13 @@ async function main() {
   const [command, ...args] = process.argv.slice(2)
   if (['--version', 'version'].includes(command ?? '') && args.length === 0) { console.log('Trident ' + TRIDENT_VERSION); return }
   if (!command || command === '--help' || command === 'help') { console.log(help); return }
+  if (command === 'categories' && !args.length) {
+    for (const [category, project, basis] of regularCategories) console.log([category, project, basis].join('\t'))
+    return
+  }
   const own: Record<string, { file: string; capability: 'read' | 'prepare' | 'collect'; oracle: boolean }> = {
+    'davebench:port': { file: 'unified/davebench-port.ts', capability: 'collect', oracle: true },
+    'profile:svg': { file: 'unified/profile-svg.ts', capability: 'collect', oracle: false },
     davebench: { file: 'unified/davebench.ts', capability: 'collect', oracle: false },
     'davebench:aa': { file: 'unified/davebench-aa.ts', capability: 'read', oracle: false },
     'davebench:node': { file: 'unified/davebench-node.ts', capability: 'collect', oracle: true },
@@ -91,7 +105,18 @@ async function main() {
   const entry = own[command]
   const argv = entry ? ['run', resolve(directory, entry.file)] : checks[command]!
   if (!args.includes('--help') && (entry ? entry.capability !== 'read' : command === 'test')) assertBenchmarkExecutionAllowed(process.env, { mermaidOracle: entry?.oracle ?? true })
-  const result = spawnSync(process.execPath, [...argv, ...args], { cwd: directory, stdio: 'inherit' })
+  let log: string | undefined
+  const index = args.indexOf('--wall-log')
+  if (index >= 0) {
+    if (entry?.capability !== 'collect' || index !== args.length - 2 || !args[index + 1] || args[index + 1]!.startsWith('--')) throw Error('Append --wall-log FILE to a collection command')
+    log = resolve(args[index + 1]!)
+    args.splice(index)
+  }
+  const selected = campaignArgs(command, args)
+  if (selected !== args && selected.includes('--projects')) console.error('Regular selection for ' + command + ' — ' + selected.at(-1))
+  const startedAt = new Date().toISOString(), start = performance.now()
+  const result = spawnSync(process.execPath, [...argv, ...selected], { cwd: directory, stdio: 'inherit' })
+  if (log) appendFileSync(log, JSON.stringify({ command, args: selected, startedAt, elapsedMs: performance.now() - start, status: result.status, signal: result.signal }) + '\n')
   if (result.error) throw result.error
   process.exitCode = result.status ?? 1
 }

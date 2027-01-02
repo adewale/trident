@@ -1,3 +1,4 @@
+import { ProjectClock } from './project-clock.ts'
 import { davebenchArtifactIdentities } from './davebench-artifact.ts'
 import { davebenchCommonSuccess } from './davebench-common.ts'
 import { executionEnvironment } from './execution-environment.ts'
@@ -85,14 +86,16 @@ export async function main(args = process.argv.slice(2)) {
   const plan = campaignPlan(prepared.map(peer => ({ project: peer.node.id, version: plannedBenchmarkVersion(peer.node, peer.artifact?.kind === 'cli' ? peer.artifact : !communityModuleOutputSupported(peer.node, 'terminal') ? peer.artifact?.additionalCli?.find(cli => cli.outputs.includes('terminal'))?.artifact ?? peer.artifact : peer.artifact), format: 'terminal' })), inventory.cases.map(input => input.id), 3, { commit: inventory.commit, sources: inventory.cases, admission: davebenchAdmission, admissionProfile: davebenchAdmissionProfile }, wanted ? 'subset' : 'full')
   const workerIdentities: any[] = [], emptyCorpus = davebenchEmptyOutputCorpus(inventory.cases, inventory.cases.map(input => davebenchEmptyOutputRule(input.source)))
   const startedAt = new Date().toISOString(), timeoutMs = 15_000, referenceRejected = await davebenchReferenceRejected(inventory.cases)
+  const clock = new ProjectClock()
   const save = (state: string) => {
-    const report = { artifactIdentities: davebenchArtifactIdentities(prepared), preparation: options.get('--prepared'), schema: 'davebench-terminal-v2', state, plan, environment: executionEnvironment(), workerIdentities, startedAt, updatedAt: new Date().toISOString(), corpus: { commit: inventory.commit, occurrences: inventory.cases.length, files: inventory.files, families: inventory.cases.map(input => davebenchFamily(input.source)), ...emptyCorpus, referenceRejected }, method: { runs: 3, warmupsPerRun: 30, timeoutMs, outputsRetained: false, outputsAssessed: false, admission: davebenchAdmission, admissionProfile: davebenchAdmissionProfile, elapsed: 'Sum of awaited public render calls including failures; initialization, warm-ups, IPC and reporting excluded. Native CLI includes per-call process startup.', failures: 'Each run lists its failed inputs by reason as ranges of plan.cases positions (failures); completed inputs are implied.' }, runs, commonSuccess: davebenchCommonSuccess(runs, plan.cases, inventory.cases.map(input => davebenchFamily(input.source)), plan.lanes), rankings: davebenchRankings(runs, inventory.cases.length), blocked }
+    const report = { projectWallMs: clock.projectWallMs, artifactIdentities: davebenchArtifactIdentities(prepared), preparation: options.get('--prepared'), schema: 'davebench-terminal-v2', state, plan, environment: executionEnvironment(), workerIdentities, startedAt, updatedAt: new Date().toISOString(), corpus: { commit: inventory.commit, occurrences: inventory.cases.length, files: inventory.files, families: inventory.cases.map(input => davebenchFamily(input.source)), ...emptyCorpus, referenceRejected }, method: { runs: 3, warmupsPerRun: 30, timeoutMs, outputsRetained: false, outputsAssessed: false, admission: davebenchAdmission, admissionProfile: davebenchAdmissionProfile, elapsed: 'Sum of awaited public render calls including failures; initialization, warm-ups, IPC and reporting excluded. Native CLI includes per-call process startup.', failures: 'Each run lists its failed inputs by reason as ranges of plan.cases positions (failures); completed inputs are implied.' }, runs, commonSuccess: davebenchCommonSuccess(runs, plan.cases, inventory.cases.map(input => davebenchFamily(input.source)), plan.lanes), rankings: davebenchRankings(runs, inventory.cases.length), blocked }
     if (state === 'complete') assertTimingCollection(report)
     atomicWrite(join(out, 'results.json'), JSON.stringify(report, null, 2) + '\n')
   }
   using measurement = timingSession()
   save('running')
   for (const peer of prepared) {
+    using elapsed = clock.measure(peer.node.id)
     const a = peer.artifact, extra = a?.additionalCli?.find(cli => cli.outputs.includes('terminal'))?.artifact
     const native = a?.kind === 'cli' ? a : !communityModuleOutputSupported(peer.node, 'terminal') ? extra : undefined
     if (!a) { blocked.push({ project: peer.node.id, reason: peer.error ?? 'No prepared terminal artifact' }); save('running'); continue }

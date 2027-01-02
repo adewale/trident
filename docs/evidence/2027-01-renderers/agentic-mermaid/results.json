@@ -1,0 +1,124 @@
+{
+  "schema": "trident-svg-revisit-v1",
+  "ranked": false,
+  "cache": "public defaults",
+  "project": "adewale/agentic-mermaid",
+  "version": "0.5.6",
+  "identity": {
+    "integrity": "sha512-fHA2btF+GZ6s+AInzOJFzQQOCRX1ntFG94fpmu68TECTXg5iTOeDiVvhT6AhyALXtcDCpr51EfJFGipjq642TQ==",
+    "installedClosureSha256": "604863783f631426536d2bd88af964ec61f280e951acbe17c137828791fa9915"
+  },
+  "boundary": "Node public API",
+  "corpus": "370c4af57f43cb0bda05f4a9fe2d99c912ba16dd",
+  "occurrences": 1342,
+  "distinct": 662,
+  "startedAt": "2027-01-02T08:06:52.334Z",
+  "elapsedMs": 615593.473798,
+  "rounds": [
+    {
+      "node": "v24.22.3",
+      "readyMs": 3779.226910000005,
+      "controls": [
+        {
+          "ms": 811.2654729999999,
+          "digest": "ec4a406bd18fa2b923b9937c349ecfef25ee36fd77104278d253daaef86afd0c",
+          "label": "TRIDENTFIRST",
+          "containsLabel": true,
+          "wallSinceStartMs": 4808.844366000005
+        },
+        {
+          "ms": 702.4915009999995,
+          "digest": "9faff78be16f1f1396d9ec9eb92595b937ae43fee17952287c7111a67bc42293",
+          "label": "TRIDENTEDIT",
+          "containsLabel": true,
+          "wallSinceStartMs": 5559.967011000001
+        },
+        {
+          "ms": 161.0844079999997,
+          "digest": "ec4a406bd18fa2b923b9937c349ecfef25ee36fd77104278d253daaef86afd0c",
+          "label": "TRIDENTFIRST",
+          "containsLabel": true,
+          "wallSinceStartMs": 5757.952000999998
+        }
+      ],
+      "attempted": 662,
+      "paired": 524,
+      "firstMs": 83836.70088099997,
+      "repeatMs": 41338.26994400025,
+      "changedBytes": 0,
+      "changedAdmission": 0,
+      "file": "round-1.json.gz",
+      "sha256": "19e5d2a671492b4ebb0c90fd279e71a2dd5c58e475d57807d7c881444fa390ef"
+    },
+    {
+      "node": "v24.22.3",
+      "readyMs": 3590.8266120000044,
+      "controls": [
+        {
+          "ms": 2132.821646,
+          "digest": "ec4a406bd18fa2b923b9937c349ecfef25ee36fd77104278d253daaef86afd0c",
+          "label": "TRIDENTFIRST",
+          "containsLabel": true,
+          "wallSinceStartMs": 5749.906682000001
+        },
+        {
+          "ms": 97.53614500000003,
+          "digest": "9faff78be16f1f1396d9ec9eb92595b937ae43fee17952287c7111a67bc42293",
+          "label": "TRIDENTEDIT",
+          "containsLabel": true,
+          "wallSinceStartMs": 5849.7807469999825
+        },
+        {
+          "ms": 92.64640599999984,
+          "digest": "ec4a406bd18fa2b923b9937c349ecfef25ee36fd77104278d253daaef86afd0c",
+          "label": "TRIDENTFIRST",
+          "containsLabel": true,
+          "wallSinceStartMs": 5952.167596999992
+        }
+      ],
+      "attempted": 662,
+      "paired": 524,
+      "firstMs": 133701.67391800025,
+      "repeatMs": 66588.04337999984,
+      "changedBytes": 0,
+      "changedAdmission": 0,
+      "file": "round-2.json.gz",
+      "sha256": "2773994128d074b09b8b0da449c5c4d50a40b8e4b89a654f474ff50669545250"
+    },
+    {
+      "node": "v24.22.3",
+      "readyMs": 7447.1238940000185,
+      "controls": [
+        {
+          "ms": 2369.9581420000004,
+          "digest": "ec4a406bd18fa2b923b9937c349ecfef25ee36fd77104278d253daaef86afd0c",
+          "label": "TRIDENTFIRST",
+          "containsLabel": true,
+          "wallSinceStartMs": 9917.451001000009
+        },
+        {
+          "ms": 195.13829799999985,
+          "digest": "9faff78be16f1f1396d9ec9eb92595b937ae43fee17952287c7111a67bc42293",
+          "label": "TRIDENTEDIT",
+          "containsLabel": true,
+          "wallSinceStartMs": 10121.949725000013
+        },
+        {
+          "ms": 106.49822400000085,
+          "digest": "ec4a406bd18fa2b923b9937c349ecfef25ee36fd77104278d253daaef86afd0c",
+          "label": "TRIDENTFIRST",
+          "containsLabel": true,
+          "wallSinceStartMs": 10249.509231000033
+        }
+      ],
+      "attempted": 662,
+      "paired": 524,
+      "firstMs": 91806.36893099999,
+      "repeatMs": 41641.47997599972,
+      "changedBytes": 0,
+      "changedAdmission": 0,
+      "file": "round-3.json.gz",
+      "sha256": "032e81b9eaeaf745ce0daf039172598d073ad35f92b1704caa29b53783e429e5"
+    }
+  ]
+}

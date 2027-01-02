@@ -1,0 +1,139 @@
+{
+  "id": "entropysniper-app/zebra-mermaid",
+  "revision": "4f38aceb7b5e3af10d64ab89d5a8ba2ba5bbe7c7",
+  "date": "2027-01-02",
+  "platform": "linux",
+  "arch": "x64",
+  "node": "24.22.3",
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "librarySha256": "bfa2405a81c499768dcc56fd97106b8b8081bd1bd8afc2f74b2a08b167c2557f",
+  "helperSha256": "9f104e730c3de8d772c07cf664e6c755133c670e4324a2dda86d501dd9f06e71",
+  "framedInputSha256": "c644618a46ae423dc33f42472564b99365f3a586ea04d650495c5aa909b26282",
+  "settings": {
+    "entries": 64,
+    "maxBytes": 8388608,
+    "fontChanges": 522
+  },
+  "rows": [
+    {
+      "mode": "wideDirect",
+      "calls": 5790,
+      "returned": 5634,
+      "parseHits": 0,
+      "parseMisses": 0,
+      "renderHits": 0,
+      "renderMisses": 0,
+      "bypasses": 0,
+      "seconds": [
+        1.6844634809999999,
+        2.411681391,
+        4.154173006
+      ]
+    },
+    {
+      "mode": "wideBounded",
+      "calls": 5790,
+      "returned": 5634,
+      "parseHits": 677,
+      "parseMisses": 5113,
+      "renderHits": 659,
+      "renderMisses": 4976,
+      "bypasses": 0,
+      "seconds": [
+        1.672784024,
+        1.959418933,
+        3.922418673
+      ]
+    },
+    {
+      "mode": "docsDirect",
+      "calls": 522,
+      "returned": 522,
+      "parseHits": 0,
+      "parseMisses": 0,
+      "renderHits": 0,
+      "renderMisses": 0,
+      "bypasses": 0,
+      "seconds": [
+        0.128986666,
+        1.300584191,
+        0.516255927
+      ]
+    },
+    {
+      "mode": "first",
+      "calls": 522,
+      "returned": 522,
+      "parseHits": 0,
+      "parseMisses": 522,
+      "renderHits": 0,
+      "renderMisses": 522,
+      "bypasses": 0,
+      "seconds": [
+        0.098662024,
+        0.968835549,
+        0.229102769
+      ]
+    },
+    {
+      "mode": "repeat",
+      "calls": 522,
+      "returned": 522,
+      "parseHits": 522,
+      "parseMisses": 0,
+      "renderHits": 522,
+      "renderMisses": 0,
+      "bypasses": 0,
+      "seconds": [
+        0.010746718,
+        0.173599648,
+        0.021584062
+      ]
+    },
+    {
+      "mode": "font23Direct",
+      "calls": 522,
+      "returned": 522,
+      "parseHits": 0,
+      "parseMisses": 0,
+      "renderHits": 0,
+      "renderMisses": 0,
+      "bypasses": 0,
+      "seconds": [
+        0.111958263,
+        0.647607776,
+        0.208300297
+      ]
+    },
+    {
+      "mode": "font23",
+      "calls": 522,
+      "returned": 522,
+      "parseHits": 522,
+      "parseMisses": 0,
+      "renderHits": 0,
+      "renderMisses": 522,
+      "bypasses": 0,
+      "seconds": [
+        0.073080974,
+        0.278194955,
+        0.202809166
+      ]
+    },
+    {
+      "mode": "restore",
+      "calls": 522,
+      "returned": 522,
+      "parseHits": 522,
+      "parseMisses": 0,
+      "renderHits": 522,
+      "renderMisses": 0,
+      "bypasses": 0,
+      "seconds": [
+        0.00465485,
+        0.058784246,
+        0.011550858
+      ]
+    }
+  ]
+}

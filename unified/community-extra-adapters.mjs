@@ -139,6 +139,7 @@ async function bindExtraCommunityApi(context, name) {
     }
     case '@evangwt/xmermaid': throw Error('Unsupported Node SVG path: XMermaid public constructor/rendering requires browser HTMLElement; measured in real browser')
     case '@kitlangton/merman': return { invoke: source => fn(api, 'render')(source, { color: false }), qualification: 'public plain-text terminal render' }
+    case 'static-mermaid':
     case 'vitepress-plugin-mermaid-diagram': return { invoke: source => requireResult(fn(api, 'render')(source), 'standalone render'), qualification: 'public standalone renderer; Markdown/Vite lifecycle excluded' }
     case 'dsh-plugin-mermaid-gb-svg': return { invoke: source => requireResult(fn(api, 'renderDiagram')(source, { ...api.DEFAULT_OPTIONS }, {}), 'renderDiagram')?.res?.svg, qualification: 'public /engine source→parse→layout→SVG with package defaults' }
     case 'mermaid-reactflow-render': return {
@@ -247,7 +248,7 @@ export function extraBrowserEntry(name, artifact) {
     return { source: `import{parse}from ${parser};import{layout}from ${layout};import{renderToDOM}from ${from};export async function createRenderer(){return source=>{const parsed=parse(source);if(!parsed.ast||parsed.diagnostics.some(d=>d.severity==='error'))throw Error('Parser rejected source: '+JSON.stringify(parsed.diagnostics));return renderToDOM(layout(parsed.ast)).outerHTML}}`, surface: 'browser:dom-svg-serialization', qualification: 'public parse/layout/renderToDOM and DOM serialization; raw renderToString is a separate Node surface' }
   }
   if (name === '@zhenhuaa/mdv') return { source: `import{renderMermaidSVG}from ${from};export async function createRenderer(){return source=>renderMermaidSVG(source)}`, qualification: 'published renderer library, terminal markdown browser host excluded' }
-  if (name === 'vitepress-plugin-mermaid-diagram') return { source: `import{render}from ${from};export async function createRenderer(){return source=>{const svg=render(source);if(svg===null)throw Error('Unsupported diagram');return svg}}`, qualification: 'published standalone render, Vite/Markdown hooks excluded' }
+  if (name === 'vitepress-plugin-mermaid-diagram' || name === 'static-mermaid') return { source: `import{render}from ${from};export async function createRenderer(){return source=>{const svg=render(source);if(svg===null)throw Error('Unsupported diagram');return svg}}`, qualification: 'published standalone render, Vite/Markdown hooks excluded' }
   if (name === 'dsh-plugin-mermaid-gb-svg') return { source: `import{renderDiagram,DEFAULT_OPTIONS}from ${from};export async function createRenderer(){return source=>{const artifact=renderDiagram(source,{...DEFAULT_OPTIONS},{});if(!artifact)throw Error('Unsupported diagram');return artifact.res.svg}}`, qualification: 'published /engine SVG pipeline, plugin install hooks excluded' }
   return null
 }

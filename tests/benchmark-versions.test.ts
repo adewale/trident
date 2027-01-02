@@ -170,3 +170,42 @@ test('Mermaid 13 resolves its own npm major line without moving or aliasing the 
   expect(() => assertBenchmarkSetVersions([{ tool: 'mermaid', version: '13.1.0', source: 'wrong package-keyed oracle claim' }])).toThrow('Benchmark set requires')
   expect(projectSupport(result.catalog.nodes[1]!).suites['upstream-original'].state).toBe('reference-only')
 })
+
+test('a renderer shipped in a host release uses the peeled tag and never HEAD', async () => {
+  const commit = 'a'.repeat(40)
+  const host = node('fixture/host', { adapter: 'extra-source', sourcePolicy: 'stable-tag' })
+  const result = await refreshBenchmarkVersions({ nodes: [host] }, [host.id], {
+    json: async () => { throw Error('Unexpected registry call') },
+    refs: async (_, pattern) => {
+      expect(pattern).toBe('refs/tags/*')
+      return `${'b'.repeat(40)}\trefs/tags/v1.1.0\n${commit}\trefs/tags/v1.1.0^{}\n`
+    },
+  })
+  expect(result.catalog.nodes[0]?.benchmark?.sourcePin).toBe(commit)
+  expect(result.report.rows[0]).toMatchObject({ registry: 'git-tag', version: '1.1.0', revision: commit })
+})
+
+test('a prefixed CLI selects the newest release of its own package and admits its binary version', async () => {
+  const sha = 'a'.repeat(40)
+  const cliRelease = { repository: 'fixture/mono', tag: 'tool-v2.10.0', version: '2.10.0', revision: sha }
+  const tool = node('fixture/mono', { adapter: 'source-cli', tagPrefix: 'tool-v', cliRelease })
+  const result = await refreshBenchmarkVersions({ nodes: [tool] }, [tool.id], {
+    json: async () => { throw Error('Unexpected registry call') },
+    refs: async () => ['v4.0.0', 'other-v8.1.1', 'tool-v2.9.0', 'tool-v2.10.0', 'tool-v3.0.0-rc1'].map(tag => sha + '\trefs/tags/' + tag).join('\n'),
+  })
+  expect(result.report.complete).toBe(true)
+  expect(result.catalog.nodes[0]!.release).toEqual({ tag: cliRelease.tag, commit: sha })
+  expect(result.report.rows.map(r => r.version)).toEqual(['2.10.0', '2.10.0'])
+  expect(versionChanges(result.catalog, result.catalog, [tool.id])).toEqual([])
+})
+
+test('an unchanged package version cannot move a paired distribution off its release tag', async () => {
+  const revision = 'b'.repeat(40)
+  const cliRelease = { repository: 'fixture/dist', version: '0.7.0', revision }
+  const project = node('fixture/dist', { adapter: 'franken', cliRelease })
+  const result = await refreshBenchmarkVersions({ nodes: [project] }, [project.id], {
+    json: async () => ({ version: '0.7.0' }),
+    refs: async (_, pattern) => pattern === 'HEAD' ? 'a'.repeat(40) + '\tHEAD' : revision + '\trefs/tags/v0.7.0',
+  })
+  expect(result.catalog.nodes[0]?.distribution?.revision).toBe(revision)
+})

@@ -1,3 +1,4 @@
+import { ProjectClock } from './project-clock.ts'
 import { davebenchArtifactIdentities } from './davebench-artifact.ts'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
@@ -12,8 +13,19 @@ import { tridentDirectory, communityCatalogFile } from './trident-paths.ts'
 import { assertBenchmarkExecutionAllowed } from '../ci-policy.ts'
 import { verifyBenchmarkArtifact, refreshBenchmarkVersions, plannedBenchmarkVersion } from './benchmark-versions.ts'
 import { communityDeclaresOutput } from './community.ts'
-import type { PreparedCommunity } from './community-types.ts'
+import type { CommunityNode, PreparedCommunity } from './community-types.ts'
 import { SvgCallWorker } from './svg-call-worker.ts'
+
+export function nodeSvgProjects(nodes: CommunityNode[], included: string[], explicit = false): string[] {
+  return included.filter(id => {
+    const node = nodes.find(node => node.id === id)!
+    if (node.benchmark?.adapter === 'source-cli') {
+      if (explicit) throw Error(id + ' uses a native CLI. Choose davebench for SVG/PNG or davebench:terminal for text.')
+      return false
+    }
+    return id !== 'mermaid-js/mermaid' && communityDeclaresOutput(node, 'svg')
+  })
+}
 
 export async function main(args = process.argv.slice(2)) {
   const usage = 'davebench:node --prepared FILE --out FRESH_DIRECTORY [--upstream CHECKOUT] [--catalog FROZEN_CATALOG] [--projects IDS]'
@@ -30,7 +42,7 @@ export async function main(args = process.argv.slice(2)) {
   const recorded = JSON.parse(readFileSync(options.get('--catalog') ?? communityCatalogFile, 'utf8'))
   const wanted = options.get('--projects')?.split(',')
   if (wanted?.includes('mermaid-js/mermaid')) throw Error('The pinned Mermaid 12 oracle has no Node SVG boundary')
-  const ids = comparisonProjects(recorded, wanted ?? recorded.nodes.map((node: any) => node.id)).included.filter(id => id !== 'mermaid-js/mermaid' && communityDeclaresOutput(recorded.nodes.find((node: any) => node.id === id), 'svg'))
+  const ids = nodeSvgProjects(recorded.nodes, comparisonProjects(recorded, wanted ?? recorded.nodes.map((node: any) => node.id)).included, !!wanted)
   if (!ids.length) throw Error('No Node SVG projects selected')
   const selected = options.has('--catalog') ? recorded : (await refreshBenchmarkVersions(recorded, ids)).catalog
   const all: PreparedCommunity[] = JSON.parse(readFileSync(options.get('--prepared')!, 'utf8'))
@@ -49,8 +61,9 @@ export async function main(args = process.argv.slice(2)) {
   reserveResultDirectory(out)
   const startedAt = new Date().toISOString(), runs: DavebenchRun[] = [], blocked: { project: string; reason: string }[] = [], workerIdentities: any[] = [], timeoutMs = 15_000
   const families = inventory.cases.map(input => davebenchFamily(input.source))
+  const clock = new ProjectClock()
   const save = (state: string) => {
-    const report = { artifactIdentities: davebenchArtifactIdentities(prepared), preparation: options.get('--prepared'), schema: 'davebench-node-v1', state, plan, startedAt, updatedAt: new Date().toISOString(), corpus: { commit: inventory.commit, occurrences: inventory.cases.length, files: inventory.files, families, referenceRejected }, environment: executionEnvironment(), workerIdentities,
+    const report = { projectWallMs: clock.projectWallMs, artifactIdentities: davebenchArtifactIdentities(prepared), preparation: options.get('--prepared'), schema: 'davebench-node-v1', state, plan, startedAt, updatedAt: new Date().toISOString(), corpus: { commit: inventory.commit, occurrences: inventory.cases.length, files: inventory.files, families, referenceRejected }, environment: executionEnvironment(), workerIdentities,
       method: { runs: 3, warmupsPerRun: 30, timeoutMs, outputsRetained: false, outputsAssessed: false, admission: davebenchAdmission, admissionProfile: davebenchAdmissionProfile, elapsed: 'Awaited public Node SVG API only. Import, initialization, warmups, IPC, admission and reporting excluded. No browser timing comparison.' },
       runs, rankings: davebenchRankings(runs, inventory.cases.length), commonSuccess: davebenchCommonSuccess(runs, plan.cases, families, plan.lanes), blocked }
     if (state === 'complete') assertTimingCollection(report)
@@ -60,6 +73,7 @@ export async function main(args = process.argv.slice(2)) {
   using measurement = timingSession()
   save('running')
   for (const peer of prepared) {
+    using elapsed = clock.measure(peer.node.id)
     const directory = join(out, encodeURIComponent(peer.node.id)); mkdirSync(directory, { recursive: true })
     let worker: SvgCallWorker | undefined
     const open = async () => { worker = new SvgCallWorker(peer, join(directory, 'operand.json')); await worker.ready; workerIdentities.push({ project: peer.node.id, ...worker.identity }) }

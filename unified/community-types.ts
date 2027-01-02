@@ -17,10 +17,15 @@ export interface CommunityBenchmarkConfig {
   versionPolicy?: string
   sourceAdapter?: string
   sourcePin?: string
+  /** Match only this product's tags inside a multi-package repository. */
+  tagPrefix?: string
+  sourcePolicy?: 'stable-tag'
   entry?: string
   runtime?: string
   /** The declared adapter's binding per output: no harness code for that tool. */
   api?: Record<string, DeclaredBinding>
+  /** Node-specific entry point or packaged assets. */
+  nodeOnly?: boolean
   /** Installed npm bin binding; the same contract applies to every project. */
   /** Reviewed public Node SVG binding, independent of community transport. */
   portable?: { adapter: 'declared'; binding: PortableBinding } | { adapter: 'public-package' }
@@ -38,6 +43,8 @@ export interface DeclaredBinding {
   options?: unknown
   /** The field of the returned object that holds the output, when the return is not the output. */
   result?: string
+  /** Line-oriented terminal results such as Ursula renderText().lines. */
+  joinLines?: boolean
 }
 export interface CommunityNode {
   id: string

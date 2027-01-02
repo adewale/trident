@@ -1,0 +1,292 @@
+{
+  "date": "2027-01-02",
+  "platform": "Linux x86_64",
+  "node": "24.22.3",
+  "reference": "pele@1.13.0",
+  "corpusSha256": "146d86507dcef8f4a66e2f9baeb3a7c69303ee6c56da339a98bbea17ad408a36",
+  "passes": 1,
+  "timing": "Seconds from spawn to exit, including Node, library startup, transport and rendering. Contended host.",
+  "runs": [
+    {
+      "id": "Broderick-Westrope/pele-go",
+      "revision": "72158c71b817c6ca40c847a1e5e09f4232a98035",
+      "inputs": 522,
+      "wallSeconds": 5.578457934999999,
+      "svgCount": 522,
+      "exact": 492,
+      "malformed": 0,
+      "errors": {},
+      "files": {
+        "worker": "5f7e4b9da32bf0b2c8be7a4ba4000a89d559e532db268c9ab132f1486276a29e"
+      }
+    },
+    {
+      "id": "tkinnis/pele_dart",
+      "revision": "e4483e35907cf36d77a75649a77e8471655c69aa",
+      "inputs": 522,
+      "wallSeconds": 2.508588857000001,
+      "svgCount": 522,
+      "exact": 522,
+      "malformed": 0,
+      "errors": {},
+      "files": {
+        "worker": "ec31933471925a3804d3ef8729eeea6a55a277f4fa6cf04c2677342a72dc34f7"
+      }
+    },
+    {
+      "id": "elvis972602/pele-go",
+      "revision": "e7dbd6e60672bf634677912f32ab7df7d349f450",
+      "inputs": 522,
+      "wallSeconds": 3.152542615,
+      "svgCount": 522,
+      "exact": 522,
+      "malformed": 0,
+      "errors": {},
+      "files": {
+        "worker": "d74f13fea33a27b07b9324679764ae4ddea2635fadbb961935a3a3b765b1935b"
+      }
+    },
+    {
+      "id": "imuxin/pele-go",
+      "revision": "9265974e0c16940d596befd7d8d68c60a0e65ec3",
+      "inputs": 522,
+      "wallSeconds": 5.687402517999999,
+      "svgCount": 522,
+      "exact": 0,
+      "malformed": 0,
+      "errors": {},
+      "files": {
+        "worker": "fed0c76438edecb8e478f9ae17d4963daa74dec3c65ebcd8d7c9e64f188d6862"
+      }
+    },
+    {
+      "id": "firede/limu",
+      "revision": "29b75c0437623a97c59b88e839e18ecd214dd1e6",
+      "inputs": 522,
+      "wallSeconds": 3.3698229470000007,
+      "svgCount": 522,
+      "exact": 0,
+      "malformed": 0,
+      "errors": {},
+      "files": {
+        "worker": "fba2f1a393eff36b834db0287acf6a7ee3d5afd59faeeef16a96fac138a7a88a"
+      }
+    },
+    {
+      "id": "Omochice/pele.mbt",
+      "revision": "e15a52b17488e8503b1c2a66a517923442f0c7b8",
+      "inputs": 522,
+      "wallSeconds": 7.909481691000004,
+      "svgCount": 522,
+      "exact": 522,
+      "malformed": 0,
+      "errors": {},
+      "files": {
+        "plugin.wasm": "4c574ec0cf068db066b8e9b54dc3d8ffac722189654dbb6e43a117a590835974"
+      }
+    },
+    {
+      "id": "pietroppeter/nimaki",
+      "revision": "a5e6ce69459b09a43db644d09d9d2948db3e8d56",
+      "inputs": 522,
+      "wallSeconds": 20.385145684,
+      "svgCount": 522,
+      "exact": 522,
+      "malformed": 0,
+      "errors": {},
+      "files": {
+        "nimaki.js": "15d4889f1ceeeb851100da73e243926d95a15c00e3a04cd6a3492f38d0d44b76"
+      }
+    },
+    {
+      "id": "lazy-mutex/pelago",
+      "revision": "12676af43b6e9cd5046f5af0403a3666329eb001",
+      "inputs": 522,
+      "wallSeconds": 4.394333150999999,
+      "svgCount": 521,
+      "exact": 521,
+      "malformed": 0,
+      "errors": {
+        "Error: No drawing returned": 1
+      },
+      "files": {
+        "worker": "369ceb73b01d244c7ee8dd1907f5a7af962c8b23f42c5d63d9b65d0df9f5805c"
+      }
+    },
+    {
+      "id": "autistic-computer/pele-rs",
+      "revision": "2be4e4a50ef557b8dd76f5cc1d005ee14e1ebf93",
+      "inputs": 522,
+      "wallSeconds": 1.6138722419999976,
+      "svgCount": 248,
+      "exact": 0,
+      "malformed": 0,
+      "errors": {
+        "Error: No drawing returned": 274
+      },
+      "files": {
+        "worker": "d3a1da323b695aa60512873960d227046def0ac88f415b144d3344d29d0518d0"
+      }
+    },
+    {
+      "id": "tnorbye/pele",
+      "revision": "298f9f93f9e8e167fd22d3db05433a3febf57ce2",
+      "inputs": 522,
+      "wallSeconds": 33.676740783,
+      "svgCount": 522,
+      "exact": 522,
+      "malformed": 0,
+      "errors": {},
+      "files": {
+        "worker.jar": "17f5a81cb2db2cb4341a050842c97dcfa2c79c46f8a28f4445669c971562b874",
+        "renderer.jar": "e536ba705b866429ef79554ae9c56b660ff7333b7082eae3acb3a7116c376188"
+      }
+    },
+    {
+      "id": "Reaziii/pele_kotlin",
+      "revision": "ed0b6d25e0293c62c9195b73e404e2e25682c7e7",
+      "inputs": 522,
+      "wallSeconds": 23.372371493,
+      "svgCount": 522,
+      "exact": 522,
+      "malformed": 0,
+      "errors": {},
+      "files": {
+        "worker.jar": "78d2d0e299453dcc48b9e1f3f98f9e97a528c4f2454bb74ac79f354545619172",
+        "renderer.jar": "06b60a6ba23f1da90eb2358b2959e338ba8e369d82d5c623476b5a993ae80f24"
+      }
+    },
+    {
+      "id": "vini-fda/pele_typst",
+      "revision": "e9da75f741a4b3b27b6a398dd4a8ccc374fa9ce7",
+      "inputs": 522,
+      "wallSeconds": 11.301343052,
+      "svgCount": 522,
+      "exact": 0,
+      "malformed": 0,
+      "errors": {},
+      "files": {
+        "plugin.wasm": "375d29d16bbf474d3fefa019ba03b98a5f1033bb440b0b9fa781f9479889a996"
+      }
+    },
+    {
+      "id": "vijayksingh/pele-rs",
+      "revision": "7a8b958d813a7aad99f3912f840d2280a568e005",
+      "inputs": 522,
+      "wallSeconds": 7.593509300000002,
+      "svgCount": 522,
+      "exact": 460,
+      "malformed": 0,
+      "errors": {},
+      "files": {
+        "source/package/full.js": "3d79d8fb908db6024d596b44e3b28a7f0bf3a891a3b9a1b74af7e2997cafbe31",
+        "source/package/pkg/pele_bg.wasm": "01e4d358014885d8d12330562760d1f0380ee4b14e379329a7f0666a32205d3c"
+      }
+    },
+    {
+      "id": "osmelmora/rune-pele",
+      "revision": "71fa218847177b2a09d2b602e840238c1660be73",
+      "inputs": 522,
+      "wallSeconds": 3.1592339700000003,
+      "svgCount": 522,
+      "exact": 522,
+      "malformed": 0,
+      "errors": {},
+      "files": {
+        "worker": "c11eb5fa9988721a6a1b63366a436829b8aaafc58824cf13adacb3d4fe19df9e"
+      }
+    },
+    {
+      "id": "tenyi/fermaid",
+      "revision": "5abaf15c8811d75b32640e6d50d3b9dc629d0cdd",
+      "inputs": 522,
+      "wallSeconds": 3.287728831,
+      "svgCount": 522,
+      "exact": 0,
+      "malformed": 0,
+      "errors": {},
+      "files": {
+        "worker": "49e55896c559501ebdad016d7bdad93a6e842724d59866b79716a8f6eaf565ef"
+      }
+    },
+    {
+      "id": "hexuria/pele-rs",
+      "revision": "9af923e41c031b8c7644940685afc201df4f340f",
+      "inputs": 522,
+      "wallSeconds": 0.8565918740000001,
+      "svgCount": 522,
+      "exact": 516,
+      "malformed": 0,
+      "errors": {},
+      "files": {
+        "worker": "5b7ca54fb8ade85f8cf3812f7e8fa0f3ee3a585c6bfe28e8d6f847392cdfbdfe"
+      }
+    },
+    {
+      "id": "DivyanshGolyan/pele-zig",
+      "revision": "adf1f2b90af0e0fc616c0e01419bff219e7da648",
+      "inputs": 522,
+      "wallSeconds": 1.332363434,
+      "svgCount": 522,
+      "exact": 522,
+      "malformed": 0,
+      "errors": {},
+      "files": {
+        "worker": "f55e0b15ae76bf21d8d6b7c43f9c06158b5040abe3767524a30441b39d35a787"
+      }
+    },
+    {
+      "id": "nexmoe/pele-rs",
+      "revision": "06674734b52c31275659d2a38bfadf621210eb98",
+      "inputs": 522,
+      "wallSeconds": 9.073289933,
+      "svgCount": 522,
+      "exact": 504,
+      "malformed": 0,
+      "errors": {},
+      "files": {
+        "worker": "e2eeb05ca1da134d1758371d0dc01d34cd99cb83df88b334f6f36670ad357693"
+      }
+    },
+    {
+      "id": "firede/limu-rs",
+      "revision": "b0dbfe647709fc8da0f7cd6e87c66f45f6579dad",
+      "inputs": 522,
+      "wallSeconds": 2.0032500090000003,
+      "svgCount": 522,
+      "exact": 0,
+      "malformed": 0,
+      "errors": {},
+      "files": {
+        "worker": "c017aaec70e8c56871440e7b43f08649ee622195a401ad160cfe5e1b80288e19"
+      }
+    },
+    {
+      "id": "farhnkrnapratma/pelers",
+      "revision": "9e8234557001bc6cd48fcaa7e5e128bc84c9dc5d",
+      "inputs": 522,
+      "wallSeconds": 1.800052369,
+      "svgCount": 522,
+      "exact": 0,
+      "malformed": 0,
+      "errors": {},
+      "files": {
+        "worker": "96c4978e40ae9200db600ff4483578287e8b7694d59e85ceebf3fb4151f80896"
+      }
+    },
+    {
+      "id": "entropysniper-app/zebra-mermaid",
+      "revision": "4f38aceb7b5e3af10d64ab89d5a8ba2ba5bbe7c7",
+      "inputs": 522,
+      "wallSeconds": 1.9696827730000004,
+      "svgCount": 522,
+      "exact": 522,
+      "malformed": 0,
+      "errors": {},
+      "files": {
+        "worker": "d669f4bf1f9fac95992a876d96b9f8dc4ce32ba691942188a94d389dc67d1d43"
+      }
+    }
+  ],
+  "unverified": []
+}

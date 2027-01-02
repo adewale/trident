@@ -1,3 +1,4 @@
+import { ProjectClock } from './project-clock.ts'
 import { davebenchArtifactIdentities } from './davebench-artifact.ts'
 import { davebenchCommonSuccess, renderDavebenchCommon } from './davebench-common.ts'
 import { executionEnvironment } from './execution-environment.ts'
@@ -12,6 +13,7 @@ import { chromium, type Browser, type BrowserContext, type Page } from 'playwrig
 import { comparisonProjects } from './lineage.ts'
 import { refreshBenchmarkVersions, plannedBenchmarkVersion, verifiedBenchmarkBinding, verifyBenchmarkArtifact, latestBenchmarkRenderingArtifact } from './benchmark-versions.ts'
 import { prepareCommunity, communityDeclaresOutput } from './community.ts'
+import type { CommunityNode } from './community-types.ts'
 import { prepareCommunityBrowsers, sealCommunityBrowser, type PreparedCommunityBrowser } from './community-browser.ts'
 import { publicSvgBrowserAction } from './public-svg-browser.ts'
 import { communityCatalogFile, tridentDirectory } from './trident-paths.ts'
@@ -217,7 +219,8 @@ const scratchFile = (name: string) => join(cliScratch ??= mkdtempSync(join(tmpdi
  * exporters that reopen stdout still work; it is read for admission after the
  * clock stops and then deleted. Measurement passes no onOutput; spot-checks do. */
 export async function davebenchCliCall(peer: PreparedCommunityBrowser, source: string, format: string, timeoutMs: number, onOutput?: (bytes: Buffer) => void): Promise<{ outcome: string; ms: number; error?: string; invalid?: string; strictXmlInvalid?: string }> {
-  const artifact = peer.artifact!, binding = artifact.outputBindings![format]!
+  const artifact = peer.artifact!, binding = artifact.outputBindings?.[format]
+  if (!binding) throw Error('No native CLI binding for ' + format)
   const output = scratchFile('output.' + format), captured = scratchFile('stdout.' + format)
   rmSync(output, { force: true })
   const stdout = openSync(captured, 'w'), started = performance.now()
@@ -242,6 +245,19 @@ export async function davebenchCliCall(peer: PreparedCommunityBrowser, source: s
   } finally { rmSync(output, { force: true }); rmSync(captured, { force: true }) }
 }
 
+// Only the browser lane can rasterize an SVG through Chromium. Native
+// executables must publish an explicit binding for each requested format.
+export function davebenchFormats(node: CommunityNode): string[] {
+  const config = node.benchmark
+  if (!config) return []
+  if (config.adapter === 'source-cli' || config.nodeOnly) {
+    const outputs = config.cliRelease?.outputs
+    return outputs?.svg ? (outputs.png ? ['svg', 'png'] : ['svg']) : []
+  }
+  if (communityDeclaresOutput(node, 'svg')) return ['svg', 'png']
+  return communityDeclaresOutput(node, 'png') ? ['png'] : []
+}
+
 export async function main(args = process.argv.slice(2)) {
   if (args.length === 1 && args[0] === '--help') { console.log('davebench --out FRESH_DIRECTORY [--prepared FILE] [--upstream MERMAID_CHECKOUT] [--projects IDS] [--catalog FROZEN_CATALOG]\nThree runs of every pinned documentation example, SVG and PNG. Reports completion and time only; discards outputs without assessment.'); return }
   assertBenchmarkExecutionAllowed()
@@ -257,13 +273,13 @@ export async function main(args = process.argv.slice(2)) {
   reserveResultDirectory(out)
   const inventory = davebenchInputs(upstream), recorded = JSON.parse(readFileSync(options.get('--catalog') ?? communityCatalogFile, 'utf8'))
   const enrolled = comparisonProjects(recorded, options.get('--projects')?.split(',') ?? recorded.nodes.map((node: any) => node.id))
-  const applicable = recorded.nodes.filter((node: any) => enrolled.included.includes(node.id) && node.benchmark?.outputs.some((format: string) => ['svg', 'png'].includes(format))).map((node: any) => node.id)
+  const applicable = recorded.nodes.filter((node: any) => enrolled.included.includes(node.id) && davebenchFormats(node).length > 0).map((node: any) => node.id)
   const frozenAudit = options.has('--catalog') ? JSON.parse(readFileSync(join(dirname(resolve(options.get('--catalog')!)), 'versions.json'), 'utf8')) : undefined
   if (frozenAudit && (!frozenAudit.complete || frozenAudit.checkedAt !== recorded.benchmarkVersionsCheckedAt || applicable.some((id: string) => !frozenAudit.rows.some((row: any) => row.project === id && row.component === 'primary' && !row.error)))) throw Error('Frozen catalog has no matching complete version selection')
   const current = frozenAudit ? { catalog: recorded, report: frozenAudit } : await refreshBenchmarkVersions(recorded, applicable), catalog = current.catalog
   writeFileSync(join(out, 'versions.json'), JSON.stringify(current.report, null, 2) + '\n')
   if (!current.report.complete) throw Error('Latest-version selection is incomplete; see ' + join(out, 'versions.json'))
-  const nodes = catalog.nodes.filter((node: any) => enrolled.included.includes(node.id) && node.benchmark?.outputs.some((format: string) => ['svg', 'png'].includes(format)))
+  const nodes = catalog.nodes.filter((node: any) => enrolled.included.includes(node.id) && davebenchFormats(node).length > 0)
   if (!nodes.length) throw Error('No applicable SVG/PNG projects selected')
   let prepared: PreparedCommunityBrowser[]
   if (options.has('--prepared')) {
@@ -288,12 +304,13 @@ export async function main(args = process.argv.slice(2)) {
     } catch (error) { delete peer.artifact; delete peer.browser; peer.error = String(error); peer.browserStatus = 'blocked' }
   }
   for (const node of nodes) if (!prepared.some(peer => peer.node.id === node.id)) prepared.push({ node, browserStatus: 'blocked', error: 'No prepared artifact supplied' })
-  const plan = campaignPlan(nodes.flatMap((node: any) => (communityDeclaresOutput(node, 'svg') ? ['svg', 'png'] : ['png']).map(format => ({ project: node.id, version: plannedBenchmarkVersion(node, prepared.find(peer => peer.node.id === node.id)?.artifact), format }))), inventory.cases.map(input => input.id), 3, { commit: inventory.commit, sources: inventory.cases, admission: davebenchAdmission, admissionProfile: davebenchAdmissionProfile }, options.has('--projects') ? 'subset' : 'full')
+  const plan = campaignPlan(nodes.flatMap((node: any) => davebenchFormats(node).map(format => ({ project: node.id, version: plannedBenchmarkVersion(node, prepared.find(peer => peer.node.id === node.id)?.artifact), format }))), inventory.cases.map(input => input.id), 3, { commit: inventory.commit, sources: inventory.cases, admission: davebenchAdmission, admissionProfile: davebenchAdmissionProfile }, options.has('--projects') ? 'subset' : 'full')
   const startedAt = new Date().toISOString(), runs: Run[] = [], blocked: { project: string; format?: string; reason: string }[] = [], timeoutMs = 15_000
   const referenceRejected = await davebenchReferenceRejected(inventory.cases)
   const emptyRules = inventory.cases.map(input => davebenchEmptyOutputRule(input.source))
+  const clock = new ProjectClock()
   const save = (state: string) => {
-    const report = { artifactIdentities: davebenchArtifactIdentities(prepared), preparation: options.get('--prepared'), schema: 'davebench-simple-v2', state, plan, startedAt, updatedAt: new Date().toISOString(), corpus: { commit: inventory.commit, directory: 'docs/', occurrences: inventory.cases.length, files: inventory.files, families: inventory.cases.map(input => davebenchFamily(input.source)), ...davebenchEmptyOutputCorpus(inventory.cases, emptyRules), referenceRejected },
+    const report = { projectWallMs: clock.projectWallMs, artifactIdentities: davebenchArtifactIdentities(prepared), preparation: options.get('--prepared'), schema: 'davebench-simple-v2', state, plan, startedAt, updatedAt: new Date().toISOString(), corpus: { commit: inventory.commit, directory: 'docs/', occurrences: inventory.cases.length, files: inventory.files, families: inventory.cases.map(input => davebenchFamily(input.source)), ...davebenchEmptyOutputCorpus(inventory.cases, emptyRules), referenceRejected },
       method: { runs: 3, warmupsPerRun: 30, timeoutMs, outputsRetained: false, outputsAssessed: false, externalRequests: 'Offline: external image requests receive a fixed 1x1 transparent PNG; all other external requests are refused', admission: davebenchAdmission, admissionProfile: davebenchAdmissionProfile, elapsed: 'Sum of awaited render/export calls, including failures; initialization, warm-up, reporting and cleanup excluded. Native CLI includes process startup.', png: 'Browser SVG + shared Chromium canvas PNG conversion unless a prepared native PNG path is available (pngPath: native or trident-conversion). No image inspection.', failures: 'Each run lists its failed inputs by reason as ranges of plan.cases positions (failures); completed inputs are implied.' },
       environment: { ...executionEnvironment(), chromium: browser.version() },
       runs, commonSuccess: davebenchCommonSuccess(runs, plan.cases, inventory.cases.map(input => davebenchFamily(input.source)), plan.lanes), summary: davebenchSummary(runs), rankingRule: davebenchRankingRule, rankings: davebenchRankings(runs, inventory.cases.length), blocked }
@@ -306,6 +323,7 @@ export async function main(args = process.argv.slice(2)) {
   try {
     save('running')
     for (const peer of prepared) {
+      using elapsed = clock.measure(peer.node.id)
       const cli = peer.artifact?.kind === 'cli' && peer.artifact.outputBindings?.svg
       if (!peer.browser && !cli) { blocked.push({ project: peer.node.id, reason: peer.error ?? peer.browserDetail ?? 'Public artifact unavailable' }); save('running'); continue }
       let assets: ReturnType<typeof sealCommunityBrowser> | undefined

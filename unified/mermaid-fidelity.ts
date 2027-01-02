@@ -1,3 +1,4 @@
+import { ProjectClock } from './project-clock.ts'
 import { planDigest } from './campaign-plan.ts'
 import { fidelityControlIdentity, fidelityTargetIdentity, assertReusableControl } from './fidelity-control.ts'
 import { byteDigest, runtimeIdentity } from '../portable/artifacts.ts'
@@ -310,7 +311,9 @@ export async function main(args = process.argv.slice(2)) {
     retainOutcome({ target: targets[0], native, audit: priorAudit, environments, exit: 0, reused: prior })
     targets.shift()
   }
+  const clock = new ProjectClock()
   for (const target of targets) {
+    using elapsed = clock.measure(target.project)
     const directory = join(out, encodeURIComponent(target.project))
     mkdirSync(directory)
     const domFree = qualifiedNodeFiles(domFreeRecord, controlIdentity, target)
@@ -343,7 +346,7 @@ export async function main(args = process.argv.slice(2)) {
     join(out, 'results.json'),
     JSON.stringify(
       {
-        benchmark: 'Mermaid Fidelity',
+        benchmark: 'Mermaid Fidelity', projectWallMs: clock.projectWallMs,
         referenceMode: 'pinned-production-source-v1',
         controlIdentity,
         environment: { controller: executionEnvironment(), runner: runnerEnvironment },

@@ -250,7 +250,7 @@ export async function prepareCommunityBrowsers(prepared: readonly PreparedCommun
           engine.apiBoundary = spec.qualification
           engine.surface = spec.surface
           if (spec.outputs?.includes('png') && supported.includes('png')) engine.additionalOutputs = ['png']
-        } else if (['beautiful', 'zombie', 'pele', 'ondine'].includes(adapter ?? '') || (adapter === 'declared' && !!peer.node.benchmark?.api?.svg)) {
+        } else if (['beautiful', 'zombie', 'pele', 'ondine'].includes(adapter ?? '') || (adapter === 'declared' && !peer.node.benchmark?.nodeOnly && !!peer.node.benchmark?.api?.svg)) {
           const output = bundleDirectory(cache, peer.node.id, artifact)
           mkdirSync(output, { recursive: true })
           const entry = join(output, 'entry.mjs'),
