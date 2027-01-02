@@ -89,10 +89,10 @@ test('a project without a public parse interface is n/a: no Fidelity row, rank o
   expect(fromCatalogOnly.results.map((row: any) => row.project)).toEqual(['mermaid-js/mermaid', 'a'])
 })
 
-test('Grok, MermaidText and Loom are declared n/a in the catalog; Mermaid Dart and Flutter stay applicable', () => {
+test('seven render-only projects declare Fidelity inapplicable and the Dart and Flutter parsers stay eligible', () => {
   const catalog = JSON.parse(readFileSync(join(import.meta.dir, '../catalog/mermaid-community.json'), 'utf8'))
   const declared = catalog.nodes.filter((node: any) => node.benchmark?.notApplicable?.fidelity).map((node: any) => node.id).sort()
-  expect(declared).toEqual(['Yassimba/loom', 'spacedock-dev/mermaidtext', 'xai-org/grok-build'])
+  expect(declared).toEqual(['Yassimba/loom', 'p10node/office-engine', 'rickthegreatest/boxmaid', 'spacedock-dev/mermaidtext', 'szostak.slawomir/seeduml', 'xai-org/grok-build', 'yungSNAT/ApollinaireASCII'])
 })
 
 test("an unreviewed view version makes every qualified callback unassessed, whatever was observed", () => {
