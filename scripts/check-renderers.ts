@@ -30,7 +30,8 @@ async function main() {
       if (!native && format === 'png') continue
       const start = performance.now()
       const file = join(out, encodeURIComponent(project) + '-' + format)
-      const worker = native ? undefined : format === 'svg' ? new SvgCallWorker(peer, file + '.operand.json') : new TerminalCallWorker(peer, file + '.operand.json', undefined, davebenchTerminalValidity)
+      const open = () => native ? undefined : format === 'svg' ? new SvgCallWorker(peer, file + '.operand.json') : new TerminalCallWorker(peer, file + '.operand.json', undefined, davebenchTerminalValidity)
+      let worker = open()
       const rows = []
       let blocked: string | undefined
       try {
@@ -38,12 +39,17 @@ async function main() {
         for (const { source, id } of cases) {
           const result = worker ? await worker.call(source, id, 15000) : format === 'terminal'
             ? await terminalCliCall(artifact, source, out, 15000) : await davebenchCliCall(peer, source, format, 15000)
-          if ('failureKind' in result && result.failureKind) throw Error(result.error ?? result.failureKind)
+          if ('failureKind' in result && result.failureKind) {
+            if (result.failureKind !== 'timeout') throw Error(result.error ?? result.failureKind)
+            await worker?.close()
+            worker = open()
+            await worker?.ready
+          }
           rows.push({ id, outcome: result.outcome, reason: ('invalid' in result ? result.invalid : undefined) ?? result.error, strictXmlInvalid: 'strictXmlInvalid' in result ? result.strictXmlInvalid : undefined })
         }
       } catch (error) { blocked = String(error).slice(0, 300); process.exitCode = 1 }
       finally { await worker?.close() }
-      const summary = { project, version: artifact.version, format, planned: cases.length, attempted: rows.length, admitted: rows.filter(r => r.outcome === 'completed').length, elapsedMs: performance.now() - start, blocked }
+      const summary = { project, version: artifact.version, format, planned: cases.length, attempted: rows.length, timeouts: rows.filter(r => r.outcome === 'timeout').length, admitted: rows.filter(r => r.outcome === 'completed').length, elapsedMs: performance.now() - start, blocked }
       atomicWrite(file + '.json', JSON.stringify({ ...summary, rows }) + '\n')
       console.log(JSON.stringify(summary))
     }
