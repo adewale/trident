@@ -39,7 +39,7 @@ async function main() {
           const result = worker ? await worker.call(source, id, 15000) : format === 'terminal'
             ? await terminalCliCall(artifact, source, out, 15000) : await davebenchCliCall(peer, source, format, 15000)
           if ('failureKind' in result && result.failureKind) throw Error(result.error ?? result.failureKind)
-          rows.push({ id, outcome: result.outcome, reason: result.invalid ?? result.error, strictXmlInvalid: result.strictXmlInvalid })
+          rows.push({ id, outcome: result.outcome, reason: ('invalid' in result ? result.invalid : undefined) ?? result.error, strictXmlInvalid: 'strictXmlInvalid' in result ? result.strictXmlInvalid : undefined })
         }
       } catch (error) { blocked = String(error).slice(0, 300); process.exitCode = 1 }
       finally { await worker?.close() }
