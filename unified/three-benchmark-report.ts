@@ -31,12 +31,18 @@ export function threeBenchmarkReport(images: any, terminal: any, versions?: any)
   // inputs the Mermaid reference accepts; rendering a rejected input earns nothing.
   const accepted = images.corpus.referenceRejected && plans ? acceptedRankings({ corpus: images.corpus, plans, runs }) : undefined
   const rankings = accepted ? { svg: accepted.svg, png: accepted.png, terminal: accepted.terminal, unranked: accepted.unranked } : davebenchRankings(runs, images.corpus.occurrences)
+  // Preserve the exact historical report when the collectors did not record
+  // per-input durations. A partially measured cohort must still show its gaps.
+  const commonSuccess = runs.some(run => run.inputMs !== undefined) ? [
+    ...(plans?.images && images.corpus.families ? davebenchCommonSuccess(images.runs, plans.images.cases, images.corpus.families, plans.images.lanes) : []),
+    ...(plans?.terminal && terminal.corpus.families ? davebenchCommonSuccess(terminal.runs, plans.terminal.cases, terminal.corpus.families, plans.terminal.lanes) : []),
+  ] : undefined
   return { schema: 'trident-davebench-report-v2', corpus: images.corpus, versionsCheckedAt: versions?.checkedAt, status: 'davebench-only',
     ...(accepted ? { credit: { basis: 'reference-accepted', inputs: accepted.accepted.svg } } : {}),
     ...(plans ? { scope: images.plan?.scope === 'subset' || terminal.plan?.scope === 'subset' ? 'subset' : 'full', plans } : {}),
     collection: { images: { startedAt: images.startedAt, finishedAt: images.updatedAt, environment: images.environment, method: images.method, consolidation: images.consolidation }, terminal: { startedAt: terminal.startedAt, finishedAt: terminal.updatedAt, environment: terminal.environment, method: terminal.method, consolidation: terminal.consolidation } },
     measurements: { davebench: { status: runs.some(row => row.attempted > 0) ? 'measured' : 'unmeasured', runs: runs.length, attemptedCalls: runs.reduce((sum, row) => sum + row.attempted, 0) }, drawing: { status: 'not-supplied' }, fidelity: { status: 'not-supplied' } },
-    runs, rankings, commonSuccess: plans && images.corpus.families ? [...davebenchCommonSuccess(images.runs, plans.images.cases, images.corpus.families, plans.images.lanes), ...(plans.terminal && terminal.corpus.families ? davebenchCommonSuccess(terminal.runs, plans.terminal.cases, terminal.corpus.families, plans.terminal.lanes) : [])] : [], blocked: [...images.blocked, ...terminal.blocked] }
+    runs, rankings, ...(commonSuccess ? { commonSuccess } : {}), blocked: [...images.blocked, ...terminal.blocked] }
 }
 
 export function renderThreeBenchmarkReport(report: ReturnType<typeof threeBenchmarkReport>) {
@@ -53,7 +59,7 @@ export function renderThreeBenchmarkReport(report: ReturnType<typeof threeBenchm
     }
     lines.push('')
   }
-  if (report.commonSuccess.length) lines.push(renderDavebenchCommon(report.commonSuccess))
+  if (report.commonSuccess?.length) lines.push(renderDavebenchCommon(report.commonSuccess))
   lines.push('', '## Blocked or incomplete execution', '')
   for (const row of report.blocked) lines.push('- **' + row.project + ':** ' + row.reason.replaceAll('\n', ' ').replaceAll('|', '\|'))
   for (const row of report.rankings.unranked) lines.push('- **' + row.project + ' (' + row.format + '):** ' + row.reason)
