@@ -16,12 +16,24 @@
 // candidate whose artifact revision is not listed for such an entry is unreviewed.
 // An optional archives map also requires an exact verified npm tarball SHA-256:
 // a caller's declared source revision cannot authenticate different packed bytes.
+// An entry with registry: true also covers the published version when no local
+// archive or source revision is supplied.
 // Explicit candidate archives never inherit a registry-only or revision-only review.
 //
 // Versions of the 0.3.0 release (results/release/mermaid-fidelity.json) are the ones the
 // views were written and audited against. Later versions record their review below.
 export const REVIEWED_VIEW_VERSIONS = {
   'adewale/siren': {
+    '0.0.2': {
+      note: 'The npm dist/index.js matches the reviewed 0.0.1 module byte for byte. See docs/evidence/siren-0.0.2-model-review.md.',
+      registry: true,
+      archives: {
+        '4813925a36b22cef262ff63c32f38d9a0cf877bf138a8376874d16f8e563bf3c': {
+          revision: '61bc521d5ad98e8b41655c0e8ac27764ebf0ba9d',
+          note: 'Verified the npm pack archive against the installed registry module.',
+        },
+      },
+    },
     '0.0.1': {
       note: 'Siren prerelease reviewed against Pele 1.13.0. See docs/evidence/siren-0.0.1-model-review.md.',
       archives: {
@@ -125,7 +137,7 @@ export const REVIEWED_VIEW_VERSIONS = {
  * @param {string} project
  * @param {string} version
  * @param {string | undefined} [revision]
- * @param {Record<string, Record<string, string | { note: string, revisions?: Record<string, string>, archives?: Record<string, { revision: string, note: string }> }>>} [registry]
+ * @param {Record<string, Record<string, string | { note: string, registry?: boolean, revisions?: Record<string, string>, archives?: Record<string, { revision: string, note: string }> }>>} [registry]
  * @param {string | undefined} [archiveSha256]
  * @returns {string | undefined} */
 export function unreviewedViewGap(project, version, revision, registry = REVIEWED_VIEW_VERSIONS, archiveSha256) {
@@ -135,6 +147,7 @@ export function unreviewedViewGap(project, version, revision, registry = REVIEWE
   const entry = reviewed[String(version)]
   if (archiveSha256 !== undefined && (typeof entry === 'string' || !entry.archives)) return `view not reviewed for ${project} ${version} at archive ${archiveSha256}`
   if (typeof entry === 'string') return undefined
+  if (entry.registry && archiveSha256 === undefined && revision === undefined) return undefined
   if (entry.revisions && !Object.hasOwn(entry.revisions, String(revision))) return `view not reviewed for ${project} ${version} at revision ${revision ?? '(none recorded)'}`
   if (entry.archives && (!Object.hasOwn(entry.archives, String(archiveSha256)) || entry.archives[String(archiveSha256)].revision !== revision)) return `view not reviewed for ${project} ${version} at archive ${archiveSha256 ?? '(none recorded)'} and revision ${revision ?? '(none recorded)'}`
   return undefined

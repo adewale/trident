@@ -5914,6 +5914,60 @@
       ],
       "notes": "Node binding of the Mermaid 13 Rust port at https://www.npmjs.com/package/@naiad-rs/web/v/0.2.2",
       "parent": "mermaid-js/mermaid"
+    },
+    {
+      "id": "adewale/siren",
+      "categories": [
+        "renderer",
+        "parser"
+      ],
+      "relation": "port",
+      "parent": "obsidianmd/pele",
+      "repo": "https://github.com/adewale/siren",
+      "branch": "main",
+      "head": "61bc521d5ad98e8b41655c0e8ac27764ebf0ba9d",
+      "license": "MIT",
+      "runtime": "Blood compiled to WebAssembly (Node and browser)",
+      "outputs": [
+        "svg"
+      ],
+      "packages": [
+        {
+          "registry": "npm",
+          "name": "@ade_oshineye/siren",
+          "version": "0.0.2",
+          "license": "MIT"
+        }
+      ],
+      "roles": [
+        "peer"
+      ],
+      "comparisonBranding": {
+        "distinct": true,
+        "name": "Siren",
+        "evidence": "https://github.com/adewale/siren/blob/61bc521d5ad98e8b41655c0e8ac27764ebf0ba9d/package.json"
+      },
+      "benchmark": {
+        "adapter": "declared",
+        "package": "@ade_oshineye/siren",
+        "outputs": [
+          "svg"
+        ],
+        "version": "0.0.2",
+        "versionPolicy": "recorded",
+        "api": {
+          "svg": {
+            "export": "render",
+            "result": "svg"
+          }
+        }
+      },
+      "benchmarkEligibility": {
+        "classification": "port-implementation",
+        "engineScope": "derived-code-independent-runtime-implementation",
+        "adapterReview": "existing-adapter; outcomes remain independent",
+        "reason": "Siren exposes its own Blood renderer via render(source).svg and a JavaScript parse API derived from Pele."
+      }
     }
   ],
   "edges": [
@@ -6350,6 +6404,12 @@
       "to": "mermaid-js/mermaid",
       "relation": "port",
       "evidence": "https://github.com/benediktziegler/naiad describes a Rust port of Mermaid 13."
+    },
+    {
+      "from": "adewale/siren",
+      "to": "obsidianmd/pele",
+      "relation": "port",
+      "evidence": "https://github.com/adewale/siren/blob/61bc521d5ad98e8b41655c0e8ac27764ebf0ba9d/package.json"
     }
   ],
   "rendererBenchmarkExclusions": [

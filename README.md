@@ -367,16 +367,24 @@ Bindings accept dotted public export paths, an optional JSON `options` argument 
 
 ### Test Siren
 
-For the [reviewed 0.0.1 preview](docs/evidence/siren-0.0.1-model-review.md),
-use the following in place of the local build steps through `npm pack`.
-Continue from `bun scripts/prepare-siren.ts` below.
+[Siren](https://github.com/adewale/siren) is available from npm as
+`@ade_oshineye/siren`. Use `adewale/siren` to select it in Trident. It also
+runs with `--all-projects`. The nine regular selections are unchanged.
+With the standard Mermaid checkout and Chromium setup, run the following
+from Trident to freeze the published version and benchmark it.
 
 ```sh
 RUN=$(mktemp -d)
-REV=dabb458e8f9ea4f94098627c8e195bc2a58246ba
-gh release download v0.0.1 -R adewale/siren -p adewale-siren-0.0.1.tgz -D "$RUN"
-echo "a7de325e2723d9371183b36c0b649f9b97acdf7a24f8bfc08480e76feda5f3c6  $RUN/adewale-siren-0.0.1.tgz" | sha256sum -c -
+bun commands.ts versions --projects adewale/siren --out "$RUN/versions"
+bun commands.ts prepare --projects adewale/siren --catalog "$RUN/versions/catalog.json" --out "$RUN/artifacts"
+bun commands.ts davebench:node --projects adewale/siren --catalog "$RUN/versions/catalog.json" --prepared "$RUN/artifacts/community-prepared.json" --upstream ../mermaid --out "$RUN/node"
+bun commands.ts davebench --projects adewale/siren --catalog "$RUN/versions/catalog.json" --prepared "$RUN/artifacts/community-browser-prepared.json" --upstream ../mermaid --out "$RUN/browser"
 ```
+
+The [0.0.2 model review](docs/evidence/siren-0.0.2-model-review.md) covers
+the npm release and its exact archive. The local helper also accepts the
+[0.0.1 preview](docs/evidence/siren-0.0.1-model-review.md) under the old
+`@adewale/siren` name.
 
 ### Build Siren locally
 
@@ -386,7 +394,7 @@ echo "a7de325e2723d9371183b36c0b649f9b97acdf7a24f8bfc08480e76feda5f3c6  $RUN/ade
 RUN=$(mktemp -d)
 REV=$(git -C ../siren rev-parse HEAD)
 (cd ../siren && npm ci --ignore-scripts && npm run upstream && npm run build && npm run web && npm pack --ignore-scripts --pack-destination "$RUN")
-bun scripts/prepare-siren.ts --tarball "$RUN"/adewale-siren-*.tgz --revision "$REV" --out "$RUN/selection"
+bun scripts/prepare-siren.ts --tarball "$RUN"/*-siren-*.tgz --revision "$REV" --out "$RUN/selection"
 bun commands.ts drawing:correctness --projects adewale/siren --formats svg --catalog "$RUN/selection/catalog.json" --prepared "$RUN/selection/artifacts/community-browser-prepared.json" --terminal-prepared "$RUN/selection/artifacts/community-prepared.json" --out "$RUN/draw"
 bun commands.ts drawing:structure --run "$RUN/draw" --out "$RUN/structure"
 bun commands.ts layout:observe --run "$RUN/draw" --out "$RUN/layout"

@@ -28,7 +28,7 @@ test('a release pause skips before acquisition, survives descendant overrides, a
     const requested = actual.nodes.map((node: { id: string }) => node.id)
     const selected = comparisonProjects(actual, requested)
     expect(selected.included).toContain('mermaid-js/mermaid@13')
-    expect(selected.included.filter(id => id !== 'mermaid-js/mermaid@13')).toHaveLength(46)
+    expect(selected.included.filter(id => id !== 'mermaid-js/mermaid@13')).toHaveLength(47)
     expect(selected.included).toContain('pub:mermaid_flutter')
     expect(selected.included).not.toContain('justsml/rusty-mermaid')
   } finally { rmSync(root, { recursive: true, force: true }) }
