@@ -601,6 +601,14 @@ export async function inspectFidelityPaint(input: PaintInput): Promise<PaintEvid
     for (const { cover, x, y, right, bottom } of laterText) {
       if (Math.min(ink.x + ink.width, right) - Math.max(ink.x, x) <= .5 || Math.min(ink.y + ink.height, bottom) - Math.max(ink.y, y) <= .5) continue
       if (!(element.compareDocumentPosition(cover) & Node.DOCUMENT_POSITION_FOLLOWING) || fragmentedLabels.get(element)?.includes(cover)) continue
+      // Outlined Sankey labels use two passes over the same glyphs. Only
+      // ignore the matching foreground. Other covers still need evidence.
+      if (input.family === 'sankey' && element.localName === 'text' && !element.children.length && !cover.children.length && element.textContent === cover.textContent) {
+        const back = getComputedStyle(element), front = getComputedStyle(cover)
+        const a = rect(element), b = rect(cover)
+        if (back.stroke !== 'none' && front.stroke === 'none' && back.font === front.font && back.fill === front.fill &&
+          contains(a, b, .25) && contains(b, a, .25)) continue
+      }
       unknownClipping = true
       check('occlusion:' + label, 'required text survives later text', { cover: 'text', x, y, right, bottom }, null, 'Overlapping later text needs glyph-level evidence')
       break
