@@ -1,6 +1,7 @@
 /** Run the existing observers that decide source obligations on one retained
  * drawing. Structure, layout and regression-geometry observers are reused as
  * they are; this glue only decides which of them a case needs. */
+import { boundedDrawing, DrawingTimeout, mountDrawing, svgObserverMs, type DrawingDeadline } from './deadline.ts'
 import type { DrawingCase } from './corpus.ts'
 import { assessTerminalStructure, observeSvgStructure, type StructureAssessment } from './structure.ts'
 import { inspectRegressionGeometry } from './svg.ts'
@@ -40,14 +41,27 @@ export async function observeSvgObligations(test: DrawingCase, page: any, layout
 
 /** Add regression geometry and layout observations to a structure observation
  * already made on the same mounted page. */
-export async function completeSvgObligations(test: DrawingCase, page: any, { assessment, paint }: { assessment: StructureAssessment; paint?: PaintEvidence }, layout?: () => Promise<LayoutObservation>): Promise<ObservedObligations> {
-  const regression = await svgRegressionGeometry(page, test, paint, test.geometry.filter(g => g === 'orthogonal-node-approach'))
+export async function completeSvgObligations(test: DrawingCase, page: any, { assessment, paint }: { assessment: StructureAssessment; paint?: PaintEvidence }, layout?: () => Promise<LayoutObservation>, limits?: { budgetMs: number; timeouts: DrawingDeadline[] }): Promise<ObservedObligations> {
+  // Each asynchronous observer owns a single deadline. A racing outer timer
+  // would obscure layout timeouts and leave stale work running on a closed page.
+  const check = async (stage: string, inspect: () => Promise<ObligationCheck[]>) => {
+    if (!limits) return inspect()
+    try { return await boundedDrawing(stage, limits.budgetMs, inspect) }
+    catch (error) {
+      if (error instanceof DrawingTimeout) limits.timeouts.push(error.timeout)
+      throw error
+    }
+  }
+  const regression = await check('SVG regression geometry', () => svgRegressionGeometry(page, test, paint, test.geometry.filter(g => g === 'orthogonal-node-approach')))
   let observedLayout: LayoutObservation | null = null
   if (needsLayoutObserver(test)) {
     try { observedLayout = layout ? await layout() : unavailableLayout('No layout observation context', test) }
-    catch (error) { observedLayout = unavailableLayout('Layout observer could not assess SVG: ' + String(error), test) }
+    catch (error) {
+      if (error instanceof DrawingTimeout) limits?.timeouts.push(error.timeout)
+      observedLayout = unavailableLayout('Layout observer could not assess SVG: ' + String(error), test)
+    }
   }
-  return { structure: assessment, layout: observedLayout, regression, quantitative: await svgQuantitativeGeometry(page, test) }
+  return { structure: assessment, layout: observedLayout, regression, quantitative: await check('SVG quantitative geometry', () => svgQuantitativeGeometry(page, test)) }
 }
 
 /** Chart values encoded as geometry, read by the existing quantitative paint
@@ -69,11 +83,10 @@ export function observeTerminalObligations(test: DrawingCase, text: string): Obs
 }
 
 /** Mount an SVG in a fixed-viewport page and observe its layout, as layout:observe does. */
-export async function observeLayoutInContext(context: any, test: DrawingCase, svg: string, deadline = 8000): Promise<LayoutObservation> {
+export async function observeLayoutInContext(context: any, test: DrawingCase, svg: string, deadline = svgObserverMs): Promise<LayoutObservation> {
   const page = await context.newPage()
-  let timer: ReturnType<typeof setTimeout> | undefined
   try {
-    await page.setContent('<!doctype html><style>body{margin:0}</style>' + svg, { timeout: deadline })
-    return await Promise.race([observeSvgLayout(page, test), new Promise<never>((_, reject) => { timer = setTimeout(() => reject(Error('Layout observer deadline exceeded')), deadline) })])
-  } finally { clearTimeout(timer); await page.close() }
+    await mountDrawing(page, svg, 'SVG layout mount', deadline)
+    return await boundedDrawing('SVG layout observation', deadline, () => observeSvgLayout(page, test))
+  } finally { await page.close() }
 }

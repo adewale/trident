@@ -229,3 +229,44 @@ test('sanitized SVG control labels use complete visible paint evidence and keep 
     expect((await assessSvgLabels(example, page, missingOther)).status).toBe('incorrect')
   } finally { await page.close(); await browser.close() }
 })
+
+test('later text can obscure an earlier caption even with both DOM labels present', async () => {
+  const browser = await chromium.launch({ headless: true, executablePath: defaultChromium(chromium) })
+  try {
+    const page = await browser.newPage()
+    const input = { ...flow, source: 'flowchart LR\nA -->|retry 1| A\nA -->|retry 2| A', expected: { labels: ['retry 1', 'retry 2'] } }
+    for (const [y, expected] of [[30, 'unknown'], [72, 'correct']] as const) {
+      const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="220" height="100"><g stroke="white" stroke-width="5" paint-order="stroke"><text x="20" y="30">retry 1</text><text x="20" y="' + y + '">retry 2</text></g></svg>'
+      await page.setContent(svg)
+      const result = await assessSvgLabels(input, page, svg)
+      expect(result.status).toBe(expected)
+      if (expected === 'unknown') expect(result.evidence?.checks.find(c => c.criterion === 'unclipped-authored-labels')?.status).toBe('unavailable')
+    }
+  } finally { await browser.close() }
+})
+
+test('ordinary attached routes cannot explain missing text but path lettering remains unresolved', async () => {
+  const browser = await chromium.launch({ headless: true, executablePath: defaultChromium(chromium) })
+  try {
+    const page = await browser.newPage()
+    const example = { ...flow, source: 'flowchart LR\nA -->|returns &lt;T&gt;| B', expected: {
+      nodes: [{ id: 'A', label: 'A' }, { id: 'B', label: 'B' }], edges: [{ source: 'A', target: 'B', label: 'returns <T>' }],
+    } }
+    const nodes = [0, 180].map((x, i) => '<g transform="translate(' + x + ' 0)"><rect x="10" y="10" width="40" height="40" fill="white" stroke="black"/><text x="22" y="35">' + (i ? 'B' : 'A') + '</text></g>').join('')
+    const route = '<path stroke="black" fill="none" d="M50,30L182,30"/><path d="M190,30L182,34L182,26Z"/>'
+    const caption = '<text x="58" y="21">returns &amp;lt;T&amp;gt;</text>'
+    for (const [shapes, expected] of [
+      [route, 'incorrect'],
+      ['<path stroke="black" fill="none" d="M50 30 Q120 50 190 30"/>', 'incorrect'],
+      [route + '<path class="edge" d="M94 10L97 20L100 10Z"/>', 'unknown'],
+      [route.replace('M50,30', 'M95,30'), 'unknown'],
+      ['<defs><marker id="tip"><path d="M0 0 L3 2 L0 4 Z"/></marker></defs><path fill="none" stroke="black" d="M50 30L190 30" marker-end="url(#tip)"/>', 'incorrect'],
+      ['<defs><marker id="tip"><path d="M0 0 L3 2 L0 4 L1 2 Z"/></marker></defs><path fill="none" stroke="black" d="M50 30L190 30" marker-end="url(#tip)"/>', 'unknown'],
+      ['<path fill="none" stroke="black" d="M50 30L120 8L90 16L190 30"/>', 'unknown'],
+    ] as const) {
+      const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="250" height="65">' + shapes + nodes + caption + '</svg>'
+      await page.setContent(svg)
+      expect((await assessSvgLabels(example, page, svg)).status, shapes).toBe(expected)
+    }
+  } finally { await browser.close() }
+})

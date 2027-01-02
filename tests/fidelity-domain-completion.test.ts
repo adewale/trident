@@ -184,6 +184,11 @@ test('treemap requested minimum outer padding binds all actual ink geometry', as
   expect(status(reduced, 'source-fact:authored-config')).toBe('failed')
 })
 
+test('Sankey outlines allow aligned foreground text but flag a displaced copy', async () => {
+  const shifted = await inspect(361, `document.querySelector('.sankey-label-fg').setAttribute('transform','translate(3,0)')`)
+  expect(status(shifted, 'unclipped-authored-labels')).toBe('unavailable')
+})
+
 test('curved multiply ribbons require bound ports, resolved alpha and actual contrast through overlays', async () => {
   for (const index of [357,358,359,360,361,362,363]) expect((await inspect(index)).passed).toBe(true)
   const invisibleOutline = await inspect(361, `document.querySelectorAll('text').forEach(e=>{if(getComputedStyle(e).stroke!=='none')e.style.stroke='white'})`)

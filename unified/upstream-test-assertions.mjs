@@ -27,7 +27,7 @@ export function publicDatabaseView(engine, model, family) {
     return { getMindmap: () => visit(model.root) }
   }
   if (engine === 'mermaid') return model
-  if (engine === 'pele') return {
+  if (engine === 'pele' || engine === 'siren') return {
     getCommits: () => model.commits,
     getBranches: () => model.branches,
     getBranchesAsObjArray: () => model.lanes.map(name => ({ name })),

@@ -17,6 +17,7 @@
  *     is never a failure in this lane.
  * Labels made only of glyphs OCR confuses (I, l, 1, |, O, 0, ...) earn no credit.
  */
+import type { DrawingDeadline } from './deadline.ts'
 import type { DrawingCase } from './corpus.ts'
 import { compileLabelPlan, squash, visibleForms, type LabelPlan, type LabelVerdict } from './labels.ts'
 
@@ -25,7 +26,7 @@ export const pngWordConfidence = 90
 type Box = readonly [number, number, number, number]
 export interface PngWord { text: string; conf: number; box: readonly number[] }
 export interface PngLine { box: Box; words: readonly PngWord[] }
-export interface PngReading { status: 'observed' | 'unknown'; reason?: string; uniform?: boolean; width?: number; height?: number; lines?: readonly PngLine[] }
+export interface PngReading { timeout?: DrawingDeadline; status: 'observed' | 'unknown'; reason?: string; uniform?: boolean; width?: number; height?: number; lines?: readonly PngLine[] }
 
 const word = /[\p{L}\p{N}]/u
 const ambiguous = /^[Il1|!i.,:;'`´"\-_–—oO0°]+$/u

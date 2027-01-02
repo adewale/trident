@@ -585,8 +585,34 @@ export async function inspectFidelityPaint(input: PaintInput): Promise<PaintEvid
   // Computed visibility is insufficient when later opaque SVG paint hides the
   // label. Prove full occlusion only for simple convex filled primitives; an
   // overlapping unprojected cover withholds completeness instead of passing.
+  // Text can paint over text too, especially labels with a background
+  // stroke. A box intersection nominates a glyph witness, never a failure.
+  // Measure each candidate once, outside the loop over required labels.
+  const laterText = [...svg.querySelectorAll('text')].filter(e => visible(e) && normalize(labelText(e))).map(cover => {
+    const box = labelInkBox(cover) ?? rect(cover)
+    const css = getComputedStyle(cover), matrix = cover.getScreenCTM()
+    const half = colorAlpha(css.stroke) === 0 || Number(css.strokeOpacity) === 0 ? 0 : Number.parseFloat(css.strokeWidth) / 2
+    const dx = matrix ? half * Math.hypot(matrix.a, matrix.c) : half
+    const dy = matrix ? half * Math.hypot(matrix.b, matrix.d) : half
+    return { cover, x: box.x - dx, y: box.y - dy, right: box.x + box.width + dx, bottom: box.y + box.height + dy }
+  })
   for (const label of requiredLabels.filter(Boolean)) for (const element of visibleMatches(label)) {
     const ink = labelInkBox(element) ?? labelBox(element)
+    for (const { cover, x, y, right, bottom } of laterText) {
+      if (Math.min(ink.x + ink.width, right) - Math.max(ink.x, x) <= .5 || Math.min(ink.y + ink.height, bottom) - Math.max(ink.y, y) <= .5) continue
+      if (!(element.compareDocumentPosition(cover) & Node.DOCUMENT_POSITION_FOLLOWING) || fragmentedLabels.get(element)?.includes(cover)) continue
+      // Outlined Sankey labels use two passes over the same glyphs. Only
+      // ignore the matching foreground. Other covers still need evidence.
+      if (input.family === 'sankey' && element.localName === 'text' && !element.children.length && !cover.children.length && element.textContent === cover.textContent) {
+        const back = getComputedStyle(element), front = getComputedStyle(cover)
+        const a = rect(element), b = rect(cover)
+        if (back.stroke !== 'none' && front.stroke === 'none' && back.font === front.font && back.fill === front.fill &&
+          contains(a, b, .25) && contains(b, a, .25)) continue
+      }
+      unknownClipping = true
+      check('occlusion:' + label, 'required text survives later text', { cover: 'text', x, y, right, bottom }, null, 'Overlapping later text needs glyph-level evidence')
+      break
+    }
     for (const cover of svg.querySelectorAll('rect,circle,ellipse,polygon,path,image,use,foreignObject')) {
       if (cover.contains(element) || element.contains(cover) || !(element.compareDocumentPosition(cover) & Node.DOCUMENT_POSITION_FOLLOWING) || !visible(cover)) continue
       const outer = rect(cover), overlap = Math.min(ink.x + ink.width, outer.x + outer.width) - Math.max(ink.x, outer.x) > .5 && Math.min(ink.y + ink.height, outer.y + outer.height) - Math.max(ink.y, outer.y) > .5

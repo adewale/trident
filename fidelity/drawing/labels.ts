@@ -223,7 +223,7 @@ export async function assessSvgLabels(test: DrawingCase, page: any, svg: string,
     const empty = await inspectEmptySvgDrawing(page, test)
     return { status: empty.status, labels: 0, reason: [...empty.failed, ...empty.unknown].join('; ') || undefined }
   }
-  const observe = (labels: readonly string[]) => observeSvgLabelEvidence(page, test.family, labels)
+  const observe = (labels: readonly string[]) => observeSvgLabelEvidence(page, test.family, labels, test.expected.edges?.length)
   let rasterWitness = false
   if (labels.length) {
     // The lexical and painted checks use the same visible forms of control-

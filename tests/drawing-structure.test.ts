@@ -30,6 +30,26 @@ test('structural checks distinguish edge direction, missing heads, multiplicity 
   } finally { await page.close(); await browser.close() }
 })
 
+test('an edgeless graph requires an empty inventory but has no route visibility obligation', async () => {
+  const browser = await chromium.launch({ headless: true, executablePath: chromiumExecutable })
+  const page = await browser.newPage()
+  try {
+    const test = { ...structureControlCase, source: 'flowchart LR\nAlpha\nBeta\nGamma', expected: { ...structureControlCase.expected, edges: [] } }
+    const svg = structureControlSvg()
+    await page.setContent(svg.replace(/<path [^>]*marker-end="[^"]*"\/>/g, ''))
+    const empty = (await assessSvgStructure(test, page)).topology
+    expect(empty.status).toBe('passed')
+    expect(empty.checks.some(c => c.criterion === 'painted-route-visibility')).toBe(false)
+    expect(empty.checks.find(c => c.criterion === 'painted-relationships')?.status).toBe('passed')
+    await page.setContent(svg)
+    const extra = (await assessSvgStructure(test, page)).topology
+    expect(extra.status).toBe('failed')
+    expect(extra.checks.find(c => c.criterion === 'painted-relationships')?.status).toBe('failed')
+    const linked = (await assessSvgStructure(structureControlCase, page)).topology
+    expect(linked.checks.find(c => c.criterion === 'painted-route-visibility')?.status).toBe('passed')
+  } finally { await page.close(); await browser.close() }
+})
+
 test('production structure qualification covers graph families and real quadrant marker/caption clearance', async () => {
   const browser = await chromium.launch({ headless: true, executablePath: chromiumExecutable }), context = await browser.newContext({ javaScriptEnabled: false })
   try {
