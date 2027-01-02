@@ -227,9 +227,9 @@ default further to their respective panels. Use `--formats svg,terminal`
 for drawings without the Flutter bundle. Node timings stay separate from
 the browser and native tables. A subset cannot replace the release snapshot.
 
-[New renderers](docs/renderer-discovery.md), [Pele ports](ports/RESEARCH.md),
-[release pins](docs/renderer-updates.md), [upstream testing ideas](docs/renderer-methods.md)
-and [time by renderer](docs/renderer-costs.md) are maintained separately from
+[New renderers](docs/renderer-discovery.md), [Pele port measurements](ports/WIDE.md),
+[release pins](docs/renderer-updates.md), [upstream testing ideas](docs/renderer-methods.md),
+[time by renderer](docs/renderer-costs.md) and [cache experiments](ports/CACHE.md) are maintained separately from
 published rankings. See [the study](docs/renderer-study.md) for profiling
 first visits, repeats and controlled cache settings.
 

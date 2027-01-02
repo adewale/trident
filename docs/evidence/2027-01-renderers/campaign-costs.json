@@ -1,0 +1,389 @@
+{
+  "controlRunnerFileIntervalMs": 1965781.896504,
+  "entries": [
+    {
+      "project": "obsidianmd/pele",
+      "version": "1.13.0",
+      "phaseWallMs": {
+        "davebench": 566176,
+        "drawing:correctness": 279554,
+        "mermaid:fidelity": 3408653
+      },
+      "totalMs": 4254383,
+      "phases": {
+        "davebench": {
+          "sha256": "29b6e530786c917ff571337eaabe62daf5c7883540438557ea20a73a25641356",
+          "blocked": [],
+          "corpus": "370c4af57f43cb0bda05f4a9fe2d99c912ba16dd",
+          "projectLoopMs": 480325.339848,
+          "rounds": [
+            {
+              "format": "svg",
+              "run": 1,
+              "attempted": 1342,
+              "completed": 1306,
+              "failed": 36,
+              "timeouts": 0,
+              "totalMs": 7870.499999992549,
+              "strictXmlInvalid": 0
+            },
+            {
+              "format": "svg",
+              "run": 2,
+              "attempted": 1342,
+              "completed": 1306,
+              "failed": 36,
+              "timeouts": 0,
+              "totalMs": 5002.000000022352,
+              "strictXmlInvalid": 0
+            },
+            {
+              "format": "svg",
+              "run": 3,
+              "attempted": 1342,
+              "completed": 1306,
+              "failed": 36,
+              "timeouts": 0,
+              "totalMs": 7408.800000056624,
+              "strictXmlInvalid": 0
+            },
+            {
+              "format": "png",
+              "run": 1,
+              "attempted": 1342,
+              "completed": 1306,
+              "failed": 36,
+              "timeouts": 0,
+              "totalMs": 48931.399999994785,
+              "strictXmlInvalid": 0
+            },
+            {
+              "format": "png",
+              "run": 2,
+              "attempted": 1342,
+              "completed": 1306,
+              "failed": 36,
+              "timeouts": 0,
+              "totalMs": 67307.09999997914,
+              "strictXmlInvalid": 0
+            },
+            {
+              "format": "png",
+              "run": 3,
+              "attempted": 1342,
+              "completed": 1306,
+              "failed": 36,
+              "timeouts": 0,
+              "totalMs": 61751.59999996796,
+              "strictXmlInvalid": 0
+            }
+          ]
+        },
+        "drawing:correctness": {
+          "sha256": "3230141bcce998d45a6aaacd611679e1024aa8119c783032d9b317a3f371ef35",
+          "blocked": [],
+          "rows": 127,
+          "corpus": "69d7a83197c4fadad5c5cb9f361c504db37a70ff52da6fdd4fc7eebd41cfb3dc"
+        },
+        "mermaid:fidelity": {
+          "sha256": "e7d85bae1bb5859548de881f05f334357d5661415d6c336a7530aa40296d83dd",
+          "blocked": [],
+          "controlIdentity": "239541877a176782a9409f7b448f0992d5e97baaec61f5b3201518e9fe265e7c",
+          "selectedFiles": 352,
+          "referenceQualifiedCallbacks": 7329,
+          "rawReferenceCounts": {
+            "passed": 7329,
+            "failed": 0,
+            "unsupported": 0,
+            "trident-blocked": 0,
+            "reference-unqualified": 17,
+            "upstream-skipped": 18,
+            "upstream-expected-failure": 0
+          },
+          "parserModel": {
+            "slice": "parser-model",
+            "population": 3505,
+            "passed": 3006,
+            "failed": 76,
+            "unsupported": 161,
+            "unassessed": 262,
+            "lowerScore": 85.76319543509273,
+            "upperScore": 97.83166904422254,
+            "assessedPercent": 87.93152639087019
+          },
+          "filesWithoutAssertions": 20,
+          "projectLoopMs": null
+        }
+      }
+    },
+    {
+      "project": "adewale/siren",
+      "version": "0.0.1",
+      "phaseWallMs": {
+        "davebench": 487267,
+        "drawing:correctness": 255174,
+        "mermaid:fidelity": 784528
+      },
+      "totalMs": 1526969,
+      "phases": {
+        "davebench": {
+          "sha256": "8b1259a70a6b9ad6fae1945d37e4ee6b17d668ca79e2604ee4d0dfba0d06bb01",
+          "blocked": [],
+          "corpus": "370c4af57f43cb0bda05f4a9fe2d99c912ba16dd",
+          "projectLoopMs": 401402.162764,
+          "rounds": [
+            {
+              "format": "svg",
+              "run": 1,
+              "attempted": 1342,
+              "completed": 1306,
+              "failed": 36,
+              "timeouts": 0,
+              "totalMs": 4067.3999999575317,
+              "strictXmlInvalid": 0
+            },
+            {
+              "format": "svg",
+              "run": 2,
+              "attempted": 1342,
+              "completed": 1306,
+              "failed": 36,
+              "timeouts": 0,
+              "totalMs": 4222.100000139326,
+              "strictXmlInvalid": 0
+            },
+            {
+              "format": "svg",
+              "run": 3,
+              "attempted": 1342,
+              "completed": 1306,
+              "failed": 36,
+              "timeouts": 0,
+              "totalMs": 2977.900000013411,
+              "strictXmlInvalid": 0
+            },
+            {
+              "format": "png",
+              "run": 1,
+              "attempted": 1342,
+              "completed": 1306,
+              "failed": 36,
+              "timeouts": 0,
+              "totalMs": 53509.400000113994,
+              "strictXmlInvalid": 0
+            },
+            {
+              "format": "png",
+              "run": 2,
+              "attempted": 1342,
+              "completed": 1306,
+              "failed": 36,
+              "timeouts": 0,
+              "totalMs": 40514.09999988973,
+              "strictXmlInvalid": 0
+            },
+            {
+              "format": "png",
+              "run": 3,
+              "attempted": 1342,
+              "completed": 1306,
+              "failed": 36,
+              "timeouts": 0,
+              "totalMs": 60558.30000003055,
+              "strictXmlInvalid": 0
+            }
+          ]
+        },
+        "drawing:correctness": {
+          "sha256": "8fd0208ffd268dc19ec9bff825dff3ef98491fe616da152ab22ec51de037bff6",
+          "blocked": [],
+          "rows": 127,
+          "corpus": "69d7a83197c4fadad5c5cb9f361c504db37a70ff52da6fdd4fc7eebd41cfb3dc"
+        },
+        "mermaid:fidelity": {
+          "sha256": "b3672d3ffa616fad439babc7230365d9265d5283cdc07d57ceb635d479d035bd",
+          "blocked": [],
+          "controlIdentity": "239541877a176782a9409f7b448f0992d5e97baaec61f5b3201518e9fe265e7c",
+          "selectedFiles": 352,
+          "referenceQualifiedCallbacks": 7329,
+          "rawReferenceCounts": {
+            "passed": 7329,
+            "failed": 0,
+            "unsupported": 0,
+            "trident-blocked": 0,
+            "reference-unqualified": 17,
+            "upstream-skipped": 18,
+            "upstream-expected-failure": 0
+          },
+          "parserModel": {
+            "slice": "parser-model",
+            "population": 3505,
+            "passed": 3006,
+            "failed": 76,
+            "unsupported": 161,
+            "unassessed": 262,
+            "lowerScore": 85.76319543509273,
+            "upperScore": 97.83166904422254,
+            "assessedPercent": 87.93152639087019
+          },
+          "filesWithoutAssertions": 20,
+          "projectLoopMs": 716821.998397
+        }
+      }
+    },
+    {
+      "project": "adewale/agentic-mermaid",
+      "version": "0.5.6",
+      "phaseWallMs": {
+        "davebench": 981933,
+        "davebench:terminal": 303893,
+        "drawing:correctness": 454477,
+        "mermaid:fidelity": 545334
+      },
+      "totalMs": 2285637,
+      "phases": {
+        "davebench": {
+          "sha256": "e0f6af118c40b7a23572b481dcac3700dcdeeaa936e15ce17d370d9f2dd7b5bc",
+          "blocked": [],
+          "corpus": "370c4af57f43cb0bda05f4a9fe2d99c912ba16dd",
+          "projectLoopMs": 859631.924256,
+          "rounds": [
+            {
+              "format": "svg",
+              "run": 1,
+              "attempted": 1342,
+              "completed": 1066,
+              "failed": 276,
+              "timeouts": 0,
+              "totalMs": 94449.1999999769,
+              "strictXmlInvalid": 0
+            },
+            {
+              "format": "svg",
+              "run": 2,
+              "attempted": 1342,
+              "completed": 1066,
+              "failed": 276,
+              "timeouts": 0,
+              "totalMs": 63330.30000002682,
+              "strictXmlInvalid": 0
+            },
+            {
+              "format": "svg",
+              "run": 3,
+              "attempted": 1342,
+              "completed": 1066,
+              "failed": 276,
+              "timeouts": 0,
+              "totalMs": 54841.39999996871,
+              "strictXmlInvalid": 0
+            },
+            {
+              "format": "png",
+              "run": 1,
+              "attempted": 1342,
+              "completed": 1066,
+              "failed": 276,
+              "timeouts": 0,
+              "totalMs": 106461.69999998435,
+              "strictXmlInvalid": 0
+            },
+            {
+              "format": "png",
+              "run": 2,
+              "attempted": 1342,
+              "completed": 1066,
+              "failed": 276,
+              "timeouts": 0,
+              "totalMs": 91408.8000000231,
+              "strictXmlInvalid": 0
+            },
+            {
+              "format": "png",
+              "run": 3,
+              "attempted": 1342,
+              "completed": 1066,
+              "failed": 276,
+              "timeouts": 0,
+              "totalMs": 85251.60000003874,
+              "strictXmlInvalid": 0
+            }
+          ]
+        },
+        "davebench:terminal": {
+          "sha256": "6ec0eed8dac0a0e9c829932cfe23734d42d0cbc1eede7e3117a843e09558c67a",
+          "blocked": [],
+          "corpus": "370c4af57f43cb0bda05f4a9fe2d99c912ba16dd",
+          "projectLoopMs": 241487.24969899998,
+          "rounds": [
+            {
+              "format": "terminal",
+              "run": 1,
+              "attempted": 1342,
+              "completed": 1068,
+              "failed": 274,
+              "timeouts": 0,
+              "totalMs": 53114.50053200013,
+              "strictXmlInvalid": 0
+            },
+            {
+              "format": "terminal",
+              "run": 2,
+              "attempted": 1342,
+              "completed": 1068,
+              "failed": 274,
+              "timeouts": 0,
+              "totalMs": 73157.57090200011,
+              "strictXmlInvalid": 0
+            },
+            {
+              "format": "terminal",
+              "run": 3,
+              "attempted": 1342,
+              "completed": 1068,
+              "failed": 274,
+              "timeouts": 0,
+              "totalMs": 48292.56605700011,
+              "strictXmlInvalid": 0
+            }
+          ]
+        },
+        "drawing:correctness": {
+          "sha256": "37b27bc72364949ef0e959f992739933e7786a823c634b986f8b504ec8b16242",
+          "blocked": [],
+          "rows": 254,
+          "corpus": "69d7a83197c4fadad5c5cb9f361c504db37a70ff52da6fdd4fc7eebd41cfb3dc"
+        },
+        "mermaid:fidelity": {
+          "sha256": "57d7341ca9cb9eb173739c01cf18cf505a6e443eeff3d1cfdc27b98ad30b1ba8",
+          "blocked": [],
+          "controlIdentity": "239541877a176782a9409f7b448f0992d5e97baaec61f5b3201518e9fe265e7c",
+          "selectedFiles": 352,
+          "referenceQualifiedCallbacks": 7329,
+          "rawReferenceCounts": {
+            "passed": 7329,
+            "failed": 0,
+            "unsupported": 0,
+            "trident-blocked": 0,
+            "reference-unqualified": 17,
+            "upstream-skipped": 18,
+            "upstream-expected-failure": 0
+          },
+          "parserModel": {
+            "slice": "parser-model",
+            "population": 3505,
+            "passed": 2131,
+            "failed": 89,
+            "unsupported": 1061,
+            "unassessed": 224,
+            "lowerScore": 60.798858773181166,
+            "upperScore": 97.46077032810271,
+            "assessedPercent": 63.33808844507846
+          },
+          "filesWithoutAssertions": 21,
+          "projectLoopMs": 493734.26122600003
+        }
+      }
+    }
+  ]
+}

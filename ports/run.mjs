@@ -77,6 +77,7 @@ function native(dir, project) {
     }
   })
   return {
+    get failed() { return Boolean(failure) },
     render(source) {
       if (failure) throw failure
       if (pending) throw Error('Use one request at a time')
@@ -141,6 +142,7 @@ export function createRenderer(path) {
   let closed = false
   return {
     project,
+    get failed() { return Boolean(worker?.failed) },
     async render(source) {
       if (closed) throw Error('Renderer closed')
       if (typeof source !== 'string') throw Error('Expected source string')
@@ -154,11 +156,20 @@ export function createRenderer(path) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-  const port = createRenderer(process.argv[2])
+  let port = createRenderer(process.argv[2])
+  let restarts = 0
   try {
     for await (const line of createInterface({ input:process.stdin, crlfDelay:Infinity })) {
       try { console.log(JSON.stringify({svg:await port.render(JSON.parse(line).source)})) }
-      catch (error) { console.log(JSON.stringify({error:String(error)})) }
+      catch (error) {
+        console.log(JSON.stringify({error:String(error)}))
+        if (port.failed && process.argv[3] === '--recover') {
+          // Count the triggering request as a fault. Resume at the next source.
+          if (++restarts > 16) throw Error('Worker restart budget exhausted')
+          port.close()
+          port = createRenderer(process.argv[2])
+        }
+      }
     }
   } finally { port.close() }
 }

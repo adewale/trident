@@ -1,6 +1,6 @@
 # Pele ports
 
-[Inventory](inventory.json) contains 23 additional adapter targets. The source revisions, archive URLs and SHA-256 hashes pin each input. See [what the projects test](RESEARCH.md) and [the local verification run](VERIFICATION.md) for coverage, exact matches, limitations and unverified builds.
+[Inventory](inventory.json) contains 23 additional adapter targets. The source revisions, archive URLs and SHA-256 hashes pin each input. See [what the projects test](RESEARCH.md), [the documentation run](VERIFICATION.md), [the wider comparison](WIDE.md) and [the cache experiment](CACHE.md) for coverage, exact matches, limitations and unverified builds.
 
 We started with [Siren's comparison](https://github.com/adewale/siren/blob/dabb458e8f9ea4f94098627c8e195bc2a58246ba/docs/PORTS.md), checked GitHub releases, tags and default branch commits, and searched for independent implementations. A latest release takes precedence over unreleased changes. A tag is identified separately when there is no GitHub release. Pelers has a prerelease tag. Projects without either use an immutable source revision. This is a survey of identifiable public ports as of 2 January 2027. It excludes duplicate forks and bindings that run Pele itself, such as [pele-r](https://github.com/eli-daniels/pele-r). Trident handles Pele, Siren, Bezel and Ondine separately.
 
@@ -40,5 +40,26 @@ node ports/docs.mjs /path/to/tests/corpus /path/to/package/dist/pele.js "$ports_
 ```
 
 Pass `--details` before the corpus path to include each mismatch by filename and zero-based index. The script checks both input hashes, takes one externally timed pass per supplied directory and emits JSON lines. It reports process launch through exit, covering identity checks, startup, IPC, SVG production and JSON transport. Parsing XML and comparing the resulting bytes with Pele happen after the timer. This sweep does not replace a full Trident benchmark.
+
+## Reproduce the wider comparison
+
+Use the same Pele directory, npm bundle and prepared port builds as above. Supply Siren's [pinned JSONL fixtures](https://github.com/adewale/siren/tree/dabb458e8f9ea4f94098627c8e195bc2a58246ba/tests/corpora) from a local checkout. No Siren build or script is required to read these files.
+
+```sh
+node ports/docs.mjs --siren /path/to/siren/tests/corpora \
+  /path/to/pele/tests/corpus /path/to/package/dist/pele.js "$ports_root/moonbit"
+```
+
+The runner verifies the source hashes in [the retained evidence](wide.json) and the pinned Pele bundle. It preserves repeated sources, hashes each successful SVG before comparison and parses XML separately. The 5,790-input sweep enables bounded restart on a dead native worker. The failed input stays failed. The next source goes to a new process. Place `--details` first, before `--core` or `--siren`, to locate differing cases. This also reports outcomes on first occurrences, grouped by Pele diagram type for differing drawings. `changedRepeats` counts repeat calls whose SVG hash or presence changed since the first call. Two missing SVGs count as unchanged regardless of error message. The documentation sweep allows 120 seconds per process. The wider sweep allows 240 seconds per process, extended to 1,200 seconds for Agentic Mermaid's slower public Node API.
+
+To repeat the Node baselines, pass one or more local `operand.json` files from Trident's `profile:svg` command. The runner verifies each prepared artifact before starting the clock.
+
+```sh
+node ports/docs.mjs --core --siren /path/to/siren/tests/corpora \
+  /path/to/pele/tests/corpus /path/to/package/dist/pele.js \
+  /path/to/pele-profile/operand.json /path/to/siren-profile/operand.json
+```
+
+The supported core projects are Pele, Siren, Ondine and Agentic Mermaid. Pele, Siren and Ondine receive `render(source, {now})`. Agentic Mermaid uses Trident's public SVG adapter with its default options. Errors with known Pele-compatible codes and Agentic Mermaid's own coded diagnostic responses count as refusals. Unclassified failures stay separate. The comparison does not inspect rendered pixels or count diagnostic text as equivalent.
 
 Some worker interfaces and the released artifact loaders adapt [Siren's evaluation code](https://github.com/adewale/siren/tree/dabb458e8f9ea4f94098627c8e195bc2a58246ba/evaluation/ports) under [its MIT license](LICENSE.siren).

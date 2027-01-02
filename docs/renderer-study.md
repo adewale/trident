@@ -4,6 +4,13 @@ Trident resolved 62 components in 47 catalog selections, including two Mermaid l
 
 [Local evidence and wall times](evidence/2027-01-renderers/README.md) include all 3,302 admission attempts across 26 new interfaces, individual label assessments and repeat profiles. See [the port sweep](../ports/VERIFICATION.md) for the separate fixed-time, 522-input Pele comparison. Timings in these reports are diagnostic. Several processes shared this host.
 
+## Results that changed the comparison
+
+* **Exact Pele compatibility.** [21 Linux ports and four reference implementations](../ports/WIDE.md) ran twice over 5,790 cases. Nineteen ports drew all 522 documentation cases, and nine reproduced every SVG there. Only eleven agreed with every Pele admission in the wider set. MoonBit, Rune and tnorbye's Kotlin port also reproduced all 5,634 accepted SVGs. Use these three as opt-in parity controls with a fixed clock. Their adapters and build requirements keep them separate from the regular browser and terminal selections.
+* **Repeat behavior.** The wider set contained 4,585 unique sources. Although DaveBench supplied 1,342 occurrences, it added only 142 new strings after the earlier two suites. [Zebra](../ports/CACHE.md) recorded 659 render hits despite 1,205 repeats. Changing font size preserved 522 parse hits but eliminated every render hit. Restoring the old size restored every hit. Use an edit, configuration change and restoration in addition to the immediate-repeat probe.
+* **Which gaps to fix.** On Agentic Mermaid's distinct cases, start with tree view, swimlane and Venn before prioritizing by raw failure frequency. Repetition boosted use case and Wardley in the raw counts. On Siren, 80 of 101 distinct SVG differences were flowchart, Gantt, architecture or Sankey. For Pele, keep a separate ZenUML count and review failures on large and non-Latin drawings independently of observer timeouts.
+* **Verification costs.** See [full prepared runs](evidence/2027-01-renderers/campaign-costs.md) for the three primary projects, [new interface checks](evidence/2027-01-renderers/README.md) for the 19 additions and [one-pass process costs](../ports/WIDE.md) for each Linux port. Only the first table sums all applicable stages of the standard three benchmarks.
+
 ## What runs by default
 
 The public CLI uses reviewed results from [Trident 0.5.0](../RESULTS.md) and the separate [Basalt panel](../results/basalt/README.md). Scores below belong to those tested versions. Upgrading a package does not confer a win on its new build. Revisit this shortlist after a complete comparison of the expanded field. New entries need the same qualification and common-input tests as incumbents.

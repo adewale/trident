@@ -48,6 +48,8 @@ export function releasedRenderer(key,directory,now){
       result=undefined;
       try {
         const ret=(typst ? api.render : api.try_render)(data.length,options.length);
+        // wasm-minimal-protocol uses 1 for the plugin function's Err(String).
+        if(typst && ret===1)return null;
         if(ret!==0)throw Error('Typst protocol error '+ret);
         return typst ? {svg:result} : JSON.parse(result);
       } catch(e){

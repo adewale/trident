@@ -195,6 +195,97 @@
       "files": {
         "worker": "c11eb5fa9988721a6a1b63366a436829b8aaafc58824cf13adacb3d4fe19df9e"
       }
+    },
+    {
+      "id": "tenyi/fermaid",
+      "revision": "5abaf15c8811d75b32640e6d50d3b9dc629d0cdd",
+      "inputs": 522,
+      "wallSeconds": 3.287728831,
+      "svgCount": 522,
+      "exact": 0,
+      "malformed": 0,
+      "errors": {},
+      "files": {
+        "worker": "49e55896c559501ebdad016d7bdad93a6e842724d59866b79716a8f6eaf565ef"
+      }
+    },
+    {
+      "id": "hexuria/pele-rs",
+      "revision": "9af923e41c031b8c7644940685afc201df4f340f",
+      "inputs": 522,
+      "wallSeconds": 0.8565918740000001,
+      "svgCount": 522,
+      "exact": 516,
+      "malformed": 0,
+      "errors": {},
+      "files": {
+        "worker": "5b7ca54fb8ade85f8cf3812f7e8fa0f3ee3a585c6bfe28e8d6f847392cdfbdfe"
+      }
+    },
+    {
+      "id": "DivyanshGolyan/pele-zig",
+      "revision": "adf1f2b90af0e0fc616c0e01419bff219e7da648",
+      "inputs": 522,
+      "wallSeconds": 1.332363434,
+      "svgCount": 522,
+      "exact": 522,
+      "malformed": 0,
+      "errors": {},
+      "files": {
+        "worker": "f55e0b15ae76bf21d8d6b7c43f9c06158b5040abe3767524a30441b39d35a787"
+      }
+    },
+    {
+      "id": "nexmoe/pele-rs",
+      "revision": "06674734b52c31275659d2a38bfadf621210eb98",
+      "inputs": 522,
+      "wallSeconds": 9.073289933,
+      "svgCount": 522,
+      "exact": 504,
+      "malformed": 0,
+      "errors": {},
+      "files": {
+        "worker": "e2eeb05ca1da134d1758371d0dc01d34cd99cb83df88b334f6f36670ad357693"
+      }
+    },
+    {
+      "id": "firede/limu-rs",
+      "revision": "b0dbfe647709fc8da0f7cd6e87c66f45f6579dad",
+      "inputs": 522,
+      "wallSeconds": 2.0032500090000003,
+      "svgCount": 522,
+      "exact": 0,
+      "malformed": 0,
+      "errors": {},
+      "files": {
+        "worker": "c017aaec70e8c56871440e7b43f08649ee622195a401ad160cfe5e1b80288e19"
+      }
+    },
+    {
+      "id": "farhnkrnapratma/pelers",
+      "revision": "9e8234557001bc6cd48fcaa7e5e128bc84c9dc5d",
+      "inputs": 522,
+      "wallSeconds": 1.800052369,
+      "svgCount": 522,
+      "exact": 0,
+      "malformed": 0,
+      "errors": {},
+      "files": {
+        "worker": "96c4978e40ae9200db600ff4483578287e8b7694d59e85ceebf3fb4151f80896"
+      }
+    },
+    {
+      "id": "entropysniper-app/zebra-mermaid",
+      "revision": "4f38aceb7b5e3af10d64ab89d5a8ba2ba5bbe7c7",
+      "inputs": 522,
+      "wallSeconds": 1.9696827730000004,
+      "svgCount": 522,
+      "exact": 522,
+      "malformed": 0,
+      "errors": {},
+      "files": {
+        "worker": "d669f4bf1f9fac95992a876d96b9f8dc4ce32ba691942188a94d389dc67d1d43"
+      }
     }
   ],
   "unverified": [
@@ -204,44 +295,9 @@
       "reason": "Requires a Business Central deployment."
     },
     {
-      "id": "tenyi/fermaid",
-      "revision": "5abaf15c8811d75b32640e6d50d3b9dc629d0cdd",
-      "reason": "Type-check passed. Runtime unverified."
-    },
-    {
-      "id": "hexuria/pele-rs",
-      "revision": "9af923e41c031b8c7644940685afc201df4f340f",
-      "reason": "Type-check passed. Runtime unverified."
-    },
-    {
-      "id": "firede/limu-rs",
-      "revision": "b0dbfe647709fc8da0f7cd6e87c66f45f6579dad",
-      "reason": "Type-check passed. Runtime unverified."
-    },
-    {
-      "id": "nexmoe/pele-rs",
-      "revision": "06674734b52c31275659d2a38bfadf621210eb98",
-      "reason": "Type-check passed. Runtime unverified."
-    },
-    {
-      "id": "farhnkrnapratma/pelers",
-      "revision": "9e8234557001bc6cd48fcaa7e5e128bc84c9dc5d",
-      "reason": "Type-check passed. Runtime unverified."
-    },
-    {
       "id": "Graphite-Note/MermaidDiagrams",
       "revision": "b7d193333cd248d14e20fc58ca891b3bcd19ec5f",
       "reason": "Requires Apple frameworks and macOS 26."
-    },
-    {
-      "id": "entropysniper-app/zebra-mermaid",
-      "revision": "4f38aceb7b5e3af10d64ab89d5a8ba2ba5bbe7c7",
-      "reason": "Build and execution unverified in the available run window."
-    },
-    {
-      "id": "DivyanshGolyan/pele-zig",
-      "revision": "adf1f2b90af0e0fc616c0e01419bff219e7da648",
-      "reason": "Type-check passed. Runtime unverified."
     }
   ]
 }
