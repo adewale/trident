@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { expect, test } from 'bun:test'
 import { sirenCatalog } from '../scripts/prepare-siren.ts'
 import { declaredRenderer } from '../unified/declared-adapter.mjs'
@@ -80,4 +81,28 @@ test('Siren 0.0.1 requires the reviewed prerelease bytes and source together', (
   expect(gap(revision, sha)).toContain('not reviewed')
   expect(gap(commit, digest)).toContain('not reviewed')
   expect(unreviewedViewGap('adewale/siren', pkg.version, commit, undefined, sha)).toContain('not reviewed')
+})
+
+test('Siren npm and local packages use the same SVG binding and separate identities', () => {
+  const name = '@ade_oshineye/siren', version = '0.0.2'
+  const { node, report } = sirenCatalog({ name, version }, revision, digest)
+  expect(node.benchmark).toMatchObject({ package: name, version, api: { svg: { export: 'render', result: 'svg' } } })
+  expect(report.rows[0]).toMatchObject({ registry: 'local-candidate', package: name })
+  const catalog = JSON.parse(readFileSync(new URL('../catalog/mermaid-community.json', import.meta.url), 'utf8'))
+  const selection = comparisonProjects(catalog, [node.id])
+  expect(selection.included).toEqual(['adewale/siren'])
+  expect(selection.projects[0]).toMatchObject({ parent: 'obsidianmd/pele', adapter: 'declared' })
+  expect(catalog.nodes.find((entry: { id: string }) => entry.id === node.id).benchmark).toEqual(node.benchmark)
+})
+
+test('Siren 0.0.2 registry review does not grant credit to a repacked candidate', () => {
+  const commit = '61bc521d5ad98e8b41655c0e8ac27764ebf0ba9d'
+  const sha = '4813925a36b22cef262ff63c32f38d9a0cf877bf138a8376874d16f8e563bf3c'
+  const gap = (rev?: string, archive?: string) => unreviewedViewGap('adewale/siren', '0.0.2', rev, undefined, archive)
+  expect(gap()).toBeUndefined()
+  expect(gap(commit, sha)).toBeUndefined()
+  for (const mismatch of [gap(commit), gap(undefined, sha), gap(revision, sha), gap(commit, digest), gap(undefined, digest)]) {
+    expect(mismatch).toContain('not reviewed')
+  }
+  expect(unreviewedViewGap('adewale/siren', '0.0.3')).toContain('not reviewed')
 })

@@ -13,6 +13,11 @@
     }
   },
   "tools": {
+    "adewale/siren": {
+      "registry": "npm",
+      "package": "@ade_oshineye/siren",
+      "version": "0.0.2"
+    },
     "obsidianmd/pele": {
       "registry": "npm",
       "package": "pele",

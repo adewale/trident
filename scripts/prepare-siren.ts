@@ -1,5 +1,4 @@
-// An opt-in catalog for a Blood port distributed outside npm. Keep the regular release
-// inventory and its registry selection completely independent of local builds.
+// Local candidates retain their archive identity independently of the npm catalog.
 import { readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
@@ -15,20 +14,21 @@ import { communityCatalogFile } from '../unified/trident-paths.ts'
 
 const id = 'adewale/siren'
 const parent = 'obsidianmd/pele'
-const name = '@adewale/siren'
 const usage = 'bun scripts/prepare-siren.ts --tarball FILE --revision FULL_GIT_SHA --out FRESH_DIRECTORY'
 
 export function sirenCatalog(pkg: { name: string; version: string }, revision: string, sha256: string) {
-  if (pkg.name !== name || !pkg.version.trim()) throw Error('Expected a versioned @adewale/siren archive')
+  const { name } = pkg
+  if (!['@ade_oshineye/siren', '@adewale/siren'].includes(name) || !pkg.version.trim()) throw Error('Expected a versioned Siren archive')
   if (!/^[a-f0-9]{40}$/.test(revision) || !/^[a-f0-9]{64}$/.test(sha256)) throw Error('Invalid candidate revision or digest')
-  const pele = JSON.parse(readFileSync(communityCatalogFile, 'utf8')).nodes.find((node: CatalogMember) => node.id === parent)
-  if (!pele) throw Error('Pele is missing from the Trident catalog')
+  const nodes: CatalogMember[] = JSON.parse(readFileSync(communityCatalogFile, 'utf8')).nodes
+  const pele = nodes.find(node => node.id === parent)
+  const siren = nodes.find(node => node.id === id)
+  if (!pele || !siren?.benchmark) throw Error('Missing Siren or Pele catalog entry')
   const node: CatalogMember = {
-    id, categories: ['renderer'], roles: ['peer'], outputs: ['svg'], relation: 'port', parent,
-    comparisonBranding: { distinct: true, name: 'Siren', evidence: 'Siren README and @adewale/siren package manifest' },
-    runtime: 'Blood compiled to WebAssembly (Node and browser)',
-    benchmark: { adapter: 'declared', package: name, outputs: ['svg'], version: pkg.version, versionPolicy: 'recorded',
-      api: { svg: { export: 'render', result: 'svg' } } },
+    id, categories: siren.categories, roles: siren.roles, outputs: siren.outputs, relation: 'port', parent,
+    comparisonBranding: { distinct: true, name: 'Siren', evidence: name + ' package manifest' },
+    runtime: siren.runtime,
+    benchmark: { ...siren.benchmark, package: name, version: pkg.version },
   }
   const checkedAt = new Date().toISOString()
   const row: BenchmarkVersionRow = { project: id, component: 'primary', registry: 'local-candidate', package: name,

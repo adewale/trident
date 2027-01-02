@@ -23,7 +23,7 @@ test('invalid ancestry cannot silently vanish from the tree', () => {
 test('the complete catalog tree contains every entity once and retains changed comparison projects', () => {
   const catalog = JSON.parse(readFileSync(new URL('../catalog/mermaid-community.json', import.meta.url), 'utf8')) as LineageCatalog
   const result = lineageInventory(catalog), markdown = lineageMarkdown(result)
-  expect(result.entities).toBe(109)
+  expect(result.entities).toBe(110)
   expect(result.duplicateCandidates).toHaveLength(25)
   for (const entry of result.nodes) expect(markdown.split('\n').filter(line => line.includes('── ' + entry.project + ' ['))).toHaveLength(1)
   for (const id of ['adewale/agentic-mermaid', 'dfadler/zombie-mermaid', 'lukilabs/beautiful-mermaid', 'wevm/ondine', 'Dicklesworthstone/frankenmermaid']) expect(result.nodes.find(n => n.project === id)?.selection).toBe('distinct-or-unresolved')
@@ -52,10 +52,10 @@ test('application workflows stay outside core comparisons even under the descend
 test('catalog scope retains discovery and selects a separate Mermaid 13 release line', () => {
   const catalog = JSON.parse(readFileSync(new URL('../catalog/mermaid-community.json', import.meta.url), 'utf8')) as LineageCatalog
   const inventory = lineageInventory(catalog)
-  expect(inventory.entities).toBe(109)
+  expect(inventory.entities).toBe(110)
   expect(inventory.excludedProjects).toHaveLength(62)
   for (const id of ['tomoyukim/vscode-mermaid-editor', 'mermaid-js/mermaid-live-editor', 'gotoailab/modern_mermaid']) expect(inventory.nodes.find(entry => entry.project === id)?.exclusionReasons).toContain('application-workflow')
-  for (const id of ['mermaid-js/mermaid', 'mermaid-js/mermaid@13', 'orestesgaolin/mermaid', 'pub:mermaid_flutter', 'adewale/agentic-mermaid', 'obsidianmd/pele']) expect(inventory.nodes.find(entry => entry.project === id)?.excludedFromComparison).toBe(false)
+  for (const id of ['mermaid-js/mermaid', 'mermaid-js/mermaid@13', 'orestesgaolin/mermaid', 'pub:mermaid_flutter', 'adewale/agentic-mermaid', 'obsidianmd/pele', 'adewale/siren']) expect(inventory.nodes.find(entry => entry.project === id)?.excludedFromComparison).toBe(false)
 })
 
 // CI rejects measurement commands at the launcher; local checks reach selection.
