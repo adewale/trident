@@ -1483,15 +1483,17 @@ const ARCH_MODELS = {
   'pub:mermaid_flutter': raw => dartArchitecture(raw),
   // agentic-mermaid 0.5.6: services, junctions and groups with parentId, alignments with an
   // axis; title and acc kept.
-  'adewale/agentic-mermaid': raw => ({
-    services: () => (raw.services ?? []).map(item => ({ id: item.id, type: 'service', icon: item.icon ?? undefined, title: item.label ?? undefined, in: item.parentId ?? undefined })),
+  'adewale/agentic-mermaid': (raw, hooks) => ({
+    // Exact0.6 public ArchitectureService retains optional decoded iconText.
+    // Other versions stay unmapped pending their own field review.
+    services: () => (raw.services ?? []).map(item => ({ id: item.id, type: 'service', icon: item.icon ?? undefined, ...(hooks.version === '0.6.0' ? { iconText: item.iconText === undefined || typeof item.iconText === 'string' ? item.iconText : hooks.unavailable('Unreviewed Agentic native service.iconText encoding') } : {}), title: item.label ?? undefined, in: item.parentId ?? undefined })),
     junctions: () => (raw.junctions ?? []).map(item => ({ id: item.id, type: 'junction', in: item.parentId ?? undefined })),
     groups: () => (raw.groups ?? []).map(item => ({ id: item.id, icon: item.icon ?? undefined, title: item.label ?? undefined, in: item.parentId ?? undefined })),
     layoutHints: () => (raw.alignments ?? []).map(item => ({ direction: item.axis, members: [...item.members] })),
     getDiagramTitle: raw.title ?? '',
     getAccTitle: raw.accessibilityTitle ?? '',
     getAccDescription: raw.accessibilityDescription ?? '',
-    absent: { service: { iconText: "agentic-mermaid's architecture service keeps no icon text", ...NO_EDGE_LISTS('agentic-mermaid') }, junction: NO_EDGE_LISTS('agentic-mermaid') },
+    absent: { service: NO_EDGE_LISTS('agentic-mermaid'), junction: NO_EDGE_LISTS('agentic-mermaid') },
   }),
   // zombie-mermaid: services, junctions and groups with parent; align directives are
   // dropped and title is rejected.
@@ -1552,7 +1554,7 @@ function dartArchitecture(raw) {
     absent: { service: NO_EDGE_LISTS('mermaid_core'), junction: NO_EDGE_LISTS('mermaid_core'), ...archAcc('mermaid_core') },
   }
 }
-const architectureSchema = Object.fromEntries(Object.entries(ARCH_MODELS).map(([project, model]) => [project, (raw, hooks) => architectureView(model(raw), hooks)]))
+const architectureSchema = Object.fromEntries(Object.entries(ARCH_MODELS).map(([project, model]) => [project, (raw, hooks) => architectureView(model(raw, hooks), hooks)]))
 
 // ---------------------------------------------------------------------------------------
 // Pie, packet and user journey. Each model's title is kept when written on its own line
@@ -1821,6 +1823,7 @@ function beautifulGraph(graph, name, keeps, hooks) {
         ...(typeof node.authoredShape === 'string' ? { type: node.authoredShape } : node.shape === 'rectangle' && typeof node.borders === 'string' ? { type: 'rect', props: { borders: node.borders } } : node.shape === 'rectangle' && node.label === id ? { [VERTEX_ABSENT]: { type: ambiguous } } : shape ? { type: shape } : {}),
         classes: classes(id),
         styles: styleStrings(get(graph.nodeStyles, id)),
+        ...(keeps.nativeHref ? { link: node.href === undefined || typeof node.href === 'string' ? node.href : hooks.unavailable('Unreviewed Agentic native node.href encoding') } : {}),
       }]
     }),
     edges: () => {
@@ -1845,7 +1848,7 @@ function beautifulGraph(graph, name, keeps, hooks) {
     subgraphs: () => flat.map(group => ({ ...group, classes: classes(group.id) })),
     direction: directionWord(graph.direction),
     absent: {
-      vertex: { link: `${name}'s graph keeps no click links`, tooltip: `${name}'s graph keeps no tooltips` },
+      vertex: { ...(keeps.nativeHref === undefined ? { link: `${name}'s graph keeps no click links` } : {}), tooltip: `${name}'s graph keeps no tooltips` },
       edge: { ...(keeps.length ? {} : { length: `${name}'s edge model keeps no link length` }), ...(graph.linkStyles instanceof Map ? {} : { style: `${name}'s graph keeps no link styles` }), ...(keeps.markers ? {} : { interpolate: `${name}'s edge model keeps no curve` }), ...(keeps.animate ? {} : { animate: `${name}'s edge model keeps no animation` }) },
       subgraph: { labelType: `${name} keeps a subgraph title's text without recording whether it was written as markdown` },
     },
@@ -1857,7 +1860,10 @@ function beautifulGraph(graph, name, keeps, hooks) {
 }
 flowchartSchema['adewale/agentic-mermaid'] = (raw, hooks) => {
   if (hooks[BASE_ONLY] || !raw.graph) return undefined
-  return { ...beautifulGraph(raw.graph, 'agentic-mermaid', { markers: true, length: true, animate: true, typedFlowchart: raw.kind === 'flowchart' }, hooks), getAccTitle: () => raw.accessibilityTitle ?? '', getAccDescription: () => raw.accessibilityDescription ?? '' }
+  // The exact 0.6 review observed optional href on the public native node.
+  // This field binding does not admit an archive in reviewed-versions.mjs.
+  // Other AM schemas stay unmapped instead of asserting a false absence.
+  return { ...beautifulGraph(raw.graph, 'agentic-mermaid', { markers: true, length: true, animate: true, nativeHref: hooks.version === '0.6.0', typedFlowchart: raw.kind === 'flowchart' }, hooks), getAccTitle: () => raw.accessibilityTitle ?? '', getAccDescription: () => raw.accessibilityDescription ?? '' }
 }
 flowchartSchema['crafter-station/mermaid'] = (raw, hooks) => {
   if (hooks[BASE_ONLY]) return undefined

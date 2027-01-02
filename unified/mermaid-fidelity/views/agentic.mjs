@@ -53,7 +53,10 @@ function eventmodeling(raw, hooks) {
       const frame = frames.get(node.id)
       if (!frame) return hooks.unavailable('Agentic native Eventmodeling layout node has no authored frame: ' + node.id)
       return record({ x: node.x, y: node.y, dimension: { width: node.w, height: node.h },
-        frame: record({ name: frame.id, modelEntityType: frame.type, entityIdentifier: frame.entity }, 'Eventmodeling frame', [], absent(['$type', 'sourceFrames', 'dataReference', 'dataInlineValue'], missing), hooks),
+        // The native frame retains reset/sources/dataReference/data, but their
+        // encoding is not Mermaid's Langium objects or raw inline delimiters.
+        // Leave those consumed keys unmapped, never assert semantic absence.
+        frame: record({ name: frame.id, modelEntityType: frame.type, entityIdentifier: frame.entity }, 'Eventmodeling frame', ['$type', 'sourceFrames', 'dataReference', 'dataInlineValue'], {}, hooks),
       }, 'Eventmodeling box', [], absent(['r', 'leftSibling', 'swimlane', 'visual', 'text', 'index'], missing), hooks)
     })
     const byId = new Map(boxes.map(box => [box.frame.name, box]))
@@ -221,10 +224,12 @@ function agentflow(raw, hooks) {
   }, 'Agentflow vertex', ['labelType', 'props', 'link', 'linkTarget', 'haveCallback', 'domId', 'dir'], no(['labelType', 'props', 'link', 'linkTarget', 'haveCallback', 'domId', 'dir']), hooks)
   const vertices = () => new Map([...graph.nodes].map(([id, n]) => [id, vertex(n)]))
   const edgeSemantic = e => !e.hasArrowStart && e.style === 'solid' && e.hasArrowEnd && (e.endMarker ?? 'arrow') === 'arrow' ? 'sequence' : !e.hasArrowStart && e.style === 'solid' && e.hasArrowEnd && e.endMarker === 'cross' ? 'failure' : !e.hasArrowStart && !e.hasArrowEnd && e.style === 'dotted' ? 'reference' : hooks.unavailable('No reviewed Agentflow canonical edge semantic for native markers')
+  // Native graph.linkStyles/linkCurves retain authored presentation. Their
+  // Mermaid DB encodings remain unreviewed at all three edge consumers.
   const edges = () => graph.edges.map(e => record({ start: e.source, end: e.target, text: e.label ?? '', type: edgeType(e.hasArrowStart ? headOf(e.startMarker ?? 'arrow') : 'none', e.hasArrowEnd ? headOf(e.endMarker ?? 'arrow') : 'none'),
     stroke: strokeOf(e.style), length: e.length ?? 1, ...(e.id !== undefined ? { id: e.id } : {}),
     metadata: e.id !== undefined ? metadata(e.id) : undefined, get edgeSemantic() { return edgeSemantic(e) },
-  }, 'Agentflow edge', ['id', 'isUserDefinedId', 'labelType', 'classes', 'style', 'interpolate', 'edgeSemantic'], no(['id', 'isUserDefinedId', 'labelType', 'classes', 'style', 'interpolate', 'edgeSemantic']), hooks))
+  }, 'Agentflow edge', ['id', 'isUserDefinedId', 'labelType', 'classes', 'style', 'interpolate', 'edgeSemantic'], no(['id', 'isUserDefinedId', 'labelType', 'classes', 'edgeSemantic']), hooks))
   const subGraphs = () => groups.map(g => record({ id: g.id, title: g.label, nodes: [...g.nodeIds, ...g.children.map(child => child.id)], type: 'flow', dir: g.direction,
     classes: (graph.classAssignments.get(g.id) ?? '').split(/\s+/).filter(Boolean), ...(metadata(g.id) ? { metadata: metadata(g.id) } : {}),
   }, 'Agentflow flow', ['labelType'], no(['labelType']), hooks))
@@ -246,7 +251,7 @@ function agentflow(raw, hooks) {
         }, 'Agentflow native layout node', ['shape', 'labelType', 'cssClasses', 'cssStyles'], no(['padding', 'look', 'colorIndex', 'cssCompiledStyles', 'labelType', 'cssClasses', 'cssStyles']), hooks)
       }
       return record({ nodes: [...layout.nodes.map(item => node(item, false)), ...layout.groups.map(item => node(item, true))],
-        edges: layout.edges.map(item => record({ id: item.id, start: item.from, end: item.to, label: item.label?.text ?? '', parentId: item.parentId, points: item.path.map(([x, y]) => ({ x, y })) }, 'Agentflow native layout edge', ['id', 'start', 'end', 'label', 'parentId'], no(['type', 'pattern', 'minlen', 'metadata', 'edgeSemantic', 'isUserDefinedId', 'labelType', 'labelpos', 'thickness', 'classes', 'arrowTypeStart', 'arrowTypeEnd', 'style', 'animate', 'animation']), hooks)),
+        edges: layout.edges.map(item => record({ id: item.id, start: item.from, end: item.to, label: item.label?.text ?? '', parentId: item.parentId, points: item.path.map(([x, y]) => ({ x, y })) }, 'Agentflow native layout edge', ['id', 'start', 'end', 'label', 'parentId', 'style', 'interpolate'], no(['type', 'pattern', 'minlen', 'metadata', 'edgeSemantic', 'isUserDefinedId', 'labelType', 'labelpos', 'thickness', 'classes', 'arrowTypeStart', 'arrowTypeEnd', 'animate', 'animation']), hooks)),
         connectors: [...raw.connectors].map(id => vertex(graph.nodes.get(id))),
       }, 'Agentflow layout data', [], no(['other', 'config']), hooks)
     }
@@ -254,7 +259,7 @@ function agentflow(raw, hooks) {
     const observedEdges = edges()
     const node = fields => record(fields, 'Agentflow layout node', [], no(['padding', 'look', 'colorIndex', 'cssCompiledStyles', 'width', 'height', 'labelType', 'cssClasses', 'cssStyles']), hooks)
     return record({ nodes: [...graph.nodes.values()].map(n => node({ id: n.id, label: n.label, shape: AF_ROLE_SHAPES[raw.roles.get(n.id)] ?? hooks.unavailable('No reviewed Agentflow connector layout shape'), parentId: parent.get(n.id), isGroup: false, metadata: metadata(n.id) })),
-      edges: graph.edges.map((e, index) => record({ start: e.source, end: e.target, label: e.label ?? '', type: observedEdges[index].type, pattern: strokeOf(e.style), minlen: e.length ?? 1, ...(e.id !== undefined ? { id: e.id } : {}), metadata: e.id !== undefined ? metadata(e.id) : undefined, get edgeSemantic() { return edgeSemantic(e) } }, 'Agentflow layout edge', ['id', 'isUserDefinedId', 'labelType', 'labelpos', 'thickness', 'classes', 'arrowTypeStart', 'arrowTypeEnd', 'style', 'animate', 'animation', 'metadata'], no(['id', 'isUserDefinedId', 'labelType', 'labelpos', 'thickness', 'classes', 'arrowTypeStart', 'arrowTypeEnd', 'style', 'animate', 'animation', 'metadata']), hooks)), connectors: [...raw.connectors].map(id => vertex(graph.nodes.get(id))),
+      edges: graph.edges.map((e, index) => record({ start: e.source, end: e.target, label: e.label ?? '', type: observedEdges[index].type, pattern: strokeOf(e.style), minlen: e.length ?? 1, ...(e.id !== undefined ? { id: e.id } : {}), metadata: e.id !== undefined ? metadata(e.id) : undefined, get edgeSemantic() { return edgeSemantic(e) } }, 'Agentflow layout edge', ['id', 'isUserDefinedId', 'labelType', 'labelpos', 'thickness', 'classes', 'arrowTypeStart', 'arrowTypeEnd', 'style', 'interpolate', 'animate', 'animation', 'metadata'], no(['id', 'isUserDefinedId', 'labelType', 'labelpos', 'thickness', 'classes', 'arrowTypeStart', 'arrowTypeEnd', 'animate', 'animation', 'metadata']), hooks)), connectors: [...raw.connectors].map(id => vertex(graph.nodes.get(id))),
     }, 'Agentflow layout data', [], no(['other', 'config']), hooks)
   }
   const meta = id => { const value = Object.fromEntries(Object.entries(metadata(id) ?? {}).filter(([key]) => !AF_SKIP.has(key))); return Object.keys(value).length ? { metadata: value } : {} }

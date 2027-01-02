@@ -1,5 +1,5 @@
 import { publicDatabaseView } from './upstream-test-assertions.mjs'
-import { flowchartLayoutData, mermaidConstants, nativeSchemaView } from './mermaid-fidelity/schema-views.mjs'
+import { flowchartLayoutData, mermaidConstants, modelSchema, nativeSchemaView } from './mermaid-fidelity/schema-views.mjs'
 
 const entries = value => value instanceof Map ? [...value] : Array.isArray(value) ? value.map(item => [String(item.id ?? item.name), item]) : value && typeof value === 'object' ? Object.entries(value) : []
 const clone = (value, seen = new Map()) => {
@@ -77,9 +77,9 @@ export function projectPublicDatabase(tool, family, raw, unavailable, unsupporte
   // Frankenmermaid's IR is read only through reviewed views; the field-name guesses below
   // would misread its index-addressed graph.
   if (project === 'Dicklesworthstone/frankenmermaid' && !native && unavailable) return unavailable('Native IR schema for ' + raw?.diagram_type + ' is not mapped to the original ' + family + ' database')
-  const constants = project ? mermaidConstants(project, family, Boolean(native)) : undefined
+  const constants = project ? mermaidConstants(modelSchema(project), family, Boolean(native)) : undefined
   // Flowchart layout data from whichever reviewed or generic flowchart getters exist.
-  const withLayout = view => (family === 'flowchart' && unsupported && typeof view.getVertices === 'function' && typeof view.getData !== 'function' ? { ...view, getData: flowchartLayoutData(view, { unavailable, unsupported }, project) } : view)
+  const withLayout = view => (family === 'flowchart' && unsupported && typeof view.getVertices === 'function' && typeof view.getData !== 'function' ? { ...view, getData: flowchartLayoutData(view, { unavailable, unsupported }, modelSchema(project)) } : view)
   if (native && family === 'gitgraph') return { ...constants, ...native }
   if (native) return withLayout({ ...constants, ...projectPublicDatabase(tool, family, raw, unavailable), ...native })
   if (project && unsupported) return withLayout({ ...constants, ...projectPublicDatabase(tool, family, raw, unavailable) })

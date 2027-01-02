@@ -1,3 +1,5 @@
+import { davebenchArtifactIdentities } from './davebench-artifact.ts'
+import { davebenchCommonSuccess } from './davebench-common.ts'
 import { executionEnvironment } from './execution-environment.ts'
 import { comparisonProjects } from './lineage.ts'
 import { campaignPlan, assertTimingCollection } from './campaign-plan.ts'
@@ -84,7 +86,7 @@ export async function main(args = process.argv.slice(2)) {
   const workerIdentities: any[] = [], emptyCorpus = davebenchEmptyOutputCorpus(inventory.cases, inventory.cases.map(input => davebenchEmptyOutputRule(input.source)))
   const startedAt = new Date().toISOString(), timeoutMs = 15_000, referenceRejected = await davebenchReferenceRejected(inventory.cases)
   const save = (state: string) => {
-    const report = { schema: 'davebench-terminal-v2', state, plan, environment: executionEnvironment(), workerIdentities, startedAt, updatedAt: new Date().toISOString(), corpus: { commit: inventory.commit, occurrences: inventory.cases.length, files: inventory.files, families: inventory.cases.map(input => davebenchFamily(input.source)), ...emptyCorpus, referenceRejected }, method: { runs: 3, warmupsPerRun: 30, timeoutMs, outputsRetained: false, outputsAssessed: false, admission: davebenchAdmission, admissionProfile: davebenchAdmissionProfile, elapsed: 'Sum of awaited public render calls including failures; initialization, warm-ups, IPC and reporting excluded. Native CLI includes per-call process startup.', failures: 'Each run lists its failed inputs by reason as ranges of plan.cases positions (failures); completed inputs are implied.' }, runs, rankings: davebenchRankings(runs, inventory.cases.length), blocked }
+    const report = { artifactIdentities: davebenchArtifactIdentities(prepared), preparation: options.get('--prepared'), schema: 'davebench-terminal-v2', state, plan, environment: executionEnvironment(), workerIdentities, startedAt, updatedAt: new Date().toISOString(), corpus: { commit: inventory.commit, occurrences: inventory.cases.length, files: inventory.files, families: inventory.cases.map(input => davebenchFamily(input.source)), ...emptyCorpus, referenceRejected }, method: { runs: 3, warmupsPerRun: 30, timeoutMs, outputsRetained: false, outputsAssessed: false, admission: davebenchAdmission, admissionProfile: davebenchAdmissionProfile, elapsed: 'Sum of awaited public render calls including failures; initialization, warm-ups, IPC and reporting excluded. Native CLI includes per-call process startup.', failures: 'Each run lists its failed inputs by reason as ranges of plan.cases positions (failures); completed inputs are implied.' }, runs, commonSuccess: davebenchCommonSuccess(runs, plan.cases, inventory.cases.map(input => davebenchFamily(input.source)), plan.lanes), rankings: davebenchRankings(runs, inventory.cases.length), blocked }
     if (state === 'complete') assertTimingCollection(report)
     atomicWrite(join(out, 'results.json'), JSON.stringify(report, null, 2) + '\n')
   }
@@ -97,7 +99,7 @@ export async function main(args = process.argv.slice(2)) {
     let boundary = native ? 'public CLI terminal; process startup included' : a.kind === 'python' ? 'persistent Python public terminal API' : /bun/i.test(a.runtime ?? '') || /\.tsx?$/.test(a.module ?? '') ? 'persistent Bun public terminal API' : 'persistent Node public terminal API'
     const directory = join(out, encodeURIComponent(peer.node.id)); mkdirSync(directory, { recursive: true })
     let worker: TerminalCallWorker | undefined
-    const open = async () => { worker = new TerminalCallWorker(peer, join(directory, 'operand.json'), undefined, davebenchTerminalValidity); await worker.ready; workerIdentities.push(worker.identity); if (worker.identity?.boundary) boundary = worker.identity.boundary }
+    const open = async () => { worker = new TerminalCallWorker(peer, join(directory, 'operand.json'), undefined, davebenchTerminalValidity); await worker.ready; workerIdentities.push({ project: peer.node.id, ...worker.identity }); if (worker.identity?.boundary) boundary = worker.identity.boundary }
     try {
       for (let round = 1; round <= 3; round++) {
         if (!native) await open()

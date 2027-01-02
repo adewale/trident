@@ -493,8 +493,16 @@ function agentic(raw, hooks, editingComments = []) {
       ...(m.centralStart ? [withAbsent(marker(CENTRAL.from, '', m.from), noWrap)] : []),
     ]
   }
+  const wrappedMarker = (type, item) => {
+    const entry = marker(type, item.label ?? '')
+    return typeof item.wrap === 'boolean' ? { ...entry, wrap: item.wrap } : withAbsent(entry, noWrap)
+  }
   const branchEntries = branch => {
-    const at = index => (branch.statements ?? []).filter(entry => entry.before === index).flatMap(entry => statementEntries(entry.statement))
+    const statements = branch.statements ?? []
+    if (statements.some(({ before }) => !Number.isInteger(before) || before < 0 || before > branch.messages.length)) {
+      return hooks.unavailable('Agentic fragment statement position is outside the available message slots')
+    }
+    const at = index => statements.filter(entry => entry.before === index).flatMap(entry => statementEntries(entry.statement))
     return [...branch.messages.flatMap((item, index) => [...at(index), ...message(item)]), ...at(branch.messages.length)]
   }
   const statementEntries = statement => {
@@ -514,8 +522,8 @@ function agentic(raw, hooks, editingComments = []) {
       const fragment = statement.fragment
       const block = blockTypes(fragment.fragmentKind, fragment.branches.length > 1, hooks, name)
       return [
-        withAbsent(marker(block[0], fragment.label ?? ''), noWrap),
-        ...fragment.branches.flatMap((branch, index) => [...(index ? [withAbsent(marker(block[1], branch.label ?? ''), noWrap)] : []), ...branchEntries(branch)]),
+        wrappedMarker(block[0], fragment),
+        ...fragment.branches.flatMap((branch, index) => [...(index ? [wrappedMarker(block[1], branch)] : []), ...branchEntries(branch)]),
         withAbsent(marker(block[2]), noWrap),
       ]
     }

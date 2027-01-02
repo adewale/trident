@@ -12,6 +12,7 @@ import { watchMemory } from './process-memory.ts'
 import { pythonRenderer } from './python-renderer.ts'
 import { killCommunityProcess, spawnCommunityProcess } from './community-process.ts'
 import { chromium } from 'playwright'
+import { boundedDrawing, DrawingTimeout, invocationMs, mountDrawing, svgObserverMs } from '../fidelity/drawing/deadline.ts'
 import { drawingCases } from '../fidelity/drawing/corpus.ts'
 import { DrawingWorker } from '../fidelity/drawing/worker.ts'
 import { assessTerminalLabels, assessSvgLabels, expectsEmptyDrawing, terminalLabelWorkBudget, compileLabelPlan, labelPolicy } from '../fidelity/drawing/labels.ts'
@@ -26,7 +27,6 @@ import { svgTextValidity, terminalTextValidity } from './davebench-validity.ts'
 import { assessmentFonts } from '../fidelity/drawing/assessment-fonts.ts'
 
 class InadmissibleOutput extends Error {}
-class InvocationTimeout extends Error {}
 
 const nativeCall = async (artifact: any, source: string, format: string) => {
   const binding = artifact.outputBindings?.[format] ?? (format === 'terminal' ? { args: artifact.args ?? [], input: artifact.input ?? 'stdin' } : undefined)
@@ -35,19 +35,25 @@ const nativeCall = async (artifact: any, source: string, format: string) => {
   const destination = temporary ? join(temporary, 'output.' + format) : undefined
   try {
     const args = binding.args.map((arg: string) => (destination ? arg.replaceAll('{output}', destination) : arg))
+    let timeout: DrawingTimeout | undefined
     const result = await new Promise<{ stdout: Buffer; stderr: string; status: number | null; error?: string }>(done => {
       const child = spawnCommunityProcess(artifact.executable, args, { detached: process.platform !== 'win32', stdio: ['pipe', 'pipe', 'pipe'] })
-        const out: Buffer[] = []
+      const out: Buffer[] = []
       let stderr = '', size = 0, error: string | undefined
       child.stdout!.on('data', (chunk: Buffer) => { size += chunk.length; if (size <= 32 * 1024 * 1024) out.push(chunk) })
       child.stderr!.on('data', chunk => { if (stderr.length < 4096) stderr += String(chunk) })
-      const timer = setTimeout(() => { error = 'spawn ' + artifact.executable + ' ETIMEDOUT'; killCommunityProcess(child, 'SIGKILL') }, 15000)
+      const start = performance.now()
+      const timer = setTimeout(() => {
+        if (!error) timeout = new DrawingTimeout('Native ' + format + ' invocation', invocationMs, start)
+        killCommunityProcess(child, 'SIGKILL')
+      }, invocationMs)
       const unwatch = watchMemory(child.pid, () => { error = 'memory limit'; killCommunityProcess(child, 'SIGKILL') })
       child.once('error', thrown => { error ??= thrown.message })
       child.once('close', status => { clearTimeout(timer); unwatch(); done({ stdout: Buffer.concat(out), stderr, status, error }) })
       child.stdin!.on('error', () => {})
       child.stdin!.end(source)
     })
+    if (timeout) throw timeout
     if (result.error || result.status !== 0) throw Error(result.error ?? result.stderr.slice(0, 300))
     return destination ? readFileSync(destination) : result.stdout
   } finally {
@@ -150,7 +156,7 @@ export async function main(args = process.argv.slice(2)) {
           corpus: { cases: cases.length, ids: cases.map(c => c.id), contractSha256, seed: 'reviewed Terminal Drawing Facts, invalid controls excluded', regressions: 'corpus/drawing-regressions.json' },
           versionsFrozenAt: catalog.benchmarkVersionsCheckedAt,
           method: 'Label assessment: SVG labels must pass browser visibility, canvas and clipping checks, or a bounded pixel comparison proving the complete original glyphs remain visible against their actual backdrop. Unsupported observations remain unassessed. Terminal labels retain their reading order, with wrapping joined within observed frames; a label found only as whole words wrapped across successive rows outside a frame has no established owner and is unknown, not missing. Clipping measured in a fallback face because the declared primary font is not installed is environment-dependent and unavailable, not failed; assessmentEnvironments records the fontconfig families that judged the run. Raw Mermaid syntax is rejected. Edges, arrow direction, layout and styling are not scored. PNG is assessed only for a project whose own interface draws PNG and that has no SVG or terminal output, under the weaker ' + pngLabelProfile + ' profile: a label-blind OCR reader must read every label whole in confident words for a pass; an unread label is unknown, never missing; raw syntax read confidently, a uniform raster or ink on an empty diagram fail; absence of raw syntax is observed, not proved.',
-          assessmentLimits: { pngWorkerMs: 15000, pngReaderMs: 180000, invocationMs: 15000, svgObserverMs: 8000, terminalWorkerMs: 20000, terminalRectangleWork: terminalLabelWorkBudget, compileLabelPlan, labelPolicy },
+          assessmentLimits: { pngWorkerMs: 15000, pngReaderMs: 180000, invocationMs, svgObserverMs, terminalWorkerMs: 20000, terminalRectangleWork: terminalLabelWorkBudget, compileLabelPlan, labelPolicy },
           rows,
           blocked,
         },
@@ -165,19 +171,6 @@ export async function main(args = process.argv.slice(2)) {
   await assessmentContext.route('**/*', route => route.abort())
   if (pngReader) await pngReader.start()
   for (const format of formats) observerChecks[format] = format === 'png' ? await verifyPngObserver(assessmentContext, pngReader!) : await verifyDrawingObserver(format, assessmentContext)
-  const bounded = async <T>(work: Promise<T>, label: string, ms = 8000): Promise<T> => {
-    let timer: ReturnType<typeof setTimeout>
-    try {
-      return await Promise.race([
-        work,
-        new Promise<never>((_, reject) => {
-          timer = setTimeout(() => reject(new InvocationTimeout(label + ' deadline exceeded')), ms)
-        }),
-      ])
-    } finally {
-      clearTimeout(timer!)
-    }
-  }
   try {
     for (const project of projects) {
       const node = catalog.nodes.find((n: any) => n.id === project),
@@ -205,13 +198,11 @@ export async function main(args = process.argv.slice(2)) {
               if (!native && !session) session = await host.open()
               svg = native
                 ? (await nativeCall(artifact, test.source, 'svg')).toString('utf8')
-                : await bounded(
+                : await boundedDrawing<string>('Public SVG invocation', invocationMs, () =>
                     session.page.evaluate(async (c: any) => {
                       const v = await (globalThis as any).__fidelityCommunity.render(c.source, 'drawing_' + c.id.replace(/\W/g, '_'))
                       return typeof v === 'string' ? v : v.svg
                     }, test),
-                    'Public SVG invocation',
-                    15000,
                   )
               outputs.push(retainDrawingOutput(out, project, test, 'svg', svg))
               if (process.env.TRIDENT_DRAWING_DUMP) writeFileSync(join(process.env.TRIDENT_DRAWING_DUMP, encodeURIComponent(project) + '.' + test.id.replace(/\W/g, '_') + '.svg'), svg)
@@ -220,18 +211,18 @@ export async function main(args = process.argv.slice(2)) {
               if (!admission.valid) throw new InadmissibleOutput(admission.reason)
               const page = await assessmentContext.newPage()
               try {
-                await page.setContent('<!doctype html><style>body{margin:0}</style>' + svg)
-                assessment = await bounded(assessSvgLabels(test, page, svg, labelPlans.get(test.id)), 'SVG label assessment')
+                await mountDrawing(page, svg, 'SVG label mount')
+                assessment = await boundedDrawing('SVG label assessment', svgObserverMs, () => assessSvgLabels(test, page, svg, labelPlans.get(test.id)))
               } catch (error) {
-                assessment = { status: 'unknown', reason: 'SVG label observer could not assess this output: ' + String(error).slice(0, 300) }
+                assessment = { status: 'unknown', timeout: error instanceof DrawingTimeout ? error.timeout : undefined, reason: 'SVG label observer could not assess this output: ' + String(error).slice(0, 300) }
               } finally { await page.close() }
-              rows.push({ project, version: artifact.version, format: 'svg', caseId: test.id, status: assessment.status, reason: assessment.reason, evidence: assessment.evidence, failed: assessment.missing, leaked: assessment.leaked })
+              rows.push({ project, version: artifact.version, format: 'svg', caseId: test.id, status: assessment.status, timeout: assessment.timeout, reason: assessment.reason, evidence: assessment.evidence, failed: assessment.missing, leaked: assessment.leaked })
             } catch (error) {
               if (error instanceof DrawingOutputStorageError) throw error
-              if (error instanceof InvocationTimeout && session) { await session.context.close(); session = undefined }
+              if (error instanceof DrawingTimeout && session) { await session.context.close(); session = undefined }
               // A zero-size or error-placeholder SVG is a known nonpass, not an observer gap.
               if (error instanceof InadmissibleOutput) rows.push({ project, version: artifact.version, format: 'svg', caseId: test.id, status: 'invalid-format', reason: 'Inadmissible SVG output: ' + error.message })
-              else rows.push({ project, version: artifact.version, format: 'svg', caseId: test.id, status: 'renderer-failure', reason: String(error).slice(0, 400) })
+              else rows.push({ project, version: artifact.version, format: 'svg', caseId: test.id, status: 'renderer-failure', timeout: error instanceof DrawingTimeout ? error.timeout : undefined, reason: String(error).slice(0, 400) })
             }
             save()
             if (session)
@@ -264,7 +255,7 @@ export async function main(args = process.argv.slice(2)) {
             bound?.assertUnchanged()
             worker = new DrawingWorker(bound?.command ?? [executable, script])
             const ready = await worker.call({ type: 'init', peer: terminalPeer })
-            if (!ready.ok) throw Error(ready.error)
+            if (!ready.ok) throw Object.assign(Error(ready.error), { timeout: ready.timeout })
           }
           if (!native) await openWorker()
           // A worker can die after answering one case and before its exit is observed; the
@@ -285,7 +276,7 @@ export async function main(args = process.argv.slice(2)) {
                   try {
                     return { ok: true, text: (await nativeCall(native, test.source, 'terminal')).toString('utf8') }
                   } catch (e) {
-                    return { ok: false, error: String(e) }
+                    return { ok: false, error: String(e), timeout: e instanceof DrawingTimeout ? e.timeout : undefined }
                   }
                 })()
               : await callWorker(test.source)
@@ -294,7 +285,7 @@ export async function main(args = process.argv.slice(2)) {
               const stopped = /Worker has stopped|Worker exited|Worker transport/.test(result.error ?? '')
               // The worker stopped on this input twice, the second time freshly started: the
               // renderer's process cannot survive it, which is the renderer's failure.
-              rows.push({ project, version: native?.version ?? a.version, format: 'terminal', caseId: test.id, status: 'renderer-failure', reason: stopped ? 'Renderer process stopped on this input, also in a fresh worker: ' + result.error : result.error })
+              rows.push({ project, version: native?.version ?? a.version, format: 'terminal', caseId: test.id, status: 'renderer-failure', timeout: result.timeout, reason: stopped ? 'Renderer process stopped on this input, also in a fresh worker: ' + result.error : result.error })
               if (result.failureKind || stopped || /Worker timed out/.test(result.error ?? '')) {
                 await worker?.close()
                 worker = undefined
@@ -316,7 +307,7 @@ export async function main(args = process.argv.slice(2)) {
             save()
           }
         } catch (error) {
-          blocked.push({ project, format: 'terminal', reason: String(error).slice(0, 400) })
+          blocked.push({ project, format: 'terminal', timeout: error instanceof Error && 'timeout' in error ? error.timeout : undefined, reason: String(error).slice(0, 400) })
           for (const pending of cases) if (!rows.some(r => r.project === project && r.format === 'terminal' && r.caseId === pending.id)) rows.push({ project, version: terminalPeer.artifact.version, format: 'terminal', caseId: pending.id, status: 'unrun', reason: 'Public worker unavailable' })
         } finally {
           await worker?.close()
@@ -335,21 +326,21 @@ export async function main(args = process.argv.slice(2)) {
               let result = await worker.call(test.source)
               if (result.outcome === 'stopped') result = await worker.call(test.source)
               if (result.outcome !== 'completed') {
-                rows.push({ project, version, format: 'png', caseId: test.id, status: result.outcome === 'invalid' ? 'invalid-format' : 'renderer-failure', reason: (result.outcome === 'invalid' ? 'Inadmissible PNG output: ' : result.outcome === 'timeout' ? 'Renderer timed out: ' : result.outcome === 'stopped' ? 'Renderer process stopped on this input, also in a fresh worker: ' : '') + result.reason.slice(0, 400) })
+                rows.push({ project, version, format: 'png', caseId: test.id, timeout: result.timeout, status: result.outcome === 'invalid' ? 'invalid-format' : 'renderer-failure', reason: (result.outcome === 'invalid' ? 'Inadmissible PNG output: ' : result.outcome === 'timeout' ? 'Renderer timed out: ' : result.outcome === 'stopped' ? 'Renderer process stopped on this input, also in a fresh worker: ' : '') + result.reason.slice(0, 400) })
                 save()
                 continue
               }
               outputs.push(retainDrawingOutput(out, project, test, 'png', result.png))
               const reading: PngReading = await pngReader!.read(result.png)
               const assessed = assessPngLabels(test, reading, labelPlans.get(test.id))
-              rows.push({ project, version, format: 'png', caseId: test.id, status: assessed.status, reason: assessed.reason, leaked: assessed.leaked, reading: pngReadingRecord(reading) })
+              rows.push({ project, version, format: 'png', caseId: test.id, status: assessed.status, timeout: reading.timeout, reason: assessed.reason, leaked: assessed.leaked, reading: pngReadingRecord(reading) })
               save()
             }
             if (planDigest(verifiedDrawingBundle(pngBundle)) !== planDigest(pngManifest)) throw Error('Native drawing bundle changed during collection')
             pngBindings.push({ project, format: 'png', binding: { bundleSha256: pngManifest.bundleSha256, target: pngManifest.target, sdk: pngManifest.sdk, worker: worker.identity, boundary: 'mermaid_flutter.renderToPng(source, pixelRatio: 1) in the sealed release drawing target under a private Xvfb display; in-app PNG admission as DaveBench', reader: pngReader!.identity } })
           } catch (error) {
             if (error instanceof DrawingOutputStorageError) throw error
-            blocked.push({ project, format: 'png', reason: String(error).slice(0, 400) })
+            blocked.push({ project, format: 'png', timeout: error instanceof DrawingTimeout ? error.timeout : undefined, reason: String(error).slice(0, 400) })
           } finally { await worker.close() }
         }
       }

@@ -12,6 +12,7 @@ export class PngTextReader {
   private open() { this.worker = new DrawingWorker(['python3', '-I', pngReaderScript], 'reader'); return this.worker }
   async start() {
     const reply = await (this.worker ?? this.open()).call({ identity: true }, 30_000)
+    if (reply.timeout) throw Object.assign(Error(reply.timeout.stage + ' deadline exceeded after ' + reply.timeout.elapsedMs + ' ms'), { timeout: reply.timeout })
     if (reply.status !== 'identity') throw Error('PNG text reader unavailable: ' + (reply.reason ?? reply.error))
     this.identity = reply.identity
     return this.identity
@@ -19,7 +20,7 @@ export class PngTextReader {
   async read(png: Uint8Array): Promise<PngReading> {
     const worker = this.worker ?? this.open()
     const reply = await worker.call({ png: Buffer.from(png).toString('base64') }, 180_000)
-    if (reply.failureKind) { await worker.close(); this.worker = undefined; return { status: 'unknown', reason: 'PNG text reader ' + reply.failureKind + ': ' + reply.error } }
+    if (reply.failureKind) { await worker.close(); this.worker = undefined; return { status: 'unknown', timeout: reply.timeout, reason: 'PNG text reader ' + reply.failureKind + ': ' + reply.error } }
     const { id: _id, ...reading } = reply
     return reading
   }

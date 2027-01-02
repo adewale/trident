@@ -1,3 +1,4 @@
+import { DrawingTimeout } from './deadline.ts'
 import type { DrawingCase } from './corpus.ts'
 
 /** Empty diagrams require absence of differentiated visible ink, not labels. */
@@ -27,7 +28,11 @@ export async function inspectEmptySvgDrawing(page: any, test: DrawingCase) {
   const criterion = 'empty-drawing-ink'
   let status: 'correct' | 'incorrect' | 'unknown' = profile.error ? 'unknown' : 'correct'
   if (!profile.error && !profile.clippedEmpty) {
-    const png = await page.locator('svg').screenshot({ type: 'png', omitBackground: true, timeout: 5000 })
+    const start = performance.now(), budgetMs = 5000
+    const png = await page.locator('svg').screenshot({ type: 'png', omitBackground: true, timeout: budgetMs }).catch((error: unknown) => {
+      if (error instanceof Error && error.name === 'TimeoutError') throw new DrawingTimeout('SVG empty canvas screenshot', budgetMs, start)
+      throw error
+    })
     const uniform = await page.evaluate(async (url: string) => {
       const image = new Image()
       image.src = url

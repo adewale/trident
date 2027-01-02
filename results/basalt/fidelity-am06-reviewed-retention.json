@@ -1,0 +1,108 @@
+{
+  "collectorRevision": "dbf2015f0523686928b0a1823314511774083748",
+  "controlIdentity": "3e95692f680f4a489d105f1d04bcf3b4bee508ca72c8aa8f987429812045ce5b",
+  "upstreamRevision": "2086904e76c692331e34a45d7cc3bc30860d040e",
+  "candidateSource": "9dd3e47360a3a96c0c10aabb943b342bb650a5bb",
+  "candidateArchiveSha256": "465da08702279d5f5812cbd74cf5edf32abc67f9437cecedd450638d4ea377e1",
+  "installedClosureSha256": "700ad8f622464690a140aadabcdd265ee3334d0bc4311a16b9dd37d699eb08ac",
+  "launchObservedUtc": "2026-12-21T14:56:01Z",
+  "completionObservedUtc": "2026-12-21T15:07:00Z",
+  "workers": 2,
+  "oracleDirectoryEnvironment": {
+    "MERMAID_REFERENCE_DIR": "/workspace/basalt-tools/mermaid-oracle"
+  },
+  "scope": "Fresh full selected control/original-AM functional panel; partial semantic coverage, no timing or whole B0/G5 claim; historical panel unchanged",
+  "sameTwentyCandidateImportGaps": true,
+  "files": [
+    {
+      "path": "adewale%2Fagentic-mermaid/audit.jsonl",
+      "bytes": 4386005,
+      "sha256": "660c8f38b264767527ccc98bfbf98595d6eb35a61488e1840cb1a7f722563b03"
+    },
+    {
+      "path": "adewale%2Fagentic-mermaid/environments.jsonl",
+      "bytes": 79999,
+      "sha256": "0779b92249f24d8715782a65e4d14a0319241162a6cd0a85350126adb961b624"
+    },
+    {
+      "path": "adewale%2Fagentic-mermaid/job.json",
+      "bytes": 1474308,
+      "sha256": "29c86bdfee5e267e97d1ad26511971b2b1655851751267e627d15535d62c6245"
+    },
+    {
+      "path": "adewale%2Fagentic-mermaid/runner.log",
+      "bytes": 129,
+      "sha256": "4c1727ac763474ab10e8d6fb10d49ad0c21669c10f6118c7c8b385025563fe91"
+    },
+    {
+      "path": "adewale%2Fagentic-mermaid/vitest.json",
+      "bytes": 9728067,
+      "sha256": "5ec80dd0373ef36806576811b7929599b0060e1cc77e4dba12661ef3708026c3"
+    },
+    {
+      "path": "audit/final-audit.jsonl",
+      "bytes": 4548,
+      "sha256": "254c4ad2a05954e703a5b704521af07cf8c7da20a61b20a75b6bc9f8bc0a40c2"
+    },
+    {
+      "path": "audit/final-audit.ts",
+      "bytes": 2435,
+      "sha256": "260225848d216a3bf58abb42bb963ea699be9ca0900a784e1cfa2ee7bfe8409e"
+    },
+    {
+      "path": "audit/sandbox-first-audit-error.log",
+      "bytes": 797,
+      "sha256": "7deb36442a45786654fe82d170851899b9410da2ff368e0afb5fe266e5c10d68"
+    },
+    {
+      "path": "collector.log",
+      "bytes": 502,
+      "sha256": "4d6c6371a92780e2469b2f3e9a22cc5f0a11d181280bdbba4293a92cf6b36a83"
+    },
+    {
+      "path": "mermaid-js%2Fmermaid/audit.jsonl",
+      "bytes": 4002397,
+      "sha256": "c6927aa9415f6d037f9bbb08b9433d39cf730a1ee5d5bb1264da8ee09b707009"
+    },
+    {
+      "path": "mermaid-js%2Fmermaid/control.json",
+      "bytes": 364,
+      "sha256": "6b61466f45b76adc89598a1c4702ac1d465937a30a32842dc230636fea50ae53"
+    },
+    {
+      "path": "mermaid-js%2Fmermaid/environments.jsonl",
+      "bytes": 79999,
+      "sha256": "b7edd77822ff659a1f2f3ba0597920250775f5a9b982cf2d89323cb27f9e9d2c"
+    },
+    {
+      "path": "mermaid-js%2Fmermaid/job.json",
+      "bytes": 1376944,
+      "sha256": "e979f9f5a8d54ea7cbba1e7b1e10a71314b385edb65815bb3754ed8d4b3c1505"
+    },
+    {
+      "path": "mermaid-js%2Fmermaid/runner.log",
+      "bytes": 124,
+      "sha256": "7936e7c191aded1abbb0ca8b998348e1ef17016adfb62010a4d51d90871bef69"
+    },
+    {
+      "path": "mermaid-js%2Fmermaid/vitest.json",
+      "bytes": 2411621,
+      "sha256": "a40b29a0c9b17237b116eba09a7a8b435fbfc77b1c2b9ad5f373b93a7be9587a"
+    },
+    {
+      "path": "preflight/inputs.json",
+      "bytes": 29687,
+      "sha256": "8fe0f2209d9525e1d2001d3c21d48c162ce8baf26cfd6c41d5c45f1f7af3be16"
+    },
+    {
+      "path": "results.json",
+      "bytes": 5831240,
+      "sha256": "5be4ecd02a98405c4d0e89d45b3cbd8dd03db528357bf80694909c465b8ec39c"
+    },
+    {
+      "path": "startup/first-cli-error.log",
+      "bytes": 1373,
+      "sha256": "09cb0943eae9a6d0b1c3e018bcbf0187e71a387ca27fb56ddaf354c4fd718e65"
+    }
+  ]
+}

@@ -203,3 +203,16 @@ test('a collection that recorded reference rejections ranks completion over acce
   const { images, terminal } = fixture()
   expect(threeBenchmarkReport(images, terminal)).not.toHaveProperty('credit')
 })
+
+test('historical DaveBench reports omit family timing tables until per-input times are recorded', () => {
+  const { images, terminal } = fixture()
+  const cases = Array.from({ length: 10 }, (_, i) => 'case-' + i)
+  const cohort = (input: typeof images, formats: string[]) => ({
+    ...input, corpus: { ...input.corpus, families: cases.map(() => 'flowchart') },
+    plan: campaignPlan(formats.flatMap(format => ['a', 'b'].map(project => ({ project, version: '1.0.0', format }))), cases, 3, 'fixture'),
+  })
+  const browser = cohort(images, ['svg', 'png']), cli = cohort(terminal, ['terminal'])
+  expect(threeBenchmarkReport(browser, cli)).not.toHaveProperty('commonSuccess')
+  const timed = { ...browser, runs: browser.runs.map(run => ({ ...run, inputMs: cases.map(() => 1) })) }
+  expect(threeBenchmarkReport(timed, cli).commonSuccess).toHaveLength(3)
+})

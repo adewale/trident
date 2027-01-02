@@ -1,0 +1,55 @@
+{
+  "artifactUnchanged": true,
+  "changed": [
+    {
+      "id": "written-icon-text",
+      "fields": [
+        "viewIconText"
+      ],
+      "before": {
+        "outcome": "threw",
+        "name": "Error",
+        "message": "UNSUPPORTED: agentic-mermaid's architecture service keeps no icon text"
+      },
+      "after": {
+        "outcome": "returned",
+        "value": "API"
+      }
+    },
+    {
+      "id": "no-icon-text",
+      "fields": [
+        "viewIconText"
+      ],
+      "before": {
+        "outcome": "threw",
+        "name": "Error",
+        "message": "UNSUPPORTED: agentic-mermaid's architecture service keeps no icon text"
+      },
+      "after": {
+        "outcome": "returned",
+        "value": {
+          "$undefined": true
+        }
+      }
+    },
+    {
+      "id": "icon-name",
+      "fields": [
+        "viewIconText"
+      ],
+      "before": {
+        "outcome": "threw",
+        "name": "Error",
+        "message": "UNSUPPORTED: agentic-mermaid's architecture service keeps no icon text"
+      },
+      "after": {
+        "outcome": "returned",
+        "value": {
+          "$undefined": true
+        }
+      }
+    }
+  ],
+  "otherPublicNativeAndGetterFieldsIdentical": true
+}

@@ -224,7 +224,7 @@ export async function main(args = process.argv.slice(2)) {
       continue
     }
     const artifact = latestBenchmarkRenderingArtifact(peer)
-    const tool = project === 'adewale/agentic-mermaid' ? 'agentic' : project === 'obsidianmd/pele' ? 'pele' : project === 'lukilabs/beautiful-mermaid' ? 'beautiful' : project === 'dfadler/zombie-mermaid' ? 'zombie' : (artifact?.kind === 'node' || artifact?.kind === 'franken') && artifact.module ? 'native' : undefined
+    const tool = project === 'adewale/agentic-mermaid' ? 'agentic' : project === 'obsidianmd/pele' ? 'pele' : project === 'adewale/siren' && artifact?.kind === 'node' && artifact.module ? 'siren' : project === 'lukilabs/beautiful-mermaid' ? 'beautiful' : project === 'dfadler/zombie-mermaid' ? 'zombie' : (artifact?.kind === 'node' || artifact?.kind === 'franken') && artifact.module ? 'native' : undefined
     if (!tool || !artifact?.root) {
       blocked.push({ project, reason: 'Trident has no native database/schema adapter for this public artifact yet' })
       continue

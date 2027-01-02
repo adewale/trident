@@ -118,6 +118,7 @@ test('every failed input is recorded per run by reason while counts keep their r
   const outcomes = [{ outcome: 'completed', ms: 1, strictXmlInvalid: 'undefined entity.' }, { outcome: 'error', ms: 2, error: 'Parse error on line 3:' }, { outcome: 'error', ms: 2, error: 'Parse error on line 4:' }, { outcome: 'invalid', ms: 1, invalid: 'fallback render: source header shown: block' }, { outcome: 'timeout', ms: null }, { outcome: 'completed', ms: 1 }]
   for (const [index, value] of outcomes.entries()) recordOutcome(run, index, cases[index]!, value)
   expect(run).toMatchObject({ attempted: 6, completed: 2, failed: 4, timeouts: 1, invalid: 1, untimedCalls: 1, totalMs: 7, errorReasons: { 'Parse error on line N:': 2 }, invalidReasons: { 'fallback render': 1 }, rejected: { 'b.md:7': 'fallback render: source header shown: block' }, strictXmlInvalid: 1, strictXmlReasons: { 'undefined entity.': 1 } })
+  expect(run.inputMs).toEqual([1, 2, 2, 1, null, 1])
   expect(run.failures).toEqual({ 'error: Parse error on line N:': '1-2', 'invalid: fallback render': '3', timeout: '4' })
   expect(davebenchFailedInputs(run, cases)).toEqual({ 'a.md:9': 'error: Parse error on line N:', 'b.md:3': 'error: Parse error on line N:', 'b.md:7': 'invalid: fallback render', 'c.md:2': 'timeout' })
   expect(Object.keys(davebenchFailedInputs(run, cases)).length).toBe(run.failed)

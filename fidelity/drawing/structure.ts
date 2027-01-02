@@ -5,7 +5,7 @@ import { inspectQuadrantClearance } from './quadrant-layout.ts'
 import type { PaintEvidence } from '../paint.ts'
 import type { DrawingCase } from './corpus.ts'
 
-export const structureProfile = 'drawing-structure-v2'
+export const structureProfile = 'drawing-structure-v3'
 export const structureGraphFamilies = ['flowchart', 'class', 'state', 'er', 'sequence']
 export type StructureStatus = 'passed' | 'failed' | 'unassessed' | 'not-applicable'
 export interface StructureCheck { criterion: string; status: Exclude<StructureStatus, 'not-applicable'>; detail: string; actual?: unknown }
@@ -108,7 +108,10 @@ export async function observeSvgStructure(test: DrawingCase, page: any): Promise
   }
   const applies = structureObligations(test)
   const paint = await inspectSvgGraph(page, { family: test.family, source: test.source, expected: test.expected })
-  const required = [...new Set(['visible-authored-labels', 'paint-opacity-and-color', 'painted-node-ownership', 'painted-node-visibility', 'painted-relationships', 'painted-route-visibility',
+  const required = [...new Set(['visible-authored-labels', 'paint-opacity-and-color', 'painted-node-ownership', 'painted-node-visibility', 'painted-relationships',
+    // An empty edge inventory still has to reject extra paths. Visibility
+    // is a separate observation, made only for a required route.
+    ...(test.expected.edges?.length ? ['painted-route-visibility'] : []),
     ...(test.expected.edges?.some(e => e.startMarker !== undefined || e.endMarker !== undefined) ? ['painted-relationship-markers'] : []),
     ...(test.expected.edges?.some(e => e.label) ? ['painted-relationship-label-counts', 'painted-relationship-label-ownership'] : []),
     ...(test.expected.groups ?? []).map(g => 'painted-group:' + g.id),

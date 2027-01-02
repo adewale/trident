@@ -31,7 +31,13 @@ not invalidate terminal observation. A changed observer cannot be merged into
 only some projects of an existing format. Historical scores remain at their original commits. Current published results
 record the policy and observer profiles used for their collection.
 
-SVG label profile `svg-label-paint-v8` can qualify a flat opaque label against an
+SVG label profile `svg-label-paint-v10` checks for later text covering earlier
+captions, including stroked captions. Missing labels alongside paths remain
+unassessed unless the paths can all be attributed to simple connectors between
+distinct labelled rectangles and attached triangular tips. A path class or ID
+alone is insufficient.
+
+The observer can qualify a flat opaque label against an
 opaque static gradient with ordinary sRGB stops and sRGB/linearRGB interpolation
 when a colour channel separates that label
 from every stop's channel range. It retains canvas, clipping and occlusion checks.
@@ -116,8 +122,18 @@ New Drawing runs retain content-addressed, compressed outputs in their run's
 `outputs/` directory. To apply a changed observer without invoking renderers:
 
 ```sh
-bun scripts/reassess-drawing-results.ts RAW_RUN FRESH_OUTPUT [svg,terminal]
+bun scripts/reassess-drawing-results.ts RAW_RUN FRESH_OUTPUT [svg,terminal,png]
+bun scripts/reassess-drawing-results.ts RAW_RUN FRESH_OUTPUT svg --svg-timeout-ms 60000
 ```
+
+The optional `--svg-timeout-ms` sets the retained SVG label observer budget
+(default 8,000 ms). It does not change renderer invocation limits. Replayed
+SVG rows keep the collected verdict under `originalAssessment`. A timeout on
+the current row carries `timeout.stage`, `timeout.budgetMs` and
+`timeout.elapsedMs`. Earlier captures with only a reason string retain that
+reason. The run records the replay budget under `reassessment.svgTimeoutMs`
+and includes it in the SVG assessment profile so a partial merge cannot mix
+budgets within one format. The output directory must be new.
 
 Reassessment verifies output bytes and the reviewed source contract. It preserves
 collection times and records a separate assessment time. Historical runs without

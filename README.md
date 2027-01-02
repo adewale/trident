@@ -138,6 +138,9 @@ a rank or the overall synthesis.
   outputs and checks qualified flowchart, class, state, ER and sequence topology,
   SVG quadrant box clearance and explicit graph layout constraints, with its own
   coverage and verdicts.
+- [`drawing:visibility`](docs/drawing-visibility.md) checks whether removing an
+  owned route or marker changes the final SVG pixels. It records overlap warnings,
+  missing content and observer failures separately.
 - [`layout:observe`](docs/layout-observer.md) measures edge crossings and overlaps
   in retained flowchart SVG outputs, with explicit coverage and per-case evidence.
   It does not establish layout quality for unassessed cases.
@@ -343,6 +346,23 @@ Declare the project and its public bindings in `catalog/mermaid-community.json`.
 ```
 
 Bindings accept dotted public export paths, an optional JSON `options` argument and an optional returned field. Promises are awaited. Other outputs, source builds, WASM and native tools use their declared adapters. An installed Node CLI can additionally declare `benchmark.cli`: its npm `bin` name, arguments with `{format}`, and outputs. No project gets an implicit local native executable.
+
+### Test an unreleased Siren build
+
+[Siren](https://github.com/adewale/siren) is a Blood port of Pele. Its local candidate uses the declared SVG adapter to call `render(source).svg` in the packaged WebAssembly module. The following commands assume clean, adjacent Siren and Trident checkouts. Use the standard Trident setup for Mermaid and Chromium first.
+
+```sh
+RUN=$(mktemp -d)
+REV=$(git -C ../siren rev-parse HEAD)
+(cd ../siren && npm ci --ignore-scripts && npm run upstream && npm run build && npm run web && npm pack --ignore-scripts --pack-destination "$RUN")
+bun scripts/prepare-siren.ts --tarball "$RUN"/adewale-siren-*.tgz --revision "$REV" --out "$RUN/selection"
+bun commands.ts drawing:correctness --projects adewale/siren --formats svg --catalog "$RUN/selection/catalog.json" --prepared "$RUN/selection/artifacts/community-browser-prepared.json" --terminal-prepared "$RUN/selection/artifacts/community-prepared.json" --out "$RUN/draw"
+bun commands.ts drawing:structure --run "$RUN/draw" --out "$RUN/structure"
+bun commands.ts layout:observe --run "$RUN/draw" --out "$RUN/layout"
+bun commands.ts davebench --projects adewale/siren --catalog "$RUN/selection/catalog.json" --prepared "$RUN/selection/artifacts/community-browser-prepared.json" --upstream ../mermaid --out "$RUN/results"
+```
+
+Preparation checks the archive name, installs a retained copy and verifies the browser bundle. The local version report records the tarball digest and the supplied source revision. The digest identifies the measured bytes. The revision is supplied by the builder. Pele appears only as a lineage parent. This procedure leaves the release catalog and published results unchanged. Drawing Correctness checks visible labels. Run the structure and layout diagnostics against those retained SVGs to examine relationships, arrowheads and crossings. DaveBench counts completed renders and measures time. Compare runs on an otherwise idle host. Use Siren’s differential tests for byte equality with Pele. For Mermaid Fidelity use the candidate's own public `parse()` and the same `--catalog` and `--projects` with `--prepared "$RUN/selection/artifacts/community-prepared.json"`. The JavaScript model layer shares Pele’s grammar, so this measures the public API, independently of the Blood SVG renderer. A candidate archive needs its own reviewed revision and digest before its callbacks can receive credit.
 
 ## Limitations
 
