@@ -1351,37 +1351,37 @@
     "lanes": [
       {
         "project": "Dicklesworthstone/frankenmermaid",
-        "version": "0.5.0",
+        "version": "0.7.0",
         "format": "svg"
       },
       {
         "project": "Dicklesworthstone/frankenmermaid",
+        "version": "0.7.0",
+        "format": "png"
+      },
+      {
+        "project": "wevm/ondine",
+        "version": "0.0.3",
+        "format": "svg"
+      },
+      {
+        "project": "wevm/ondine",
+        "version": "0.0.3",
+        "format": "png"
+      },
+      {
+        "project": "orestesgaolin/mermaid",
+        "version": "0.5.0",
+        "format": "svg"
+      },
+      {
+        "project": "orestesgaolin/mermaid",
         "version": "0.5.0",
         "format": "png"
       },
       {
-        "project": "wevm/ondine",
-        "version": "0.0.3",
-        "format": "svg"
-      },
-      {
-        "project": "wevm/ondine",
-        "version": "0.0.3",
-        "format": "png"
-      },
-      {
-        "project": "orestesgaolin/mermaid",
-        "version": "0.3.2",
-        "format": "svg"
-      },
-      {
-        "project": "orestesgaolin/mermaid",
-        "version": "0.3.2",
-        "format": "png"
-      },
-      {
         "project": "pub:mermaid_flutter",
-        "version": "0.3.2",
+        "version": "0.5.0",
         "format": "png"
       },
       {
@@ -1396,12 +1396,12 @@
       },
       {
         "project": "dfadler/zombie-mermaid",
-        "version": "5.17.0",
+        "version": "5.18.0",
         "format": "svg"
       },
       {
         "project": "dfadler/zombie-mermaid",
-        "version": "5.17.0",
+        "version": "5.18.0",
         "format": "png"
       },
       {
@@ -1456,12 +1456,12 @@
       },
       {
         "project": "Latias94/merman",
-        "version": "0.10.0",
+        "version": "0.11.0",
         "format": "svg"
       },
       {
         "project": "Latias94/merman",
-        "version": "0.10.0",
+        "version": "0.11.0",
         "format": "png"
       },
       {
@@ -1506,21 +1506,21 @@
       },
       {
         "project": "crabtalk/bezel",
-        "version": "0.2.26",
+        "version": "0.2.32",
         "format": "svg"
       },
       {
         "project": "crabtalk/bezel",
-        "version": "0.2.26",
+        "version": "0.2.32",
         "format": "png"
       }
     ],
     "rounds": 3,
-    "inputsSha256": "f1ef2d330c9f1bb7f2e609e8e1873fe61b15fbe0e4f13621e25cd3e571d78af6",
-    "identity": "ab87d086aa4b7c74020b8dba19ca014fd15fff8db20fb98636503da70ccc03be"
+    "inputsSha256": "d0f77e65171d13fd9234d6d05e80581c10260efa46ea114ba6753fc86e9fb3cf",
+    "identity": "eb6fcb10af0ba2df49be1c234ba0d7b8f1a096b6ef295fa91f976d574a0c8eb9"
   },
-  "startedAt": "2026-11-14T13:25:10.955Z",
-  "updatedAt": "2026-11-14T13:47:29.596Z",
+  "startedAt": "2026-11-29T16:51:54.027Z",
+  "updatedAt": "2026-11-29T17:31:46.004Z",
   "corpus": {
     "commit": "370c4af57f43cb0bda05f4a9fe2d99c912ba16dd",
     "directory": "docs/",
@@ -2897,48 +2897,51 @@
   },
   "environment": {
     "engine": "bun",
-    "version": "1.4.4",
-    "executable": "/root/.bun/bin/bun",
+    "version": "1.4.5",
+    "executable": "/workspace/tooling/node_modules/bun/bin/bun.exe",
     "platform": "linux",
     "architecture": "x64",
-    "kernel": "6.18.44-fc-v470",
-    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "kernel": "6.18.57",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
     "parallelism": 4,
-    "memoryBytes": 16869146624,
-    "cgroup": {},
+    "memoryBytes": 18882662400,
+    "cgroup": {
+      "cpuMax": "400000 100000",
+      "memoryMax": "17179869184"
+    },
     "locale": "en-US",
     "timezone": "UTC",
     "rendererMemoryGuard": {
       "limitMb": 2048,
       "scope": "owned process tree RSS",
-      "pollMs": 100,
+      "pollMs": 1000,
       "availability": "available",
-      "discovery": "proc thread children"
+      "discovery": "proc process table"
     },
-    "chromium": "153.0.8010.12"
+    "chromium": "156.0.8078.79"
   },
   "runs": [
     {
       "project": "Dicklesworthstone/frankenmermaid",
-      "version": "0.5.0",
+      "version": "0.7.0",
       "format": "svg",
       "run": 1,
       "boundary": "Chromium public SVG API",
       "boundaryKind": "persistent-api",
       "attempted": 1342,
-      "completed": 1181,
-      "failed": 161,
+      "completed": 1183,
+      "failed": 159,
       "timeouts": 0,
-      "totalMs": 1334.100000000355,
-      "invalid": 161,
+      "totalMs": 1032.8000003099442,
+      "invalid": 159,
       "invalidReasons": {
         "fallback render": 157,
-        "draws nothing": 4
+        "draws nothing": 2
       },
       "errorReasons": {},
       "failures": {
         "invalid: fallback render": "103-126,221-224,251-252,271-272,275-280,283-284,299-306,309-330,333-340,343-346,349-356,445-446,449-450,889-895,912-925,928-933,936-937,1094-1119,1130-1131,1222-1223,1318-1319,1322-1323",
-        "invalid: draws nothing": "415-416,1330-1331"
+        "invalid: draws nothing": "1330-1331"
       },
       "strictXmlInvalid": 0,
       "strictXmlReasons": {},
@@ -3033,8 +3036,6 @@
         "docs/syntax/block.md:714": "fallback render: source header shown: block",
         "docs/syntax/block.md:723": "fallback render: source header shown: block",
         "docs/syntax/block.md:730": "fallback render: source header shown: block",
-        "docs/syntax/classDiagram.md:855": "draws nothing",
-        "docs/syntax/classDiagram.md:860": "draws nothing",
         "docs/syntax/cynefin.md:102": "fallback render: source header shown: cynefin-beta",
         "docs/syntax/cynefin.md:125": "fallback render: source header shown: cynefin-beta",
         "docs/syntax/cynefin.md:198": "fallback render: source header shown: cynefin-beta",
@@ -3108,25 +3109,25 @@
     },
     {
       "project": "Dicklesworthstone/frankenmermaid",
-      "version": "0.5.0",
+      "version": "0.7.0",
       "format": "svg",
       "run": 2,
       "boundary": "Chromium public SVG API",
       "boundaryKind": "persistent-api",
       "attempted": 1342,
-      "completed": 1181,
-      "failed": 161,
+      "completed": 1183,
+      "failed": 159,
       "timeouts": 0,
-      "totalMs": 1211.000000000553,
-      "invalid": 161,
+      "totalMs": 1060.2000001519918,
+      "invalid": 159,
       "invalidReasons": {
         "fallback render": 157,
-        "draws nothing": 4
+        "draws nothing": 2
       },
       "errorReasons": {},
       "failures": {
         "invalid: fallback render": "103-126,221-224,251-252,271-272,275-280,283-284,299-306,309-330,333-340,343-346,349-356,445-446,449-450,889-895,912-925,928-933,936-937,1094-1119,1130-1131,1222-1223,1318-1319,1322-1323",
-        "invalid: draws nothing": "415-416,1330-1331"
+        "invalid: draws nothing": "1330-1331"
       },
       "strictXmlInvalid": 0,
       "strictXmlReasons": {},
@@ -3221,8 +3222,6 @@
         "docs/syntax/block.md:714": "fallback render: source header shown: block",
         "docs/syntax/block.md:723": "fallback render: source header shown: block",
         "docs/syntax/block.md:730": "fallback render: source header shown: block",
-        "docs/syntax/classDiagram.md:855": "draws nothing",
-        "docs/syntax/classDiagram.md:860": "draws nothing",
         "docs/syntax/cynefin.md:102": "fallback render: source header shown: cynefin-beta",
         "docs/syntax/cynefin.md:125": "fallback render: source header shown: cynefin-beta",
         "docs/syntax/cynefin.md:198": "fallback render: source header shown: cynefin-beta",
@@ -3296,25 +3295,25 @@
     },
     {
       "project": "Dicklesworthstone/frankenmermaid",
-      "version": "0.5.0",
+      "version": "0.7.0",
       "format": "svg",
       "run": 3,
       "boundary": "Chromium public SVG API",
       "boundaryKind": "persistent-api",
       "attempted": 1342,
-      "completed": 1181,
-      "failed": 161,
+      "completed": 1183,
+      "failed": 159,
       "timeouts": 0,
-      "totalMs": 1220.8999999999069,
-      "invalid": 161,
+      "totalMs": 986.8999999985099,
+      "invalid": 159,
       "invalidReasons": {
         "fallback render": 157,
-        "draws nothing": 4
+        "draws nothing": 2
       },
       "errorReasons": {},
       "failures": {
         "invalid: fallback render": "103-126,221-224,251-252,271-272,275-280,283-284,299-306,309-330,333-340,343-346,349-356,445-446,449-450,889-895,912-925,928-933,936-937,1094-1119,1130-1131,1222-1223,1318-1319,1322-1323",
-        "invalid: draws nothing": "415-416,1330-1331"
+        "invalid: draws nothing": "1330-1331"
       },
       "strictXmlInvalid": 0,
       "strictXmlReasons": {},
@@ -3409,8 +3408,6 @@
         "docs/syntax/block.md:714": "fallback render: source header shown: block",
         "docs/syntax/block.md:723": "fallback render: source header shown: block",
         "docs/syntax/block.md:730": "fallback render: source header shown: block",
-        "docs/syntax/classDiagram.md:855": "draws nothing",
-        "docs/syntax/classDiagram.md:860": "draws nothing",
         "docs/syntax/cynefin.md:102": "fallback render: source header shown: cynefin-beta",
         "docs/syntax/cynefin.md:125": "fallback render: source header shown: cynefin-beta",
         "docs/syntax/cynefin.md:198": "fallback render: source header shown: cynefin-beta",
@@ -3484,26 +3481,29 @@
     },
     {
       "project": "Dicklesworthstone/frankenmermaid",
-      "version": "0.5.0",
+      "version": "0.7.0",
       "format": "png",
       "run": 1,
       "boundary": "Chromium SVG API + canvas PNG conversion",
       "boundaryKind": "persistent-api",
       "pngPath": "trident-conversion",
       "attempted": 1342,
-      "completed": 1181,
-      "failed": 161,
+      "completed": 1179,
+      "failed": 163,
       "timeouts": 0,
-      "totalMs": 16155.700000000623,
-      "invalid": 161,
+      "totalMs": 15567.500000074506,
+      "invalid": 159,
       "invalidReasons": {
         "fallback render": 157,
-        "draws nothing": 4
+        "draws nothing": 2
       },
-      "errorReasons": {},
+      "errorReasons": {
+        "PNG conversion: PNG encoding failed": 4
+      },
       "failures": {
+        "error: PNG conversion: PNG encoding failed": "97-98,779-780",
         "invalid: fallback render": "103-126,221-224,251-252,271-272,275-280,283-284,299-306,309-330,333-340,343-346,349-356,445-446,449-450,889-895,912-925,928-933,936-937,1094-1119,1130-1131,1222-1223,1318-1319,1322-1323",
-        "invalid: draws nothing": "415-416,1330-1331"
+        "invalid: draws nothing": "1330-1331"
       },
       "strictXmlInvalid": 0,
       "strictXmlReasons": {},
@@ -3598,8 +3598,6 @@
         "docs/syntax/block.md:714": "fallback render: source header shown: block",
         "docs/syntax/block.md:723": "fallback render: source header shown: block",
         "docs/syntax/block.md:730": "fallback render: source header shown: block",
-        "docs/syntax/classDiagram.md:855": "draws nothing",
-        "docs/syntax/classDiagram.md:860": "draws nothing",
         "docs/syntax/cynefin.md:102": "fallback render: source header shown: cynefin-beta",
         "docs/syntax/cynefin.md:125": "fallback render: source header shown: cynefin-beta",
         "docs/syntax/cynefin.md:198": "fallback render: source header shown: cynefin-beta",
@@ -3673,26 +3671,29 @@
     },
     {
       "project": "Dicklesworthstone/frankenmermaid",
-      "version": "0.5.0",
+      "version": "0.7.0",
       "format": "png",
       "run": 2,
       "boundary": "Chromium SVG API + canvas PNG conversion",
       "boundaryKind": "persistent-api",
       "pngPath": "trident-conversion",
       "attempted": 1342,
-      "completed": 1181,
-      "failed": 161,
+      "completed": 1179,
+      "failed": 163,
       "timeouts": 0,
-      "totalMs": 17491.099999998987,
-      "invalid": 161,
+      "totalMs": 14571.900000035763,
+      "invalid": 159,
       "invalidReasons": {
         "fallback render": 157,
-        "draws nothing": 4
+        "draws nothing": 2
       },
-      "errorReasons": {},
+      "errorReasons": {
+        "PNG conversion: PNG encoding failed": 4
+      },
       "failures": {
+        "error: PNG conversion: PNG encoding failed": "97-98,779-780",
         "invalid: fallback render": "103-126,221-224,251-252,271-272,275-280,283-284,299-306,309-330,333-340,343-346,349-356,445-446,449-450,889-895,912-925,928-933,936-937,1094-1119,1130-1131,1222-1223,1318-1319,1322-1323",
-        "invalid: draws nothing": "415-416,1330-1331"
+        "invalid: draws nothing": "1330-1331"
       },
       "strictXmlInvalid": 0,
       "strictXmlReasons": {},
@@ -3787,8 +3788,6 @@
         "docs/syntax/block.md:714": "fallback render: source header shown: block",
         "docs/syntax/block.md:723": "fallback render: source header shown: block",
         "docs/syntax/block.md:730": "fallback render: source header shown: block",
-        "docs/syntax/classDiagram.md:855": "draws nothing",
-        "docs/syntax/classDiagram.md:860": "draws nothing",
         "docs/syntax/cynefin.md:102": "fallback render: source header shown: cynefin-beta",
         "docs/syntax/cynefin.md:125": "fallback render: source header shown: cynefin-beta",
         "docs/syntax/cynefin.md:198": "fallback render: source header shown: cynefin-beta",
@@ -3862,26 +3861,29 @@
     },
     {
       "project": "Dicklesworthstone/frankenmermaid",
-      "version": "0.5.0",
+      "version": "0.7.0",
       "format": "png",
       "run": 3,
       "boundary": "Chromium SVG API + canvas PNG conversion",
       "boundaryKind": "persistent-api",
       "pngPath": "trident-conversion",
       "attempted": 1342,
-      "completed": 1181,
-      "failed": 161,
+      "completed": 1179,
+      "failed": 163,
       "timeouts": 0,
-      "totalMs": 15793.800000000396,
-      "invalid": 161,
+      "totalMs": 14752.800000227988,
+      "invalid": 159,
       "invalidReasons": {
         "fallback render": 157,
-        "draws nothing": 4
+        "draws nothing": 2
       },
-      "errorReasons": {},
+      "errorReasons": {
+        "PNG conversion: PNG encoding failed": 4
+      },
       "failures": {
+        "error: PNG conversion: PNG encoding failed": "97-98,779-780",
         "invalid: fallback render": "103-126,221-224,251-252,271-272,275-280,283-284,299-306,309-330,333-340,343-346,349-356,445-446,449-450,889-895,912-925,928-933,936-937,1094-1119,1130-1131,1222-1223,1318-1319,1322-1323",
-        "invalid: draws nothing": "415-416,1330-1331"
+        "invalid: draws nothing": "1330-1331"
       },
       "strictXmlInvalid": 0,
       "strictXmlReasons": {},
@@ -3976,8 +3978,6 @@
         "docs/syntax/block.md:714": "fallback render: source header shown: block",
         "docs/syntax/block.md:723": "fallback render: source header shown: block",
         "docs/syntax/block.md:730": "fallback render: source header shown: block",
-        "docs/syntax/classDiagram.md:855": "draws nothing",
-        "docs/syntax/classDiagram.md:860": "draws nothing",
         "docs/syntax/cynefin.md:102": "fallback render: source header shown: cynefin-beta",
         "docs/syntax/cynefin.md:125": "fallback render: source header shown: cynefin-beta",
         "docs/syntax/cynefin.md:198": "fallback render: source header shown: cynefin-beta",
@@ -4060,7 +4060,7 @@
       "completed": 1306,
       "failed": 36,
       "timeouts": 0,
-      "totalMs": 318.30000000068685,
+      "totalMs": 238.19999998807907,
       "invalid": 0,
       "invalidReasons": {},
       "errorReasons": {
@@ -4085,7 +4085,7 @@
       "completed": 1306,
       "failed": 36,
       "timeouts": 0,
-      "totalMs": 266.89999999984866,
+      "totalMs": 237.3999999910593,
       "invalid": 0,
       "invalidReasons": {},
       "errorReasons": {
@@ -4110,7 +4110,7 @@
       "completed": 1306,
       "failed": 36,
       "timeouts": 0,
-      "totalMs": 287.4999999993015,
+      "totalMs": 221.99999993294477,
       "invalid": 0,
       "invalidReasons": {},
       "errorReasons": {
@@ -4136,7 +4136,7 @@
       "completed": 1306,
       "failed": 36,
       "timeouts": 0,
-      "totalMs": 7785.400000000198,
+      "totalMs": 6755.500000037253,
       "invalid": 0,
       "invalidReasons": {},
       "errorReasons": {
@@ -4162,7 +4162,7 @@
       "completed": 1306,
       "failed": 36,
       "timeouts": 0,
-      "totalMs": 8024.600000000035,
+      "totalMs": 6817.399999961257,
       "invalid": 0,
       "invalidReasons": {},
       "errorReasons": {
@@ -4188,7 +4188,7 @@
       "completed": 1306,
       "failed": 36,
       "timeouts": 0,
-      "totalMs": 7868.7999999997555,
+      "totalMs": 6898.399999842048,
       "invalid": 0,
       "invalidReasons": {},
       "errorReasons": {
@@ -4204,7 +4204,7 @@
     },
     {
       "project": "orestesgaolin/mermaid",
-      "version": "0.3.2",
+      "version": "0.5.0",
       "format": "svg",
       "run": 1,
       "boundary": "Chromium public SVG API",
@@ -4213,7 +4213,7 @@
       "completed": 1114,
       "failed": 228,
       "timeouts": 0,
-      "totalMs": 911.2999999992317,
+      "totalMs": 818.4000000283122,
       "invalid": 0,
       "invalidReasons": {},
       "errorReasons": {
@@ -4265,7 +4265,7 @@
     },
     {
       "project": "orestesgaolin/mermaid",
-      "version": "0.3.2",
+      "version": "0.5.0",
       "format": "svg",
       "run": 2,
       "boundary": "Chromium public SVG API",
@@ -4274,7 +4274,7 @@
       "completed": 1114,
       "failed": 228,
       "timeouts": 0,
-      "totalMs": 963.5999999986379,
+      "totalMs": 785.2000000327826,
       "invalid": 0,
       "invalidReasons": {},
       "errorReasons": {
@@ -4326,7 +4326,7 @@
     },
     {
       "project": "orestesgaolin/mermaid",
-      "version": "0.3.2",
+      "version": "0.5.0",
       "format": "svg",
       "run": 3,
       "boundary": "Chromium public SVG API",
@@ -4335,7 +4335,7 @@
       "completed": 1114,
       "failed": 228,
       "timeouts": 0,
-      "totalMs": 1031.5999999999185,
+      "totalMs": 833.0000000596046,
       "invalid": 0,
       "invalidReasons": {},
       "errorReasons": {
@@ -4387,7 +4387,7 @@
     },
     {
       "project": "orestesgaolin/mermaid",
-      "version": "0.3.2",
+      "version": "0.5.0",
       "format": "png",
       "run": 1,
       "boundary": "Chromium SVG API + canvas PNG conversion",
@@ -4397,7 +4397,7 @@
       "completed": 1114,
       "failed": 228,
       "timeouts": 0,
-      "totalMs": 7896.2999999997555,
+      "totalMs": 6779.399999938905,
       "invalid": 0,
       "invalidReasons": {},
       "errorReasons": {
@@ -4449,7 +4449,7 @@
     },
     {
       "project": "orestesgaolin/mermaid",
-      "version": "0.3.2",
+      "version": "0.5.0",
       "format": "png",
       "run": 2,
       "boundary": "Chromium SVG API + canvas PNG conversion",
@@ -4459,7 +4459,7 @@
       "completed": 1114,
       "failed": 228,
       "timeouts": 0,
-      "totalMs": 8124.300000000221,
+      "totalMs": 6681.29999999702,
       "invalid": 0,
       "invalidReasons": {},
       "errorReasons": {
@@ -4511,7 +4511,7 @@
     },
     {
       "project": "orestesgaolin/mermaid",
-      "version": "0.3.2",
+      "version": "0.5.0",
       "format": "png",
       "run": 3,
       "boundary": "Chromium SVG API + canvas PNG conversion",
@@ -4521,7 +4521,7 @@
       "completed": 1114,
       "failed": 228,
       "timeouts": 0,
-      "totalMs": 8089.799999999523,
+      "totalMs": 6830.700000032783,
       "invalid": 0,
       "invalidReasons": {},
       "errorReasons": {
@@ -4567,331 +4567,22 @@
         "error: Unsupported operation: please add source Node": "729-730",
         "error: MermaidParseException at line N: unrecognized statement \"weekend friday\"": "765-766",
         "error: MermaidParseException at line N: multiple roots are not allowed in a mindmap": "887-888"
-      },
-      "strictXmlInvalid": 0,
-      "strictXmlReasons": {}
-    },
-    {
-      "project": "adewale/agentic-mermaid",
-      "version": "0.5.6",
-      "format": "svg",
-      "run": 1,
-      "boundary": "Chromium public SVG API",
-      "boundaryKind": "persistent-api",
-      "attempted": 1342,
-      "completed": 1066,
-      "failed": 276,
-      "timeouts": 0,
-      "totalMs": 5878.799999999988,
-      "invalid": 0,
-      "invalidReasons": {},
-      "errorReasons": {
-        "Invalid flowchart statement \"g-->\": could not fully consume expected edge target; remaining input: \"\"": 2,
-        "Unrecognized Mermaid header: \"...\"": 2,
-        "No certified layout after N bounded attempts: default: member E: outside authored group section; group-header section: edge B->C segment N enters reserved band;": 2,
-        "Mermaid N.N.N family \"usecase\" is unsupported in Agentic Mermaid": 56,
-        "GANTT_BAD_DATE: Invalid calendar date \"weekdays\" for dateFormat \"YYYY-MM-DD\"": 2,
-        "GANTT_BAD_DATE: Invalid start date \"N\" for dateFormat \"YYYY-MM-DD\"": 2,
-        "Mermaid N.N.N family \"agentflow\" is unsupported in Agentic Mermaid": 24,
-        "Journey task \"Search for items\" has invalid score N. Expected a finite number from N through N": 2,
-        "Mermaid N.N.N family \"venn\" is unsupported in Agentic Mermaid": 20,
-        "Mermaid N.N.N family \"treeview\" is unsupported in Agentic Mermaid": 36,
-        "Mermaid N.N.N family \"wardley\" is unsupported in Agentic Mermaid": 46,
-        "Mermaid N.N.N family \"cynefin\" is unsupported in Agentic Mermaid": 10,
-        "Mermaid N.N.N family \"railroad\" is unsupported in Agentic Mermaid": 44,
-        "Raw Mermaid themeCSS is not allowed in default security mode because selectors can escape an imported SVG; use a declarative StyleSpec": 2,
-        "Mermaid N.N.N family \"swimlane\" is unsupported in Agentic Mermaid": 26
-      },
-      "failures": {
-        "error: Invalid flowchart statement \"g-->\": could not fully consume expected edge target; remaining input: \"\"": "11-12",
-        "error: Unrecognized Mermaid header: \"...\"": "41-42",
-        "error: No certified layout after N bounded attempts: default: member E: outside authored group section; group-header section: edge B->C segment N enters reserved band;": "67-68",
-        "error: Mermaid N.N.N family \"usecase\" is unsupported in Agentic Mermaid": "79-80,233-238,1190-1237",
-        "error: GANTT_BAD_DATE: Invalid calendar date \"weekdays\" for dateFormat \"YYYY-MM-DD\"": "81-82",
-        "error: GANTT_BAD_DATE: Invalid start date \"N\" for dateFormat \"YYYY-MM-DD\"": "97-98",
-        "error: Mermaid N.N.N family \"agentflow\" is unsupported in Agentic Mermaid": "103-126",
-        "error: Journey task \"Search for items\" has invalid score N. Expected a finite number from N through N": "163-164",
-        "error: Mermaid N.N.N family \"venn\" is unsupported in Agentic Mermaid": "243-246,1240-1255",
-        "error: Mermaid N.N.N family \"treeview\" is unsupported in Agentic Mermaid": "247-256,1148-1173",
-        "error: Mermaid N.N.N family \"wardley\" is unsupported in Agentic Mermaid": "257-264,1256-1293",
-        "error: Mermaid N.N.N family \"cynefin\" is unsupported in Agentic Mermaid": "265-268,445-450",
-        "error: Mermaid N.N.N family \"railroad\" is unsupported in Agentic Mermaid": "269-284,912-939",
-        "error: Raw Mermaid themeCSS is not allowed in default security mode because selectors can escape an imported SVG; use a declarative StyleSpec": "779-780",
-        "error: Mermaid N.N.N family \"swimlane\" is unsupported in Agentic Mermaid": "1094-1119"
-      },
-      "strictXmlInvalid": 0,
-      "strictXmlReasons": {}
-    },
-    {
-      "project": "adewale/agentic-mermaid",
-      "version": "0.5.6",
-      "format": "svg",
-      "run": 2,
-      "boundary": "Chromium public SVG API",
-      "boundaryKind": "persistent-api",
-      "attempted": 1342,
-      "completed": 1066,
-      "failed": 276,
-      "timeouts": 0,
-      "totalMs": 5045.7999999994645,
-      "invalid": 0,
-      "invalidReasons": {},
-      "errorReasons": {
-        "Invalid flowchart statement \"g-->\": could not fully consume expected edge target; remaining input: \"\"": 2,
-        "Unrecognized Mermaid header: \"...\"": 2,
-        "No certified layout after N bounded attempts: default: member E: outside authored group section; group-header section: edge B->C segment N enters reserved band;": 2,
-        "Mermaid N.N.N family \"usecase\" is unsupported in Agentic Mermaid": 56,
-        "GANTT_BAD_DATE: Invalid calendar date \"weekdays\" for dateFormat \"YYYY-MM-DD\"": 2,
-        "GANTT_BAD_DATE: Invalid start date \"N\" for dateFormat \"YYYY-MM-DD\"": 2,
-        "Mermaid N.N.N family \"agentflow\" is unsupported in Agentic Mermaid": 24,
-        "Journey task \"Search for items\" has invalid score N. Expected a finite number from N through N": 2,
-        "Mermaid N.N.N family \"venn\" is unsupported in Agentic Mermaid": 20,
-        "Mermaid N.N.N family \"treeview\" is unsupported in Agentic Mermaid": 36,
-        "Mermaid N.N.N family \"wardley\" is unsupported in Agentic Mermaid": 46,
-        "Mermaid N.N.N family \"cynefin\" is unsupported in Agentic Mermaid": 10,
-        "Mermaid N.N.N family \"railroad\" is unsupported in Agentic Mermaid": 44,
-        "Raw Mermaid themeCSS is not allowed in default security mode because selectors can escape an imported SVG; use a declarative StyleSpec": 2,
-        "Mermaid N.N.N family \"swimlane\" is unsupported in Agentic Mermaid": 26
-      },
-      "failures": {
-        "error: Invalid flowchart statement \"g-->\": could not fully consume expected edge target; remaining input: \"\"": "11-12",
-        "error: Unrecognized Mermaid header: \"...\"": "41-42",
-        "error: No certified layout after N bounded attempts: default: member E: outside authored group section; group-header section: edge B->C segment N enters reserved band;": "67-68",
-        "error: Mermaid N.N.N family \"usecase\" is unsupported in Agentic Mermaid": "79-80,233-238,1190-1237",
-        "error: GANTT_BAD_DATE: Invalid calendar date \"weekdays\" for dateFormat \"YYYY-MM-DD\"": "81-82",
-        "error: GANTT_BAD_DATE: Invalid start date \"N\" for dateFormat \"YYYY-MM-DD\"": "97-98",
-        "error: Mermaid N.N.N family \"agentflow\" is unsupported in Agentic Mermaid": "103-126",
-        "error: Journey task \"Search for items\" has invalid score N. Expected a finite number from N through N": "163-164",
-        "error: Mermaid N.N.N family \"venn\" is unsupported in Agentic Mermaid": "243-246,1240-1255",
-        "error: Mermaid N.N.N family \"treeview\" is unsupported in Agentic Mermaid": "247-256,1148-1173",
-        "error: Mermaid N.N.N family \"wardley\" is unsupported in Agentic Mermaid": "257-264,1256-1293",
-        "error: Mermaid N.N.N family \"cynefin\" is unsupported in Agentic Mermaid": "265-268,445-450",
-        "error: Mermaid N.N.N family \"railroad\" is unsupported in Agentic Mermaid": "269-284,912-939",
-        "error: Raw Mermaid themeCSS is not allowed in default security mode because selectors can escape an imported SVG; use a declarative StyleSpec": "779-780",
-        "error: Mermaid N.N.N family \"swimlane\" is unsupported in Agentic Mermaid": "1094-1119"
-      },
-      "strictXmlInvalid": 0,
-      "strictXmlReasons": {}
-    },
-    {
-      "project": "adewale/agentic-mermaid",
-      "version": "0.5.6",
-      "format": "svg",
-      "run": 3,
-      "boundary": "Chromium public SVG API",
-      "boundaryKind": "persistent-api",
-      "attempted": 1342,
-      "completed": 1066,
-      "failed": 276,
-      "timeouts": 0,
-      "totalMs": 5887.600000000384,
-      "invalid": 0,
-      "invalidReasons": {},
-      "errorReasons": {
-        "Invalid flowchart statement \"g-->\": could not fully consume expected edge target; remaining input: \"\"": 2,
-        "Unrecognized Mermaid header: \"...\"": 2,
-        "No certified layout after N bounded attempts: default: member E: outside authored group section; group-header section: edge B->C segment N enters reserved band;": 2,
-        "Mermaid N.N.N family \"usecase\" is unsupported in Agentic Mermaid": 56,
-        "GANTT_BAD_DATE: Invalid calendar date \"weekdays\" for dateFormat \"YYYY-MM-DD\"": 2,
-        "GANTT_BAD_DATE: Invalid start date \"N\" for dateFormat \"YYYY-MM-DD\"": 2,
-        "Mermaid N.N.N family \"agentflow\" is unsupported in Agentic Mermaid": 24,
-        "Journey task \"Search for items\" has invalid score N. Expected a finite number from N through N": 2,
-        "Mermaid N.N.N family \"venn\" is unsupported in Agentic Mermaid": 20,
-        "Mermaid N.N.N family \"treeview\" is unsupported in Agentic Mermaid": 36,
-        "Mermaid N.N.N family \"wardley\" is unsupported in Agentic Mermaid": 46,
-        "Mermaid N.N.N family \"cynefin\" is unsupported in Agentic Mermaid": 10,
-        "Mermaid N.N.N family \"railroad\" is unsupported in Agentic Mermaid": 44,
-        "Raw Mermaid themeCSS is not allowed in default security mode because selectors can escape an imported SVG; use a declarative StyleSpec": 2,
-        "Mermaid N.N.N family \"swimlane\" is unsupported in Agentic Mermaid": 26
-      },
-      "failures": {
-        "error: Invalid flowchart statement \"g-->\": could not fully consume expected edge target; remaining input: \"\"": "11-12",
-        "error: Unrecognized Mermaid header: \"...\"": "41-42",
-        "error: No certified layout after N bounded attempts: default: member E: outside authored group section; group-header section: edge B->C segment N enters reserved band;": "67-68",
-        "error: Mermaid N.N.N family \"usecase\" is unsupported in Agentic Mermaid": "79-80,233-238,1190-1237",
-        "error: GANTT_BAD_DATE: Invalid calendar date \"weekdays\" for dateFormat \"YYYY-MM-DD\"": "81-82",
-        "error: GANTT_BAD_DATE: Invalid start date \"N\" for dateFormat \"YYYY-MM-DD\"": "97-98",
-        "error: Mermaid N.N.N family \"agentflow\" is unsupported in Agentic Mermaid": "103-126",
-        "error: Journey task \"Search for items\" has invalid score N. Expected a finite number from N through N": "163-164",
-        "error: Mermaid N.N.N family \"venn\" is unsupported in Agentic Mermaid": "243-246,1240-1255",
-        "error: Mermaid N.N.N family \"treeview\" is unsupported in Agentic Mermaid": "247-256,1148-1173",
-        "error: Mermaid N.N.N family \"wardley\" is unsupported in Agentic Mermaid": "257-264,1256-1293",
-        "error: Mermaid N.N.N family \"cynefin\" is unsupported in Agentic Mermaid": "265-268,445-450",
-        "error: Mermaid N.N.N family \"railroad\" is unsupported in Agentic Mermaid": "269-284,912-939",
-        "error: Raw Mermaid themeCSS is not allowed in default security mode because selectors can escape an imported SVG; use a declarative StyleSpec": "779-780",
-        "error: Mermaid N.N.N family \"swimlane\" is unsupported in Agentic Mermaid": "1094-1119"
-      },
-      "strictXmlInvalid": 0,
-      "strictXmlReasons": {}
-    },
-    {
-      "project": "adewale/agentic-mermaid",
-      "version": "0.5.6",
-      "format": "png",
-      "run": 1,
-      "boundary": "Chromium SVG API + canvas PNG conversion",
-      "boundaryKind": "persistent-api",
-      "pngPath": "trident-conversion",
-      "attempted": 1342,
-      "completed": 1066,
-      "failed": 276,
-      "timeouts": 0,
-      "totalMs": 13365.799999999464,
-      "invalid": 0,
-      "invalidReasons": {},
-      "errorReasons": {
-        "Invalid flowchart statement \"g-->\": could not fully consume expected edge target; remaining input: \"\"": 2,
-        "Unrecognized Mermaid header: \"...\"": 2,
-        "No certified layout after N bounded attempts: default: member E: outside authored group section; group-header section: edge B->C segment N enters reserved band;": 2,
-        "Mermaid N.N.N family \"usecase\" is unsupported in Agentic Mermaid": 56,
-        "GANTT_BAD_DATE: Invalid calendar date \"weekdays\" for dateFormat \"YYYY-MM-DD\"": 2,
-        "GANTT_BAD_DATE: Invalid start date \"N\" for dateFormat \"YYYY-MM-DD\"": 2,
-        "Mermaid N.N.N family \"agentflow\" is unsupported in Agentic Mermaid": 24,
-        "Journey task \"Search for items\" has invalid score N. Expected a finite number from N through N": 2,
-        "Mermaid N.N.N family \"venn\" is unsupported in Agentic Mermaid": 20,
-        "Mermaid N.N.N family \"treeview\" is unsupported in Agentic Mermaid": 36,
-        "Mermaid N.N.N family \"wardley\" is unsupported in Agentic Mermaid": 46,
-        "Mermaid N.N.N family \"cynefin\" is unsupported in Agentic Mermaid": 10,
-        "Mermaid N.N.N family \"railroad\" is unsupported in Agentic Mermaid": 44,
-        "Raw Mermaid themeCSS is not allowed in default security mode because selectors can escape an imported SVG; use a declarative StyleSpec": 2,
-        "Mermaid N.N.N family \"swimlane\" is unsupported in Agentic Mermaid": 26
-      },
-      "failures": {
-        "error: Invalid flowchart statement \"g-->\": could not fully consume expected edge target; remaining input: \"\"": "11-12",
-        "error: Unrecognized Mermaid header: \"...\"": "41-42",
-        "error: No certified layout after N bounded attempts: default: member E: outside authored group section; group-header section: edge B->C segment N enters reserved band;": "67-68",
-        "error: Mermaid N.N.N family \"usecase\" is unsupported in Agentic Mermaid": "79-80,233-238,1190-1237",
-        "error: GANTT_BAD_DATE: Invalid calendar date \"weekdays\" for dateFormat \"YYYY-MM-DD\"": "81-82",
-        "error: GANTT_BAD_DATE: Invalid start date \"N\" for dateFormat \"YYYY-MM-DD\"": "97-98",
-        "error: Mermaid N.N.N family \"agentflow\" is unsupported in Agentic Mermaid": "103-126",
-        "error: Journey task \"Search for items\" has invalid score N. Expected a finite number from N through N": "163-164",
-        "error: Mermaid N.N.N family \"venn\" is unsupported in Agentic Mermaid": "243-246,1240-1255",
-        "error: Mermaid N.N.N family \"treeview\" is unsupported in Agentic Mermaid": "247-256,1148-1173",
-        "error: Mermaid N.N.N family \"wardley\" is unsupported in Agentic Mermaid": "257-264,1256-1293",
-        "error: Mermaid N.N.N family \"cynefin\" is unsupported in Agentic Mermaid": "265-268,445-450",
-        "error: Mermaid N.N.N family \"railroad\" is unsupported in Agentic Mermaid": "269-284,912-939",
-        "error: Raw Mermaid themeCSS is not allowed in default security mode because selectors can escape an imported SVG; use a declarative StyleSpec": "779-780",
-        "error: Mermaid N.N.N family \"swimlane\" is unsupported in Agentic Mermaid": "1094-1119"
-      },
-      "strictXmlInvalid": 0,
-      "strictXmlReasons": {}
-    },
-    {
-      "project": "adewale/agentic-mermaid",
-      "version": "0.5.6",
-      "format": "png",
-      "run": 2,
-      "boundary": "Chromium SVG API + canvas PNG conversion",
-      "boundaryKind": "persistent-api",
-      "pngPath": "trident-conversion",
-      "attempted": 1342,
-      "completed": 1066,
-      "failed": 276,
-      "timeouts": 0,
-      "totalMs": 13181.599999999919,
-      "invalid": 0,
-      "invalidReasons": {},
-      "errorReasons": {
-        "Invalid flowchart statement \"g-->\": could not fully consume expected edge target; remaining input: \"\"": 2,
-        "Unrecognized Mermaid header: \"...\"": 2,
-        "No certified layout after N bounded attempts: default: member E: outside authored group section; group-header section: edge B->C segment N enters reserved band;": 2,
-        "Mermaid N.N.N family \"usecase\" is unsupported in Agentic Mermaid": 56,
-        "GANTT_BAD_DATE: Invalid calendar date \"weekdays\" for dateFormat \"YYYY-MM-DD\"": 2,
-        "GANTT_BAD_DATE: Invalid start date \"N\" for dateFormat \"YYYY-MM-DD\"": 2,
-        "Mermaid N.N.N family \"agentflow\" is unsupported in Agentic Mermaid": 24,
-        "Journey task \"Search for items\" has invalid score N. Expected a finite number from N through N": 2,
-        "Mermaid N.N.N family \"venn\" is unsupported in Agentic Mermaid": 20,
-        "Mermaid N.N.N family \"treeview\" is unsupported in Agentic Mermaid": 36,
-        "Mermaid N.N.N family \"wardley\" is unsupported in Agentic Mermaid": 46,
-        "Mermaid N.N.N family \"cynefin\" is unsupported in Agentic Mermaid": 10,
-        "Mermaid N.N.N family \"railroad\" is unsupported in Agentic Mermaid": 44,
-        "Raw Mermaid themeCSS is not allowed in default security mode because selectors can escape an imported SVG; use a declarative StyleSpec": 2,
-        "Mermaid N.N.N family \"swimlane\" is unsupported in Agentic Mermaid": 26
-      },
-      "failures": {
-        "error: Invalid flowchart statement \"g-->\": could not fully consume expected edge target; remaining input: \"\"": "11-12",
-        "error: Unrecognized Mermaid header: \"...\"": "41-42",
-        "error: No certified layout after N bounded attempts: default: member E: outside authored group section; group-header section: edge B->C segment N enters reserved band;": "67-68",
-        "error: Mermaid N.N.N family \"usecase\" is unsupported in Agentic Mermaid": "79-80,233-238,1190-1237",
-        "error: GANTT_BAD_DATE: Invalid calendar date \"weekdays\" for dateFormat \"YYYY-MM-DD\"": "81-82",
-        "error: GANTT_BAD_DATE: Invalid start date \"N\" for dateFormat \"YYYY-MM-DD\"": "97-98",
-        "error: Mermaid N.N.N family \"agentflow\" is unsupported in Agentic Mermaid": "103-126",
-        "error: Journey task \"Search for items\" has invalid score N. Expected a finite number from N through N": "163-164",
-        "error: Mermaid N.N.N family \"venn\" is unsupported in Agentic Mermaid": "243-246,1240-1255",
-        "error: Mermaid N.N.N family \"treeview\" is unsupported in Agentic Mermaid": "247-256,1148-1173",
-        "error: Mermaid N.N.N family \"wardley\" is unsupported in Agentic Mermaid": "257-264,1256-1293",
-        "error: Mermaid N.N.N family \"cynefin\" is unsupported in Agentic Mermaid": "265-268,445-450",
-        "error: Mermaid N.N.N family \"railroad\" is unsupported in Agentic Mermaid": "269-284,912-939",
-        "error: Raw Mermaid themeCSS is not allowed in default security mode because selectors can escape an imported SVG; use a declarative StyleSpec": "779-780",
-        "error: Mermaid N.N.N family \"swimlane\" is unsupported in Agentic Mermaid": "1094-1119"
-      },
-      "strictXmlInvalid": 0,
-      "strictXmlReasons": {}
-    },
-    {
-      "project": "adewale/agentic-mermaid",
-      "version": "0.5.6",
-      "format": "png",
-      "run": 3,
-      "boundary": "Chromium SVG API + canvas PNG conversion",
-      "boundaryKind": "persistent-api",
-      "pngPath": "trident-conversion",
-      "attempted": 1342,
-      "completed": 1066,
-      "failed": 276,
-      "timeouts": 0,
-      "totalMs": 13815.999999999884,
-      "invalid": 0,
-      "invalidReasons": {},
-      "errorReasons": {
-        "Invalid flowchart statement \"g-->\": could not fully consume expected edge target; remaining input: \"\"": 2,
-        "Unrecognized Mermaid header: \"...\"": 2,
-        "No certified layout after N bounded attempts: default: member E: outside authored group section; group-header section: edge B->C segment N enters reserved band;": 2,
-        "Mermaid N.N.N family \"usecase\" is unsupported in Agentic Mermaid": 56,
-        "GANTT_BAD_DATE: Invalid calendar date \"weekdays\" for dateFormat \"YYYY-MM-DD\"": 2,
-        "GANTT_BAD_DATE: Invalid start date \"N\" for dateFormat \"YYYY-MM-DD\"": 2,
-        "Mermaid N.N.N family \"agentflow\" is unsupported in Agentic Mermaid": 24,
-        "Journey task \"Search for items\" has invalid score N. Expected a finite number from N through N": 2,
-        "Mermaid N.N.N family \"venn\" is unsupported in Agentic Mermaid": 20,
-        "Mermaid N.N.N family \"treeview\" is unsupported in Agentic Mermaid": 36,
-        "Mermaid N.N.N family \"wardley\" is unsupported in Agentic Mermaid": 46,
-        "Mermaid N.N.N family \"cynefin\" is unsupported in Agentic Mermaid": 10,
-        "Mermaid N.N.N family \"railroad\" is unsupported in Agentic Mermaid": 44,
-        "Raw Mermaid themeCSS is not allowed in default security mode because selectors can escape an imported SVG; use a declarative StyleSpec": 2,
-        "Mermaid N.N.N family \"swimlane\" is unsupported in Agentic Mermaid": 26
-      },
-      "failures": {
-        "error: Invalid flowchart statement \"g-->\": could not fully consume expected edge target; remaining input: \"\"": "11-12",
-        "error: Unrecognized Mermaid header: \"...\"": "41-42",
-        "error: No certified layout after N bounded attempts: default: member E: outside authored group section; group-header section: edge B->C segment N enters reserved band;": "67-68",
-        "error: Mermaid N.N.N family \"usecase\" is unsupported in Agentic Mermaid": "79-80,233-238,1190-1237",
-        "error: GANTT_BAD_DATE: Invalid calendar date \"weekdays\" for dateFormat \"YYYY-MM-DD\"": "81-82",
-        "error: GANTT_BAD_DATE: Invalid start date \"N\" for dateFormat \"YYYY-MM-DD\"": "97-98",
-        "error: Mermaid N.N.N family \"agentflow\" is unsupported in Agentic Mermaid": "103-126",
-        "error: Journey task \"Search for items\" has invalid score N. Expected a finite number from N through N": "163-164",
-        "error: Mermaid N.N.N family \"venn\" is unsupported in Agentic Mermaid": "243-246,1240-1255",
-        "error: Mermaid N.N.N family \"treeview\" is unsupported in Agentic Mermaid": "247-256,1148-1173",
-        "error: Mermaid N.N.N family \"wardley\" is unsupported in Agentic Mermaid": "257-264,1256-1293",
-        "error: Mermaid N.N.N family \"cynefin\" is unsupported in Agentic Mermaid": "265-268,445-450",
-        "error: Mermaid N.N.N family \"railroad\" is unsupported in Agentic Mermaid": "269-284,912-939",
-        "error: Raw Mermaid themeCSS is not allowed in default security mode because selectors can escape an imported SVG; use a declarative StyleSpec": "779-780",
-        "error: Mermaid N.N.N family \"swimlane\" is unsupported in Agentic Mermaid": "1094-1119"
       },
       "strictXmlInvalid": 0,
       "strictXmlReasons": {}
     },
     {
       "project": "dfadler/zombie-mermaid",
-      "version": "5.17.0",
+      "version": "5.18.0",
       "format": "svg",
       "run": 1,
       "boundary": "Chromium public SVG API",
       "boundaryKind": "persistent-api",
       "attempted": 1342,
-      "completed": 908,
-      "failed": 434,
+      "completed": 1120,
+      "failed": 222,
       "timeouts": 0,
-      "totalMs": 1959.5999999994528,
+      "totalMs": 1599.4000001475215,
       "invalid": 14,
       "invalidReasons": {
         "zero-size SVG": 14
@@ -4899,55 +4590,49 @@
       "errorReasons": {
         "Line N: Missing direction in header \"flowchart\". Expected e.g. \"graph TD\" or \"flowchart LR\" — one of: TD, TB, LR, BT, RL.": 2,
         "Line N: Invalid mermaid header: \"...\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\", \"clas": 2,
-        "Line N: Invalid mermaid header: \"usecase-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagra": 54,
         "Line N: Invalid mermaid header: \"agentflow-beta TB\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceD": 20,
         "Line N: Invalid mermaid header: \"agentflow-beta LR\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceD": 4,
-        "Line N: Invalid mermaid header: \"ishikawa-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": 6,
-        "Line N: Invalid mermaid header: \"block-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\"": 4,
-        "Line N: Invalid mermaid header: \"treemap-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagra": 20,
-        "Line N: Invalid mermaid header: \"eventmodeling\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": 30,
         "Line N: Invalid mermaid header: \"venn-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\",": 20,
         "Line N: Invalid mermaid header: \"treeView-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": 30,
         "Line N: Invalid mermaid header: \"treeView-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiag": 6,
-        "Line N: Invalid mermaid header: \"wardley-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagra": 46,
         "Line N: Invalid mermaid header: \"cynefin-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagra": 10,
         "Line N: Invalid mermaid header: \"railroad-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": 6,
         "Line N: Invalid mermaid header: \"railroad-ebnf-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequence": 22,
         "Line N: Invalid mermaid header: \"railroad-abnf-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequence": 8,
         "Line N: Invalid mermaid header: \"railroad-peg-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceD": 8,
-        "Line N: Invalid mermaid header: \"block\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\", \"cl": 60,
         "Line N: Invalid mermaid header: \"swimlane-beta LR\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDi": 22,
         "Line N: Invalid mermaid header: \"swimlane-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": 2,
         "Line N: Invalid mermaid header: \"swimlane-beta TB\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDi": 2,
-        "Line N: Invalid mermaid header: \"usecase-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": 2,
+        "Line N: Invalid label after 'Formatted'": 2,
+        "Line N: 'opens' is not declared": 2,
+        "Line N: 'classDef' is a keyword, not a name": 2,
+        "Line N: 'pays' is not declared": 2,
+        "Line N: Invalid label after 'Reset'": 2,
         "Line N: Malformed xychart-beta \"line\" directive: \"line \"avg\" [N.N, N.N, N.N, N.N, N.N, N.N]\". Expected: line [N, N, N] — a comma-separated numeric arra": 2,
         "Line N: Invalid mermaid header: \"zenuml\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\", \"c": 32
       },
       "failures": {
         "error: Line N: Missing direction in header \"flowchart\". Expected e.g. \"graph TD\" or \"flowchart LR\" — one of: TD, TB, LR, BT, RL.": "35-36",
         "error: Line N: Invalid mermaid header: \"...\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\", \"clas": "41-42",
-        "error: Line N: Invalid mermaid header: \"usecase-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagra": "79-80,233-238,1190-1229,1232-1237",
         "error: Line N: Invalid mermaid header: \"agentflow-beta TB\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceD": "103-108,111-118,121-126",
         "error: Line N: Invalid mermaid header: \"agentflow-beta LR\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceD": "109-110,119-120",
-        "error: Line N: Invalid mermaid header: \"ishikawa-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": "139-142,851-852",
-        "error: Line N: Invalid mermaid header: \"block-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\"": "225-228",
-        "error: Line N: Invalid mermaid header: \"treemap-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagra": "229-232,1174-1189",
-        "error: Line N: Invalid mermaid header: \"eventmodeling\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": "239-242,501-526",
         "error: Line N: Invalid mermaid header: \"venn-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\",": "243-246,1240-1255",
         "error: Line N: Invalid mermaid header: \"treeView-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": "247-252,255-256,1148-1159,1162-1171",
         "error: Line N: Invalid mermaid header: \"treeView-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiag": "253-254,1160-1161,1172-1173",
-        "error: Line N: Invalid mermaid header: \"wardley-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagra": "257-264,1256-1293",
         "error: Line N: Invalid mermaid header: \"cynefin-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagra": "265-268,445-450",
         "error: Line N: Invalid mermaid header: \"railroad-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": "269-272,938-939",
         "error: Line N: Invalid mermaid header: \"railroad-ebnf-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequence": "273-276,912-929",
         "error: Line N: Invalid mermaid header: \"railroad-abnf-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequence": "277-280,930-933",
         "error: Line N: Invalid mermaid header: \"railroad-peg-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceD": "281-284,934-937",
-        "error: Line N: Invalid mermaid header: \"block\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\", \"cl": "297-356",
         "invalid: zero-size SVG": "415-416,459-462,481-486,491-492",
         "error: Line N: Invalid mermaid header: \"swimlane-beta LR\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDi": "1094-1099,1102-1113,1116-1119",
         "error: Line N: Invalid mermaid header: \"swimlane-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": "1100-1101",
         "error: Line N: Invalid mermaid header: \"swimlane-beta TB\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDi": "1114-1115",
-        "error: Line N: Invalid mermaid header: \"usecase-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": "1230-1231",
+        "error: Line N: Invalid label after 'Formatted'": "1204-1205",
+        "error: Line N: 'opens' is not declared": "1218-1219",
+        "error: Line N: 'classDef' is a keyword, not a name": "1224-1225",
+        "error: Line N: 'pays' is not declared": "1234-1235",
+        "error: Line N: Invalid label after 'Reset'": "1236-1237",
         "error: Line N: Malformed xychart-beta \"line\" directive: \"line \"avg\" [N.N, N.N, N.N, N.N, N.N, N.N]\". Expected: line [N, N, N] — a comma-separated numeric arra": "1296-1297",
         "error: Line N: Invalid mermaid header: \"zenuml\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\", \"c": "1310-1341"
       },
@@ -4972,16 +4657,16 @@
     },
     {
       "project": "dfadler/zombie-mermaid",
-      "version": "5.17.0",
+      "version": "5.18.0",
       "format": "svg",
       "run": 2,
       "boundary": "Chromium public SVG API",
       "boundaryKind": "persistent-api",
       "attempted": 1342,
-      "completed": 908,
-      "failed": 434,
+      "completed": 1120,
+      "failed": 222,
       "timeouts": 0,
-      "totalMs": 1876.2999999994063,
+      "totalMs": 1803.899999909103,
       "invalid": 14,
       "invalidReasons": {
         "zero-size SVG": 14
@@ -4989,55 +4674,49 @@
       "errorReasons": {
         "Line N: Missing direction in header \"flowchart\". Expected e.g. \"graph TD\" or \"flowchart LR\" — one of: TD, TB, LR, BT, RL.": 2,
         "Line N: Invalid mermaid header: \"...\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\", \"clas": 2,
-        "Line N: Invalid mermaid header: \"usecase-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagra": 54,
         "Line N: Invalid mermaid header: \"agentflow-beta TB\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceD": 20,
         "Line N: Invalid mermaid header: \"agentflow-beta LR\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceD": 4,
-        "Line N: Invalid mermaid header: \"ishikawa-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": 6,
-        "Line N: Invalid mermaid header: \"block-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\"": 4,
-        "Line N: Invalid mermaid header: \"treemap-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagra": 20,
-        "Line N: Invalid mermaid header: \"eventmodeling\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": 30,
         "Line N: Invalid mermaid header: \"venn-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\",": 20,
         "Line N: Invalid mermaid header: \"treeView-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": 30,
         "Line N: Invalid mermaid header: \"treeView-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiag": 6,
-        "Line N: Invalid mermaid header: \"wardley-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagra": 46,
         "Line N: Invalid mermaid header: \"cynefin-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagra": 10,
         "Line N: Invalid mermaid header: \"railroad-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": 6,
         "Line N: Invalid mermaid header: \"railroad-ebnf-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequence": 22,
         "Line N: Invalid mermaid header: \"railroad-abnf-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequence": 8,
         "Line N: Invalid mermaid header: \"railroad-peg-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceD": 8,
-        "Line N: Invalid mermaid header: \"block\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\", \"cl": 60,
         "Line N: Invalid mermaid header: \"swimlane-beta LR\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDi": 22,
         "Line N: Invalid mermaid header: \"swimlane-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": 2,
         "Line N: Invalid mermaid header: \"swimlane-beta TB\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDi": 2,
-        "Line N: Invalid mermaid header: \"usecase-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": 2,
+        "Line N: Invalid label after 'Formatted'": 2,
+        "Line N: 'opens' is not declared": 2,
+        "Line N: 'classDef' is a keyword, not a name": 2,
+        "Line N: 'pays' is not declared": 2,
+        "Line N: Invalid label after 'Reset'": 2,
         "Line N: Malformed xychart-beta \"line\" directive: \"line \"avg\" [N.N, N.N, N.N, N.N, N.N, N.N]\". Expected: line [N, N, N] — a comma-separated numeric arra": 2,
         "Line N: Invalid mermaid header: \"zenuml\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\", \"c": 32
       },
       "failures": {
         "error: Line N: Missing direction in header \"flowchart\". Expected e.g. \"graph TD\" or \"flowchart LR\" — one of: TD, TB, LR, BT, RL.": "35-36",
         "error: Line N: Invalid mermaid header: \"...\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\", \"clas": "41-42",
-        "error: Line N: Invalid mermaid header: \"usecase-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagra": "79-80,233-238,1190-1229,1232-1237",
         "error: Line N: Invalid mermaid header: \"agentflow-beta TB\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceD": "103-108,111-118,121-126",
         "error: Line N: Invalid mermaid header: \"agentflow-beta LR\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceD": "109-110,119-120",
-        "error: Line N: Invalid mermaid header: \"ishikawa-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": "139-142,851-852",
-        "error: Line N: Invalid mermaid header: \"block-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\"": "225-228",
-        "error: Line N: Invalid mermaid header: \"treemap-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagra": "229-232,1174-1189",
-        "error: Line N: Invalid mermaid header: \"eventmodeling\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": "239-242,501-526",
         "error: Line N: Invalid mermaid header: \"venn-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\",": "243-246,1240-1255",
         "error: Line N: Invalid mermaid header: \"treeView-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": "247-252,255-256,1148-1159,1162-1171",
         "error: Line N: Invalid mermaid header: \"treeView-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiag": "253-254,1160-1161,1172-1173",
-        "error: Line N: Invalid mermaid header: \"wardley-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagra": "257-264,1256-1293",
         "error: Line N: Invalid mermaid header: \"cynefin-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagra": "265-268,445-450",
         "error: Line N: Invalid mermaid header: \"railroad-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": "269-272,938-939",
         "error: Line N: Invalid mermaid header: \"railroad-ebnf-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequence": "273-276,912-929",
         "error: Line N: Invalid mermaid header: \"railroad-abnf-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequence": "277-280,930-933",
         "error: Line N: Invalid mermaid header: \"railroad-peg-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceD": "281-284,934-937",
-        "error: Line N: Invalid mermaid header: \"block\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\", \"cl": "297-356",
         "invalid: zero-size SVG": "415-416,459-462,481-486,491-492",
         "error: Line N: Invalid mermaid header: \"swimlane-beta LR\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDi": "1094-1099,1102-1113,1116-1119",
         "error: Line N: Invalid mermaid header: \"swimlane-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": "1100-1101",
         "error: Line N: Invalid mermaid header: \"swimlane-beta TB\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDi": "1114-1115",
-        "error: Line N: Invalid mermaid header: \"usecase-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": "1230-1231",
+        "error: Line N: Invalid label after 'Formatted'": "1204-1205",
+        "error: Line N: 'opens' is not declared": "1218-1219",
+        "error: Line N: 'classDef' is a keyword, not a name": "1224-1225",
+        "error: Line N: 'pays' is not declared": "1234-1235",
+        "error: Line N: Invalid label after 'Reset'": "1236-1237",
         "error: Line N: Malformed xychart-beta \"line\" directive: \"line \"avg\" [N.N, N.N, N.N, N.N, N.N, N.N]\". Expected: line [N, N, N] — a comma-separated numeric arra": "1296-1297",
         "error: Line N: Invalid mermaid header: \"zenuml\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\", \"c": "1310-1341"
       },
@@ -5062,16 +4741,16 @@
     },
     {
       "project": "dfadler/zombie-mermaid",
-      "version": "5.17.0",
+      "version": "5.18.0",
       "format": "svg",
       "run": 3,
       "boundary": "Chromium public SVG API",
       "boundaryKind": "persistent-api",
       "attempted": 1342,
-      "completed": 908,
-      "failed": 434,
+      "completed": 1120,
+      "failed": 222,
       "timeouts": 0,
-      "totalMs": 1971.1000000014901,
+      "totalMs": 1677.599999986589,
       "invalid": 14,
       "invalidReasons": {
         "zero-size SVG": 14
@@ -5079,55 +4758,49 @@
       "errorReasons": {
         "Line N: Missing direction in header \"flowchart\". Expected e.g. \"graph TD\" or \"flowchart LR\" — one of: TD, TB, LR, BT, RL.": 2,
         "Line N: Invalid mermaid header: \"...\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\", \"clas": 2,
-        "Line N: Invalid mermaid header: \"usecase-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagra": 54,
         "Line N: Invalid mermaid header: \"agentflow-beta TB\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceD": 20,
         "Line N: Invalid mermaid header: \"agentflow-beta LR\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceD": 4,
-        "Line N: Invalid mermaid header: \"ishikawa-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": 6,
-        "Line N: Invalid mermaid header: \"block-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\"": 4,
-        "Line N: Invalid mermaid header: \"treemap-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagra": 20,
-        "Line N: Invalid mermaid header: \"eventmodeling\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": 30,
         "Line N: Invalid mermaid header: \"venn-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\",": 20,
         "Line N: Invalid mermaid header: \"treeView-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": 30,
         "Line N: Invalid mermaid header: \"treeView-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiag": 6,
-        "Line N: Invalid mermaid header: \"wardley-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagra": 46,
         "Line N: Invalid mermaid header: \"cynefin-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagra": 10,
         "Line N: Invalid mermaid header: \"railroad-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": 6,
         "Line N: Invalid mermaid header: \"railroad-ebnf-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequence": 22,
         "Line N: Invalid mermaid header: \"railroad-abnf-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequence": 8,
         "Line N: Invalid mermaid header: \"railroad-peg-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceD": 8,
-        "Line N: Invalid mermaid header: \"block\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\", \"cl": 60,
         "Line N: Invalid mermaid header: \"swimlane-beta LR\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDi": 22,
         "Line N: Invalid mermaid header: \"swimlane-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": 2,
         "Line N: Invalid mermaid header: \"swimlane-beta TB\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDi": 2,
-        "Line N: Invalid mermaid header: \"usecase-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": 2,
+        "Line N: Invalid label after 'Formatted'": 2,
+        "Line N: 'opens' is not declared": 2,
+        "Line N: 'classDef' is a keyword, not a name": 2,
+        "Line N: 'pays' is not declared": 2,
+        "Line N: Invalid label after 'Reset'": 2,
         "Line N: Malformed xychart-beta \"line\" directive: \"line \"avg\" [N.N, N.N, N.N, N.N, N.N, N.N]\". Expected: line [N, N, N] — a comma-separated numeric arra": 2,
         "Line N: Invalid mermaid header: \"zenuml\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\", \"c": 32
       },
       "failures": {
         "error: Line N: Missing direction in header \"flowchart\". Expected e.g. \"graph TD\" or \"flowchart LR\" — one of: TD, TB, LR, BT, RL.": "35-36",
         "error: Line N: Invalid mermaid header: \"...\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\", \"clas": "41-42",
-        "error: Line N: Invalid mermaid header: \"usecase-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagra": "79-80,233-238,1190-1229,1232-1237",
         "error: Line N: Invalid mermaid header: \"agentflow-beta TB\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceD": "103-108,111-118,121-126",
         "error: Line N: Invalid mermaid header: \"agentflow-beta LR\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceD": "109-110,119-120",
-        "error: Line N: Invalid mermaid header: \"ishikawa-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": "139-142,851-852",
-        "error: Line N: Invalid mermaid header: \"block-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\"": "225-228",
-        "error: Line N: Invalid mermaid header: \"treemap-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagra": "229-232,1174-1189",
-        "error: Line N: Invalid mermaid header: \"eventmodeling\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": "239-242,501-526",
         "error: Line N: Invalid mermaid header: \"venn-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\",": "243-246,1240-1255",
         "error: Line N: Invalid mermaid header: \"treeView-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": "247-252,255-256,1148-1159,1162-1171",
         "error: Line N: Invalid mermaid header: \"treeView-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiag": "253-254,1160-1161,1172-1173",
-        "error: Line N: Invalid mermaid header: \"wardley-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagra": "257-264,1256-1293",
         "error: Line N: Invalid mermaid header: \"cynefin-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagra": "265-268,445-450",
         "error: Line N: Invalid mermaid header: \"railroad-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": "269-272,938-939",
         "error: Line N: Invalid mermaid header: \"railroad-ebnf-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequence": "273-276,912-929",
         "error: Line N: Invalid mermaid header: \"railroad-abnf-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequence": "277-280,930-933",
         "error: Line N: Invalid mermaid header: \"railroad-peg-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceD": "281-284,934-937",
-        "error: Line N: Invalid mermaid header: \"block\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\", \"cl": "297-356",
         "invalid: zero-size SVG": "415-416,459-462,481-486,491-492",
         "error: Line N: Invalid mermaid header: \"swimlane-beta LR\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDi": "1094-1099,1102-1113,1116-1119",
         "error: Line N: Invalid mermaid header: \"swimlane-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": "1100-1101",
         "error: Line N: Invalid mermaid header: \"swimlane-beta TB\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDi": "1114-1115",
-        "error: Line N: Invalid mermaid header: \"usecase-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": "1230-1231",
+        "error: Line N: Invalid label after 'Formatted'": "1204-1205",
+        "error: Line N: 'opens' is not declared": "1218-1219",
+        "error: Line N: 'classDef' is a keyword, not a name": "1224-1225",
+        "error: Line N: 'pays' is not declared": "1234-1235",
+        "error: Line N: Invalid label after 'Reset'": "1236-1237",
         "error: Line N: Malformed xychart-beta \"line\" directive: \"line \"avg\" [N.N, N.N, N.N, N.N, N.N, N.N]\". Expected: line [N, N, N] — a comma-separated numeric arra": "1296-1297",
         "error: Line N: Invalid mermaid header: \"zenuml\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\", \"c": "1310-1341"
       },
@@ -5152,72 +4825,66 @@
     },
     {
       "project": "dfadler/zombie-mermaid",
-      "version": "5.17.0",
+      "version": "5.18.0",
       "format": "png",
       "run": 1,
       "boundary": "Chromium SVG API + canvas PNG conversion",
       "boundaryKind": "persistent-api",
       "pngPath": "trident-conversion",
       "attempted": 1342,
-      "completed": 908,
-      "failed": 434,
+      "completed": 1120,
+      "failed": 222,
       "timeouts": 0,
-      "totalMs": 8877.600000001607,
+      "totalMs": 9203.900000169873,
       "invalid": 0,
       "invalidReasons": {},
       "errorReasons": {
         "Line N: Missing direction in header \"flowchart\". Expected e.g. \"graph TD\" or \"flowchart LR\" — one of: TD, TB, LR, BT, RL.": 2,
         "Line N: Invalid mermaid header: \"...\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\", \"clas": 2,
-        "Line N: Invalid mermaid header: \"usecase-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagra": 54,
         "Line N: Invalid mermaid header: \"agentflow-beta TB\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceD": 20,
         "Line N: Invalid mermaid header: \"agentflow-beta LR\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceD": 4,
-        "Line N: Invalid mermaid header: \"ishikawa-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": 6,
-        "Line N: Invalid mermaid header: \"block-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\"": 4,
-        "Line N: Invalid mermaid header: \"treemap-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagra": 20,
-        "Line N: Invalid mermaid header: \"eventmodeling\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": 30,
         "Line N: Invalid mermaid header: \"venn-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\",": 20,
         "Line N: Invalid mermaid header: \"treeView-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": 30,
         "Line N: Invalid mermaid header: \"treeView-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiag": 6,
-        "Line N: Invalid mermaid header: \"wardley-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagra": 46,
         "Line N: Invalid mermaid header: \"cynefin-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagra": 10,
         "Line N: Invalid mermaid header: \"railroad-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": 6,
         "Line N: Invalid mermaid header: \"railroad-ebnf-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequence": 22,
         "Line N: Invalid mermaid header: \"railroad-abnf-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequence": 8,
         "Line N: Invalid mermaid header: \"railroad-peg-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceD": 8,
-        "Line N: Invalid mermaid header: \"block\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\", \"cl": 60,
         "PNG conversion: zero-size SVG": 14,
         "Line N: Invalid mermaid header: \"swimlane-beta LR\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDi": 22,
         "Line N: Invalid mermaid header: \"swimlane-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": 2,
         "Line N: Invalid mermaid header: \"swimlane-beta TB\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDi": 2,
-        "Line N: Invalid mermaid header: \"usecase-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": 2,
+        "Line N: Invalid label after 'Formatted'": 2,
+        "Line N: 'opens' is not declared": 2,
+        "Line N: 'classDef' is a keyword, not a name": 2,
+        "Line N: 'pays' is not declared": 2,
+        "Line N: Invalid label after 'Reset'": 2,
         "Line N: Malformed xychart-beta \"line\" directive: \"line \"avg\" [N.N, N.N, N.N, N.N, N.N, N.N]\". Expected: line [N, N, N] — a comma-separated numeric arra": 2,
         "Line N: Invalid mermaid header: \"zenuml\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\", \"c": 32
       },
       "failures": {
         "error: Line N: Missing direction in header \"flowchart\". Expected e.g. \"graph TD\" or \"flowchart LR\" — one of: TD, TB, LR, BT, RL.": "35-36",
         "error: Line N: Invalid mermaid header: \"...\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\", \"clas": "41-42",
-        "error: Line N: Invalid mermaid header: \"usecase-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagra": "79-80,233-238,1190-1229,1232-1237",
         "error: Line N: Invalid mermaid header: \"agentflow-beta TB\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceD": "103-108,111-118,121-126",
         "error: Line N: Invalid mermaid header: \"agentflow-beta LR\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceD": "109-110,119-120",
-        "error: Line N: Invalid mermaid header: \"ishikawa-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": "139-142,851-852",
-        "error: Line N: Invalid mermaid header: \"block-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\"": "225-228",
-        "error: Line N: Invalid mermaid header: \"treemap-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagra": "229-232,1174-1189",
-        "error: Line N: Invalid mermaid header: \"eventmodeling\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": "239-242,501-526",
         "error: Line N: Invalid mermaid header: \"venn-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\",": "243-246,1240-1255",
         "error: Line N: Invalid mermaid header: \"treeView-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": "247-252,255-256,1148-1159,1162-1171",
         "error: Line N: Invalid mermaid header: \"treeView-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiag": "253-254,1160-1161,1172-1173",
-        "error: Line N: Invalid mermaid header: \"wardley-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagra": "257-264,1256-1293",
         "error: Line N: Invalid mermaid header: \"cynefin-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagra": "265-268,445-450",
         "error: Line N: Invalid mermaid header: \"railroad-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": "269-272,938-939",
         "error: Line N: Invalid mermaid header: \"railroad-ebnf-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequence": "273-276,912-929",
         "error: Line N: Invalid mermaid header: \"railroad-abnf-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequence": "277-280,930-933",
         "error: Line N: Invalid mermaid header: \"railroad-peg-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceD": "281-284,934-937",
-        "error: Line N: Invalid mermaid header: \"block\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\", \"cl": "297-356",
         "error: PNG conversion: zero-size SVG": "415-416,459-462,481-486,491-492",
         "error: Line N: Invalid mermaid header: \"swimlane-beta LR\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDi": "1094-1099,1102-1113,1116-1119",
         "error: Line N: Invalid mermaid header: \"swimlane-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": "1100-1101",
         "error: Line N: Invalid mermaid header: \"swimlane-beta TB\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDi": "1114-1115",
-        "error: Line N: Invalid mermaid header: \"usecase-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": "1230-1231",
+        "error: Line N: Invalid label after 'Formatted'": "1204-1205",
+        "error: Line N: 'opens' is not declared": "1218-1219",
+        "error: Line N: 'classDef' is a keyword, not a name": "1224-1225",
+        "error: Line N: 'pays' is not declared": "1234-1235",
+        "error: Line N: Invalid label after 'Reset'": "1236-1237",
         "error: Line N: Malformed xychart-beta \"line\" directive: \"line \"avg\" [N.N, N.N, N.N, N.N, N.N, N.N]\". Expected: line [N, N, N] — a comma-separated numeric arra": "1296-1297",
         "error: Line N: Invalid mermaid header: \"zenuml\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\", \"c": "1310-1341"
       },
@@ -5226,72 +4893,66 @@
     },
     {
       "project": "dfadler/zombie-mermaid",
-      "version": "5.17.0",
+      "version": "5.18.0",
       "format": "png",
       "run": 2,
       "boundary": "Chromium SVG API + canvas PNG conversion",
       "boundaryKind": "persistent-api",
       "pngPath": "trident-conversion",
       "attempted": 1342,
-      "completed": 908,
-      "failed": 434,
+      "completed": 1120,
+      "failed": 222,
       "timeouts": 0,
-      "totalMs": 8745.00000000163,
+      "totalMs": 8810.499999783933,
       "invalid": 0,
       "invalidReasons": {},
       "errorReasons": {
         "Line N: Missing direction in header \"flowchart\". Expected e.g. \"graph TD\" or \"flowchart LR\" — one of: TD, TB, LR, BT, RL.": 2,
         "Line N: Invalid mermaid header: \"...\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\", \"clas": 2,
-        "Line N: Invalid mermaid header: \"usecase-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagra": 54,
         "Line N: Invalid mermaid header: \"agentflow-beta TB\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceD": 20,
         "Line N: Invalid mermaid header: \"agentflow-beta LR\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceD": 4,
-        "Line N: Invalid mermaid header: \"ishikawa-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": 6,
-        "Line N: Invalid mermaid header: \"block-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\"": 4,
-        "Line N: Invalid mermaid header: \"treemap-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagra": 20,
-        "Line N: Invalid mermaid header: \"eventmodeling\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": 30,
         "Line N: Invalid mermaid header: \"venn-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\",": 20,
         "Line N: Invalid mermaid header: \"treeView-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": 30,
         "Line N: Invalid mermaid header: \"treeView-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiag": 6,
-        "Line N: Invalid mermaid header: \"wardley-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagra": 46,
         "Line N: Invalid mermaid header: \"cynefin-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagra": 10,
         "Line N: Invalid mermaid header: \"railroad-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": 6,
         "Line N: Invalid mermaid header: \"railroad-ebnf-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequence": 22,
         "Line N: Invalid mermaid header: \"railroad-abnf-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequence": 8,
         "Line N: Invalid mermaid header: \"railroad-peg-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceD": 8,
-        "Line N: Invalid mermaid header: \"block\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\", \"cl": 60,
         "PNG conversion: zero-size SVG": 14,
         "Line N: Invalid mermaid header: \"swimlane-beta LR\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDi": 22,
         "Line N: Invalid mermaid header: \"swimlane-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": 2,
         "Line N: Invalid mermaid header: \"swimlane-beta TB\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDi": 2,
-        "Line N: Invalid mermaid header: \"usecase-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": 2,
+        "Line N: Invalid label after 'Formatted'": 2,
+        "Line N: 'opens' is not declared": 2,
+        "Line N: 'classDef' is a keyword, not a name": 2,
+        "Line N: 'pays' is not declared": 2,
+        "Line N: Invalid label after 'Reset'": 2,
         "Line N: Malformed xychart-beta \"line\" directive: \"line \"avg\" [N.N, N.N, N.N, N.N, N.N, N.N]\". Expected: line [N, N, N] — a comma-separated numeric arra": 2,
         "Line N: Invalid mermaid header: \"zenuml\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\", \"c": 32
       },
       "failures": {
         "error: Line N: Missing direction in header \"flowchart\". Expected e.g. \"graph TD\" or \"flowchart LR\" — one of: TD, TB, LR, BT, RL.": "35-36",
         "error: Line N: Invalid mermaid header: \"...\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\", \"clas": "41-42",
-        "error: Line N: Invalid mermaid header: \"usecase-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagra": "79-80,233-238,1190-1229,1232-1237",
         "error: Line N: Invalid mermaid header: \"agentflow-beta TB\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceD": "103-108,111-118,121-126",
         "error: Line N: Invalid mermaid header: \"agentflow-beta LR\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceD": "109-110,119-120",
-        "error: Line N: Invalid mermaid header: \"ishikawa-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": "139-142,851-852",
-        "error: Line N: Invalid mermaid header: \"block-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\"": "225-228",
-        "error: Line N: Invalid mermaid header: \"treemap-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagra": "229-232,1174-1189",
-        "error: Line N: Invalid mermaid header: \"eventmodeling\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": "239-242,501-526",
         "error: Line N: Invalid mermaid header: \"venn-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\",": "243-246,1240-1255",
         "error: Line N: Invalid mermaid header: \"treeView-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": "247-252,255-256,1148-1159,1162-1171",
         "error: Line N: Invalid mermaid header: \"treeView-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiag": "253-254,1160-1161,1172-1173",
-        "error: Line N: Invalid mermaid header: \"wardley-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagra": "257-264,1256-1293",
         "error: Line N: Invalid mermaid header: \"cynefin-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagra": "265-268,445-450",
         "error: Line N: Invalid mermaid header: \"railroad-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": "269-272,938-939",
         "error: Line N: Invalid mermaid header: \"railroad-ebnf-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequence": "273-276,912-929",
         "error: Line N: Invalid mermaid header: \"railroad-abnf-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequence": "277-280,930-933",
         "error: Line N: Invalid mermaid header: \"railroad-peg-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceD": "281-284,934-937",
-        "error: Line N: Invalid mermaid header: \"block\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\", \"cl": "297-356",
         "error: PNG conversion: zero-size SVG": "415-416,459-462,481-486,491-492",
         "error: Line N: Invalid mermaid header: \"swimlane-beta LR\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDi": "1094-1099,1102-1113,1116-1119",
         "error: Line N: Invalid mermaid header: \"swimlane-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": "1100-1101",
         "error: Line N: Invalid mermaid header: \"swimlane-beta TB\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDi": "1114-1115",
-        "error: Line N: Invalid mermaid header: \"usecase-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": "1230-1231",
+        "error: Line N: Invalid label after 'Formatted'": "1204-1205",
+        "error: Line N: 'opens' is not declared": "1218-1219",
+        "error: Line N: 'classDef' is a keyword, not a name": "1224-1225",
+        "error: Line N: 'pays' is not declared": "1234-1235",
+        "error: Line N: Invalid label after 'Reset'": "1236-1237",
         "error: Line N: Malformed xychart-beta \"line\" directive: \"line \"avg\" [N.N, N.N, N.N, N.N, N.N, N.N]\". Expected: line [N, N, N] — a comma-separated numeric arra": "1296-1297",
         "error: Line N: Invalid mermaid header: \"zenuml\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\", \"c": "1310-1341"
       },
@@ -5300,72 +4961,66 @@
     },
     {
       "project": "dfadler/zombie-mermaid",
-      "version": "5.17.0",
+      "version": "5.18.0",
       "format": "png",
       "run": 3,
       "boundary": "Chromium SVG API + canvas PNG conversion",
       "boundaryKind": "persistent-api",
       "pngPath": "trident-conversion",
       "attempted": 1342,
-      "completed": 908,
-      "failed": 434,
+      "completed": 1120,
+      "failed": 222,
       "timeouts": 0,
-      "totalMs": 8519.099999999278,
+      "totalMs": 8711.999999940395,
       "invalid": 0,
       "invalidReasons": {},
       "errorReasons": {
         "Line N: Missing direction in header \"flowchart\". Expected e.g. \"graph TD\" or \"flowchart LR\" — one of: TD, TB, LR, BT, RL.": 2,
         "Line N: Invalid mermaid header: \"...\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\", \"clas": 2,
-        "Line N: Invalid mermaid header: \"usecase-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagra": 54,
         "Line N: Invalid mermaid header: \"agentflow-beta TB\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceD": 20,
         "Line N: Invalid mermaid header: \"agentflow-beta LR\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceD": 4,
-        "Line N: Invalid mermaid header: \"ishikawa-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": 6,
-        "Line N: Invalid mermaid header: \"block-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\"": 4,
-        "Line N: Invalid mermaid header: \"treemap-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagra": 20,
-        "Line N: Invalid mermaid header: \"eventmodeling\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": 30,
         "Line N: Invalid mermaid header: \"venn-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\",": 20,
         "Line N: Invalid mermaid header: \"treeView-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": 30,
         "Line N: Invalid mermaid header: \"treeView-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiag": 6,
-        "Line N: Invalid mermaid header: \"wardley-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagra": 46,
         "Line N: Invalid mermaid header: \"cynefin-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagra": 10,
         "Line N: Invalid mermaid header: \"railroad-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": 6,
         "Line N: Invalid mermaid header: \"railroad-ebnf-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequence": 22,
         "Line N: Invalid mermaid header: \"railroad-abnf-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequence": 8,
         "Line N: Invalid mermaid header: \"railroad-peg-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceD": 8,
-        "Line N: Invalid mermaid header: \"block\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\", \"cl": 60,
         "PNG conversion: zero-size SVG": 14,
         "Line N: Invalid mermaid header: \"swimlane-beta LR\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDi": 22,
         "Line N: Invalid mermaid header: \"swimlane-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": 2,
         "Line N: Invalid mermaid header: \"swimlane-beta TB\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDi": 2,
-        "Line N: Invalid mermaid header: \"usecase-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": 2,
+        "Line N: Invalid label after 'Formatted'": 2,
+        "Line N: 'opens' is not declared": 2,
+        "Line N: 'classDef' is a keyword, not a name": 2,
+        "Line N: 'pays' is not declared": 2,
+        "Line N: Invalid label after 'Reset'": 2,
         "Line N: Malformed xychart-beta \"line\" directive: \"line \"avg\" [N.N, N.N, N.N, N.N, N.N, N.N]\". Expected: line [N, N, N] — a comma-separated numeric arra": 2,
         "Line N: Invalid mermaid header: \"zenuml\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\", \"c": 32
       },
       "failures": {
         "error: Line N: Missing direction in header \"flowchart\". Expected e.g. \"graph TD\" or \"flowchart LR\" — one of: TD, TB, LR, BT, RL.": "35-36",
         "error: Line N: Invalid mermaid header: \"...\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\", \"clas": "41-42",
-        "error: Line N: Invalid mermaid header: \"usecase-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagra": "79-80,233-238,1190-1229,1232-1237",
         "error: Line N: Invalid mermaid header: \"agentflow-beta TB\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceD": "103-108,111-118,121-126",
         "error: Line N: Invalid mermaid header: \"agentflow-beta LR\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceD": "109-110,119-120",
-        "error: Line N: Invalid mermaid header: \"ishikawa-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": "139-142,851-852",
-        "error: Line N: Invalid mermaid header: \"block-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\"": "225-228",
-        "error: Line N: Invalid mermaid header: \"treemap-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagra": "229-232,1174-1189",
-        "error: Line N: Invalid mermaid header: \"eventmodeling\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": "239-242,501-526",
         "error: Line N: Invalid mermaid header: \"venn-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\",": "243-246,1240-1255",
         "error: Line N: Invalid mermaid header: \"treeView-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": "247-252,255-256,1148-1159,1162-1171",
         "error: Line N: Invalid mermaid header: \"treeView-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiag": "253-254,1160-1161,1172-1173",
-        "error: Line N: Invalid mermaid header: \"wardley-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagra": "257-264,1256-1293",
         "error: Line N: Invalid mermaid header: \"cynefin-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagra": "265-268,445-450",
         "error: Line N: Invalid mermaid header: \"railroad-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": "269-272,938-939",
         "error: Line N: Invalid mermaid header: \"railroad-ebnf-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequence": "273-276,912-929",
         "error: Line N: Invalid mermaid header: \"railroad-abnf-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequence": "277-280,930-933",
         "error: Line N: Invalid mermaid header: \"railroad-peg-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceD": "281-284,934-937",
-        "error: Line N: Invalid mermaid header: \"block\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\", \"cl": "297-356",
         "error: PNG conversion: zero-size SVG": "415-416,459-462,481-486,491-492",
         "error: Line N: Invalid mermaid header: \"swimlane-beta LR\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDi": "1094-1099,1102-1113,1116-1119",
         "error: Line N: Invalid mermaid header: \"swimlane-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": "1100-1101",
         "error: Line N: Invalid mermaid header: \"swimlane-beta TB\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDi": "1114-1115",
-        "error: Line N: Invalid mermaid header: \"usecase-beta\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagr": "1230-1231",
+        "error: Line N: Invalid label after 'Formatted'": "1204-1205",
+        "error: Line N: 'opens' is not declared": "1218-1219",
+        "error: Line N: 'classDef' is a keyword, not a name": "1224-1225",
+        "error: Line N: 'pays' is not declared": "1234-1235",
+        "error: Line N: Invalid label after 'Reset'": "1236-1237",
         "error: Line N: Malformed xychart-beta \"line\" directive: \"line \"avg\" [N.N, N.N, N.N, N.N, N.N, N.N]\". Expected: line [N, N, N] — a comma-separated numeric arra": "1296-1297",
         "error: Line N: Invalid mermaid header: \"zenuml\". Supported headers: \"graph <dir>\"/\"flowchart <dir>\" (dir: TD, TB, LR, BT, RL), \"stateDiagram-vN\", \"sequenceDiagram\", \"c": "1310-1341"
       },
@@ -5383,7 +5038,7 @@
       "completed": 1304,
       "failed": 38,
       "timeouts": 0,
-      "totalMs": 12662.527424001426,
+      "totalMs": 11121.463190000155,
       "invalid": 2,
       "invalidReasons": {
         "fallback render": 2
@@ -5417,7 +5072,7 @@
       "completed": 1304,
       "failed": 38,
       "timeouts": 0,
-      "totalMs": 11910.942402999208,
+      "totalMs": 10969.536850000033,
       "invalid": 2,
       "invalidReasons": {
         "fallback render": 2
@@ -5451,7 +5106,7 @@
       "completed": 1304,
       "failed": 38,
       "timeouts": 0,
-      "totalMs": 12647.694963999907,
+      "totalMs": 11135.26560399949,
       "invalid": 2,
       "invalidReasons": {
         "fallback render": 2
@@ -5486,7 +5141,7 @@
       "completed": 1306,
       "failed": 36,
       "timeouts": 0,
-      "totalMs": 27341.541761999077,
+      "totalMs": 31184.85596400086,
       "invalid": 0,
       "invalidReasons": {},
       "errorReasons": {
@@ -5512,7 +5167,7 @@
       "completed": 1306,
       "failed": 36,
       "timeouts": 0,
-      "totalMs": 26393.784189999977,
+      "totalMs": 32165.59758700145,
       "invalid": 0,
       "invalidReasons": {},
       "errorReasons": {
@@ -5538,7 +5193,7 @@
       "completed": 1306,
       "failed": 36,
       "timeouts": 0,
-      "totalMs": 26908.48296299996,
+      "totalMs": 31502.232500999584,
       "invalid": 0,
       "invalidReasons": {},
       "errorReasons": {
@@ -5563,7 +5218,7 @@
       "completed": 510,
       "failed": 832,
       "timeouts": 0,
-      "totalMs": 383.89999999909196,
+      "totalMs": 389.0000000447035,
       "invalid": 2,
       "invalidReasons": {
         "fallback render": 2
@@ -5619,7 +5274,7 @@
       "completed": 510,
       "failed": 832,
       "timeouts": 0,
-      "totalMs": 391.30000000132713,
+      "totalMs": 309.0999999344349,
       "invalid": 2,
       "invalidReasons": {
         "fallback render": 2
@@ -5675,7 +5330,7 @@
       "completed": 510,
       "failed": 832,
       "timeouts": 0,
-      "totalMs": 343.3999999995576,
+      "totalMs": 258.6000000759959,
       "invalid": 2,
       "invalidReasons": {
         "fallback render": 2
@@ -5732,7 +5387,7 @@
       "completed": 510,
       "failed": 832,
       "timeouts": 0,
-      "totalMs": 3775.299999998533,
+      "totalMs": 4387.700000025332,
       "invalid": 2,
       "invalidReasons": {
         "fallback render": 2
@@ -5789,7 +5444,7 @@
       "completed": 510,
       "failed": 832,
       "timeouts": 0,
-      "totalMs": 4266.400000000955,
+      "totalMs": 3937.1999999284744,
       "invalid": 2,
       "invalidReasons": {
         "fallback render": 2
@@ -5846,7 +5501,7 @@
       "completed": 510,
       "failed": 832,
       "timeouts": 0,
-      "totalMs": 4108.200000000303,
+      "totalMs": 4255.499999985099,
       "invalid": 2,
       "invalidReasons": {
         "fallback render": 2
@@ -5902,7 +5557,7 @@
       "completed": 700,
       "failed": 642,
       "timeouts": 0,
-      "totalMs": 20493.900000000605,
+      "totalMs": 21702.799999922514,
       "invalid": 0,
       "invalidReasons": {},
       "errorReasons": {
@@ -5925,7 +5580,7 @@
       "completed": 700,
       "failed": 642,
       "timeouts": 0,
-      "totalMs": 20935.49999999907,
+      "totalMs": 21682.200000070035,
       "invalid": 0,
       "invalidReasons": {},
       "errorReasons": {
@@ -5948,7 +5603,7 @@
       "completed": 700,
       "failed": 642,
       "timeouts": 0,
-      "totalMs": 20616.40000000072,
+      "totalMs": 21569.999999918044,
       "invalid": 0,
       "invalidReasons": {},
       "errorReasons": {
@@ -5972,7 +5627,7 @@
       "completed": 700,
       "failed": 642,
       "timeouts": 0,
-      "totalMs": 26277.600000000908,
+      "totalMs": 25004.399999812245,
       "invalid": 0,
       "invalidReasons": {},
       "errorReasons": {
@@ -5994,7 +5649,7 @@
       "completed": 700,
       "failed": 642,
       "timeouts": 0,
-      "totalMs": 27161.999999998487,
+      "totalMs": 24946.199999809265,
       "invalid": 0,
       "invalidReasons": {},
       "errorReasons": {
@@ -6016,7 +5671,7 @@
       "completed": 700,
       "failed": 642,
       "timeouts": 0,
-      "totalMs": 26793.39999999688,
+      "totalMs": 24847.300000153482,
       "invalid": 0,
       "invalidReasons": {},
       "errorReasons": {
@@ -6037,7 +5692,7 @@
       "completed": 680,
       "failed": 662,
       "timeouts": 0,
-      "totalMs": 582.7000000003027,
+      "totalMs": 476.4000000357628,
       "invalid": 2,
       "invalidReasons": {
         "fallback render": 2
@@ -6379,7 +6034,7 @@
       "completed": 680,
       "failed": 662,
       "timeouts": 0,
-      "totalMs": 607.9999999993015,
+      "totalMs": 433.09999986737967,
       "invalid": 2,
       "invalidReasons": {
         "fallback render": 2
@@ -6721,7 +6376,7 @@
       "completed": 680,
       "failed": 662,
       "timeouts": 0,
-      "totalMs": 595.8000000010943,
+      "totalMs": 466.40000005811453,
       "invalid": 2,
       "invalidReasons": {
         "fallback render": 2
@@ -7064,7 +6719,7 @@
       "completed": 680,
       "failed": 662,
       "timeouts": 0,
-      "totalMs": 4574.100000002421,
+      "totalMs": 3236.1000000685453,
       "invalid": 2,
       "invalidReasons": {
         "fallback render": 2
@@ -7407,7 +7062,7 @@
       "completed": 680,
       "failed": 662,
       "timeouts": 0,
-      "totalMs": 3982.700000000652,
+      "totalMs": 3423.89999999851,
       "invalid": 2,
       "invalidReasons": {
         "fallback render": 2
@@ -7750,7 +7405,7 @@
       "completed": 680,
       "failed": 662,
       "timeouts": 0,
-      "totalMs": 3686.600000000559,
+      "totalMs": 3358.700000010431,
       "invalid": 2,
       "invalidReasons": {
         "fallback render": 2
@@ -8092,7 +7747,7 @@
       "completed": 396,
       "failed": 946,
       "timeouts": 0,
-      "totalMs": 132.1000000006752,
+      "totalMs": 82.89999990910292,
       "invalid": 2,
       "invalidReasons": {
         "draws nothing": 2
@@ -8122,7 +7777,7 @@
       "completed": 396,
       "failed": 946,
       "timeouts": 0,
-      "totalMs": 118.20000000076834,
+      "totalMs": 93.40000003576279,
       "invalid": 2,
       "invalidReasons": {
         "draws nothing": 2
@@ -8152,7 +7807,7 @@
       "completed": 396,
       "failed": 946,
       "timeouts": 0,
-      "totalMs": 117.10000000009313,
+      "totalMs": 78.5999999716878,
       "invalid": 2,
       "invalidReasons": {
         "draws nothing": 2
@@ -8183,7 +7838,7 @@
       "completed": 396,
       "failed": 946,
       "timeouts": 0,
-      "totalMs": 2112.9999999993015,
+      "totalMs": 1751.8999999910593,
       "invalid": 2,
       "invalidReasons": {
         "draws nothing": 2
@@ -8214,7 +7869,7 @@
       "completed": 396,
       "failed": 946,
       "timeouts": 0,
-      "totalMs": 2112.00000000163,
+      "totalMs": 1700.9000000059605,
       "invalid": 2,
       "invalidReasons": {
         "draws nothing": 2
@@ -8245,7 +7900,7 @@
       "completed": 396,
       "failed": 946,
       "timeouts": 0,
-      "totalMs": 2121.899999997462,
+      "totalMs": 1821.9000000357628,
       "invalid": 2,
       "invalidReasons": {
         "draws nothing": 2
@@ -8266,7 +7921,7 @@
     },
     {
       "project": "Latias94/merman",
-      "version": "0.10.0",
+      "version": "0.11.0",
       "format": "svg",
       "run": 1,
       "boundary": "Chromium public SVG API",
@@ -8275,7 +7930,7 @@
       "completed": 1338,
       "failed": 4,
       "timeouts": 0,
-      "totalMs": 2611.7999999996973,
+      "totalMs": 1918.6999999806285,
       "invalid": 0,
       "invalidReasons": {},
       "errorReasons": {
@@ -8291,7 +7946,7 @@
     },
     {
       "project": "Latias94/merman",
-      "version": "0.10.0",
+      "version": "0.11.0",
       "format": "svg",
       "run": 2,
       "boundary": "Chromium public SVG API",
@@ -8300,7 +7955,7 @@
       "completed": 1338,
       "failed": 4,
       "timeouts": 0,
-      "totalMs": 2868.6999999993714,
+      "totalMs": 1854.8999999389052,
       "invalid": 0,
       "invalidReasons": {},
       "errorReasons": {
@@ -8316,7 +7971,7 @@
     },
     {
       "project": "Latias94/merman",
-      "version": "0.10.0",
+      "version": "0.11.0",
       "format": "svg",
       "run": 3,
       "boundary": "Chromium public SVG API",
@@ -8325,7 +7980,7 @@
       "completed": 1338,
       "failed": 4,
       "timeouts": 0,
-      "totalMs": 2941.199999998673,
+      "totalMs": 1865.8000001087785,
       "invalid": 0,
       "invalidReasons": {},
       "errorReasons": {
@@ -8341,7 +7996,7 @@
     },
     {
       "project": "Latias94/merman",
-      "version": "0.10.0",
+      "version": "0.11.0",
       "format": "png",
       "run": 1,
       "boundary": "Chromium SVG API + canvas PNG conversion",
@@ -8351,7 +8006,7 @@
       "completed": 1338,
       "failed": 4,
       "timeouts": 0,
-      "totalMs": 13670.2000000017,
+      "totalMs": 12606.099999837577,
       "invalid": 0,
       "invalidReasons": {},
       "errorReasons": {
@@ -8367,7 +8022,7 @@
     },
     {
       "project": "Latias94/merman",
-      "version": "0.10.0",
+      "version": "0.11.0",
       "format": "png",
       "run": 2,
       "boundary": "Chromium SVG API + canvas PNG conversion",
@@ -8377,7 +8032,7 @@
       "completed": 1338,
       "failed": 4,
       "timeouts": 0,
-      "totalMs": 14001.70000000426,
+      "totalMs": 12416.100000098348,
       "invalid": 0,
       "invalidReasons": {},
       "errorReasons": {
@@ -8393,7 +8048,7 @@
     },
     {
       "project": "Latias94/merman",
-      "version": "0.10.0",
+      "version": "0.11.0",
       "format": "png",
       "run": 3,
       "boundary": "Chromium SVG API + canvas PNG conversion",
@@ -8403,7 +8058,7 @@
       "completed": 1338,
       "failed": 4,
       "timeouts": 0,
-      "totalMs": 15348.700000000652,
+      "totalMs": 12371.400000065565,
       "invalid": 0,
       "invalidReasons": {},
       "errorReasons": {
@@ -8428,7 +8083,7 @@
       "completed": 513,
       "failed": 829,
       "timeouts": 0,
-      "totalMs": 1332.6999999999534,
+      "totalMs": 1054.7000001221895,
       "invalid": 24,
       "invalidReasons": {
         "zero-size SVG": 24
@@ -8578,7 +8233,7 @@
       "completed": 513,
       "failed": 829,
       "timeouts": 0,
-      "totalMs": 1397.3000000023749,
+      "totalMs": 1006.8999999165535,
       "invalid": 24,
       "invalidReasons": {
         "zero-size SVG": 24
@@ -8728,7 +8383,7 @@
       "completed": 513,
       "failed": 829,
       "timeouts": 0,
-      "totalMs": 1343.0999999979977,
+      "totalMs": 912.2999999299645,
       "invalid": 24,
       "invalidReasons": {
         "zero-size SVG": 24
@@ -8879,7 +8534,7 @@
       "completed": 513,
       "failed": 829,
       "timeouts": 0,
-      "totalMs": 3844.6000000026543,
+      "totalMs": 2969.100000038743,
       "invalid": 0,
       "invalidReasons": {},
       "errorReasons": {
@@ -9003,7 +8658,7 @@
       "completed": 513,
       "failed": 829,
       "timeouts": 0,
-      "totalMs": 3680.3000000026077,
+      "totalMs": 2974.999999985099,
       "invalid": 0,
       "invalidReasons": {},
       "errorReasons": {
@@ -9127,7 +8782,7 @@
       "completed": 513,
       "failed": 829,
       "timeouts": 0,
-      "totalMs": 3654.9999999981374,
+      "totalMs": 2996.7999998256564,
       "invalid": 0,
       "invalidReasons": {},
       "errorReasons": {
@@ -9250,7 +8905,7 @@
       "completed": 1306,
       "failed": 36,
       "timeouts": 0,
-      "totalMs": 655.999999997206,
+      "totalMs": 462.7999998405576,
       "invalid": 0,
       "invalidReasons": {},
       "errorReasons": {
@@ -9275,7 +8930,7 @@
       "completed": 1306,
       "failed": 36,
       "timeouts": 0,
-      "totalMs": 557.2999999970198,
+      "totalMs": 485.60000003129244,
       "invalid": 0,
       "invalidReasons": {},
       "errorReasons": {
@@ -9300,7 +8955,7 @@
       "completed": 1306,
       "failed": 36,
       "timeouts": 0,
-      "totalMs": 647.8000000026077,
+      "totalMs": 474.99999985843897,
       "invalid": 0,
       "invalidReasons": {},
       "errorReasons": {
@@ -9326,7 +8981,7 @@
       "completed": 1306,
       "failed": 36,
       "timeouts": 0,
-      "totalMs": 7446.800000005169,
+      "totalMs": 7152.899999909103,
       "invalid": 0,
       "invalidReasons": {},
       "errorReasons": {
@@ -9352,7 +9007,7 @@
       "completed": 1306,
       "failed": 36,
       "timeouts": 0,
-      "totalMs": 8161.500000000233,
+      "totalMs": 6847.400000266731,
       "invalid": 0,
       "invalidReasons": {},
       "errorReasons": {
@@ -9378,7 +9033,7 @@
       "completed": 1306,
       "failed": 36,
       "timeouts": 0,
-      "totalMs": 7164.000000005122,
+      "totalMs": 6872.599999934435,
       "invalid": 0,
       "invalidReasons": {},
       "errorReasons": {
@@ -9403,7 +9058,7 @@
       "completed": 384,
       "failed": 958,
       "timeouts": 0,
-      "totalMs": 253.80000000540167,
+      "totalMs": 157.1999999731779,
       "invalid": 956,
       "invalidReasons": {
         "fallback render": 956
@@ -10387,7 +10042,7 @@
       "completed": 384,
       "failed": 958,
       "timeouts": 0,
-      "totalMs": 231.7000000064727,
+      "totalMs": 165.79999984055758,
       "invalid": 956,
       "invalidReasons": {
         "fallback render": 956
@@ -11371,7 +11026,7 @@
       "completed": 384,
       "failed": 958,
       "timeouts": 0,
-      "totalMs": 243.00000000162981,
+      "totalMs": 165.29999997466803,
       "invalid": 956,
       "invalidReasons": {
         "fallback render": 956
@@ -12356,7 +12011,7 @@
       "completed": 384,
       "failed": 958,
       "timeouts": 0,
-      "totalMs": 5518.99999999837,
+      "totalMs": 5023.400000140071,
       "invalid": 956,
       "invalidReasons": {
         "fallback render": 956
@@ -13341,7 +12996,7 @@
       "completed": 384,
       "failed": 958,
       "timeouts": 0,
-      "totalMs": 6131.599999997998,
+      "totalMs": 5069.099999964237,
       "invalid": 956,
       "invalidReasons": {
         "fallback render": 956
@@ -14326,7 +13981,7 @@
       "completed": 384,
       "failed": 958,
       "timeouts": 0,
-      "totalMs": 5466.099999997299,
+      "totalMs": 4852.000000201166,
       "invalid": 956,
       "invalidReasons": {
         "fallback render": 956
@@ -15310,7 +14965,7 @@
       "completed": 1338,
       "failed": 4,
       "timeouts": 0,
-      "totalMs": 30405.89999999944,
+      "totalMs": 33378.39999998361,
       "invalid": 0,
       "invalidReasons": {},
       "errorReasons": {
@@ -15339,7 +14994,7 @@
       "completed": 1338,
       "failed": 4,
       "timeouts": 0,
-      "totalMs": 32287.09999999916,
+      "totalMs": 33753.40000001341,
       "invalid": 0,
       "invalidReasons": {},
       "errorReasons": {
@@ -15368,7 +15023,7 @@
       "completed": 1338,
       "failed": 4,
       "timeouts": 0,
-      "totalMs": 30743.99999999581,
+      "totalMs": 33128.800000205636,
       "invalid": 0,
       "invalidReasons": {},
       "errorReasons": {
@@ -15398,7 +15053,7 @@
       "completed": 1338,
       "failed": 4,
       "timeouts": 0,
-      "totalMs": 49352.89999999828,
+      "totalMs": 52260.400000065565,
       "invalid": 0,
       "invalidReasons": {},
       "errorReasons": {
@@ -15428,7 +15083,7 @@
       "completed": 1338,
       "failed": 4,
       "timeouts": 0,
-      "totalMs": 48806.69999999483,
+      "totalMs": 53675.50000014901,
       "invalid": 0,
       "invalidReasons": {},
       "errorReasons": {
@@ -15458,7 +15113,7 @@
       "completed": 1338,
       "failed": 4,
       "timeouts": 0,
-      "totalMs": 50085.400000001304,
+      "totalMs": 54125.699999928474,
       "invalid": 0,
       "invalidReasons": {},
       "errorReasons": {
@@ -15478,7 +15133,7 @@
     },
     {
       "project": "crabtalk/bezel",
-      "version": "0.2.26",
+      "version": "0.2.32",
       "format": "svg",
       "run": 1,
       "boundary": "Chromium public SVG API",
@@ -15487,7 +15142,7 @@
       "completed": 1306,
       "failed": 36,
       "timeouts": 0,
-      "totalMs": 370.3999999994412,
+      "totalMs": 293.399999961257,
       "invalid": 0,
       "invalidReasons": {},
       "errorReasons": {
@@ -15503,7 +15158,7 @@
     },
     {
       "project": "crabtalk/bezel",
-      "version": "0.2.26",
+      "version": "0.2.32",
       "format": "svg",
       "run": 2,
       "boundary": "Chromium public SVG API",
@@ -15512,7 +15167,7 @@
       "completed": 1306,
       "failed": 36,
       "timeouts": 0,
-      "totalMs": 399.20000000530854,
+      "totalMs": 278.6000000089407,
       "invalid": 0,
       "invalidReasons": {},
       "errorReasons": {
@@ -15528,7 +15183,7 @@
     },
     {
       "project": "crabtalk/bezel",
-      "version": "0.2.26",
+      "version": "0.2.32",
       "format": "svg",
       "run": 3,
       "boundary": "Chromium public SVG API",
@@ -15537,7 +15192,7 @@
       "completed": 1306,
       "failed": 36,
       "timeouts": 0,
-      "totalMs": 411.7000000048429,
+      "totalMs": 259.69999996572733,
       "invalid": 0,
       "invalidReasons": {},
       "errorReasons": {
@@ -15553,7 +15208,7 @@
     },
     {
       "project": "crabtalk/bezel",
-      "version": "0.2.26",
+      "version": "0.2.32",
       "format": "png",
       "run": 1,
       "boundary": "Chromium SVG API + canvas PNG conversion",
@@ -15563,7 +15218,7 @@
       "completed": 1306,
       "failed": 36,
       "timeouts": 0,
-      "totalMs": 7580.199999992736,
+      "totalMs": 7375.299999982119,
       "invalid": 0,
       "invalidReasons": {},
       "errorReasons": {
@@ -15579,7 +15234,7 @@
     },
     {
       "project": "crabtalk/bezel",
-      "version": "0.2.26",
+      "version": "0.2.32",
       "format": "png",
       "run": 2,
       "boundary": "Chromium SVG API + canvas PNG conversion",
@@ -15589,7 +15244,7 @@
       "completed": 1306,
       "failed": 36,
       "timeouts": 0,
-      "totalMs": 7965.800000000745,
+      "totalMs": 7208.200000144541,
       "invalid": 0,
       "invalidReasons": {},
       "errorReasons": {
@@ -15605,7 +15260,7 @@
     },
     {
       "project": "crabtalk/bezel",
-      "version": "0.2.26",
+      "version": "0.2.32",
       "format": "png",
       "run": 3,
       "boundary": "Chromium SVG API + canvas PNG conversion",
@@ -15615,7 +15270,7 @@
       "completed": 1306,
       "failed": 36,
       "timeouts": 0,
-      "totalMs": 7884.499999995809,
+      "totalMs": 7075.2000001221895,
       "invalid": 0,
       "invalidReasons": {},
       "errorReasons": {
@@ -15625,13 +15280,322 @@
       "failures": {
         "error: Parse error on line N:": "11-12",
         "error: No diagram type detected for the given text.": "41-42,1310-1341"
+      },
+      "strictXmlInvalid": 0,
+      "strictXmlReasons": {}
+    },
+    {
+      "project": "adewale/agentic-mermaid",
+      "version": "0.5.6",
+      "format": "svg",
+      "run": 1,
+      "boundary": "Chromium public SVG API",
+      "boundaryKind": "persistent-api",
+      "attempted": 1342,
+      "completed": 1066,
+      "failed": 276,
+      "timeouts": 0,
+      "totalMs": 5219.700000263751,
+      "invalid": 0,
+      "invalidReasons": {},
+      "errorReasons": {
+        "Invalid flowchart statement \"g-->\": could not fully consume expected edge target; remaining input: \"\"": 2,
+        "Unrecognized Mermaid header: \"...\"": 2,
+        "No certified layout after N bounded attempts: default: member E: outside authored group section; group-header section: edge B->C segment N enters reserved band;": 2,
+        "Mermaid N.N.N family \"usecase\" is unsupported in Agentic Mermaid": 56,
+        "GANTT_BAD_DATE: Invalid calendar date \"weekdays\" for dateFormat \"YYYY-MM-DD\"": 2,
+        "GANTT_BAD_DATE: Invalid start date \"N\" for dateFormat \"YYYY-MM-DD\"": 2,
+        "Mermaid N.N.N family \"agentflow\" is unsupported in Agentic Mermaid": 24,
+        "Journey task \"Search for items\" has invalid score N. Expected a finite number from N through N": 2,
+        "Mermaid N.N.N family \"venn\" is unsupported in Agentic Mermaid": 20,
+        "Mermaid N.N.N family \"treeview\" is unsupported in Agentic Mermaid": 36,
+        "Mermaid N.N.N family \"wardley\" is unsupported in Agentic Mermaid": 46,
+        "Mermaid N.N.N family \"cynefin\" is unsupported in Agentic Mermaid": 10,
+        "Mermaid N.N.N family \"railroad\" is unsupported in Agentic Mermaid": 44,
+        "Raw Mermaid themeCSS is not allowed in default security mode because selectors can escape an imported SVG; use a declarative StyleSpec": 2,
+        "Mermaid N.N.N family \"swimlane\" is unsupported in Agentic Mermaid": 26
+      },
+      "failures": {
+        "error: Invalid flowchart statement \"g-->\": could not fully consume expected edge target; remaining input: \"\"": "11-12",
+        "error: Unrecognized Mermaid header: \"...\"": "41-42",
+        "error: No certified layout after N bounded attempts: default: member E: outside authored group section; group-header section: edge B->C segment N enters reserved band;": "67-68",
+        "error: Mermaid N.N.N family \"usecase\" is unsupported in Agentic Mermaid": "79-80,233-238,1190-1237",
+        "error: GANTT_BAD_DATE: Invalid calendar date \"weekdays\" for dateFormat \"YYYY-MM-DD\"": "81-82",
+        "error: GANTT_BAD_DATE: Invalid start date \"N\" for dateFormat \"YYYY-MM-DD\"": "97-98",
+        "error: Mermaid N.N.N family \"agentflow\" is unsupported in Agentic Mermaid": "103-126",
+        "error: Journey task \"Search for items\" has invalid score N. Expected a finite number from N through N": "163-164",
+        "error: Mermaid N.N.N family \"venn\" is unsupported in Agentic Mermaid": "243-246,1240-1255",
+        "error: Mermaid N.N.N family \"treeview\" is unsupported in Agentic Mermaid": "247-256,1148-1173",
+        "error: Mermaid N.N.N family \"wardley\" is unsupported in Agentic Mermaid": "257-264,1256-1293",
+        "error: Mermaid N.N.N family \"cynefin\" is unsupported in Agentic Mermaid": "265-268,445-450",
+        "error: Mermaid N.N.N family \"railroad\" is unsupported in Agentic Mermaid": "269-284,912-939",
+        "error: Raw Mermaid themeCSS is not allowed in default security mode because selectors can escape an imported SVG; use a declarative StyleSpec": "779-780",
+        "error: Mermaid N.N.N family \"swimlane\" is unsupported in Agentic Mermaid": "1094-1119"
+      },
+      "strictXmlInvalid": 0,
+      "strictXmlReasons": {}
+    },
+    {
+      "project": "adewale/agentic-mermaid",
+      "version": "0.5.6",
+      "format": "svg",
+      "run": 2,
+      "boundary": "Chromium public SVG API",
+      "boundaryKind": "persistent-api",
+      "attempted": 1342,
+      "completed": 1066,
+      "failed": 276,
+      "timeouts": 0,
+      "totalMs": 4921.19999999553,
+      "invalid": 0,
+      "invalidReasons": {},
+      "errorReasons": {
+        "Invalid flowchart statement \"g-->\": could not fully consume expected edge target; remaining input: \"\"": 2,
+        "Unrecognized Mermaid header: \"...\"": 2,
+        "No certified layout after N bounded attempts: default: member E: outside authored group section; group-header section: edge B->C segment N enters reserved band;": 2,
+        "Mermaid N.N.N family \"usecase\" is unsupported in Agentic Mermaid": 56,
+        "GANTT_BAD_DATE: Invalid calendar date \"weekdays\" for dateFormat \"YYYY-MM-DD\"": 2,
+        "GANTT_BAD_DATE: Invalid start date \"N\" for dateFormat \"YYYY-MM-DD\"": 2,
+        "Mermaid N.N.N family \"agentflow\" is unsupported in Agentic Mermaid": 24,
+        "Journey task \"Search for items\" has invalid score N. Expected a finite number from N through N": 2,
+        "Mermaid N.N.N family \"venn\" is unsupported in Agentic Mermaid": 20,
+        "Mermaid N.N.N family \"treeview\" is unsupported in Agentic Mermaid": 36,
+        "Mermaid N.N.N family \"wardley\" is unsupported in Agentic Mermaid": 46,
+        "Mermaid N.N.N family \"cynefin\" is unsupported in Agentic Mermaid": 10,
+        "Mermaid N.N.N family \"railroad\" is unsupported in Agentic Mermaid": 44,
+        "Raw Mermaid themeCSS is not allowed in default security mode because selectors can escape an imported SVG; use a declarative StyleSpec": 2,
+        "Mermaid N.N.N family \"swimlane\" is unsupported in Agentic Mermaid": 26
+      },
+      "failures": {
+        "error: Invalid flowchart statement \"g-->\": could not fully consume expected edge target; remaining input: \"\"": "11-12",
+        "error: Unrecognized Mermaid header: \"...\"": "41-42",
+        "error: No certified layout after N bounded attempts: default: member E: outside authored group section; group-header section: edge B->C segment N enters reserved band;": "67-68",
+        "error: Mermaid N.N.N family \"usecase\" is unsupported in Agentic Mermaid": "79-80,233-238,1190-1237",
+        "error: GANTT_BAD_DATE: Invalid calendar date \"weekdays\" for dateFormat \"YYYY-MM-DD\"": "81-82",
+        "error: GANTT_BAD_DATE: Invalid start date \"N\" for dateFormat \"YYYY-MM-DD\"": "97-98",
+        "error: Mermaid N.N.N family \"agentflow\" is unsupported in Agentic Mermaid": "103-126",
+        "error: Journey task \"Search for items\" has invalid score N. Expected a finite number from N through N": "163-164",
+        "error: Mermaid N.N.N family \"venn\" is unsupported in Agentic Mermaid": "243-246,1240-1255",
+        "error: Mermaid N.N.N family \"treeview\" is unsupported in Agentic Mermaid": "247-256,1148-1173",
+        "error: Mermaid N.N.N family \"wardley\" is unsupported in Agentic Mermaid": "257-264,1256-1293",
+        "error: Mermaid N.N.N family \"cynefin\" is unsupported in Agentic Mermaid": "265-268,445-450",
+        "error: Mermaid N.N.N family \"railroad\" is unsupported in Agentic Mermaid": "269-284,912-939",
+        "error: Raw Mermaid themeCSS is not allowed in default security mode because selectors can escape an imported SVG; use a declarative StyleSpec": "779-780",
+        "error: Mermaid N.N.N family \"swimlane\" is unsupported in Agentic Mermaid": "1094-1119"
+      },
+      "strictXmlInvalid": 0,
+      "strictXmlReasons": {}
+    },
+    {
+      "project": "adewale/agentic-mermaid",
+      "version": "0.5.6",
+      "format": "svg",
+      "run": 3,
+      "boundary": "Chromium public SVG API",
+      "boundaryKind": "persistent-api",
+      "attempted": 1342,
+      "completed": 1066,
+      "failed": 276,
+      "timeouts": 0,
+      "totalMs": 5036.000000104308,
+      "invalid": 0,
+      "invalidReasons": {},
+      "errorReasons": {
+        "Invalid flowchart statement \"g-->\": could not fully consume expected edge target; remaining input: \"\"": 2,
+        "Unrecognized Mermaid header: \"...\"": 2,
+        "No certified layout after N bounded attempts: default: member E: outside authored group section; group-header section: edge B->C segment N enters reserved band;": 2,
+        "Mermaid N.N.N family \"usecase\" is unsupported in Agentic Mermaid": 56,
+        "GANTT_BAD_DATE: Invalid calendar date \"weekdays\" for dateFormat \"YYYY-MM-DD\"": 2,
+        "GANTT_BAD_DATE: Invalid start date \"N\" for dateFormat \"YYYY-MM-DD\"": 2,
+        "Mermaid N.N.N family \"agentflow\" is unsupported in Agentic Mermaid": 24,
+        "Journey task \"Search for items\" has invalid score N. Expected a finite number from N through N": 2,
+        "Mermaid N.N.N family \"venn\" is unsupported in Agentic Mermaid": 20,
+        "Mermaid N.N.N family \"treeview\" is unsupported in Agentic Mermaid": 36,
+        "Mermaid N.N.N family \"wardley\" is unsupported in Agentic Mermaid": 46,
+        "Mermaid N.N.N family \"cynefin\" is unsupported in Agentic Mermaid": 10,
+        "Mermaid N.N.N family \"railroad\" is unsupported in Agentic Mermaid": 44,
+        "Raw Mermaid themeCSS is not allowed in default security mode because selectors can escape an imported SVG; use a declarative StyleSpec": 2,
+        "Mermaid N.N.N family \"swimlane\" is unsupported in Agentic Mermaid": 26
+      },
+      "failures": {
+        "error: Invalid flowchart statement \"g-->\": could not fully consume expected edge target; remaining input: \"\"": "11-12",
+        "error: Unrecognized Mermaid header: \"...\"": "41-42",
+        "error: No certified layout after N bounded attempts: default: member E: outside authored group section; group-header section: edge B->C segment N enters reserved band;": "67-68",
+        "error: Mermaid N.N.N family \"usecase\" is unsupported in Agentic Mermaid": "79-80,233-238,1190-1237",
+        "error: GANTT_BAD_DATE: Invalid calendar date \"weekdays\" for dateFormat \"YYYY-MM-DD\"": "81-82",
+        "error: GANTT_BAD_DATE: Invalid start date \"N\" for dateFormat \"YYYY-MM-DD\"": "97-98",
+        "error: Mermaid N.N.N family \"agentflow\" is unsupported in Agentic Mermaid": "103-126",
+        "error: Journey task \"Search for items\" has invalid score N. Expected a finite number from N through N": "163-164",
+        "error: Mermaid N.N.N family \"venn\" is unsupported in Agentic Mermaid": "243-246,1240-1255",
+        "error: Mermaid N.N.N family \"treeview\" is unsupported in Agentic Mermaid": "247-256,1148-1173",
+        "error: Mermaid N.N.N family \"wardley\" is unsupported in Agentic Mermaid": "257-264,1256-1293",
+        "error: Mermaid N.N.N family \"cynefin\" is unsupported in Agentic Mermaid": "265-268,445-450",
+        "error: Mermaid N.N.N family \"railroad\" is unsupported in Agentic Mermaid": "269-284,912-939",
+        "error: Raw Mermaid themeCSS is not allowed in default security mode because selectors can escape an imported SVG; use a declarative StyleSpec": "779-780",
+        "error: Mermaid N.N.N family \"swimlane\" is unsupported in Agentic Mermaid": "1094-1119"
+      },
+      "strictXmlInvalid": 0,
+      "strictXmlReasons": {}
+    },
+    {
+      "project": "adewale/agentic-mermaid",
+      "version": "0.5.6",
+      "format": "png",
+      "run": 1,
+      "boundary": "Chromium SVG API + canvas PNG conversion",
+      "boundaryKind": "persistent-api",
+      "pngPath": "trident-conversion",
+      "attempted": 1342,
+      "completed": 1066,
+      "failed": 276,
+      "timeouts": 0,
+      "totalMs": 12539.800000071526,
+      "invalid": 0,
+      "invalidReasons": {},
+      "errorReasons": {
+        "Invalid flowchart statement \"g-->\": could not fully consume expected edge target; remaining input: \"\"": 2,
+        "Unrecognized Mermaid header: \"...\"": 2,
+        "No certified layout after N bounded attempts: default: member E: outside authored group section; group-header section: edge B->C segment N enters reserved band;": 2,
+        "Mermaid N.N.N family \"usecase\" is unsupported in Agentic Mermaid": 56,
+        "GANTT_BAD_DATE: Invalid calendar date \"weekdays\" for dateFormat \"YYYY-MM-DD\"": 2,
+        "GANTT_BAD_DATE: Invalid start date \"N\" for dateFormat \"YYYY-MM-DD\"": 2,
+        "Mermaid N.N.N family \"agentflow\" is unsupported in Agentic Mermaid": 24,
+        "Journey task \"Search for items\" has invalid score N. Expected a finite number from N through N": 2,
+        "Mermaid N.N.N family \"venn\" is unsupported in Agentic Mermaid": 20,
+        "Mermaid N.N.N family \"treeview\" is unsupported in Agentic Mermaid": 36,
+        "Mermaid N.N.N family \"wardley\" is unsupported in Agentic Mermaid": 46,
+        "Mermaid N.N.N family \"cynefin\" is unsupported in Agentic Mermaid": 10,
+        "Mermaid N.N.N family \"railroad\" is unsupported in Agentic Mermaid": 44,
+        "Raw Mermaid themeCSS is not allowed in default security mode because selectors can escape an imported SVG; use a declarative StyleSpec": 2,
+        "Mermaid N.N.N family \"swimlane\" is unsupported in Agentic Mermaid": 26
+      },
+      "failures": {
+        "error: Invalid flowchart statement \"g-->\": could not fully consume expected edge target; remaining input: \"\"": "11-12",
+        "error: Unrecognized Mermaid header: \"...\"": "41-42",
+        "error: No certified layout after N bounded attempts: default: member E: outside authored group section; group-header section: edge B->C segment N enters reserved band;": "67-68",
+        "error: Mermaid N.N.N family \"usecase\" is unsupported in Agentic Mermaid": "79-80,233-238,1190-1237",
+        "error: GANTT_BAD_DATE: Invalid calendar date \"weekdays\" for dateFormat \"YYYY-MM-DD\"": "81-82",
+        "error: GANTT_BAD_DATE: Invalid start date \"N\" for dateFormat \"YYYY-MM-DD\"": "97-98",
+        "error: Mermaid N.N.N family \"agentflow\" is unsupported in Agentic Mermaid": "103-126",
+        "error: Journey task \"Search for items\" has invalid score N. Expected a finite number from N through N": "163-164",
+        "error: Mermaid N.N.N family \"venn\" is unsupported in Agentic Mermaid": "243-246,1240-1255",
+        "error: Mermaid N.N.N family \"treeview\" is unsupported in Agentic Mermaid": "247-256,1148-1173",
+        "error: Mermaid N.N.N family \"wardley\" is unsupported in Agentic Mermaid": "257-264,1256-1293",
+        "error: Mermaid N.N.N family \"cynefin\" is unsupported in Agentic Mermaid": "265-268,445-450",
+        "error: Mermaid N.N.N family \"railroad\" is unsupported in Agentic Mermaid": "269-284,912-939",
+        "error: Raw Mermaid themeCSS is not allowed in default security mode because selectors can escape an imported SVG; use a declarative StyleSpec": "779-780",
+        "error: Mermaid N.N.N family \"swimlane\" is unsupported in Agentic Mermaid": "1094-1119"
+      },
+      "strictXmlInvalid": 0,
+      "strictXmlReasons": {}
+    },
+    {
+      "project": "adewale/agentic-mermaid",
+      "version": "0.5.6",
+      "format": "png",
+      "run": 2,
+      "boundary": "Chromium SVG API + canvas PNG conversion",
+      "boundaryKind": "persistent-api",
+      "pngPath": "trident-conversion",
+      "attempted": 1342,
+      "completed": 1066,
+      "failed": 276,
+      "timeouts": 0,
+      "totalMs": 12858.100000113249,
+      "invalid": 0,
+      "invalidReasons": {},
+      "errorReasons": {
+        "Invalid flowchart statement \"g-->\": could not fully consume expected edge target; remaining input: \"\"": 2,
+        "Unrecognized Mermaid header: \"...\"": 2,
+        "No certified layout after N bounded attempts: default: member E: outside authored group section; group-header section: edge B->C segment N enters reserved band;": 2,
+        "Mermaid N.N.N family \"usecase\" is unsupported in Agentic Mermaid": 56,
+        "GANTT_BAD_DATE: Invalid calendar date \"weekdays\" for dateFormat \"YYYY-MM-DD\"": 2,
+        "GANTT_BAD_DATE: Invalid start date \"N\" for dateFormat \"YYYY-MM-DD\"": 2,
+        "Mermaid N.N.N family \"agentflow\" is unsupported in Agentic Mermaid": 24,
+        "Journey task \"Search for items\" has invalid score N. Expected a finite number from N through N": 2,
+        "Mermaid N.N.N family \"venn\" is unsupported in Agentic Mermaid": 20,
+        "Mermaid N.N.N family \"treeview\" is unsupported in Agentic Mermaid": 36,
+        "Mermaid N.N.N family \"wardley\" is unsupported in Agentic Mermaid": 46,
+        "Mermaid N.N.N family \"cynefin\" is unsupported in Agentic Mermaid": 10,
+        "Mermaid N.N.N family \"railroad\" is unsupported in Agentic Mermaid": 44,
+        "Raw Mermaid themeCSS is not allowed in default security mode because selectors can escape an imported SVG; use a declarative StyleSpec": 2,
+        "Mermaid N.N.N family \"swimlane\" is unsupported in Agentic Mermaid": 26
+      },
+      "failures": {
+        "error: Invalid flowchart statement \"g-->\": could not fully consume expected edge target; remaining input: \"\"": "11-12",
+        "error: Unrecognized Mermaid header: \"...\"": "41-42",
+        "error: No certified layout after N bounded attempts: default: member E: outside authored group section; group-header section: edge B->C segment N enters reserved band;": "67-68",
+        "error: Mermaid N.N.N family \"usecase\" is unsupported in Agentic Mermaid": "79-80,233-238,1190-1237",
+        "error: GANTT_BAD_DATE: Invalid calendar date \"weekdays\" for dateFormat \"YYYY-MM-DD\"": "81-82",
+        "error: GANTT_BAD_DATE: Invalid start date \"N\" for dateFormat \"YYYY-MM-DD\"": "97-98",
+        "error: Mermaid N.N.N family \"agentflow\" is unsupported in Agentic Mermaid": "103-126",
+        "error: Journey task \"Search for items\" has invalid score N. Expected a finite number from N through N": "163-164",
+        "error: Mermaid N.N.N family \"venn\" is unsupported in Agentic Mermaid": "243-246,1240-1255",
+        "error: Mermaid N.N.N family \"treeview\" is unsupported in Agentic Mermaid": "247-256,1148-1173",
+        "error: Mermaid N.N.N family \"wardley\" is unsupported in Agentic Mermaid": "257-264,1256-1293",
+        "error: Mermaid N.N.N family \"cynefin\" is unsupported in Agentic Mermaid": "265-268,445-450",
+        "error: Mermaid N.N.N family \"railroad\" is unsupported in Agentic Mermaid": "269-284,912-939",
+        "error: Raw Mermaid themeCSS is not allowed in default security mode because selectors can escape an imported SVG; use a declarative StyleSpec": "779-780",
+        "error: Mermaid N.N.N family \"swimlane\" is unsupported in Agentic Mermaid": "1094-1119"
+      },
+      "strictXmlInvalid": 0,
+      "strictXmlReasons": {}
+    },
+    {
+      "project": "adewale/agentic-mermaid",
+      "version": "0.5.6",
+      "format": "png",
+      "run": 3,
+      "boundary": "Chromium SVG API + canvas PNG conversion",
+      "boundaryKind": "persistent-api",
+      "pngPath": "trident-conversion",
+      "attempted": 1342,
+      "completed": 1066,
+      "failed": 276,
+      "timeouts": 0,
+      "totalMs": 12625.800000146031,
+      "invalid": 0,
+      "invalidReasons": {},
+      "errorReasons": {
+        "Invalid flowchart statement \"g-->\": could not fully consume expected edge target; remaining input: \"\"": 2,
+        "Unrecognized Mermaid header: \"...\"": 2,
+        "No certified layout after N bounded attempts: default: member E: outside authored group section; group-header section: edge B->C segment N enters reserved band;": 2,
+        "Mermaid N.N.N family \"usecase\" is unsupported in Agentic Mermaid": 56,
+        "GANTT_BAD_DATE: Invalid calendar date \"weekdays\" for dateFormat \"YYYY-MM-DD\"": 2,
+        "GANTT_BAD_DATE: Invalid start date \"N\" for dateFormat \"YYYY-MM-DD\"": 2,
+        "Mermaid N.N.N family \"agentflow\" is unsupported in Agentic Mermaid": 24,
+        "Journey task \"Search for items\" has invalid score N. Expected a finite number from N through N": 2,
+        "Mermaid N.N.N family \"venn\" is unsupported in Agentic Mermaid": 20,
+        "Mermaid N.N.N family \"treeview\" is unsupported in Agentic Mermaid": 36,
+        "Mermaid N.N.N family \"wardley\" is unsupported in Agentic Mermaid": 46,
+        "Mermaid N.N.N family \"cynefin\" is unsupported in Agentic Mermaid": 10,
+        "Mermaid N.N.N family \"railroad\" is unsupported in Agentic Mermaid": 44,
+        "Raw Mermaid themeCSS is not allowed in default security mode because selectors can escape an imported SVG; use a declarative StyleSpec": 2,
+        "Mermaid N.N.N family \"swimlane\" is unsupported in Agentic Mermaid": 26
+      },
+      "failures": {
+        "error: Invalid flowchart statement \"g-->\": could not fully consume expected edge target; remaining input: \"\"": "11-12",
+        "error: Unrecognized Mermaid header: \"...\"": "41-42",
+        "error: No certified layout after N bounded attempts: default: member E: outside authored group section; group-header section: edge B->C segment N enters reserved band;": "67-68",
+        "error: Mermaid N.N.N family \"usecase\" is unsupported in Agentic Mermaid": "79-80,233-238,1190-1237",
+        "error: GANTT_BAD_DATE: Invalid calendar date \"weekdays\" for dateFormat \"YYYY-MM-DD\"": "81-82",
+        "error: GANTT_BAD_DATE: Invalid start date \"N\" for dateFormat \"YYYY-MM-DD\"": "97-98",
+        "error: Mermaid N.N.N family \"agentflow\" is unsupported in Agentic Mermaid": "103-126",
+        "error: Journey task \"Search for items\" has invalid score N. Expected a finite number from N through N": "163-164",
+        "error: Mermaid N.N.N family \"venn\" is unsupported in Agentic Mermaid": "243-246,1240-1255",
+        "error: Mermaid N.N.N family \"treeview\" is unsupported in Agentic Mermaid": "247-256,1148-1173",
+        "error: Mermaid N.N.N family \"wardley\" is unsupported in Agentic Mermaid": "257-264,1256-1293",
+        "error: Mermaid N.N.N family \"cynefin\" is unsupported in Agentic Mermaid": "265-268,445-450",
+        "error: Mermaid N.N.N family \"railroad\" is unsupported in Agentic Mermaid": "269-284,912-939",
+        "error: Raw Mermaid themeCSS is not allowed in default security mode because selectors can escape an imported SVG; use a declarative StyleSpec": "779-780",
+        "error: Mermaid N.N.N family \"swimlane\" is unsupported in Agentic Mermaid": "1094-1119"
       },
       "strictXmlInvalid": 0,
       "strictXmlReasons": {}
     },
     {
       "project": "pub:mermaid_flutter",
-      "version": "0.3.2",
+      "version": "0.5.0",
       "format": "png",
       "run": 1,
       "boundaryKind": "persistent-api",
@@ -15641,7 +15605,7 @@
       "completed": 1114,
       "failed": 228,
       "timeouts": 0,
-      "totalMs": 22172.354999999978,
+      "totalMs": 21716.747000000043,
       "invalid": 0,
       "invalidReasons": {},
       "failures": {
@@ -15653,7 +15617,7 @@
     },
     {
       "project": "pub:mermaid_flutter",
-      "version": "0.3.2",
+      "version": "0.5.0",
       "format": "png",
       "run": 2,
       "boundaryKind": "persistent-api",
@@ -15663,7 +15627,7 @@
       "completed": 1114,
       "failed": 228,
       "timeouts": 0,
-      "totalMs": 22972.369999999948,
+      "totalMs": 21754.05300000005,
       "invalid": 0,
       "invalidReasons": {},
       "failures": {
@@ -15675,7 +15639,7 @@
     },
     {
       "project": "pub:mermaid_flutter",
-      "version": "0.3.2",
+      "version": "0.5.0",
       "format": "png",
       "run": 3,
       "boundaryKind": "persistent-api",
@@ -15685,7 +15649,7 @@
       "completed": 1114,
       "failed": 228,
       "timeouts": 0,
-      "totalMs": 22836.498,
+      "totalMs": 21854.61100000003,
       "invalid": 0,
       "invalidReasons": {},
       "failures": {
@@ -15699,102 +15663,125 @@
   "summary": [
     {
       "project": "Dicklesworthstone/frankenmermaid",
-      "version": "0.5.0",
+      "version": "0.7.0",
       "format": "svg",
       "boundary": "Chromium public SVG API",
       "completed": [
-        1181,
-        1181,
-        1181
+        1183,
+        1183,
+        1183
       ],
       "failed": [
-        161,
-        161,
-        161
+        159,
+        159,
+        159
       ],
       "totalMs": [
-        1334.100000000355,
-        1211.000000000553,
-        1220.8999999999069
+        1032.8000003099442,
+        1060.2000001519918,
+        986.8999999985099
       ],
-      "medianTotalMs": 1220.8999999999069,
+      "medianTotalMs": 1032.8000003099442,
       "runs": 3
     },
     {
       "project": "Dicklesworthstone/frankenmermaid",
+      "version": "0.7.0",
+      "format": "png",
+      "boundary": "Chromium SVG API + canvas PNG conversion",
+      "completed": [
+        1179,
+        1179,
+        1179
+      ],
+      "failed": [
+        163,
+        163,
+        163
+      ],
+      "totalMs": [
+        15567.500000074506,
+        14571.900000035763,
+        14752.800000227988
+      ],
+      "medianTotalMs": 14752.800000227988,
+      "runs": 3
+    },
+    {
+      "project": "wevm/ondine",
+      "version": "0.0.3",
+      "format": "svg",
+      "boundary": "Chromium public SVG API",
+      "completed": [
+        1306,
+        1306,
+        1306
+      ],
+      "failed": [
+        36,
+        36,
+        36
+      ],
+      "totalMs": [
+        238.19999998807907,
+        237.3999999910593,
+        221.99999993294477
+      ],
+      "medianTotalMs": 237.3999999910593,
+      "runs": 3
+    },
+    {
+      "project": "wevm/ondine",
+      "version": "0.0.3",
+      "format": "png",
+      "boundary": "Chromium SVG API + canvas PNG conversion",
+      "completed": [
+        1306,
+        1306,
+        1306
+      ],
+      "failed": [
+        36,
+        36,
+        36
+      ],
+      "totalMs": [
+        6755.500000037253,
+        6817.399999961257,
+        6898.399999842048
+      ],
+      "medianTotalMs": 6817.399999961257,
+      "runs": 3
+    },
+    {
+      "project": "orestesgaolin/mermaid",
+      "version": "0.5.0",
+      "format": "svg",
+      "boundary": "Chromium public SVG API",
+      "completed": [
+        1114,
+        1114,
+        1114
+      ],
+      "failed": [
+        228,
+        228,
+        228
+      ],
+      "totalMs": [
+        818.4000000283122,
+        785.2000000327826,
+        833.0000000596046
+      ],
+      "medianTotalMs": 818.4000000283122,
+      "runs": 3
+    },
+    {
+      "project": "orestesgaolin/mermaid",
       "version": "0.5.0",
       "format": "png",
       "boundary": "Chromium SVG API + canvas PNG conversion",
       "completed": [
-        1181,
-        1181,
-        1181
-      ],
-      "failed": [
-        161,
-        161,
-        161
-      ],
-      "totalMs": [
-        16155.700000000623,
-        17491.099999998987,
-        15793.800000000396
-      ],
-      "medianTotalMs": 16155.700000000623,
-      "runs": 3
-    },
-    {
-      "project": "wevm/ondine",
-      "version": "0.0.3",
-      "format": "svg",
-      "boundary": "Chromium public SVG API",
-      "completed": [
-        1306,
-        1306,
-        1306
-      ],
-      "failed": [
-        36,
-        36,
-        36
-      ],
-      "totalMs": [
-        318.30000000068685,
-        266.89999999984866,
-        287.4999999993015
-      ],
-      "medianTotalMs": 287.4999999993015,
-      "runs": 3
-    },
-    {
-      "project": "wevm/ondine",
-      "version": "0.0.3",
-      "format": "png",
-      "boundary": "Chromium SVG API + canvas PNG conversion",
-      "completed": [
-        1306,
-        1306,
-        1306
-      ],
-      "failed": [
-        36,
-        36,
-        36
-      ],
-      "totalMs": [
-        7785.400000000198,
-        8024.600000000035,
-        7868.7999999997555
-      ],
-      "medianTotalMs": 7868.7999999997555,
-      "runs": 3
-    },
-    {
-      "project": "orestesgaolin/mermaid",
-      "version": "0.3.2",
-      "format": "svg",
-      "boundary": "Chromium public SVG API",
-      "completed": [
         1114,
         1114,
         1114
@@ -15805,126 +15792,57 @@
         228
       ],
       "totalMs": [
-        911.2999999992317,
-        963.5999999986379,
-        1031.5999999999185
+        6779.399999938905,
+        6681.29999999702,
+        6830.700000032783
       ],
-      "medianTotalMs": 963.5999999986379,
-      "runs": 3
-    },
-    {
-      "project": "orestesgaolin/mermaid",
-      "version": "0.3.2",
-      "format": "png",
-      "boundary": "Chromium SVG API + canvas PNG conversion",
-      "completed": [
-        1114,
-        1114,
-        1114
-      ],
-      "failed": [
-        228,
-        228,
-        228
-      ],
-      "totalMs": [
-        7896.2999999997555,
-        8124.300000000221,
-        8089.799999999523
-      ],
-      "medianTotalMs": 8089.799999999523,
-      "runs": 3
-    },
-    {
-      "project": "adewale/agentic-mermaid",
-      "version": "0.5.6",
-      "format": "svg",
-      "boundary": "Chromium public SVG API",
-      "completed": [
-        1066,
-        1066,
-        1066
-      ],
-      "failed": [
-        276,
-        276,
-        276
-      ],
-      "totalMs": [
-        5878.799999999988,
-        5045.7999999994645,
-        5887.600000000384
-      ],
-      "medianTotalMs": 5878.799999999988,
-      "runs": 3
-    },
-    {
-      "project": "adewale/agentic-mermaid",
-      "version": "0.5.6",
-      "format": "png",
-      "boundary": "Chromium SVG API + canvas PNG conversion",
-      "completed": [
-        1066,
-        1066,
-        1066
-      ],
-      "failed": [
-        276,
-        276,
-        276
-      ],
-      "totalMs": [
-        13365.799999999464,
-        13181.599999999919,
-        13815.999999999884
-      ],
-      "medianTotalMs": 13365.799999999464,
+      "medianTotalMs": 6779.399999938905,
       "runs": 3
     },
     {
       "project": "dfadler/zombie-mermaid",
-      "version": "5.17.0",
+      "version": "5.18.0",
       "format": "svg",
       "boundary": "Chromium public SVG API",
       "completed": [
-        908,
-        908,
-        908
+        1120,
+        1120,
+        1120
       ],
       "failed": [
-        434,
-        434,
-        434
+        222,
+        222,
+        222
       ],
       "totalMs": [
-        1959.5999999994528,
-        1876.2999999994063,
-        1971.1000000014901
+        1599.4000001475215,
+        1803.899999909103,
+        1677.599999986589
       ],
-      "medianTotalMs": 1959.5999999994528,
+      "medianTotalMs": 1677.599999986589,
       "runs": 3
     },
     {
       "project": "dfadler/zombie-mermaid",
-      "version": "5.17.0",
+      "version": "5.18.0",
       "format": "png",
       "boundary": "Chromium SVG API + canvas PNG conversion",
       "completed": [
-        908,
-        908,
-        908
+        1120,
+        1120,
+        1120
       ],
       "failed": [
-        434,
-        434,
-        434
+        222,
+        222,
+        222
       ],
       "totalMs": [
-        8877.600000001607,
-        8745.00000000163,
-        8519.099999999278
+        9203.900000169873,
+        8810.499999783933,
+        8711.999999940395
       ],
-      "medianTotalMs": 8745.00000000163,
+      "medianTotalMs": 8810.499999783933,
       "runs": 3
     },
     {
@@ -15943,11 +15861,11 @@
         38
       ],
       "totalMs": [
-        12662.527424001426,
-        11910.942402999208,
-        12647.694963999907
+        11121.463190000155,
+        10969.536850000033,
+        11135.26560399949
       ],
-      "medianTotalMs": 12647.694963999907,
+      "medianTotalMs": 11121.463190000155,
       "runs": 3
     },
     {
@@ -15966,11 +15884,11 @@
         36
       ],
       "totalMs": [
-        27341.541761999077,
-        26393.784189999977,
-        26908.48296299996
+        31184.85596400086,
+        32165.59758700145,
+        31502.232500999584
       ],
-      "medianTotalMs": 26908.48296299996,
+      "medianTotalMs": 31502.232500999584,
       "runs": 3
     },
     {
@@ -15989,11 +15907,11 @@
         832
       ],
       "totalMs": [
-        383.89999999909196,
-        391.30000000132713,
-        343.3999999995576
+        389.0000000447035,
+        309.0999999344349,
+        258.6000000759959
       ],
-      "medianTotalMs": 383.89999999909196,
+      "medianTotalMs": 309.0999999344349,
       "runs": 3
     },
     {
@@ -16012,11 +15930,11 @@
         832
       ],
       "totalMs": [
-        3775.299999998533,
-        4266.400000000955,
-        4108.200000000303
+        4387.700000025332,
+        3937.1999999284744,
+        4255.499999985099
       ],
-      "medianTotalMs": 4108.200000000303,
+      "medianTotalMs": 4255.499999985099,
       "runs": 3
     },
     {
@@ -16035,11 +15953,11 @@
         642
       ],
       "totalMs": [
-        20493.900000000605,
-        20935.49999999907,
-        20616.40000000072
+        21702.799999922514,
+        21682.200000070035,
+        21569.999999918044
       ],
-      "medianTotalMs": 20616.40000000072,
+      "medianTotalMs": 21682.200000070035,
       "runs": 3
     },
     {
@@ -16058,11 +15976,11 @@
         642
       ],
       "totalMs": [
-        26277.600000000908,
-        27161.999999998487,
-        26793.39999999688
+        25004.399999812245,
+        24946.199999809265,
+        24847.300000153482
       ],
-      "medianTotalMs": 26793.39999999688,
+      "medianTotalMs": 24946.199999809265,
       "runs": 3
     },
     {
@@ -16081,11 +15999,11 @@
         662
       ],
       "totalMs": [
-        582.7000000003027,
-        607.9999999993015,
-        595.8000000010943
+        476.4000000357628,
+        433.09999986737967,
+        466.40000005811453
       ],
-      "medianTotalMs": 595.8000000010943,
+      "medianTotalMs": 466.40000005811453,
       "runs": 3
     },
     {
@@ -16104,11 +16022,11 @@
         662
       ],
       "totalMs": [
-        4574.100000002421,
-        3982.700000000652,
-        3686.600000000559
+        3236.1000000685453,
+        3423.89999999851,
+        3358.700000010431
       ],
-      "medianTotalMs": 3982.700000000652,
+      "medianTotalMs": 3358.700000010431,
       "runs": 3
     },
     {
@@ -16127,11 +16045,11 @@
         946
       ],
       "totalMs": [
-        132.1000000006752,
-        118.20000000076834,
-        117.10000000009313
+        82.89999990910292,
+        93.40000003576279,
+        78.5999999716878
       ],
-      "medianTotalMs": 118.20000000076834,
+      "medianTotalMs": 82.89999990910292,
       "runs": 3
     },
     {
@@ -16150,16 +16068,16 @@
         946
       ],
       "totalMs": [
-        2112.9999999993015,
-        2112.00000000163,
-        2121.899999997462
+        1751.8999999910593,
+        1700.9000000059605,
+        1821.9000000357628
       ],
-      "medianTotalMs": 2112.9999999993015,
+      "medianTotalMs": 1751.8999999910593,
       "runs": 3
     },
     {
       "project": "Latias94/merman",
-      "version": "0.10.0",
+      "version": "0.11.0",
       "format": "svg",
       "boundary": "Chromium public SVG API",
       "completed": [
@@ -16173,16 +16091,16 @@
         4
       ],
       "totalMs": [
-        2611.7999999996973,
-        2868.6999999993714,
-        2941.199999998673
+        1918.6999999806285,
+        1854.8999999389052,
+        1865.8000001087785
       ],
-      "medianTotalMs": 2868.6999999993714,
+      "medianTotalMs": 1865.8000001087785,
       "runs": 3
     },
     {
       "project": "Latias94/merman",
-      "version": "0.10.0",
+      "version": "0.11.0",
       "format": "png",
       "boundary": "Chromium SVG API + canvas PNG conversion",
       "completed": [
@@ -16196,11 +16114,11 @@
         4
       ],
       "totalMs": [
-        13670.2000000017,
-        14001.70000000426,
-        15348.700000000652
+        12606.099999837577,
+        12416.100000098348,
+        12371.400000065565
       ],
-      "medianTotalMs": 14001.70000000426,
+      "medianTotalMs": 12416.100000098348,
       "runs": 3
     },
     {
@@ -16219,11 +16137,11 @@
         829
       ],
       "totalMs": [
-        1332.6999999999534,
-        1397.3000000023749,
-        1343.0999999979977
+        1054.7000001221895,
+        1006.8999999165535,
+        912.2999999299645
       ],
-      "medianTotalMs": 1343.0999999979977,
+      "medianTotalMs": 1006.8999999165535,
       "runs": 3
     },
     {
@@ -16242,11 +16160,11 @@
         829
       ],
       "totalMs": [
-        3844.6000000026543,
-        3680.3000000026077,
-        3654.9999999981374
+        2969.100000038743,
+        2974.999999985099,
+        2996.7999998256564
       ],
-      "medianTotalMs": 3680.3000000026077,
+      "medianTotalMs": 2974.999999985099,
       "runs": 3
     },
     {
@@ -16265,11 +16183,11 @@
         36
       ],
       "totalMs": [
-        655.999999997206,
-        557.2999999970198,
-        647.8000000026077
+        462.7999998405576,
+        485.60000003129244,
+        474.99999985843897
       ],
-      "medianTotalMs": 647.8000000026077,
+      "medianTotalMs": 474.99999985843897,
       "runs": 3
     },
     {
@@ -16288,11 +16206,11 @@
         36
       ],
       "totalMs": [
-        7446.800000005169,
-        8161.500000000233,
-        7164.000000005122
+        7152.899999909103,
+        6847.400000266731,
+        6872.599999934435
       ],
-      "medianTotalMs": 7446.800000005169,
+      "medianTotalMs": 6872.599999934435,
       "runs": 3
     },
     {
@@ -16311,11 +16229,11 @@
         958
       ],
       "totalMs": [
-        253.80000000540167,
-        231.7000000064727,
-        243.00000000162981
+        157.1999999731779,
+        165.79999984055758,
+        165.29999997466803
       ],
-      "medianTotalMs": 243.00000000162981,
+      "medianTotalMs": 165.29999997466803,
       "runs": 3
     },
     {
@@ -16334,11 +16252,11 @@
         958
       ],
       "totalMs": [
-        5518.99999999837,
-        6131.599999997998,
-        5466.099999997299
+        5023.400000140071,
+        5069.099999964237,
+        4852.000000201166
       ],
-      "medianTotalMs": 5518.99999999837,
+      "medianTotalMs": 5023.400000140071,
       "runs": 3
     },
     {
@@ -16357,11 +16275,11 @@
         4
       ],
       "totalMs": [
-        30405.89999999944,
-        32287.09999999916,
-        30743.99999999581
+        33378.39999998361,
+        33753.40000001341,
+        33128.800000205636
       ],
-      "medianTotalMs": 30743.99999999581,
+      "medianTotalMs": 33378.39999998361,
       "runs": 3
     },
     {
@@ -16380,16 +16298,16 @@
         4
       ],
       "totalMs": [
-        49352.89999999828,
-        48806.69999999483,
-        50085.400000001304
+        52260.400000065565,
+        53675.50000014901,
+        54125.699999928474
       ],
-      "medianTotalMs": 49352.89999999828,
+      "medianTotalMs": 53675.50000014901,
       "runs": 3
     },
     {
       "project": "crabtalk/bezel",
-      "version": "0.2.26",
+      "version": "0.2.32",
       "format": "svg",
       "boundary": "Chromium public SVG API",
       "completed": [
@@ -16403,16 +16321,16 @@
         36
       ],
       "totalMs": [
-        370.3999999994412,
-        399.20000000530854,
-        411.7000000048429
+        293.399999961257,
+        278.6000000089407,
+        259.69999996572733
       ],
-      "medianTotalMs": 399.20000000530854,
+      "medianTotalMs": 278.6000000089407,
       "runs": 3
     },
     {
       "project": "crabtalk/bezel",
-      "version": "0.2.26",
+      "version": "0.2.32",
       "format": "png",
       "boundary": "Chromium SVG API + canvas PNG conversion",
       "completed": [
@@ -16426,16 +16344,62 @@
         36
       ],
       "totalMs": [
-        7580.199999992736,
-        7965.800000000745,
-        7884.499999995809
+        7375.299999982119,
+        7208.200000144541,
+        7075.2000001221895
       ],
-      "medianTotalMs": 7884.499999995809,
+      "medianTotalMs": 7208.200000144541,
+      "runs": 3
+    },
+    {
+      "project": "adewale/agentic-mermaid",
+      "version": "0.5.6",
+      "format": "svg",
+      "boundary": "Chromium public SVG API",
+      "completed": [
+        1066,
+        1066,
+        1066
+      ],
+      "failed": [
+        276,
+        276,
+        276
+      ],
+      "totalMs": [
+        5219.700000263751,
+        4921.19999999553,
+        5036.000000104308
+      ],
+      "medianTotalMs": 5036.000000104308,
+      "runs": 3
+    },
+    {
+      "project": "adewale/agentic-mermaid",
+      "version": "0.5.6",
+      "format": "png",
+      "boundary": "Chromium SVG API + canvas PNG conversion",
+      "completed": [
+        1066,
+        1066,
+        1066
+      ],
+      "failed": [
+        276,
+        276,
+        276
+      ],
+      "totalMs": [
+        12539.800000071526,
+        12858.100000113249,
+        12625.800000146031
+      ],
+      "medianTotalMs": 12625.800000146031,
       "runs": 3
     },
     {
       "project": "pub:mermaid_flutter",
-      "version": "0.3.2",
+      "version": "0.5.0",
       "format": "png",
       "boundary": "native Flutter renderToPng API; app startup excluded",
       "completed": [
@@ -16449,11 +16413,11 @@
         228
       ],
       "totalMs": [
-        22172.354999999978,
-        22972.369999999948,
-        22836.498
+        21716.747000000043,
+        21754.05300000005,
+        21854.61100000003
       ],
-      "medianTotalMs": 22836.498,
+      "medianTotalMs": 21754.05300000005,
       "runs": 3
     }
   ],
@@ -16468,15 +16432,15 @@
     "svg": [
       {
         "project": "Latias94/merman",
-        "version": "0.10.0",
+        "version": "0.11.0",
         "format": "svg",
         "boundary": "Chromium public SVG API",
         "completed": 1338,
         "failed": 4,
-        "medianTotalMs": 2868.6999999993714,
+        "medianTotalMs": 1865.8000001087785,
         "totalMsRange": [
-          2611.7999999996973,
-          2941.199999998673
+          1854.8999999389052,
+          1918.6999999806285
         ],
         "rank": 1
       },
@@ -16487,10 +16451,10 @@
         "boundary": "Chromium public SVG API",
         "completed": 1338,
         "failed": 4,
-        "medianTotalMs": 30743.99999999581,
+        "medianTotalMs": 33378.39999998361,
         "totalMsRange": [
-          30405.89999999944,
-          32287.09999999916
+          33128.800000205636,
+          33753.40000001341
         ],
         "rank": 2
       },
@@ -16501,24 +16465,24 @@
         "boundary": "Chromium public SVG API",
         "completed": 1306,
         "failed": 36,
-        "medianTotalMs": 287.4999999993015,
+        "medianTotalMs": 237.3999999910593,
         "totalMsRange": [
-          266.89999999984866,
-          318.30000000068685
+          221.99999993294477,
+          238.19999998807907
         ],
         "rank": 3
       },
       {
         "project": "crabtalk/bezel",
-        "version": "0.2.26",
+        "version": "0.2.32",
         "format": "svg",
         "boundary": "Chromium public SVG API",
         "completed": 1306,
         "failed": 36,
-        "medianTotalMs": 399.20000000530854,
+        "medianTotalMs": 278.6000000089407,
         "totalMsRange": [
-          370.3999999994412,
-          411.7000000048429
+          259.69999996572733,
+          293.399999961257
         ],
         "rank": 4
       },
@@ -16529,10 +16493,10 @@
         "boundary": "Chromium public SVG API",
         "completed": 1306,
         "failed": 36,
-        "medianTotalMs": 647.8000000026077,
+        "medianTotalMs": 474.99999985843897,
         "totalMsRange": [
-          557.2999999970198,
-          655.999999997206
+          462.7999998405576,
+          485.60000003129244
         ],
         "rank": 5
       },
@@ -16543,40 +16507,54 @@
         "boundary": "native CLI svg; process startup included",
         "completed": 1304,
         "failed": 38,
-        "medianTotalMs": 12647.694963999907,
+        "medianTotalMs": 11121.463190000155,
         "totalMsRange": [
-          11910.942402999208,
-          12662.527424001426
+          10969.536850000033,
+          11135.26560399949
         ],
         "rank": 6
       },
       {
         "project": "Dicklesworthstone/frankenmermaid",
-        "version": "0.5.0",
+        "version": "0.7.0",
         "format": "svg",
         "boundary": "Chromium public SVG API",
-        "completed": 1181,
-        "failed": 161,
-        "medianTotalMs": 1220.8999999999069,
+        "completed": 1183,
+        "failed": 159,
+        "medianTotalMs": 1032.8000003099442,
         "totalMsRange": [
-          1211.000000000553,
-          1334.100000000355
+          986.8999999985099,
+          1060.2000001519918
         ],
         "rank": 7
       },
       {
+        "project": "dfadler/zombie-mermaid",
+        "version": "5.18.0",
+        "format": "svg",
+        "boundary": "Chromium public SVG API",
+        "completed": 1120,
+        "failed": 222,
+        "medianTotalMs": 1677.599999986589,
+        "totalMsRange": [
+          1599.4000001475215,
+          1803.899999909103
+        ],
+        "rank": 8
+      },
+      {
         "project": "orestesgaolin/mermaid",
-        "version": "0.3.2",
+        "version": "0.5.0",
         "format": "svg",
         "boundary": "Chromium public SVG API",
         "completed": 1114,
         "failed": 228,
-        "medianTotalMs": 963.5999999986379,
+        "medianTotalMs": 818.4000000283122,
         "totalMsRange": [
-          911.2999999992317,
-          1031.5999999999185
+          785.2000000327826,
+          833.0000000596046
         ],
-        "rank": 8
+        "rank": 9
       },
       {
         "project": "adewale/agentic-mermaid",
@@ -16585,24 +16563,10 @@
         "boundary": "Chromium public SVG API",
         "completed": 1066,
         "failed": 276,
-        "medianTotalMs": 5878.799999999988,
+        "medianTotalMs": 5036.000000104308,
         "totalMsRange": [
-          5045.7999999994645,
-          5887.600000000384
-        ],
-        "rank": 9
-      },
-      {
-        "project": "dfadler/zombie-mermaid",
-        "version": "5.17.0",
-        "format": "svg",
-        "boundary": "Chromium public SVG API",
-        "completed": 908,
-        "failed": 434,
-        "medianTotalMs": 1959.5999999994528,
-        "totalMsRange": [
-          1876.2999999994063,
-          1971.1000000014901
+          4921.19999999553,
+          5219.700000263751
         ],
         "rank": 10
       },
@@ -16613,10 +16577,10 @@
         "boundary": "Chromium public SVG API",
         "completed": 700,
         "failed": 642,
-        "medianTotalMs": 20616.40000000072,
+        "medianTotalMs": 21682.200000070035,
         "totalMsRange": [
-          20493.900000000605,
-          20935.49999999907
+          21569.999999918044,
+          21702.799999922514
         ],
         "rank": 11
       },
@@ -16627,10 +16591,10 @@
         "boundary": "Chromium public SVG API",
         "completed": 680,
         "failed": 662,
-        "medianTotalMs": 595.8000000010943,
+        "medianTotalMs": 466.40000005811453,
         "totalMsRange": [
-          582.7000000003027,
-          607.9999999993015
+          433.09999986737967,
+          476.4000000357628
         ],
         "rank": 12
       },
@@ -16641,10 +16605,10 @@
         "boundary": "Chromium public SVG API",
         "completed": 513,
         "failed": 829,
-        "medianTotalMs": 1343.0999999979977,
+        "medianTotalMs": 1006.8999999165535,
         "totalMsRange": [
-          1332.6999999999534,
-          1397.3000000023749
+          912.2999999299645,
+          1054.7000001221895
         ],
         "rank": 13
       },
@@ -16655,10 +16619,10 @@
         "boundary": "Chromium public SVG API",
         "completed": 510,
         "failed": 832,
-        "medianTotalMs": 383.89999999909196,
+        "medianTotalMs": 309.0999999344349,
         "totalMsRange": [
-          343.3999999995576,
-          391.30000000132713
+          258.6000000759959,
+          389.0000000447035
         ],
         "rank": 14
       },
@@ -16669,10 +16633,10 @@
         "boundary": "Chromium public SVG API",
         "completed": 396,
         "failed": 946,
-        "medianTotalMs": 118.20000000076834,
+        "medianTotalMs": 82.89999990910292,
         "totalMsRange": [
-          117.10000000009313,
-          132.1000000006752
+          78.5999999716878,
+          93.40000003576279
         ],
         "rank": 15
       },
@@ -16683,10 +16647,10 @@
         "boundary": "Chromium public SVG API",
         "completed": 384,
         "failed": 958,
-        "medianTotalMs": 243.00000000162981,
+        "medianTotalMs": 165.29999997466803,
         "totalMsRange": [
-          231.7000000064727,
-          253.80000000540167
+          157.1999999731779,
+          165.79999984055758
         ],
         "rank": 16
       }
@@ -16694,15 +16658,15 @@
     "png": [
       {
         "project": "Latias94/merman",
-        "version": "0.10.0",
+        "version": "0.11.0",
         "format": "png",
         "boundary": "Chromium SVG API + canvas PNG conversion",
         "completed": 1338,
         "failed": 4,
-        "medianTotalMs": 14001.70000000426,
+        "medianTotalMs": 12416.100000098348,
         "totalMsRange": [
-          13670.2000000017,
-          15348.700000000652
+          12371.400000065565,
+          12606.099999837577
         ],
         "pngPath": "trident-conversion",
         "rank": 1
@@ -16714,10 +16678,10 @@
         "boundary": "Chromium SVG API + canvas PNG conversion",
         "completed": 1338,
         "failed": 4,
-        "medianTotalMs": 49352.89999999828,
+        "medianTotalMs": 53675.50000014901,
         "totalMsRange": [
-          48806.69999999483,
-          50085.400000001304
+          52260.400000065565,
+          54125.699999928474
         ],
         "pngPath": "trident-conversion",
         "rank": 2
@@ -16729,27 +16693,12 @@
         "boundary": "native CLI png; process startup included",
         "completed": 1306,
         "failed": 36,
-        "medianTotalMs": 26908.48296299996,
+        "medianTotalMs": 31502.232500999584,
         "totalMsRange": [
-          26393.784189999977,
-          27341.541761999077
+          31184.85596400086,
+          32165.59758700145
         ],
         "pngPath": "native",
-        "rank": 3
-      },
-      {
-        "project": "obsidianmd/pele",
-        "version": "1.13.0",
-        "format": "png",
-        "boundary": "Chromium SVG API + canvas PNG conversion",
-        "completed": 1306,
-        "failed": 36,
-        "medianTotalMs": 7446.800000005169,
-        "totalMsRange": [
-          7164.000000005122,
-          8161.500000000233
-        ],
-        "pngPath": "trident-conversion",
         "rank": 3
       },
       {
@@ -16759,73 +16708,103 @@
         "boundary": "Chromium SVG API + canvas PNG conversion",
         "completed": 1306,
         "failed": 36,
-        "medianTotalMs": 7868.7999999997555,
+        "medianTotalMs": 6817.399999961257,
         "totalMsRange": [
-          7785.400000000198,
-          8024.600000000035
+          6755.500000037253,
+          6898.399999842048
+        ],
+        "pngPath": "trident-conversion",
+        "rank": 3
+      },
+      {
+        "project": "obsidianmd/pele",
+        "version": "1.13.0",
+        "format": "png",
+        "boundary": "Chromium SVG API + canvas PNG conversion",
+        "completed": 1306,
+        "failed": 36,
+        "medianTotalMs": 6872.599999934435,
+        "totalMsRange": [
+          6847.400000266731,
+          7152.899999909103
         ],
         "pngPath": "trident-conversion",
         "rank": 3
       },
       {
         "project": "crabtalk/bezel",
-        "version": "0.2.26",
+        "version": "0.2.32",
         "format": "png",
         "boundary": "Chromium SVG API + canvas PNG conversion",
         "completed": 1306,
         "failed": 36,
-        "medianTotalMs": 7884.499999995809,
+        "medianTotalMs": 7208.200000144541,
         "totalMsRange": [
-          7580.199999992736,
-          7965.800000000745
+          7075.2000001221895,
+          7375.299999982119
         ],
         "pngPath": "trident-conversion",
         "rank": 3
       },
       {
         "project": "Dicklesworthstone/frankenmermaid",
-        "version": "0.5.0",
+        "version": "0.7.0",
         "format": "png",
         "boundary": "Chromium SVG API + canvas PNG conversion",
-        "completed": 1181,
-        "failed": 161,
-        "medianTotalMs": 16155.700000000623,
+        "completed": 1179,
+        "failed": 163,
+        "medianTotalMs": 14752.800000227988,
         "totalMsRange": [
-          15793.800000000396,
-          17491.099999998987
+          14571.900000035763,
+          15567.500000074506
         ],
         "pngPath": "trident-conversion",
         "rank": 7
       },
       {
-        "project": "orestesgaolin/mermaid",
-        "version": "0.3.2",
+        "project": "dfadler/zombie-mermaid",
+        "version": "5.18.0",
         "format": "png",
         "boundary": "Chromium SVG API + canvas PNG conversion",
-        "completed": 1114,
-        "failed": 228,
-        "medianTotalMs": 8089.799999999523,
+        "completed": 1120,
+        "failed": 222,
+        "medianTotalMs": 8810.499999783933,
         "totalMsRange": [
-          7896.2999999997555,
-          8124.300000000221
+          8711.999999940395,
+          9203.900000169873
         ],
         "pngPath": "trident-conversion",
         "rank": 8
       },
       {
+        "project": "orestesgaolin/mermaid",
+        "version": "0.5.0",
+        "format": "png",
+        "boundary": "Chromium SVG API + canvas PNG conversion",
+        "completed": 1114,
+        "failed": 228,
+        "medianTotalMs": 6779.399999938905,
+        "totalMsRange": [
+          6681.29999999702,
+          6830.700000032783
+        ],
+        "pngPath": "trident-conversion",
+        "rank": 9
+      },
+      {
         "project": "pub:mermaid_flutter",
-        "version": "0.3.2",
+        "version": "0.5.0",
         "format": "png",
         "boundary": "native Flutter renderToPng API; app startup excluded",
         "completed": 1114,
         "failed": 228,
-        "medianTotalMs": 22836.498,
+        "medianTotalMs": 21754.05300000005,
         "totalMsRange": [
-          22172.354999999978,
-          22972.369999999948
+          21716.747000000043,
+          21854.61100000003
         ],
         "pngPath": "native",
-        "rank": 9
+        "rank": 10
       },
       {
         "project": "adewale/agentic-mermaid",
@@ -16834,25 +16813,10 @@
         "boundary": "Chromium SVG API + canvas PNG conversion",
         "completed": 1066,
         "failed": 276,
-        "medianTotalMs": 13365.799999999464,
+        "medianTotalMs": 12625.800000146031,
         "totalMsRange": [
-          13181.599999999919,
-          13815.999999999884
-        ],
-        "pngPath": "trident-conversion",
-        "rank": 10
-      },
-      {
-        "project": "dfadler/zombie-mermaid",
-        "version": "5.17.0",
-        "format": "png",
-        "boundary": "Chromium SVG API + canvas PNG conversion",
-        "completed": 908,
-        "failed": 434,
-        "medianTotalMs": 8745.00000000163,
-        "totalMsRange": [
-          8519.099999999278,
-          8877.600000001607
+          12539.800000071526,
+          12858.100000113249
         ],
         "pngPath": "trident-conversion",
         "rank": 11
@@ -16864,10 +16828,10 @@
         "boundary": "Chromium public PNG API",
         "completed": 700,
         "failed": 642,
-        "medianTotalMs": 26793.39999999688,
+        "medianTotalMs": 24946.199999809265,
         "totalMsRange": [
-          26277.600000000908,
-          27161.999999998487
+          24847.300000153482,
+          25004.399999812245
         ],
         "pngPath": "native",
         "rank": 12
@@ -16879,10 +16843,10 @@
         "boundary": "Chromium SVG API + canvas PNG conversion",
         "completed": 680,
         "failed": 662,
-        "medianTotalMs": 3982.700000000652,
+        "medianTotalMs": 3358.700000010431,
         "totalMsRange": [
-          3686.600000000559,
-          4574.100000002421
+          3236.1000000685453,
+          3423.89999999851
         ],
         "pngPath": "trident-conversion",
         "rank": 13
@@ -16894,10 +16858,10 @@
         "boundary": "Chromium SVG API + canvas PNG conversion",
         "completed": 513,
         "failed": 829,
-        "medianTotalMs": 3680.3000000026077,
+        "medianTotalMs": 2974.999999985099,
         "totalMsRange": [
-          3654.9999999981374,
-          3844.6000000026543
+          2969.100000038743,
+          2996.7999998256564
         ],
         "pngPath": "trident-conversion",
         "rank": 14
@@ -16909,10 +16873,10 @@
         "boundary": "Chromium SVG API + canvas PNG conversion",
         "completed": 510,
         "failed": 832,
-        "medianTotalMs": 4108.200000000303,
+        "medianTotalMs": 4255.499999985099,
         "totalMsRange": [
-          3775.299999998533,
-          4266.400000000955
+          3937.1999999284744,
+          4387.700000025332
         ],
         "pngPath": "trident-conversion",
         "rank": 15
@@ -16924,10 +16888,10 @@
         "boundary": "Chromium SVG API + canvas PNG conversion",
         "completed": 396,
         "failed": 946,
-        "medianTotalMs": 2112.9999999993015,
+        "medianTotalMs": 1751.8999999910593,
         "totalMsRange": [
-          2112.00000000163,
-          2121.899999997462
+          1700.9000000059605,
+          1821.9000000357628
         ],
         "pngPath": "trident-conversion",
         "rank": 16
@@ -16939,10 +16903,10 @@
         "boundary": "Chromium SVG API + canvas PNG conversion",
         "completed": 384,
         "failed": 958,
-        "medianTotalMs": 5518.99999999837,
+        "medianTotalMs": 5023.400000140071,
         "totalMsRange": [
-          5466.099999997299,
-          6131.599999997998
+          4852.000000201166,
+          5069.099999964237
         ],
         "pngPath": "trident-conversion",
         "rank": 17
@@ -16951,5 +16915,22 @@
     "terminal": [],
     "unranked": []
   },
-  "blocked": []
+  "blocked": [],
+  "publication": {
+    "method": "Aggregate actual selected runs without changing per-run data, execution identities or collection times",
+    "collections": [
+      {
+        "path": "/workspace/trident-follow-up/images/results.json",
+        "sha256": "f7f3a3a8a8f0fdded0f8eb5a6d129612adf620afa933a92105ae8baa19d4e68f",
+        "plan": "4b184df951fcc8df57f322f4195ae22d914ed60f3ed293916deef7e6e9c42831",
+        "collectedAt": "2026-11-29T17:12:26.397Z"
+      },
+      {
+        "path": "/workspace/trident-follow-up/stable-images/results.json",
+        "sha256": "746f60c7ca892cce2ecea065387841d2181d700f4e3b3dc39a3ad4b7d1e1f51d",
+        "plan": "9a970e57936d57cb7d014cff8e8f3ad8cf7adbe410d131d365d145a5de07eddc",
+        "collectedAt": "2026-11-29T17:31:46.004Z"
+      }
+    ]
+  }
 }

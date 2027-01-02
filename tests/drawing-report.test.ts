@@ -71,8 +71,8 @@ test('review files must state the published mechanical verdict and evidence any 
 })
 
 const evidenceDirectory = join(import.meta.dirname, '../docs/evidence/drawing-reviews-2026-11-14')
-test('committed obligation and review evidence matches the published Drawing result and its capture', () => {
-  const published = JSON.parse(readFileSync(join(import.meta.dirname, '../results/release/drawing-correctness.json'), 'utf8'))
+test('historical obligation and review evidence matches its original published Drawing result and capture', () => {
+  const published = JSON.parse(gunzipSync(readFileSync(join(evidenceDirectory, 'published-drawing.json.gz'))).toString())
   const obligations = JSON.parse(gunzipSync(readFileSync(join(evidenceDirectory, 'obligations.json.gz'))).toString())
   const withObligations = withDrawingObligations(published, obligations), files = loadDrawingReviews(evidenceDirectory)
   expect(files.length).toBeGreaterThan(0)
@@ -91,3 +91,17 @@ test('committed obligation and review evidence matches the published Drawing res
     expect(renderDrawingReviews(reviewed, format).length).toBeGreaterThan(5)
   }
 }, 30_000)
+
+test('current obligation evidence matches every published lane without importing historical manual reviews', () => {
+  const root = join(import.meta.dirname, '../results/release')
+  const published = JSON.parse(readFileSync(join(root, 'drawing-correctness.json'), 'utf8'))
+  const obligations = JSON.parse(gunzipSync(readFileSync(join(root, published.obligationEvidence.path))).toString())
+  expect(obligations.state).toBe('complete')
+  const assessed = withDrawingObligations(published, obligations)
+  expect(assessed.results.map((lane: any) => lane.obligations)).toEqual(published.results.map((lane: any) => lane.obligations))
+  expect(assessed.results.map((lane: any) => lane.counts)).toEqual(published.results.map((lane: any) => lane.counts))
+  expect(assessed.totals).toEqual(published.totals)
+  expect(published.manualReview).toBeUndefined()
+  expect(published.results.every((lane: any) => lane.reviews === undefined)).toBe(true)
+  for (const format of ['svg', 'terminal', 'png']) expect(renderDrawingObligations(assessed, format).length).toBeGreaterThan(5)
+})

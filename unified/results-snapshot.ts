@@ -1,6 +1,6 @@
 import { atomicWrite, exclusiveFile } from './result-storage.ts'
-import { existsSync, readFileSync, realpathSync, rmSync } from 'node:fs'
-import { join, resolve } from 'node:path'
+import { existsSync, mkdirSync, readFileSync, realpathSync, rmSync } from 'node:fs'
+import { dirname, join, resolve } from 'node:path'
 import { currentBenchmarkResultFiles, projectVersion, readCurrentBenchmarkResults, renderBenchmarkLeagues, renderDavebenchFamilies } from './three-benchmark-report.ts'
 import { renderDavebenchAcceptedCompletion } from './davebench-report.ts'
 import { PUBLISHED_FACTS_PAGE, publishedFacts, renderPublishedFacts } from './published-facts.ts'
@@ -62,6 +62,7 @@ export function writeSnapshot(root: string, check = false, names = projectNames)
       else rmSync(path, { force: true })
     } else if (check) { if (!existsSync(path) || readFileSync(path, 'utf8') !== expected) throw Error('Results snapshot is stale: ' + path + ' (run bun commands.ts results:snapshot)') }
     else {
+      mkdirSync(dirname(path), { recursive: true })
       atomicWrite(path, expected, assertUnchanged)
     }
   }

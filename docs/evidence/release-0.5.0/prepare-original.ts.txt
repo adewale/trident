@@ -1,0 +1,65 @@
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { join } from 'node:path'
+import { campaignPlan, assertCampaignCoverage, assertTimingCollection } from '/workspace/trident/unified/campaign-plan.ts'
+import { davebenchSummary, davebenchRankings } from '/workspace/trident/unified/davebench-model.ts'
+import { mergeNativePng, threeBenchmarkReport, renderThreeBenchmarkReport } from '/workspace/trident/unified/three-benchmark-report.ts'
+import { publishDrawingRun } from '/workspace/trident/scripts/merge-drawing-results.ts'
+const out = '/workspace/trident-release-0.5.0'
+const repo = '/workspace/trident'
+const project = 'adewale/agentic-mermaid'
+const read = (p: string) => JSON.parse(readFileSync(p, 'utf8'))
+const sha = (p: string) => createHash('sha256').update(readFileSync(p)).digest('hex')
+const inputs: Record<string, any> = {}
+const source = (name: string, path: string) => { const data = read(path); inputs[name] = { path, sha256: sha(path), plan: data.plan?.identity, collectedAt: data.updatedAt }; return data }
+const same = (a: any, b: any, message: string) => { if (JSON.stringify(a) !== JSON.stringify(b)) throw Error(message) }
+const write = (name: string, data: any) => writeFileSync(join(out, name), JSON.stringify(data, null, 2) + '\n')
+const composition = (base: any, stable: any, rounds: number, kind: string) => {
+  same(base.plan.cases, stable.plan.cases, kind + ' cases differ')
+  same(base.corpus, stable.corpus, kind + ' corpus differs')
+  if (base.state !== 'complete' || stable.state !== 'complete' || base.blocked.some((r: any) => r.project === project) || stable.blocked.length) throw Error(kind + ' incomplete or blocked')
+  const lanes = base.plan.lanes.map((lane: any) => lane.project === project ? stable.plan.lanes.find((r: any) => r.project === lane.project && r.format === lane.format) : lane)
+  if (lanes.some((r: any) => !r)) throw Error(kind + ' missing measured replacement lane')
+  // As in mergeNativePng, this is an aggregate publication plan. Its inputs bind
+  // the actual executing plans; it does not claim these rows were recollected.
+  return campaignPlan(lanes, base.plan.cases, rounds, { collections: [base.plan.identity, stable.plan.identity], selection: 'all original lanes except Agentic; independently measured published Agentic lanes' }, 'full')
+}
+const timing = (kind: string) => {
+  const base = source(kind, '/workspace/trident-follow-up/' + kind + '/results.json')
+  const stable = source('stable-' + kind, '/workspace/trident-follow-up/stable-' + kind + '/results.json')
+  assertTimingCollection(base); assertTimingCollection(stable)
+  same(base.method, stable.method, kind + ' methods differ')
+  same(base.environment, stable.environment, kind + ' measurement environments differ')
+  const runs = [...base.runs.filter((r: any) => r.project !== project), ...stable.runs]
+  const result = { ...base, plan: composition(base, stable, 3, kind), runs, summary: davebenchSummary(runs), rankings: davebenchRankings(runs, base.corpus.occurrences), updatedAt: [base.updatedAt, stable.updatedAt].sort().at(-1), publication: { method: 'Aggregate actual selected runs without changing per-run data, execution identities or collection times', collections: [inputs[kind], inputs['stable-' + kind]] } }
+  assertTimingCollection(result)
+  return result
+}
+const images = timing('images'), terminal = timing('terminal')
+const native = source('native-png', '/workspace/trident-follow-up/native-png/results.json')
+const mergedImages = mergeNativePng(images, native)
+if (mergedImages.blocked.length || terminal.blocked.length) throw Error('Final timing publication is blocked')
+write('images.json', mergedImages); write('terminal.json', terminal); write('native-png.json', native)
+const catalog = source('catalog', '/workspace/trident-update/campaign/catalog.json')
+const versions = source('versions', '/workspace/trident-update/campaign/versions.json')
+const report = threeBenchmarkReport(mergedImages, terminal, versions)
+write('report.json', report)
+writeFileSync(join(out, 'report.md'), renderThreeBenchmarkReport(report))
+const base = source('drawing', '/workspace/trident-follow-up/drawing/results.json')
+const stable = source('stable-drawing', '/workspace/trident-update/campaign/agentic-release-drawing/results.json')
+same(base.assessmentProfiles, stable.assessmentProfiles, 'Drawing observer profiles differ')
+same(base.assessmentEnvironments, stable.assessmentEnvironments, 'Drawing assessment environments differ')
+same(base.observerSources, stable.observerSources, 'Drawing observer sources differ')
+const rows = [...base.rows.filter((r: any) => r.project !== project), ...stable.rows]
+const outputs = [...base.outputs.filter((r: any) => r.project !== project), ...stable.outputs]
+const drawing = { ...base, plan: composition(base, stable, 1, 'drawing'), rows, outputs, runtimeBindings: [...base.runtimeBindings.filter((r: any) => r.project !== project), ...stable.runtimeBindings], startedAt: [base.startedAt, stable.startedAt].sort()[0], updatedAt: [base.updatedAt, stable.updatedAt].sort().at(-1), publication: { method: 'Select unchanged public-artifact rows from actual completed runs; preserve every row and original plan identity', collections: [inputs.drawing, inputs['stable-drawing']] } }
+assertCampaignCoverage(drawing.plan, drawing.rows, drawing.blocked, 'drawing')
+const retained = join(out, 'drawing-retained'); mkdirSync(join(retained, 'outputs'), { recursive: true })
+writeFileSync(join(retained, 'results.json'), JSON.stringify(drawing) + '\n')
+for (const record of outputs) {
+  const root = record.project === project ? '/workspace/trident-update/campaign/agentic-release-drawing' : '/workspace/trident-follow-up/drawing'
+  copyFileSync(join(root, 'outputs', record.outputSha256 + '.gz'), join(retained, 'outputs', record.outputSha256 + '.gz'))
+}
+write('drawing-correctness.json', publishDrawingRun(drawing))
+write('source-inputs.json', inputs)
+console.log(JSON.stringify({ timingRuns: report.runs.length, drawingRows: rows.length, returnedOutputs: outputs.length, drawingLanes: drawing.plan.lanes.length, projects: new Set([...report.runs, ...rows].map((r: any) => r.project)).size }))
