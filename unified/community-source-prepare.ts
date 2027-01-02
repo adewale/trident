@@ -66,10 +66,19 @@ const adapters: Record<string, Adapter> = {
   },
 }
 
+// These releases are consumed as published binaries. No local build recipe is implied.
+const releasePresentations: Record<string, Pick<Adapter, 'args' | 'format' | 'defaults'>> = {
+  'keonik/eel': { args: ['-', '-o', '{output}'], format: 'svg', defaults: 'Read stdin and select SVG or PNG by the output extension.' },
+  'jaemk/sirene': { args: ['svg'], format: 'svg', defaults: 'Read stdin using the svg, png or text subcommand.' },
+  'kevinswiber/mmdflux': { args: ['-f', 'svg'], format: 'svg', defaults: 'Read stdin and select svg or text with -f.' },
+  'yungSNAT/ApollinaireASCII': { args: ['diagram', '-'], format: 'terminal', defaults: 'Read stdin using the diagram subcommand.' },
+  'rickthegreatest/boxmaid': { args: [], format: 'terminal', defaults: 'Default stdin diagram output.' },
+}
+
 /** Bind a prepared CLI to the reviewed diagram-only presentation. Artifact
  * digests/revisions identify executable bytes; they do not validate its flags. */
 export function reviewedCommunitySourcePresentation(node: CommunitySourceNode): Pick<CommunitySourceArtifact, 'args' | 'input' | 'format' | 'defaults'> {
-  const adapter = adapters[node.id]
+  const adapter = adapters[node.id] ?? releasePresentations[node.id]
   if (!adapter) throw new Error(`No reviewed source CLI adapter for ${node.id}`)
   return { args: [...adapter.args], input: 'stdin', format: adapter.format, defaults: adapter.defaults }
 }

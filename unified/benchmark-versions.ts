@@ -29,14 +29,20 @@ const compareVersions = (a: string, b: string) => {
   const x = a.replace(/^v/, '').split('.').map(Number), y = b.replace(/^v/, '').split('.').map(Number)
   return x[0]! - y[0]! || x[1]! - y[1]! || x[2]! - y[2]!
 }
-function latestTag(text: string) {
+function latestTag(text: string, tagPrefix = '') {
+  if (typeof tagPrefix !== 'string' || !/^[a-zA-Z0-9_.-]*$/.test(tagPrefix)) throw Error('Invalid release tag prefix')
+  const prefix = 'refs/tags/' + tagPrefix
   const refs = new Map(text.trim().split('\n').filter(Boolean).map(line => { const [sha, ref] = line.split(/\s+/); return [ref!, sha!] }))
-  const tags = [...refs.keys()].filter(ref => ref.startsWith('refs/tags/') && stable(ref.slice(10))).sort((a, b) => compareVersions(b.slice(10), a.slice(10)))
+  const tags = [...refs.keys()].filter(ref => ref.startsWith(prefix) && stable(ref.slice(prefix.length))).sort((a, b) => compareVersions(b.slice(prefix.length), a.slice(prefix.length)))
   const ref = tags[0]
   if (!ref) throw Error('No stable version tag; cannot claim a latest release')
   const revision = refs.get(ref + '^{}') ?? refs.get(ref)!
   if (!/^[a-f0-9]{40}$/.test(revision)) throw Error('Invalid release revision')
-  return { tag: ref.slice(10), version: ref.slice(10).replace(/^v/, ''), revision }
+  return { tag: ref.slice(10), version: ref.slice(prefix.length).replace(/^v/, ''), revision }
+}
+function releaseVersion(node: CommunityNode) {
+  const tag = node.release?.tag, prefix = node.benchmark?.tagPrefix
+  return (prefix && tag?.startsWith(prefix) ? tag.slice(prefix.length) : tag)?.replace(/^v/, '')
 }
 export interface BenchmarkVersionRow {
   project: string; component: string; registry: string; package?: string; version?: string; revision?: string
@@ -97,39 +103,39 @@ export async function refreshBenchmarkVersions<T extends { nodes: CommunityNode[
         rows.push({ project: node.id, component: 'primary', registry, package: name, version, previousVersion: b.version ?? node.packages?.find(pkg => pkg.name === name)?.version, source })
         b.version = version; b.versionPolicy = 'recorded'
         for (const pkg of node.packages ?? []) if (pkg.name === name) pkg.version = version
+      } else if (b.adapter === 'extra-source' && b.sourcePolicy === 'stable-tag') {
+        // The host ships these renderer components only inside its release tree.
+        const selected = latestTag(await refs(node.id, 'refs/tags/*'), b.tagPrefix)
+        rows.push({ project: node.id, component: 'primary', registry: 'git-tag', version: selected.version, revision: selected.revision, previousRevision: b.sourcePin, source: node.repo })
+        b.sourcePin = selected.revision
+        node.release = { tag: selected.tag, commit: selected.revision }
       } else if (b.adapter === 'extra-source') {
         const text = await refs(node.id, 'HEAD'), revision = text.trim().split(/\s+/)[0]!
         if (!/^[a-f0-9]{40}$/.test(revision)) throw Error('No immutable current source HEAD')
         rows.push({ project: node.id, component: 'primary', registry: 'source-head', revision, previousRevision: b.sourcePin, source: node.repo })
         b.sourcePin = revision
       } else if (b.adapter === 'franken') {
-        let revision = (await refs(node.id, 'HEAD')).trim().split(/\s+/)[0]!
-        if (!/^[a-f0-9]{40}$/.test(revision)) throw Error('No immutable current distribution HEAD')
+        // Equal package versions can still point at different JS or WASM bytes.
+        // When the CLI and distribution ship together, bind both to the same tag.
+        const release = b.cliRelease ? latestTag(await refs(b.cliRelease.repository, 'refs/tags/*'), b.tagPrefix) : undefined
+        const revision = release?.revision ?? (await refs(node.id, 'HEAD')).trim().split(/\s+/)[0]!
+        if (!/^[a-f0-9]{40}$/.test(revision)) throw Error('No immutable current distribution revision')
         const path = (node.distribution?.path ?? 'pkg/').replace(/\/$/, '')
         if (!/^[\w.-]+(?:\/[\w.-]+)*$/.test(path) || path.split('/').includes('..')) throw Error('Unsafe distribution path')
-        let source = `https://raw.githubusercontent.com/${node.id}/${revision}/${path}/package.json`, pkg = await json(source)
+        const source = `https://raw.githubusercontent.com/${node.id}/${revision}/${path}/package.json`, pkg = await json(source)
         if (!stable(pkg.version)) throw Error('Current distribution has no stable package version')
-        // One project, one release: when it also ships a CLI release, an untagged version on
-        // the default branch is not yet a release, so the distribution comes from the CLI's tag.
-        if (b.cliRelease) {
-          const release = latestTag(await refs(b.cliRelease.repository, 'refs/tags/*'))
-          if (pkg.version !== release.version) {
-            revision = release.revision
-            source = `https://raw.githubusercontent.com/${node.id}/${revision}/${path}/package.json`; pkg = await json(source)
-            if (pkg.version !== release.version) throw Error(`Distribution at ${release.tag} is ${pkg.version}, not ${release.version}`)
-          }
-        }
+        if (release && pkg.version !== release.version) throw Error(`Distribution at ${release.tag} is ${pkg.version}, not ${release.version}`)
         rows.push({ project: node.id, component: 'primary', registry: 'source-distribution', version: pkg.version, revision, previousVersion: node.distribution?.version, previousRevision: node.distribution?.revision, source })
         if (node.distribution?.revision !== revision) delete node.distribution?.wasmSha256
         node.distribution = { ...node.distribution, version: pkg.version, revision }
       } else if (b.adapter === 'source-cli') {
-        const selected = latestTag(await refs(node.id, 'refs/tags/*'))
-        rows.push({ project: node.id, component: 'primary', registry: 'git-tag', version: selected.version, revision: selected.revision, previousVersion: node.distribution?.version ?? node.release?.tag.replace(/^v/, ''), previousRevision: node.distribution?.revision ?? node.release?.commit, source: node.repo })
+        const selected = latestTag(await refs(node.id, 'refs/tags/*'), b.tagPrefix)
+        rows.push({ project: node.id, component: 'primary', registry: 'git-tag', version: selected.version, revision: selected.revision, previousVersion: node.distribution?.version ?? releaseVersion(node), previousRevision: node.distribution?.revision ?? node.release?.commit, source: node.repo })
         node.release = { tag: selected.tag, commit: selected.revision }
       } else throw Error('No latest-version resolver for ' + b.adapter)
       for (const companion of (b.operationPackages ?? []) as { package: string; version: string; operation: string }[]) companion.version = await npm(node, companion.package, companion.version, companion.operation)
       if (b.cliRelease) {
-        const selected = latestTag(await refs(b.cliRelease.repository, 'refs/tags/*'))
+        const selected = latestTag(await refs(b.cliRelease.repository, 'refs/tags/*'), b.tagPrefix)
         rows.push({ project: node.id, component: 'native-cli', registry: 'git-tag', version: selected.version, revision: selected.revision, previousVersion: b.cliRelease.version, previousRevision: b.cliRelease.revision, source: 'https://github.com/' + b.cliRelease.repository })
         if (b.cliRelease.version !== selected.version || b.cliRelease.revision !== selected.revision) throw Error(`Latest CLI ${selected.tag} requires its archive hash/binding to be updated; refusing the old CLI`)
       }
@@ -139,7 +145,7 @@ export async function refreshBenchmarkVersions<T extends { nodes: CommunityNode[
     }
   }))
   rows.sort((a, b) => a.project.localeCompare(b.project) || a.component.localeCompare(b.component))
-  return { catalog: frozen, report: { schema: 'trident-benchmark-versions-v1', checkedAt, policy: 'Registry current stable latest; latest stable version tag for native releases; current default-branch HEAD for source-only components and repository-hosted distributions. Freeze exact selections before preparation. No fallback to stale artifacts.', projects: projects.length, complete: !rows.some(row => row.error), rows } }
+  return { catalog: frozen, report: { schema: 'trident-benchmark-versions-v1', checkedAt, policy: 'Current stable registry releases and stable native, host or paired CLI distribution tags. Use default-branch HEAD for untagged source-only components and standalone distributions. Freeze exact selections before preparation. No fallback to stale artifacts.', projects: projects.length, complete: !rows.some(row => row.error), rows } }
 }
 
 /** A cached preparation must match the freshly selected operand, not its own old node. */
@@ -147,7 +153,7 @@ export function assertCurrentBenchmarkArtifact(peer: PreparedCommunity & { brows
   const a = peer.artifact, b = selected.benchmark
   if (!a || !b) return
   const native = a.kind === 'cli' && b.cliRelease
-  const expected = native ? native.version : b.version ?? (b.adapter === 'franken' ? selected.distribution?.version : b.adapter === 'source-cli' ? selected.release?.tag.replace(/^v/, '') : undefined)
+  const expected = native ? native.version : b.version ?? (b.adapter === 'franken' ? selected.distribution?.version : b.adapter === 'source-cli' ? releaseVersion(selected) : undefined)
   if (expected && !a.candidate && a.version.replace(/^v/, '') !== expected.replace(/^v/, '')) throw Error(`${selected.id}: stale prepared artifact ${a.version}; selected latest is ${expected}`)
   if (peer.browser && peer.browser.version.replace(/^v/, '') !== a.version.replace(/^v/, '')) throw Error(`${selected.id}: prepared browser version differs from its selected artifact`)
   const revision = native ? native.revision : b.adapter === 'extra-source' ? b.sourcePin : b.adapter === 'franken' ? selected.distribution?.revision : b.adapter === 'source-cli' ? selected.release?.commit : undefined
@@ -174,7 +180,7 @@ export function verifyBenchmarkArtifact(peer: PreparedCommunity, selected: Commu
 /** The output's actual frozen version, including native releases and source-only
  * artifacts whose package version is learned from the verified preparation. */
 export function plannedBenchmarkVersion(node: CommunityNode, artifact?: CommunityArtifact) {
-  const version = artifact?.version ?? node.benchmark?.version ?? node.distribution?.version ?? node.release?.tag.replace(/^v/, '') ?? (node.benchmark?.sourcePin ? 'git-' + node.benchmark.sourcePin.slice(0, 12) : undefined)
+  const version = artifact?.version ?? node.benchmark?.version ?? node.distribution?.version ?? releaseVersion(node) ?? (node.benchmark?.sourcePin ? 'git-' + node.benchmark.sourcePin.slice(0, 12) : undefined)
   if (!version) throw Error('No frozen version for planned project ' + node.id)
   return version
 }
@@ -208,7 +214,7 @@ export function versionChanges(previous: { nodes: CommunityNode[] }, current: { 
   const identity = (node: CommunityNode | undefined) => {
     if (!node) return undefined
     const b = node.benchmark
-    const version = b?.version ?? node.distribution?.version ?? node.release?.tag.replace(/^v/, '')
+    const version = b?.version ?? node.distribution?.version ?? releaseVersion(node)
     const revision = b?.sourcePin ?? node.distribution?.revision ?? node.release?.commit
     const parts = [version, revision].filter(Boolean).join('@')
     const companions = ((b?.operationPackages ?? []) as { package: string; version: string }[]).map(pkg => `${pkg.package}@${pkg.version}`).sort()

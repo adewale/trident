@@ -1,0 +1,13 @@
+{
+  "id": "1d9f52f6-bb07-44bb-a5c8-38ba83666a2e",
+  "name": "Trident Pele Adapter",
+  "publisher": "Trident",
+  "version": "1.0.0.0",
+  "platform": "1.0.0.0",
+  "application": "28.0.0.0",
+  "runtime": "17.0",
+  "idRanges": [{ "from": 50187, "to": 50187 }],
+  "dependencies": [
+    { "id": "2fbc2282-a770-42df-a781-81c35ba930ae", "name": "AL-Mermaid", "publisher": "Hougaard", "version": "1.0.0.0" }
+  ]
+}

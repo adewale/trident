@@ -1,0 +1,232 @@
+[
+  {
+    "id": "hougaard/AL-Mermaid",
+    "key": "al",
+    "revision": "5477ed765775dfb70e293a63ad7bb963870bd253",
+    "kind": "source",
+    "tag": null,
+    "url": "https://codeload.github.com/hougaard/AL-Mermaid/tar.gz/5477ed765775dfb70e293a63ad7bb963870bd253",
+    "sha256": "72a6e470517238516acd1c43e0380d1182a985492012e1e19050191492dfd7f0",
+    "adapter": "al"
+  },
+  {
+    "id": "Broderick-Westrope/pele-go",
+    "key": "broderick",
+    "revision": "72158c71b817c6ca40c847a1e5e09f4232a98035",
+    "kind": "tag",
+    "tag": "v0.2.0",
+    "url": "https://codeload.github.com/Broderick-Westrope/pele-go/tar.gz/72158c71b817c6ca40c847a1e5e09f4232a98035",
+    "sha256": "a19af57caae2d34620e99d8fea0f525f0cfdcae1801183e3c687ab93ebbe77a3",
+    "adapter": "go"
+  },
+  {
+    "id": "tkinnis/pele_dart",
+    "key": "dart",
+    "revision": "e4483e35907cf36d77a75649a77e8471655c69aa",
+    "kind": "release",
+    "tag": "v1.13.0",
+    "url": "https://codeload.github.com/tkinnis/pele_dart/tar.gz/e4483e35907cf36d77a75649a77e8471655c69aa",
+    "sha256": "5a48a23006bb40c4ec0b7d617d2a1b54c0f405e07f549357e5620aeed1840b99",
+    "adapter": "dart"
+  },
+  {
+    "id": "elvis972602/pele-go",
+    "key": "elvis",
+    "revision": "e7dbd6e60672bf634677912f32ab7df7d349f450",
+    "kind": "release",
+    "tag": "v0.3.0",
+    "url": "https://codeload.github.com/elvis972602/pele-go/tar.gz/e7dbd6e60672bf634677912f32ab7df7d349f450",
+    "sha256": "ffacb1133f0394d10155485f1b9e22933a5e12b85138632b8f18f36ffd85e00a",
+    "adapter": "go"
+  },
+  {
+    "id": "tenyi/fermaid",
+    "key": "fermaid",
+    "revision": "5abaf15c8811d75b32640e6d50d3b9dc629d0cdd",
+    "kind": "release",
+    "tag": "v0.5.2",
+    "url": "https://codeload.github.com/tenyi/fermaid/tar.gz/5abaf15c8811d75b32640e6d50d3b9dc629d0cdd",
+    "sha256": "d4818f3863269960143ec248f6894e31a7d2e9f7c968d2a80ffb0e9a265a3de3",
+    "adapter": "rust"
+  },
+  {
+    "id": "hexuria/pele-rs",
+    "key": "hexuria",
+    "revision": "9af923e41c031b8c7644940685afc201df4f340f",
+    "kind": "source",
+    "tag": null,
+    "url": "https://codeload.github.com/hexuria/pele-rs/tar.gz/9af923e41c031b8c7644940685afc201df4f340f",
+    "sha256": "8a4da8b69bd53c000e0a5ffb6cbe8b5ff4de357cc88c0d8684cf1297f650336e",
+    "adapter": "rust"
+  },
+  {
+    "id": "imuxin/pele-go",
+    "key": "imuxin",
+    "revision": "9265974e0c16940d596befd7d8d68c60a0e65ec3",
+    "kind": "source",
+    "tag": null,
+    "url": "https://codeload.github.com/imuxin/pele-go/tar.gz/9265974e0c16940d596befd7d8d68c60a0e65ec3",
+    "sha256": "bd4ae867318b35b9c4c8b6c852af77911e2ad22600e1fbf5d95a9dc842601044",
+    "adapter": "go"
+  },
+  {
+    "id": "firede/limu",
+    "key": "limu",
+    "revision": "29b75c0437623a97c59b88e839e18ecd214dd1e6",
+    "kind": "release",
+    "tag": "v0.6.0",
+    "url": "https://codeload.github.com/firede/limu/tar.gz/29b75c0437623a97c59b88e839e18ecd214dd1e6",
+    "sha256": "574a6874cdbc55f0f2e3d5fc7627f7cf2341bde17b43c379e463d9d4b0c50c79",
+    "adapter": "go"
+  },
+  {
+    "id": "firede/limu-rs",
+    "key": "limurs",
+    "revision": "b0dbfe647709fc8da0f7cd6e87c66f45f6579dad",
+    "kind": "release",
+    "tag": "v0.2.2",
+    "url": "https://codeload.github.com/firede/limu-rs/tar.gz/b0dbfe647709fc8da0f7cd6e87c66f45f6579dad",
+    "sha256": "6e735e13f56e851500bdec18d4cef4f1b2b2ef99490626799600d644704ba5e0",
+    "adapter": "rust"
+  },
+  {
+    "id": "Omochice/pele.mbt",
+    "key": "moonbit",
+    "revision": "e15a52b17488e8503b1c2a66a517923442f0c7b8",
+    "kind": "release",
+    "tag": "v0.2.0",
+    "url": "https://github.com/Omochice/pele.mbt/releases/download/v0.2.0/pele-typst-v0.2.0.zip",
+    "sha256": "45ce882712a94af41f3d4b4bd9f20236ed50eaa9c7b710da14083e0b7029bfd8",
+    "adapter": "wasm"
+  },
+  {
+    "id": "nexmoe/pele-rs",
+    "key": "nexmoe",
+    "revision": "06674734b52c31275659d2a38bfadf621210eb98",
+    "kind": "source",
+    "tag": null,
+    "url": "https://codeload.github.com/nexmoe/pele-rs/tar.gz/06674734b52c31275659d2a38bfadf621210eb98",
+    "sha256": "91dbd3d8b4101d992023fab796bf463277f000584b7080bbfd32e4987405767d",
+    "adapter": "rust"
+  },
+  {
+    "id": "pietroppeter/nimaki",
+    "key": "nimaki",
+    "revision": "a5e6ce69459b09a43db644d09d9d2948db3e8d56",
+    "kind": "release",
+    "tag": "v0.4.0",
+    "url": "https://github.com/pietroppeter/nimaki/releases/download/v0.4.0/nimaki.js",
+    "sha256": "15d4889f1ceeeb851100da73e243926d95a15c00e3a04cd6a3492f38d0d44b76",
+    "adapter": "javascript"
+  },
+  {
+    "id": "lazy-mutex/pelago",
+    "key": "pelago",
+    "revision": "12676af43b6e9cd5046f5af0403a3666329eb001",
+    "kind": "source",
+    "tag": null,
+    "url": "https://codeload.github.com/lazy-mutex/pelago/tar.gz/12676af43b6e9cd5046f5af0403a3666329eb001",
+    "sha256": "8b18613f5a20833603decc52afd3386f7bc9fac13129c123b3366c12b130692f",
+    "adapter": "rust"
+  },
+  {
+    "id": "farhnkrnapratma/pelers",
+    "key": "pelers",
+    "revision": "9e8234557001bc6cd48fcaa7e5e128bc84c9dc5d",
+    "kind": "prerelease",
+    "tag": "v0.1.0-alpha.20270102.1",
+    "url": "https://codeload.github.com/farhnkrnapratma/pelers/tar.gz/9e8234557001bc6cd48fcaa7e5e128bc84c9dc5d",
+    "sha256": "1cf17093ea279fa194ffc676e57124d2cdad6177cce541a24a5dbb541898ae64",
+    "adapter": "rust"
+  },
+  {
+    "id": "Reaziii/pele_kotlin",
+    "key": "reaziii",
+    "revision": "ed0b6d25e0293c62c9195b73e404e2e25682c7e7",
+    "kind": "source",
+    "tag": null,
+    "url": "https://codeload.github.com/Reaziii/pele_kotlin/tar.gz/ed0b6d25e0293c62c9195b73e404e2e25682c7e7",
+    "sha256": "7d0aa871b915ba0fbc5357c245aca3731d9178665a2a618e4982f921059f71bd",
+    "adapter": "kotlin"
+  },
+  {
+    "id": "osmelmora/rune-pele",
+    "key": "rune",
+    "revision": "71fa218847177b2a09d2b602e840238c1660be73",
+    "kind": "release",
+    "tag": "v0.4.0",
+    "url": "https://codeload.github.com/osmelmora/rune-pele/tar.gz/71fa218847177b2a09d2b602e840238c1660be73",
+    "sha256": "94f640333e18fe15a99628f2e0326f6e5868f8de626b725cd6ed02327646060d",
+    "adapter": "rust"
+  },
+  {
+    "id": "autistic-computer/pele-rs",
+    "key": "subset",
+    "revision": "2be4e4a50ef557b8dd76f5cc1d005ee14e1ebf93",
+    "kind": "source",
+    "tag": null,
+    "url": "https://codeload.github.com/autistic-computer/pele-rs/tar.gz/2be4e4a50ef557b8dd76f5cc1d005ee14e1ebf93",
+    "sha256": "54e53ab0f8d6247a15160210e42ee2dd721a24fa3e8b92c125cf046ea7f2e1ea",
+    "adapter": "rust"
+  },
+  {
+    "id": "Graphite-Note/MermaidDiagrams",
+    "key": "swift",
+    "revision": "b7d193333cd248d14e20fc58ca891b3bcd19ec5f",
+    "kind": "tag",
+    "tag": "0.8.1",
+    "url": "https://codeload.github.com/Graphite-Note/MermaidDiagrams/tar.gz/b7d193333cd248d14e20fc58ca891b3bcd19ec5f",
+    "sha256": "293b4f9ef3cc09b85a2578cb294f950021980701ef9228f3fc261c920f079cc8",
+    "adapter": "swift"
+  },
+  {
+    "id": "tnorbye/pele",
+    "key": "tnorbye",
+    "revision": "298f9f93f9e8e167fd22d3db05433a3febf57ce2",
+    "kind": "release",
+    "tag": "kotlin-v1.13.0.1",
+    "url": "https://github.com/tnorbye/pele/releases/download/kotlin-v1.13.0.1/pele-kotlin-1.13.0.1.jar",
+    "sha256": "e536ba705b866429ef79554ae9c56b660ff7333b7082eae3acb3a7116c376188",
+    "adapter": "kotlin"
+  },
+  {
+    "id": "vini-fda/pele_typst",
+    "key": "typst",
+    "revision": "e9da75f741a4b3b27b6a398dd4a8ccc374fa9ce7",
+    "kind": "source",
+    "tag": null,
+    "url": "https://codeload.github.com/vini-fda/pele_typst/tar.gz/e9da75f741a4b3b27b6a398dd4a8ccc374fa9ce7",
+    "sha256": "b1387d4af7fd1e8e1ff6c10112be079f338ba853f2cc8fbf72d5e0339da44086",
+    "adapter": "rust"
+  },
+  {
+    "id": "vijayksingh/pele-rs",
+    "key": "vijay",
+    "revision": "7a8b958d813a7aad99f3912f840d2280a568e005",
+    "kind": "release",
+    "tag": "v0.2.0",
+    "url": "https://codeload.github.com/vijayksingh/pele-rs/tar.gz/7a8b958d813a7aad99f3912f840d2280a568e005",
+    "sha256": "abdd70cd817b2305b9bc0082be10cfe6e056676177f8644e071bde54d635624d",
+    "adapter": "rust"
+  },
+  {
+    "id": "entropysniper-app/zebra-mermaid",
+    "key": "zebra",
+    "revision": "4f38aceb7b5e3af10d64ab89d5a8ba2ba5bbe7c7",
+    "kind": "tag",
+    "tag": "v0.1.0",
+    "url": "https://codeload.github.com/entropysniper-app/zebra-mermaid/tar.gz/4f38aceb7b5e3af10d64ab89d5a8ba2ba5bbe7c7",
+    "sha256": "022f6782280fd59aefa79792671e60e4e261e2a73e09ebe260c81d7fbdb61639",
+    "adapter": "rust"
+  },
+  {
+    "id": "DivyanshGolyan/pele-zig",
+    "key": "zig",
+    "revision": "adf1f2b90af0e0fc616c0e01419bff219e7da648",
+    "kind": "source",
+    "tag": null,
+    "url": "https://codeload.github.com/DivyanshGolyan/pele-zig/tar.gz/adf1f2b90af0e0fc616c0e01419bff219e7da648",
+    "sha256": "5d0a35bed5a99c6bad8102823c3d35178e382fc36dbd73da9fe74685821912c8",
+    "adapter": "zig"
+  }
+]

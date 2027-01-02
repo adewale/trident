@@ -1,4 +1,4 @@
-// An opt-in catalog for an unpublished Blood port. Keep the regular release
+// An opt-in catalog for a Blood port distributed outside npm. Keep the regular release
 // inventory and its registry selection completely independent of local builds.
 import { readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
@@ -33,7 +33,7 @@ export function sirenCatalog(pkg: { name: string; version: string }, revision: s
   const checkedAt = new Date().toISOString()
   const row: BenchmarkVersionRow = { project: id, component: 'primary', registry: 'local-candidate', package: name,
     version: pkg.version, revision, integrity: 'sha256-' + Buffer.from(sha256, 'hex').toString('base64') }
-  const policy = 'Unreleased local Siren candidate. The archive digest identifies the bytes. The supplied source revision is a declaration. Pele supplies lineage only.'
+  const policy = 'Local Siren candidate archive. The archive digest identifies the bytes. The supplied source revision is a declaration. Pele supplies lineage only.'
   const catalog = { schemaVersion: 1, benchmarkVersionsCheckedAt: checkedAt, benchmarkVersionPolicy: policy,
     nodes: [pele, node], edges: [{ from: id, to: parent, relation: 'port' }] }
   return { node, catalog, report: { schema: 'trident-benchmark-versions-v1', checkedAt, policy, projects: 1, complete: true, rows: [row] } }

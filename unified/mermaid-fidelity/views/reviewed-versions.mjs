@@ -22,6 +22,15 @@
 // views were written and audited against. Later versions record their review below.
 export const REVIEWED_VIEW_VERSIONS = {
   'adewale/siren': {
+    '0.0.1': {
+      note: 'Siren prerelease reviewed against Pele 1.13.0. See docs/evidence/siren-0.0.1-model-review.md.',
+      archives: {
+        'a7de325e2723d9371183b36c0b649f9b97acdf7a24f8bfc08480e76feda5f3c6': {
+          revision: 'dabb458e8f9ea4f94098627c8e195bc2a58246ba',
+          note: 'Verified the packed module. All 7,915 parser outcomes matched across 33 families in tests/models.mjs, including ordered Map and Set entries, shared references, Dates, undefined and structured errors.',
+        },
+      },
+    },
     '0.1.0-dev.0': {
       note: 'Siren shares the published 1.13.0 model grammar. Reviews apply to exact verified archives only.',
       archives: {

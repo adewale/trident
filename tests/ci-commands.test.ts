@@ -22,7 +22,7 @@ test('CI runs help, the results check and command help without an oracle', () =>
 
 test('CI still rejects measurement, artifact acquisition and the local full suite before creating output', () => {
   for (const indicators of [{ CI: 'true', GITHUB_ACTIONS: 'true' }, { CI: 'false', GITHUB_ACTIONS: 'true' }]) {
-    for (const args of [['davebench'], ['davebench:terminal'], ['davebench:native-png'], ['drawing:correctness'], ['mermaid:fidelity'], ['versions'], ['prepare', '--catalog', 'catalog/mermaid-community.json'], ['mermaid:install', '--dir'], ['upstream:prepare'], ['test']]) {
+    for (const args of [['davebench'], ['profile:svg'], ['davebench:port'], ['davebench:terminal'], ['davebench:native-png'], ['drawing:correctness'], ['mermaid:fidelity'], ['versions'], ['prepare', '--catalog', 'catalog/mermaid-community.json'], ['mermaid:install', '--dir'], ['upstream:prepare'], ['test']]) {
       const out = join(temp.dir(), 'must-not-exist')
       const result = run(args.includes('--dir') ? [...args, out] : [...args, '--out', out], indicators)
       expect(result.status).not.toBe(0)

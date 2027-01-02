@@ -1,3 +1,5 @@
+import { ProjectClock } from './project-clock.ts'
+import { portIdentity, svgSession } from './port-session.ts'
 import { campaignPlan, assertCampaignCoverage, planDigest } from './campaign-plan.ts'
 import { drawingAssessmentProfiles, drawingObserverSources, verifyDrawingObserver, verifyPngObserver } from '../fidelity/drawing/observer-contract.ts'
 import { assessPngLabels, pngDrawingLaneApplies, pngLabelProfile, pngReadingRecord, type PngReading } from '../fidelity/drawing/png-labels.ts'
@@ -69,21 +71,26 @@ export function pngLanesNeedingBundle(catalog: any, projects: readonly string[],
 }
 export async function main(args = process.argv.slice(2)) {
   if (args.includes('--help')) {
-    console.log('drawing:correctness --prepared IMAGE_ARTIFACTS --terminal-prepared TERMINAL_ARTIFACTS --catalog FROZEN_CATALOG --out FRESH_DIR [--projects IDS] [--case ID_FRAGMENTS] [--formats svg,terminal,png] [--native-png-bundle SEALED_DRAWING_BUNDLE]\nLabel assessment of SVG, terminal and native PNG outputs, one per case/output. PNG applies only to projects whose own interface draws PNG and that have no SVG or terminal output; it is read by OCR under the ' + pngLabelProfile + ' profile, where an unread label is unknown. The native Flutter drawing bundle (native-flutter/build-drawing.sh) runs under a private Xvfb display. No timing repeats.')
+    console.log('drawing:correctness --port BUILD_DIR --out FRESH_DIR [--case ID_FRAGMENTS]\ndrawing:correctness --prepared IMAGE_ARTIFACTS --terminal-prepared TERMINAL_ARTIFACTS --catalog FROZEN_CATALOG --out FRESH_DIR [--projects IDS] [--case ID_FRAGMENTS] [--formats svg,terminal,png] [--native-png-bundle SEALED_DRAWING_BUNDLE]\nLabel assessment of SVG, terminal and native PNG outputs, one per case/output. PNG applies only to projects whose own interface draws PNG and that have no SVG or terminal output; it is read by OCR under the ' + pngLabelProfile + ' profile, where an unread label is unknown. The native Flutter drawing bundle (native-flutter/build-drawing.sh) runs under a private Xvfb display. No timing repeats.')
     return
   }
   assertBenchmarkExecutionAllowed()
   const opts = new Map<string, string>()
   for (let i = 0; i < args.length; i += 2) {
-    if (!['--prepared', '--terminal-prepared', '--catalog', '--out', '--projects', '--case', '--formats', '--native-png-bundle'].includes(args[i]!) || !args[i + 1]) throw Error('Invalid drawing arguments')
+    if (!['--port', '--prepared', '--terminal-prepared', '--catalog', '--out', '--projects', '--case', '--formats', '--native-png-bundle'].includes(args[i]!) || !args[i + 1]) throw Error('Invalid drawing arguments')
     opts.set(args[i]!, args[i + 1]!)
   }
-  for (const key of ['--prepared', '--terminal-prepared', '--catalog', '--out']) if (!opts.has(key)) throw Error('Missing ' + key)
+  const port = opts.has('--port') ? resolve(opts.get('--port')!) : undefined
+  if (port && [...opts.keys()].some(key => !['--port', '--case', '--out'].includes(key))) throw Error('Port drawings are standalone SVG subsets')
+  const receipt = port && portIdentity(port)
+  const version = receipt?.tag ?? receipt?.revision
+  if (port) opts.set('--formats', 'svg')
+  for (const key of port ? ['--out'] : ['--prepared', '--terminal-prepared', '--catalog', '--out']) if (!opts.has(key)) throw Error('Missing ' + key)
   const read = (p: string) => JSON.parse(readFileSync(p, 'utf8')),
     out = resolve(opts.get('--out')!)
   if (existsSync(out)) throw Error('Use a fresh result directory')
-  const catalog = read(opts.get('--catalog')!),
-    projects = comparisonProjects(catalog, opts.get('--projects')?.split(',') ?? catalog.nodes.map((n: any) => n.id)).included
+  const catalog = port ? { nodes: [{ id: receipt.id, benchmark: { outputs: ['svg'] } }] } : read(opts.get('--catalog')!),
+    projects: string[] = port ? [receipt.id] : comparisonProjects(catalog, opts.get('--projects')?.split(',') ?? catalog.nodes.map((n: any) => n.id)).included
   const formats = opts.get('--formats')?.split(',') ?? ['svg', 'terminal', 'png']
   if (formats.some(f => !['svg', 'terminal', 'png'].includes(f))) throw Error('Unknown drawing format')
   // Verified before any directory is reserved: a changed or unsealed bundle collects nothing.
@@ -93,8 +100,8 @@ export async function main(args = process.argv.slice(2)) {
   // and merging it would replace published PNG results with that block.
   const needsBundle = pngBundle ? [] : pngLanesNeedingBundle(catalog, projects, formats)
   if (needsBundle.length) throw Error('The native PNG lane of ' + needsBundle.join(', ') + ' needs its sealed drawing bundle: supply --native-png-bundle native-flutter/app/build/drawing-bundle (built by native-flutter/build-drawing.sh), or leave PNG out with --formats svg,terminal')
-  const images = read(opts.get('--prepared')!),
-    terminals = read(opts.get('--terminal-prepared')!)
+  const images = port ? [] : read(opts.get('--prepared')!),
+    terminals = port ? [] : read(opts.get('--terminal-prepared')!)
   const cases = drawingCases().filter(
     c =>
       !opts.has('--case') ||
@@ -114,6 +121,7 @@ export async function main(args = process.argv.slice(2)) {
   const lanes = projects.flatMap(project => {
     const node = catalog.nodes.find((node: any) => node.id === project)!
     return formats.filter(format => drawsFormat(node, format)).map(format => {
+      if (port) return { project, version, format, operand: { revision: receipt.revision, filesSha256: planDigest(receipt.files) } }
       if (format === 'png') return { project, version: plannedBenchmarkVersion(node), format, ...(pngManifest && node.benchmark?.adapter === 'native-flutter' ? { operand: { bundleSha256: pngManifest.bundleSha256 } } : {}) }
       const peer = (format === 'svg' ? images : terminals).find((peer: any) => peer.node.id === project)
       let artifact = peer?.artifact
@@ -132,6 +140,7 @@ export async function main(args = process.argv.slice(2)) {
   const pngBindings: any[] = [], pngReader = formats.includes('png') ? new PngTextReader() : undefined
   // The collection's own times: published dates come from these, never from a later merge.
   const startedAt = new Date().toISOString()
+  const clock = new ProjectClock()
   const save = (state = 'running', force = false) => {
     if (state === 'complete') {
       for (const lane of plan.lanes) if (blocked.some(block => block.project === lane.project && block.format === lane.format)) {
@@ -147,8 +156,8 @@ export async function main(args = process.argv.slice(2)) {
       join(out, 'results.json'),
       JSON.stringify(
         {
-          benchmark: 'Drawing Correctness',
-          state, plan, assessmentPolicy: labelPolicy, assessmentPolicies: Object.fromEntries(formats.map(format => [format, format === 'png' ? labelPolicy + '/' + pngLabelProfile : labelPolicy])), assessmentProfiles, observerSources, observerChecks, assessmentEnvironments, outputs,
+          benchmark: 'Drawing Correctness', projectWallMs: clock.projectWallMs,
+          state, plan, ...(port ? { port: receipt, ranked: false } : {}), assessmentPolicy: labelPolicy, assessmentPolicies: Object.fromEntries(formats.map(format => [format, format === 'png' ? labelPolicy + '/' + pngLabelProfile : labelPolicy])), assessmentProfiles, observerSources, observerChecks, assessmentEnvironments, outputs,
           runtimeBindings: [...[...pythonRuntimes].map(([project, runtime]) => ({ project, format: 'terminal', binding: runtime.identity })), ...pngBindings],
           startedAt,
           updatedAt: new Date().toISOString(),
@@ -173,19 +182,30 @@ export async function main(args = process.argv.slice(2)) {
   for (const format of formats) observerChecks[format] = format === 'png' ? await verifyPngObserver(assessmentContext, pngReader!) : await verifyDrawingObserver(format, assessmentContext)
   try {
     for (const project of projects) {
+      using elapsed = clock.measure(project)
       const node = catalog.nodes.find((n: any) => n.id === project),
         imagePeer = images.find((p: any) => p.node.id === project),
         terminalPeer = terminals.find((p: any) => p.node.id === project)
       // Only formats the project's catalog binding declares take part, so the full lists that
       // prepare writes can be passed unchanged.
-      if (formats.includes('svg') && communityDeclaresOutput(node, 'svg') && imagePeer?.artifact) {
+      if (formats.includes('svg') && communityDeclaresOutput(node, 'svg') && (port || imagePeer?.artifact)) {
         let host: any, session: any
+        let worker: ReturnType<typeof svgSession> | undefined
         try {
-          imagePeer.artifact = verifiedBenchmarkBinding(imagePeer, node)
-          imagePeer.node = node
-          const artifact = latestBenchmarkRenderingArtifact(imagePeer)
+          if (port) worker = svgSession('port', port)
+          else {
+            imagePeer.artifact = verifiedBenchmarkBinding(imagePeer, node)
+            imagePeer.node = node
+          }
+          const artifact = port ? { version, kind: 'cli' as const } : latestBenchmarkRenderingArtifact(imagePeer)
           if (!artifact) throw Error('No prepared rendering artifact')
-          const native = artifact.kind === 'cli'
+          if (!port && node.benchmark?.nodeOnly && artifact.kind === 'node') {
+            const file = join(out, encodeURIComponent(project) + '.operand.json')
+            atomicWrite(file, JSON.stringify(imagePeer))
+            worker = svgSession('node', file)
+          }
+          await worker?.ready
+          const native = artifact.kind === 'cli' || !!worker
           if (!native && !imagePeer.browser) throw Error('No prepared SVG public interface')
           if (!native) {
             host = await browserHost(browser, imagePeer, 'svg')
@@ -193,10 +213,12 @@ export async function main(args = process.argv.slice(2)) {
           }
           for (const test of cases) {
             console.log(project, test.id, 'SVG')
+            const reply = await worker?.call({ source: test.source }, test.id, invocationMs)
             let svg: string, assessment: any
             try {
               if (!native && !session) session = await host.open()
-              svg = native
+              if (worker && typeof reply.svg !== 'string') throw Error(reply.error ?? 'No SVG')
+              svg = worker ? reply.svg : native
                 ? (await nativeCall(artifact, test.source, 'svg')).toString('utf8')
                 : await boundedDrawing<string>('Public SVG invocation', invocationMs, () =>
                     session.page.evaluate(async (c: any) => {
@@ -234,6 +256,7 @@ export async function main(args = process.argv.slice(2)) {
         } catch (error) {
           blocked.push({ project, format: 'svg', reason: String(error).slice(0, 400) })
         } finally {
+          await worker?.close()
           await session?.context.close()
           await host?.close()
         }

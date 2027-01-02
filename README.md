@@ -216,16 +216,34 @@ Mermaid Flutter PNG counter is built separately ([build guide](native-flutter/RE
 Campaigns have been collected on Linux x64; CI tests Trident itself on Linux and
 macOS.
 
+## Regular runs
+
+The public CLI defaults to [nine category representatives](docs/renderer-study.md).
+Run `bun commands.ts categories` for the membership and evidence. Omit
+`--all-projects` throughout the full recipe for a regular subset, or choose
+`--projects IDS`. Keep the same selection through version resolution,
+preparation and measurement. The Node and terminal commands narrow the
+default further to their respective panels. Use `--formats svg,terminal`
+for drawings without the Flutter bundle. Node timings stay separate from
+the browser and native tables. A subset cannot replace the release snapshot.
+
+[New renderers](docs/renderer-discovery.md), [Pele ports](ports/RESEARCH.md),
+[release pins](docs/renderer-updates.md), [upstream testing ideas](docs/renderer-methods.md)
+and [time by renderer](docs/renderer-costs.md) are maintained separately from
+published rankings. See [the study](docs/renderer-study.md) for profiling
+first visits, repeats and controlled cache settings.
+
 ## Run a full campaign
 
 ```sh
-bun commands.ts versions --out FRESH_VERSIONS
-bun commands.ts prepare --catalog FRESH_VERSIONS/catalog.json --out FRESH_ARTIFACTS
-bun commands.ts davebench --catalog FRESH_VERSIONS/catalog.json --prepared FRESH_ARTIFACTS/community-browser-prepared.json --out FRESH_IMAGES
-bun commands.ts davebench:terminal --catalog FRESH_VERSIONS/catalog.json --prepared FRESH_ARTIFACTS/community-prepared.json --out FRESH_TERMINAL
+bun commands.ts versions --all-projects --out FRESH_VERSIONS
+bun commands.ts prepare --all-projects --catalog FRESH_VERSIONS/catalog.json --out FRESH_ARTIFACTS
+bun commands.ts davebench --all-projects --catalog FRESH_VERSIONS/catalog.json --prepared FRESH_ARTIFACTS/community-browser-prepared.json --out FRESH_IMAGES
+bun commands.ts davebench:node --all-projects --catalog FRESH_VERSIONS/catalog.json --prepared FRESH_ARTIFACTS/community-prepared.json --out FRESH_NODE
+bun commands.ts davebench:terminal --all-projects --catalog FRESH_VERSIONS/catalog.json --prepared FRESH_ARTIFACTS/community-prepared.json --out FRESH_TERMINAL
 bun commands.ts davebench:native-png --host-display --bundle native-flutter/app/build/linux/x64/release/bundle --out FRESH_FLUTTER
-bun commands.ts drawing:correctness --prepared FRESH_ARTIFACTS/community-browser-prepared.json --terminal-prepared FRESH_ARTIFACTS/community-prepared.json --catalog FRESH_VERSIONS/catalog.json --out FRESH_DRAWINGS
-bun commands.ts mermaid:fidelity --upstream PINNED_MERMAID --reference MERMAID_REFERENCE --runtime VITEST_RUNTIME --prepared FRESH_ARTIFACTS/community-prepared.json --catalog FRESH_VERSIONS/catalog.json --out FRESH_FIDELITY
+bun commands.ts drawing:correctness --all-projects --native-png-bundle native-flutter/app/build/drawing-bundle --prepared FRESH_ARTIFACTS/community-browser-prepared.json --terminal-prepared FRESH_ARTIFACTS/community-prepared.json --catalog FRESH_VERSIONS/catalog.json --out FRESH_DRAWINGS
+bun commands.ts mermaid:fidelity --all-projects --upstream PINNED_MERMAID --reference MERMAID_REFERENCE --runtime VITEST_RUNTIME --prepared FRESH_ARTIFACTS/community-prepared.json --catalog FRESH_VERSIONS/catalog.json --out FRESH_FIDELITY
 bun commands.ts campaign:results --images FRESH_IMAGES/results.json --terminal FRESH_TERMINAL/results.json --native-png FRESH_FLUTTER/results.json --out FRESH_REPORT
 ```
 
@@ -280,7 +298,7 @@ coverage, because missing work is never counted as zero.
 
 ## Supported projects
 
-Campaigns select 27 renderers: 16 with SVG output, ten terminal-only
+The frozen Trident 0.5.0 comparison selected 27 renderers, 16 with SVG output, ten terminal-only
 implementations and the native Mermaid Flutter PNG renderer. The table names the
 outputs a project's public interface has produced; it does not certify every
 diagram family.
@@ -314,7 +332,7 @@ and [Termaid](https://github.com/fasouto/termaid).
 [Mermaid Flutter](https://pub.dev/packages/mermaid_flutter) has a separate native
 PNG interface built on Mermaid Dart's parser and layout core.
 
-The [catalog](CATALOG.md) lists all 89 projects considered, with their ancestry
+The [catalog](CATALOG.md) lists all 89 projects considered in that comparison, with their ancestry
 and the reason each of the other 62 is excluded; parser-only and validator-only
 tools, for example, are not renderers.
 
@@ -347,7 +365,20 @@ Declare the project and its public bindings in `catalog/mermaid-community.json`.
 
 Bindings accept dotted public export paths, an optional JSON `options` argument and an optional returned field. Promises are awaited. Other outputs, source builds, WASM and native tools use their declared adapters. An installed Node CLI can additionally declare `benchmark.cli`: its npm `bin` name, arguments with `{format}`, and outputs. No project gets an implicit local native executable.
 
-### Test an unreleased Siren build
+### Test Siren
+
+For the [reviewed 0.0.1 preview](docs/evidence/siren-0.0.1-model-review.md),
+use the following in place of the local build steps through `npm pack`.
+Continue from `bun scripts/prepare-siren.ts` below.
+
+```sh
+RUN=$(mktemp -d)
+REV=dabb458e8f9ea4f94098627c8e195bc2a58246ba
+gh release download v0.0.1 -R adewale/siren -p adewale-siren-0.0.1.tgz -D "$RUN"
+echo "a7de325e2723d9371183b36c0b649f9b97acdf7a24f8bfc08480e76feda5f3c6  $RUN/adewale-siren-0.0.1.tgz" | sha256sum -c -
+```
+
+### Build Siren locally
 
 [Siren](https://github.com/adewale/siren) is a Blood port of Pele. Its local candidate uses the declared SVG adapter to call `render(source).svg` in the packaged WebAssembly module. The following commands assume clean, adjacent Siren and Trident checkouts. Use the standard Trident setup for Mermaid and Chromium first.
 

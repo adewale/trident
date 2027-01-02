@@ -69,3 +69,15 @@ test('Siren gitGraph observations retain Map identity, commit data and branch la
   expect(view.getHead()).toBe(head)
   expect(view.getBranchesAsObjArray()).toEqual([{ name: 'feature' }, { name: 'main' }])
 })
+
+test('Siren 0.0.1 requires the reviewed prerelease bytes and source together', () => {
+  const commit = 'dabb458e8f9ea4f94098627c8e195bc2a58246ba'
+  const sha = 'a7de325e2723d9371183b36c0b649f9b97acdf7a24f8bfc08480e76feda5f3c6'
+  const gap = (revision?: string, archive?: string) => unreviewedViewGap('adewale/siren', '0.0.1', revision, undefined, archive)
+  expect(gap(commit, sha)).toBeUndefined()
+  expect(gap(commit)).toContain('not reviewed')
+  expect(gap(undefined, sha)).toContain('not reviewed')
+  expect(gap(revision, sha)).toContain('not reviewed')
+  expect(gap(commit, digest)).toContain('not reviewed')
+  expect(unreviewedViewGap('adewale/siren', pkg.version, commit, undefined, sha)).toContain('not reviewed')
+})

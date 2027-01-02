@@ -29,10 +29,10 @@ packages:
     dependency: transitive
     description:
       name: elk
-      sha256: "053a4d7a9783e8a1feabc05a6dda32903ba85159dfa1bff65ef78996f635c9a1"
+      sha256: "5cbe904aac4ccab3b06000c3bc018abb8eaadf4a24c8272dd67e809ad229eb01"
       url: "https://pub.dev"
     source: hosted
-    version: "0.3.0"
+    version: "0.5.0"
   flutter:
     dependency: "direct main"
     description: flutter
@@ -58,18 +58,18 @@ packages:
     dependency: "direct main"
     description:
       name: mermaid_core
-      sha256: "24d45e68d6a93bad9992e4e6952bbc13e1f3f3c4e4cb7347d380ac0805ec0261"
+      sha256: "d42859dfb0426a9996d271c0fdc85ed4d1dc065bdd206b2ab46b0e281929a10e"
       url: "https://pub.dev"
     source: hosted
-    version: "0.5.0"
+    version: "0.8.0"
   mermaid_flutter:
     dependency: "direct main"
     description:
       name: mermaid_flutter
-      sha256: eab23ffadf2ec15c5df4ce0254bdb4d0c0196b903d3247da72d324a906567baa
+      sha256: "258ec66f0421a4d7a472406534e9895393e60b9aba63b147fa9d87470b2a30a0"
       url: "https://pub.dev"
     source: hosted
-    version: "0.5.0"
+    version: "0.8.0"
   meta:
     dependency: transitive
     description:

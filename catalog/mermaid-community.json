@@ -497,7 +497,7 @@
         {
           "registry": "pub.dev",
           "name": "mermaid_core",
-          "version": "0.5.0",
+          "version": "0.8.0",
           "license": "MIT"
         }
       ],
@@ -510,7 +510,7 @@
         "outputs": [
           "svg"
         ],
-        "version": "0.5.0",
+        "version": "0.8.0",
         "versionPolicy": "recorded"
       },
       "benchmarkEligibility": {
@@ -545,7 +545,7 @@
         {
           "registry": "pub.dev",
           "name": "mermaid_flutter",
-          "version": "0.5.0",
+          "version": "0.8.0",
           "license": "MIT"
         }
       ],
@@ -558,7 +558,7 @@
         "outputs": [
           "png"
         ],
-        "version": "0.5.0",
+        "version": "0.8.0",
         "runtime": "native Linux Flutter release",
         "apiBoundary": "mermaid_flutter.renderToPng(source,pixelRatio:1)",
         "versionPolicy": "recorded"
@@ -3261,20 +3261,25 @@
       "roles": [
         "observed"
       ],
-      "notes": "Renderer lives at packages/merman on branch v2 (@opencode/merman, not on npm). Depth-1 fetch of v2 only.",
+      "notes": "The private @opencode/merman workspace component ships in packages/merman at the selected OpenCode release tag. Use its public Markdown export.",
       "benchmark": {
         "adapter": "extra-source",
         "sourceAdapter": "opencode-source",
-        "sourcePin": "d1d46b906865e626e0371c26d9d9d0917a65c847",
+        "sourcePin": "0bca64a044e2313bc4120aabb9b7eef995dcee1c",
         "outputs": [
           "terminal"
-        ]
+        ],
+        "sourcePolicy": "stable-tag"
       },
       "benchmarkEligibility": {
         "classification": "independently-rooted-implementation",
         "engineScope": "independent-engine-candidate",
         "adapterReview": "candidate-awaiting-public-API/artifact-attempt",
         "reason": "Catalog identifies packages/merman on public v2 and @opencode/merman, not npm. Lack of a published package is an acquisition/build gap, not evidence of a private API. Public source is pinned by head."
+      },
+      "release": {
+        "tag": "v2.7.0",
+        "commit": "0bca64a044e2313bc4120aabb9b7eef995dcee1c"
       }
     },
     {
@@ -3500,9 +3505,9 @@
         {
           "registry": "npm",
           "name": "@evangwt/xmermaid",
-          "version": "0.4.2",
+          "version": "1.1.1",
           "license": "MIT",
-          "gitHead": "d7dcff197bf2595d06a797bbc2bf25f19ee39cfe"
+          "gitHead": "a007b66920b86c0b30db55ef591570ed111eb6f8"
         }
       ],
       "roles": [
@@ -3511,7 +3516,7 @@
       "benchmark": {
         "adapter": "published-extra",
         "package": "@evangwt/xmermaid",
-        "version": "0.4.2",
+        "version": "1.1.1",
         "versionPolicy": "recorded",
         "outputs": [
           "svg"
@@ -3547,7 +3552,7 @@
         {
           "registry": "pypi",
           "name": "termaid",
-          "version": "0.14.1",
+          "version": "0.16.0",
           "license": "MIT"
         }
       ],
@@ -3560,7 +3565,7 @@
         "outputs": [
           "terminal"
         ],
-        "version": "0.14.1",
+        "version": "0.16.0",
         "versionPolicy": "recorded"
       },
       "benchmarkEligibility": {
@@ -3773,7 +3778,7 @@
         "integration"
       ],
       "relation": "independent",
-      "repo": "https://github.com/KlangHaus/vitepress-plugin-diagram",
+      "repo": "https://github.com/30Blackbirds/static-mermaid",
       "branch": "main",
       "head": "6f4b8a2310d8f416d255832c97c40ff81380c8fb",
       "lastCommit": "2026-03-14T22:16:36+01:00",
@@ -3788,10 +3793,10 @@
       "packages": [
         {
           "registry": "npm",
-          "name": "vitepress-plugin-mermaid-diagram",
-          "version": "0.3.2",
+          "name": "static-mermaid",
+          "version": "0.5.1",
           "license": "MIT",
-          "gitHead": "6f4b8a2310d8f416d255832c97c40ff81380c8fb"
+          "gitHead": "8ebb06cc9c2256d0a646d215f8941ecc251662ce"
         }
       ],
       "roles": [
@@ -3799,8 +3804,8 @@
       ],
       "benchmark": {
         "adapter": "published-extra",
-        "package": "vitepress-plugin-mermaid-diagram",
-        "version": "0.3.2",
+        "package": "static-mermaid",
+        "version": "0.5.1",
         "versionPolicy": "recorded",
         "outputs": [
           "svg"
@@ -3815,9 +3820,10 @@
       "benchmarkEligibility": {
         "classification": "independently-rooted-implementation",
         "engineScope": "engine-independence-review-pending",
-        "adapterReview": "candidate-awaiting-public-API/artifact-attempt",
-        "reason": "Catalog labels independent and publishes vitepress-plugin-mermaid-diagram@0.3.2 with SVG. A separate Git root/plugin name does not prove a separate engine. Review parser/render source and dependencies; if it wraps Mermaid, retain as an invocation variant. Current evidence cannot justify either independent-engine ranking or blanket N/A."
-      }
+        "adapterReview": "Published render, parseClassDiagram, parseFlowchart and parseSequence exports on static-mermaid.",
+        "reason": "Standalone renderer measured separately from the Markdown and Vite plugin lifecycle."
+      },
+      "notes": "The npm project moved from vitepress-plugin-mermaid-diagram to static-mermaid. Keep the historical project ID so archived observations remain attributable. npm marks the former name deprecated."
     },
     {
       "id": "Latias94/merman",
@@ -3834,8 +3840,8 @@
       ],
       "license": "MIT OR Apache-2.0",
       "release": {
-        "tag": "v0.9.1",
-        "commit": "f6202f702dbde0a75049b1a62b3124feae709b3d"
+        "tag": "v0.14.0",
+        "commit": "79b822aac72c607bf9679bc25b01c6142ce6eb99"
       },
       "runtime": "Rust (+ WASM, napi, Python bindings)",
       "outputs": [
@@ -3849,19 +3855,19 @@
         {
           "registry": "npm",
           "name": "@mermanjs/node",
-          "version": "0.11.0",
+          "version": "0.14.0",
           "license": "MIT OR Apache-2.0"
         },
         {
           "registry": "npm",
           "name": "@mermanjs/web",
-          "version": "0.11.0",
+          "version": "0.14.0",
           "license": "MIT OR Apache-2.0"
         },
         {
           "registry": "pypi",
           "name": "merman",
-          "version": "0.9.1",
+          "version": "0.14.0",
           "license": "MIT OR Apache-2.0"
         }
       ],
@@ -3869,7 +3875,7 @@
         "peer",
         "terminal-peer"
       ],
-      "notes": "docs/comparison.md records 0.9.0; 0.9.1 was published from branch release/0.9.1 on the check date. Cargo.toml at main head still says 0.9.0.",
+      "notes": "Node, web and Linux CLI are selected independently. The separate Python distribution is listed for discovery.",
       "benchmark": {
         "adapter": "merman",
         "package": "@mermanjs/node",
@@ -3890,9 +3896,9 @@
         ],
         "cliRelease": {
           "repository": "Latias94/merman",
-          "tag": "v0.11.0",
-          "version": "0.11.0",
-          "revision": "2ce0fa4589f13c6c80c4e0be9d3292eedfbc4471",
+          "tag": "v0.14.0",
+          "version": "0.14.0",
+          "revision": "79b822aac72c607bf9679bc25b01c6142ce6eb99",
           "outputs": {
             "terminal": {
               "args": [
@@ -3937,12 +3943,12 @@
           "platforms": {
             "linux-x64": {
               "asset": "merman-cli-x86_64-unknown-linux-gnu.tar.xz",
-              "sha256": "cb51eae6818fb1e6f14ef469ea0b2a67b560c345bf3065513d24f640fa3334b2",
+              "sha256": "5f53c75e1db9dbccaf7ea539dd635ec4617119b2bf193c26b4b8b9c565d8991a",
               "executable": "merman-cli-x86_64-unknown-linux-gnu/merman-cli"
             }
           }
         },
-        "version": "0.11.0",
+        "version": "0.14.0",
         "versionPolicy": "recorded"
       },
       "benchmarkEligibility": {
@@ -4023,8 +4029,8 @@
       ],
       "license": "MIT",
       "release": {
-        "tag": "v0.4.3",
-        "commit": "34c47a93cd792f24e06b49b5196a1c876240f03a"
+        "tag": "v0.6.0",
+        "commit": "e08e6a4bc25fef03ec691b906e2128bca215c8ad"
       },
       "runtime": "Rust",
       "outputs": [
@@ -4404,9 +4410,9 @@
         {
           "registry": "npm",
           "name": "@yassimba/pi-loom-mermaid",
-          "version": "0.10.0",
+          "version": "0.12.1",
           "license": "MIT",
-          "gitHead": "d919760bdeeeb9b0c1fdd3f9b3a2ae6d0c211560"
+          "gitHead": "f4338a3d4db7f4b49abec8504e85f056dab84ade"
         }
       ],
       "roles": [
@@ -4416,7 +4422,7 @@
       "benchmark": {
         "adapter": "published-extra",
         "package": "@yassimba/pi-loom-mermaid",
-        "version": "0.10.0",
+        "version": "0.12.1",
         "versionPolicy": "recorded",
         "outputs": [
           "terminal"
@@ -4654,13 +4660,14 @@
       "benchmark": {
         "adapter": "extra-source",
         "sourceAdapter": "mermaidtext-go",
-        "sourcePin": "a6b0c7657b947cbd8361ca3b8f0be4302bb5dc12",
+        "sourcePin": "964f4efd9b98940c2be6685dffde6a92bffcc5ae",
         "outputs": [
           "terminal"
         ],
         "notApplicable": {
           "fidelity": "No public parse interface: the Go parsers are unexported; Trident could reach them only through an overlay-injected export (SCOPE.md)."
-        }
+        },
+        "sourcePolicy": "stable-tag"
       },
       "benchmarkEligibility": {
         "classification": "port-implementation",
@@ -4672,6 +4679,10 @@
         "distinct": true,
         "name": "MermaidText",
         "evidence": "Catalog records separately named mermaidtext port of grok-build."
+      },
+      "release": {
+        "tag": "v0.1.1",
+        "commit": "964f4efd9b98940c2be6685dffde6a92bffcc5ae"
       }
     },
     {
@@ -4826,7 +4837,7 @@
         {
           "registry": "npm",
           "name": "mermaid",
-          "version": "12.2.0",
+          "version": "12.3.0",
           "license": "MIT"
         }
       ],
@@ -4841,7 +4852,7 @@
           "svg",
           "parse"
         ],
-        "version": "12.2.0",
+        "version": "12.3.0",
         "versionPolicy": "recorded"
       },
       "benchmarkEligibility": {
@@ -4869,21 +4880,21 @@
         {
           "registry": "crates.io",
           "name": "bezel-mermaid",
-          "version": "0.2.32",
+          "version": "0.3.6",
           "license": "MIT"
         }
       ],
       "roles": [
         "peer"
       ],
-      "benchmarkCommit": "25b1da54115d3253d457d6c1fb3f62c05261dd13",
+      "benchmarkCommit": "ff58234de3f76f2a3922db835878f25228266ad1",
       "notes": "Published crate describes its Mermaid-to-SVG renderer as a port of Pele. The benchmark uses the repository adapter around unmodified render(source, Options::default(), Metrics).svg at the published crate VCS revision, with opt-level=3, LTO and embedded WASM; this is not GPUI or native Rust execution. Published archive checksum is verified; its Rust sources match the pinned Git checkout directly. The observed main head is recorded separately from the benchmark pin.",
       "benchmark": {
         "adapter": "bezel",
         "outputs": [
           "svg"
         ],
-        "version": "0.2.32",
+        "version": "0.3.6",
         "versionPolicy": "recorded"
       },
       "benchmarkEligibility": {
@@ -4897,6 +4908,1012 @@
         "name": "Bezel",
         "evidence": "Catalog repository/package identity is Bezel, separately named from Pele."
       }
+    },
+    {
+      "id": "platformatic/mermaid-blood",
+      "categories": [
+        "renderer"
+      ],
+      "relation": "unverified",
+      "repo": "https://github.com/platformatic/mermaid-blood",
+      "runtime": "Node",
+      "license": "MIT",
+      "outputs": [
+        "svg"
+      ],
+      "roles": [
+        "peer"
+      ],
+      "benchmark": {
+        "adapter": "declared",
+        "package": "mermaid-blood",
+        "version": "0.2.0",
+        "versionPolicy": "recorded",
+        "outputs": [
+          "svg"
+        ],
+        "moduleOutputs": [
+          "svg"
+        ],
+        "api": {
+          "svg": {
+            "export": "render"
+          }
+        },
+        "nodeOnly": true
+      },
+      "comparisonBranding": {
+        "distinct": true,
+        "name": "Mermaid Blood",
+        "evidence": "Published renderer https://github.com/platformatic/mermaid-blood"
+      },
+      "packages": [
+        {
+          "registry": "npm",
+          "name": "mermaid-blood",
+          "version": "0.2.0",
+          "license": "MIT"
+        }
+      ],
+      "notes": "Published npm API at https://www.npmjs.com/package/mermaid-blood/v/0.2.0"
+    },
+    {
+      "id": "sebastian-software/ferrigura",
+      "categories": [
+        "renderer"
+      ],
+      "relation": "unverified",
+      "repo": "https://github.com/sebastian-software/ferrigura",
+      "runtime": "Node",
+      "license": "Apache-2.0 AND (Apache-2.0 WITH LLVM-exception) AND BSD-2-Clause AND BSD-3-Clause AND EPL-2.0 AND ISC AND MIT AND MPL-2.0 AND Unicode-3.0 AND Zlib",
+      "outputs": [
+        "svg"
+      ],
+      "roles": [
+        "peer"
+      ],
+      "benchmark": {
+        "adapter": "declared",
+        "package": "@ferrigura/core",
+        "version": "0.18.0",
+        "versionPolicy": "recorded",
+        "outputs": [
+          "svg"
+        ],
+        "moduleOutputs": [
+          "svg"
+        ],
+        "api": {
+          "svg": {
+            "export": "render"
+          }
+        },
+        "nodeOnly": true
+      },
+      "comparisonBranding": {
+        "distinct": true,
+        "name": "Ferrigura",
+        "evidence": "Published renderer https://github.com/sebastian-software/ferrigura"
+      },
+      "packages": [
+        {
+          "registry": "npm",
+          "name": "@ferrigura/core",
+          "version": "0.18.0",
+          "license": "Apache-2.0 AND (Apache-2.0 WITH LLVM-exception) AND BSD-2-Clause AND BSD-3-Clause AND EPL-2.0 AND ISC AND MIT AND MPL-2.0 AND Unicode-3.0 AND Zlib"
+        }
+      ],
+      "notes": "Published npm API at https://www.npmjs.com/package/@ferrigura/core/v/0.18.0"
+    },
+    {
+      "id": "LinkeTh/zonks",
+      "categories": [
+        "renderer"
+      ],
+      "relation": "unverified",
+      "repo": "https://github.com/LinkeTh/zonks",
+      "runtime": "Node",
+      "license": "MIT",
+      "outputs": [
+        "svg"
+      ],
+      "roles": [
+        "peer"
+      ],
+      "benchmark": {
+        "adapter": "declared",
+        "package": "@zonks/wasm",
+        "version": "0.4.0",
+        "versionPolicy": "recorded",
+        "outputs": [
+          "svg"
+        ],
+        "moduleOutputs": [
+          "svg"
+        ],
+        "api": {
+          "svg": {
+            "export": "render"
+          }
+        },
+        "nodeOnly": true
+      },
+      "comparisonBranding": {
+        "distinct": true,
+        "name": "Zonks",
+        "evidence": "Published renderer https://github.com/LinkeTh/zonks"
+      },
+      "packages": [
+        {
+          "registry": "npm",
+          "name": "@zonks/wasm",
+          "version": "0.4.0",
+          "license": "MIT"
+        }
+      ],
+      "notes": "Published npm API at https://www.npmjs.com/package/@zonks/wasm/v/0.4.0"
+    },
+    {
+      "id": "s00d/on-codemerge",
+      "categories": [
+        "renderer"
+      ],
+      "relation": "unverified",
+      "repo": "https://github.com/s00d/on-codemerge",
+      "runtime": "Node, browser",
+      "license": "MIT",
+      "outputs": [
+        "svg"
+      ],
+      "roles": [
+        "peer"
+      ],
+      "benchmark": {
+        "adapter": "declared",
+        "package": "@codemerge/mermaid",
+        "version": "2.9.0",
+        "versionPolicy": "recorded",
+        "outputs": [
+          "svg"
+        ],
+        "moduleOutputs": [
+          "svg"
+        ],
+        "api": {
+          "svg": {
+            "export": "render"
+          }
+        }
+      },
+      "comparisonBranding": {
+        "distinct": true,
+        "name": "CodeMerge Mermaid",
+        "evidence": "Published renderer https://github.com/s00d/on-codemerge"
+      },
+      "packages": [
+        {
+          "registry": "npm",
+          "name": "@codemerge/mermaid",
+          "version": "2.9.0",
+          "license": "MIT"
+        }
+      ],
+      "notes": "Published npm API at https://www.npmjs.com/package/@codemerge/mermaid/v/2.9.0"
+    },
+    {
+      "id": "dskripchenko/diagrams",
+      "categories": [
+        "renderer"
+      ],
+      "relation": "unverified",
+      "repo": "https://github.com/dskripchenko/diagrams",
+      "runtime": "Node, browser",
+      "license": "MIT",
+      "outputs": [
+        "svg"
+      ],
+      "roles": [
+        "peer"
+      ],
+      "benchmark": {
+        "adapter": "declared",
+        "package": "@dskripchenko/diagrams",
+        "version": "1.5.1",
+        "versionPolicy": "recorded",
+        "outputs": [
+          "svg"
+        ],
+        "moduleOutputs": [
+          "svg"
+        ],
+        "api": {
+          "svg": {
+            "export": "render",
+            "result": "svg"
+          }
+        }
+      },
+      "comparisonBranding": {
+        "distinct": true,
+        "name": "Diagrams",
+        "evidence": "Published renderer https://github.com/dskripchenko/diagrams"
+      },
+      "packages": [
+        {
+          "registry": "npm",
+          "name": "@dskripchenko/diagrams",
+          "version": "1.5.1",
+          "license": "MIT"
+        }
+      ],
+      "notes": "Published npm API at https://www.npmjs.com/package/@dskripchenko/diagrams/v/1.5.1"
+    },
+    {
+      "id": "vietgs03/layra",
+      "categories": [
+        "renderer"
+      ],
+      "relation": "unverified",
+      "repo": "https://github.com/vietgs03/layra",
+      "runtime": "Node",
+      "license": "MIT",
+      "outputs": [
+        "svg"
+      ],
+      "roles": [
+        "peer"
+      ],
+      "benchmark": {
+        "adapter": "declared",
+        "package": "layra",
+        "version": "0.5.0",
+        "versionPolicy": "recorded",
+        "outputs": [
+          "svg"
+        ],
+        "moduleOutputs": [
+          "svg"
+        ],
+        "api": {
+          "svg": {
+            "export": "render"
+          }
+        },
+        "nodeOnly": true
+      },
+      "comparisonBranding": {
+        "distinct": true,
+        "name": "Layra",
+        "evidence": "Published renderer https://github.com/vietgs03/layra"
+      },
+      "packages": [
+        {
+          "registry": "npm",
+          "name": "layra",
+          "version": "0.5.0",
+          "license": "MIT"
+        }
+      ],
+      "notes": "Published npm API at https://www.npmjs.com/package/layra/v/0.5.0"
+    },
+    {
+      "id": "fengwk/html-view-skill",
+      "categories": [
+        "renderer"
+      ],
+      "relation": "unverified",
+      "repo": "https://github.com/fengwk/html-view-skill",
+      "runtime": "Node, browser",
+      "license": "MIT",
+      "outputs": [
+        "svg"
+      ],
+      "roles": [
+        "peer"
+      ],
+      "benchmark": {
+        "adapter": "declared",
+        "package": "@fengwk/kchart",
+        "version": "0.5.4",
+        "versionPolicy": "recorded",
+        "outputs": [
+          "svg"
+        ],
+        "moduleOutputs": [
+          "svg"
+        ],
+        "api": {
+          "svg": {
+            "export": "diagram",
+            "result": "svg"
+          }
+        }
+      },
+      "comparisonBranding": {
+        "distinct": true,
+        "name": "KChart",
+        "evidence": "Published renderer https://github.com/fengwk/html-view-skill"
+      },
+      "packages": [
+        {
+          "registry": "npm",
+          "name": "@fengwk/kchart",
+          "version": "0.5.4",
+          "license": "MIT"
+        }
+      ],
+      "notes": "Published npm API at https://www.npmjs.com/package/@fengwk/kchart/v/0.5.4"
+    },
+    {
+      "id": "p10node/office-engine",
+      "categories": [
+        "renderer"
+      ],
+      "relation": "unverified",
+      "repo": "https://github.com/p10node/office-engine",
+      "runtime": "Node, browser",
+      "license": "MIT",
+      "outputs": [
+        "svg"
+      ],
+      "roles": [
+        "peer"
+      ],
+      "benchmark": {
+        "adapter": "declared",
+        "package": "@p10node/mermaid",
+        "version": "0.24.0",
+        "versionPolicy": "recorded",
+        "outputs": [
+          "svg"
+        ],
+        "moduleOutputs": [
+          "svg"
+        ],
+        "api": {
+          "svg": {
+            "export": "render",
+            "result": "svg"
+          }
+        },
+        "notApplicable": {
+          "fidelity": "No public parse interface in @p10node/mermaid. Its dist/index.d.ts exposes render, renderTo and toPng. Diagram carries SVG, width and height only. The package declares no runtime parser dependency."
+        }
+      },
+      "comparisonBranding": {
+        "distinct": true,
+        "name": "P10 Mermaid",
+        "evidence": "Published renderer https://github.com/p10node/office-engine"
+      },
+      "packages": [
+        {
+          "registry": "npm",
+          "name": "@p10node/mermaid",
+          "version": "0.24.0",
+          "license": "MIT"
+        }
+      ],
+      "notes": "Published npm API at https://www.npmjs.com/package/@p10node/mermaid/v/0.24.0"
+    },
+    {
+      "id": "szostak.slawomir/seeduml",
+      "categories": [
+        "renderer"
+      ],
+      "relation": "unverified",
+      "repo": "https://gitlab.com/szostak.slawomir/seeduml",
+      "runtime": "Node, browser",
+      "license": "GPL-3.0-only",
+      "outputs": [
+        "svg"
+      ],
+      "roles": [
+        "peer"
+      ],
+      "benchmark": {
+        "adapter": "declared",
+        "package": "seeduml",
+        "version": "0.1.8",
+        "versionPolicy": "recorded",
+        "outputs": [
+          "svg"
+        ],
+        "moduleOutputs": [
+          "svg"
+        ],
+        "api": {
+          "svg": {
+            "export": "render"
+          }
+        },
+        "notApplicable": {
+          "fidelity": "No public Mermaid parser in seeduml. Its dist/index.d.ts exports detection, anonymization, diagram types and render. The export map omits internal family parsers. Its viz.js dependency provides Graphviz layout."
+        }
+      },
+      "comparisonBranding": {
+        "distinct": true,
+        "name": "SeedUML",
+        "evidence": "Published renderer https://gitlab.com/szostak.slawomir/seeduml"
+      },
+      "packages": [
+        {
+          "registry": "npm",
+          "name": "seeduml",
+          "version": "0.1.8",
+          "license": "GPL-3.0-only"
+        }
+      ],
+      "notes": "Published npm API at https://www.npmjs.com/package/seeduml/v/0.1.8"
+    },
+    {
+      "id": "mizchi/moomaid",
+      "categories": [
+        "renderer"
+      ],
+      "relation": "unverified",
+      "repo": "https://github.com/mizchi/moomaid",
+      "runtime": "Node, browser",
+      "license": "Apache-2.0",
+      "outputs": [
+        "svg",
+        "ascii-unicode"
+      ],
+      "roles": [
+        "peer",
+        "terminal-peer"
+      ],
+      "benchmark": {
+        "adapter": "declared",
+        "package": "moomaid",
+        "version": "0.1.0",
+        "versionPolicy": "recorded",
+        "outputs": [
+          "svg",
+          "terminal"
+        ],
+        "moduleOutputs": [
+          "svg",
+          "terminal"
+        ],
+        "api": {
+          "svg": {
+            "export": "experimental_render_to_svg"
+          },
+          "terminal": {
+            "export": "render_to_string"
+          }
+        }
+      },
+      "comparisonBranding": {
+        "distinct": true,
+        "name": "Moomaid",
+        "evidence": "Published renderer https://github.com/mizchi/moomaid"
+      },
+      "packages": [
+        {
+          "registry": "npm",
+          "name": "moomaid",
+          "version": "0.1.0",
+          "license": "Apache-2.0"
+        }
+      ],
+      "notes": "Published npm API at https://www.npmjs.com/package/moomaid/v/0.1.0"
+    },
+    {
+      "id": "yjun1806/ursula-diagram",
+      "categories": [
+        "renderer"
+      ],
+      "relation": "unverified",
+      "repo": "https://github.com/yjun1806/ursula-diagram",
+      "runtime": "Node, browser",
+      "license": "MIT",
+      "outputs": [
+        "svg",
+        "ascii-unicode"
+      ],
+      "roles": [
+        "peer",
+        "terminal-peer"
+      ],
+      "benchmark": {
+        "adapter": "declared",
+        "package": "ursula-diagram",
+        "version": "0.2.5",
+        "versionPolicy": "recorded",
+        "outputs": [
+          "svg",
+          "terminal"
+        ],
+        "moduleOutputs": [
+          "svg",
+          "terminal"
+        ],
+        "api": {
+          "svg": {
+            "export": "render"
+          },
+          "terminal": {
+            "export": "renderText",
+            "options": 120,
+            "result": "lines",
+            "joinLines": true
+          }
+        }
+      },
+      "comparisonBranding": {
+        "distinct": true,
+        "name": "Ursula",
+        "evidence": "Published renderer https://github.com/yjun1806/ursula-diagram"
+      },
+      "packages": [
+        {
+          "registry": "npm",
+          "name": "ursula-diagram",
+          "version": "0.2.5",
+          "license": "MIT"
+        }
+      ],
+      "notes": "Published npm API at https://www.npmjs.com/package/ursula-diagram/v/0.2.5"
+    },
+    {
+      "id": "william1010121/mermaid-to-ascii",
+      "categories": [
+        "renderer"
+      ],
+      "relation": "unverified",
+      "repo": "https://github.com/william1010121/mermaid-to-ascii",
+      "runtime": "Node",
+      "license": "MIT",
+      "outputs": [
+        "ascii-unicode"
+      ],
+      "roles": [
+        "terminal-peer"
+      ],
+      "benchmark": {
+        "adapter": "declared",
+        "package": "mermaid-to-ascii",
+        "version": "0.2.1",
+        "versionPolicy": "recorded",
+        "outputs": [
+          "terminal"
+        ],
+        "moduleOutputs": [
+          "terminal"
+        ],
+        "api": {
+          "terminal": {
+            "export": "render"
+          }
+        }
+      },
+      "comparisonBranding": {
+        "distinct": true,
+        "name": "Mermaid to ASCII",
+        "evidence": "Published renderer https://github.com/william1010121/mermaid-to-ascii"
+      },
+      "packages": [
+        {
+          "registry": "npm",
+          "name": "mermaid-to-ascii",
+          "version": "0.2.1",
+          "license": "MIT"
+        }
+      ],
+      "notes": "Published npm API at https://www.npmjs.com/package/mermaid-to-ascii/v/0.2.1"
+    },
+    {
+      "id": "Leosdc/termaid",
+      "categories": [
+        "renderer"
+      ],
+      "relation": "unverified",
+      "repo": "https://github.com/Leosdc/termaid",
+      "runtime": "Node",
+      "license": "MIT",
+      "outputs": [
+        "ascii-unicode"
+      ],
+      "roles": [
+        "terminal-peer"
+      ],
+      "benchmark": {
+        "adapter": "declared",
+        "package": "@leosdc/termaid",
+        "version": "0.3.0",
+        "versionPolicy": "recorded",
+        "outputs": [
+          "terminal"
+        ],
+        "moduleOutputs": [
+          "terminal"
+        ],
+        "api": {
+          "terminal": {
+            "export": "renderMermaid",
+            "options": {
+              "theme": "plain"
+            },
+            "result": "text"
+          }
+        }
+      },
+      "comparisonBranding": {
+        "distinct": true,
+        "name": "Termaid (Leosdc)",
+        "evidence": "Published renderer https://github.com/Leosdc/termaid"
+      },
+      "packages": [
+        {
+          "registry": "npm",
+          "name": "@leosdc/termaid",
+          "version": "0.3.0",
+          "license": "MIT"
+        }
+      ],
+      "notes": "Published npm API at https://www.npmjs.com/package/@leosdc/termaid/v/0.3.0"
+    },
+    {
+      "id": "keonik/eel",
+      "categories": [
+        "renderer"
+      ],
+      "relation": "unverified",
+      "repo": "https://github.com/keonik/eel",
+      "runtime": "Native CLI (Linux x64)",
+      "license": "MIT AND Apache-2.0",
+      "outputs": [
+        "svg",
+        "png"
+      ],
+      "roles": [
+        "peer"
+      ],
+      "benchmark": {
+        "adapter": "source-cli",
+        "outputs": [
+          "svg",
+          "png"
+        ],
+        "cliRelease": {
+          "repository": "keonik/eel",
+          "tag": "v0.8.1",
+          "revision": "f855d72eb2bf062a9c0aecef95d9897adb115ddd",
+          "version": "0.8.1",
+          "outputs": {
+            "svg": {
+              "args": [
+                "-",
+                "-o",
+                "{output}"
+              ]
+            },
+            "png": {
+              "args": [
+                "-",
+                "-o",
+                "{output}"
+              ]
+            }
+          },
+          "platforms": {
+            "linux-x64": {
+              "asset": "eel-v0.8.1-linux-x64.tar.gz",
+              "sha256": "302cec706374f9c0957343ae8c7e3a27766e37c7fb89200ae2442a534a438eea",
+              "executable": "eel"
+            }
+          },
+          "versionSource": "release-tag"
+        }
+      },
+      "comparisonBranding": {
+        "distinct": true,
+        "name": "Eel",
+        "evidence": "Published renderer https://github.com/keonik/eel"
+      },
+      "release": {
+        "tag": "v0.8.1",
+        "commit": "f855d72eb2bf062a9c0aecef95d9897adb115ddd"
+      },
+      "notes": "Public release archive at https://github.com/keonik/eel/releases/tag/v0.8.1"
+    },
+    {
+      "id": "jaemk/sirene",
+      "categories": [
+        "renderer"
+      ],
+      "relation": "unverified",
+      "repo": "https://github.com/jaemk/sirene",
+      "runtime": "Native CLI (Linux x64)",
+      "license": "MIT OR Apache-2.0",
+      "outputs": [
+        "svg",
+        "png",
+        "ascii-unicode"
+      ],
+      "roles": [
+        "peer",
+        "terminal-peer"
+      ],
+      "benchmark": {
+        "adapter": "source-cli",
+        "outputs": [
+          "svg",
+          "png",
+          "terminal"
+        ],
+        "cliRelease": {
+          "repository": "jaemk/sirene",
+          "tag": "v0.16.0",
+          "revision": "fe5f7bcce957526ab19f0b523a5853579066ee92",
+          "version": "0.16.0",
+          "outputs": {
+            "svg": {
+              "args": [
+                "svg"
+              ]
+            },
+            "png": {
+              "args": [
+                "png",
+                "-o",
+                "{output}"
+              ]
+            },
+            "terminal": {
+              "args": [
+                "text"
+              ]
+            }
+          },
+          "platforms": {
+            "linux-x64": {
+              "asset": "sirene-0.16.0-x86_64-unknown-linux-musl.tar.gz",
+              "sha256": "f934284cd93c086c624f1d96413eea3d8ba42edb81f9fe4c21e5fe70011cda08",
+              "executable": "sirene"
+            }
+          }
+        }
+      },
+      "comparisonBranding": {
+        "distinct": true,
+        "name": "Sirene",
+        "evidence": "Published renderer https://github.com/jaemk/sirene"
+      },
+      "release": {
+        "tag": "v0.16.0",
+        "commit": "fe5f7bcce957526ab19f0b523a5853579066ee92"
+      },
+      "notes": "Public release archive at https://github.com/jaemk/sirene/releases/tag/v0.16.0"
+    },
+    {
+      "id": "yungSNAT/ApollinaireASCII",
+      "categories": [
+        "renderer"
+      ],
+      "relation": "unverified",
+      "repo": "https://github.com/yungSNAT/ApollinaireASCII",
+      "runtime": "Native CLI (Linux x64)",
+      "license": "MIT",
+      "outputs": [
+        "ascii-unicode"
+      ],
+      "roles": [
+        "terminal-peer"
+      ],
+      "benchmark": {
+        "adapter": "source-cli",
+        "outputs": [
+          "terminal"
+        ],
+        "cliRelease": {
+          "repository": "yungSNAT/ApollinaireASCII",
+          "tag": "v0.18.0",
+          "revision": "4c32e2d15b96b61dbac9ffddae7e54fa9182e8b7",
+          "version": "0.18.0",
+          "outputs": {
+            "terminal": {
+              "args": [
+                "diagram",
+                "-"
+              ]
+            }
+          },
+          "platforms": {
+            "linux-x64": {
+              "asset": "apollinaire-v0.18.0-x86_64-unknown-linux-musl.tar.gz",
+              "sha256": "9f6a6b5d5b9f7b03227bf6456b9ecf9d585a5eab5c574d9af95e64d3a132c52c",
+              "executable": "apollinaire-v0.18.0-x86_64-unknown-linux-musl/apollinaire"
+            }
+          }
+        },
+        "notApplicable": {
+          "fidelity": "No public parse interface. src/diagram.rs keeps family implementations private and exposes frames and warnings. The diagram JSON command returns frame data and the capabilities command lists accepted keywords."
+        }
+      },
+      "comparisonBranding": {
+        "distinct": true,
+        "name": "Apollinaire ASCII",
+        "evidence": "Published renderer https://github.com/yungSNAT/ApollinaireASCII"
+      },
+      "release": {
+        "tag": "v0.18.0",
+        "commit": "4c32e2d15b96b61dbac9ffddae7e54fa9182e8b7"
+      },
+      "notes": "Public release archive at https://github.com/yungSNAT/ApollinaireASCII/releases/tag/v0.18.0"
+    },
+    {
+      "id": "kevinswiber/mmdflux",
+      "categories": [
+        "renderer"
+      ],
+      "relation": "unverified",
+      "repo": "https://github.com/kevinswiber/mmdflux",
+      "runtime": "Native CLI (Linux x64)",
+      "license": "MIT",
+      "outputs": [
+        "svg",
+        "ascii-unicode"
+      ],
+      "roles": [
+        "peer",
+        "terminal-peer"
+      ],
+      "benchmark": {
+        "adapter": "source-cli",
+        "outputs": [
+          "svg",
+          "terminal"
+        ],
+        "cliRelease": {
+          "repository": "kevinswiber/mmdflux",
+          "tag": "mmdflux-v2.6.1",
+          "revision": "c7405b64865938b2df4d33d26389d51691409913",
+          "version": "2.6.1",
+          "outputs": {
+            "svg": {
+              "args": [
+                "-f",
+                "svg"
+              ]
+            },
+            "terminal": {
+              "args": [
+                "-f",
+                "text"
+              ]
+            }
+          },
+          "platforms": {
+            "linux-x64": {
+              "asset": "mmdflux-v2.6.1-linux-x86_64.tar.gz",
+              "sha256": "e83ff7efb3c739b20fa66f1a829cf00d95a58faf744c5584ff921d929226ba91",
+              "executable": "mmdflux"
+            }
+          }
+        },
+        "tagPrefix": "mmdflux-v"
+      },
+      "comparisonBranding": {
+        "distinct": true,
+        "name": "mmdflux",
+        "evidence": "Published renderer https://github.com/kevinswiber/mmdflux"
+      },
+      "release": {
+        "tag": "mmdflux-v2.6.1",
+        "commit": "c7405b64865938b2df4d33d26389d51691409913"
+      },
+      "notes": "Public release archive at https://github.com/kevinswiber/mmdflux/releases/tag/mmdflux-v2.6.1"
+    },
+    {
+      "id": "rickthegreatest/boxmaid",
+      "categories": [
+        "renderer"
+      ],
+      "relation": "unverified",
+      "repo": "https://github.com/rickthegreatest/boxmaid",
+      "runtime": "Native CLI (Linux x64)",
+      "license": "MIT",
+      "outputs": [
+        "ascii-unicode"
+      ],
+      "roles": [
+        "terminal-peer"
+      ],
+      "benchmark": {
+        "adapter": "source-cli",
+        "outputs": [
+          "terminal"
+        ],
+        "cliRelease": {
+          "repository": "rickthegreatest/boxmaid",
+          "tag": "v0.2.0",
+          "revision": "6538d527c0e171db628291a1df25958323305fef",
+          "version": "0.2.0",
+          "outputs": {
+            "terminal": {
+              "args": []
+            }
+          },
+          "platforms": {
+            "linux-x64": {
+              "asset": "boxmaid_0.2.0_linux_amd64.tar.gz",
+              "sha256": "123b35e485ada036111bf8a01a5052b36ec7802b4714ab07672faa48a259d62a",
+              "executable": "./boxmaid"
+            }
+          }
+        },
+        "notApplicable": {
+          "fidelity": "No public parse interface. boxmaid.go delegates to internal/renderer and rust/src/lib.rs keeps family modules private. The CLI -json result contains status, dimensions, skipped lines and terminal text."
+        }
+      },
+      "comparisonBranding": {
+        "distinct": true,
+        "name": "Boxmaid",
+        "evidence": "Published renderer https://github.com/rickthegreatest/boxmaid"
+      },
+      "release": {
+        "tag": "v0.2.0",
+        "commit": "6538d527c0e171db628291a1df25958323305fef"
+      },
+      "notes": "Public release archive at https://github.com/rickthegreatest/boxmaid/releases/tag/v0.2.0"
+    },
+    {
+      "id": "benediktziegler/naiad",
+      "categories": [
+        "renderer"
+      ],
+      "relation": "port",
+      "repo": "https://github.com/benediktziegler/naiad",
+      "runtime": "Node",
+      "license": "MIT",
+      "outputs": [
+        "svg",
+        "ascii-unicode"
+      ],
+      "roles": [
+        "peer",
+        "terminal-peer"
+      ],
+      "benchmark": {
+        "adapter": "declared",
+        "package": "@naiad-rs/web",
+        "version": "0.2.2",
+        "versionPolicy": "recorded",
+        "outputs": [
+          "svg",
+          "terminal"
+        ],
+        "moduleOutputs": [
+          "svg",
+          "terminal"
+        ],
+        "api": {
+          "svg": {
+            "export": "render"
+          },
+          "terminal": {
+            "export": "renderAscii"
+          }
+        },
+        "nodeOnly": true
+      },
+      "comparisonBranding": {
+        "distinct": true,
+        "name": "Naiad",
+        "evidence": "Rust port of Mermaid 13 described at https://github.com/benediktziegler/naiad"
+      },
+      "packages": [
+        {
+          "registry": "npm",
+          "name": "@naiad-rs/web",
+          "version": "0.2.2",
+          "license": "MIT"
+        }
+      ],
+      "notes": "Node binding of the Mermaid 13 Rust port at https://www.npmjs.com/package/@naiad-rs/web/v/0.2.2",
+      "parent": "mermaid-js/mermaid"
     }
   ],
   "edges": [
@@ -5327,6 +6344,12 @@
       "relation": "native-renderer",
       "scope": "shared Mermaid Dart parsing/layout; native Flutter painting and PNG",
       "evidence": "https://pub.dev/packages/mermaid_flutter/versions/0.3.2 documents the native Flutter renderer built on mermaid_core; maintainer confirms distinct branding (2026-10-29)."
+    },
+    {
+      "from": "benediktziegler/naiad",
+      "to": "mermaid-js/mermaid",
+      "relation": "port",
+      "evidence": "https://github.com/benediktziegler/naiad describes a Rust port of Mermaid 13."
     }
   ],
   "rendererBenchmarkExclusions": [
@@ -5499,6 +6522,6 @@
       "reason": "C4 commit cited in docs/design/families/c4.md is not on the default branch and was not fetched."
     }
   ],
-  "benchmarkVersionsCheckedAt": "2026-11-02T14:35:41.361Z",
-  "benchmarkVersionPolicy": "Registry current stable latest; latest stable version tag for native releases; current default-branch HEAD for source-only components and repository-hosted distributions. Freeze exact selections before preparation. No fallback to stale artifacts."
+  "benchmarkVersionsCheckedAt": "2027-01-02T07:54:24.473Z",
+  "benchmarkVersionPolicy": "Current stable registry releases and stable native, host or paired CLI distribution tags. Use default-branch HEAD for untagged source-only components and standalone distributions. Freeze exact selections before preparation. No fallback to stale artifacts."
 }

@@ -194,6 +194,10 @@ async function npmArtifact(node: CommunityNode, cache: string, pinned = false, c
   }
   const moduleSha256 = artifactDigest(module)
   wasmFiles.push({ path: module, sha256: moduleSha256 })
+  if (name === '@ferrigura/core') {
+    const { prepareFerriguraFonts } = await import('./ferrigura-fonts.mjs')
+    wasmFiles.push(await prepareFerriguraFonts(cache))
+  }
   for (const relative of [plan.wasmRelativePath, 'pkg/affine_mermaid_renderer_wasm_bg.wasm', 'grok-mermaid.wasm', 'src/grok-mermaid.wasm', 'dist/xmermaid_bg.wasm'].filter((value): value is string => typeof value === 'string')) addFile(join(root, relative))
   const adapterCompanions = companions.map(spec => { const name = spec.slice(0, spec.lastIndexOf('@')), root = join(prefix, 'node_modules', name), pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')); if (pkg.version !== spec.slice(spec.lastIndexOf('@') + 1)) throw Error('Adapter companion version differs: ' + spec); return { root, name, version: pkg.version as string, integrity: installedNpmIntegrity(prefix, root, name, pkg.version), closureSha256: createHash('sha256').update(JSON.stringify(adapterCompanionIdentity(root))).digest('hex') } })
   if (retainedDependencies.length) {

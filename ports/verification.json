@@ -1,0 +1,146 @@
+{
+  "date": "2027-01-02",
+  "platform": "Linux x86_64",
+  "node": "24.22.3",
+  "reference": "pele@1.13.0",
+  "corpusSha256": "146d86507dcef8f4a66e2f9baeb3a7c69303ee6c56da339a98bbea17ad408a36",
+  "passes": 1,
+  "timing": "Seconds from spawn to exit, including Node, library startup, transport and rendering. Contended host.",
+  "runs": [
+    {
+      "id": "Broderick-Westrope/pele-go",
+      "revision": "72158c71b817c6ca40c847a1e5e09f4232a98035",
+      "inputs": 522,
+      "wallSeconds": 5.578457934999999,
+      "svgCount": 522,
+      "exact": 492,
+      "malformed": 0,
+      "errors": {},
+      "files": {
+        "worker": "5f7e4b9da32bf0b2c8be7a4ba4000a89d559e532db268c9ab132f1486276a29e"
+      }
+    },
+    {
+      "id": "tkinnis/pele_dart",
+      "revision": "e4483e35907cf36d77a75649a77e8471655c69aa",
+      "inputs": 522,
+      "wallSeconds": 2.508588857000001,
+      "svgCount": 522,
+      "exact": 522,
+      "malformed": 0,
+      "errors": {},
+      "files": {
+        "worker": "ec31933471925a3804d3ef8729eeea6a55a277f4fa6cf04c2677342a72dc34f7"
+      }
+    },
+    {
+      "id": "elvis972602/pele-go",
+      "revision": "e7dbd6e60672bf634677912f32ab7df7d349f450",
+      "inputs": 522,
+      "wallSeconds": 3.152542615,
+      "svgCount": 522,
+      "exact": 522,
+      "malformed": 0,
+      "errors": {},
+      "files": {
+        "worker": "d74f13fea33a27b07b9324679764ae4ddea2635fadbb961935a3a3b765b1935b"
+      }
+    },
+    {
+      "id": "imuxin/pele-go",
+      "revision": "9265974e0c16940d596befd7d8d68c60a0e65ec3",
+      "inputs": 522,
+      "wallSeconds": 5.687402517999999,
+      "svgCount": 522,
+      "exact": 0,
+      "malformed": 0,
+      "errors": {},
+      "files": {
+        "worker": "fed0c76438edecb8e478f9ae17d4963daa74dec3c65ebcd8d7c9e64f188d6862"
+      }
+    },
+    {
+      "id": "firede/limu",
+      "revision": "29b75c0437623a97c59b88e839e18ecd214dd1e6",
+      "inputs": 522,
+      "wallSeconds": 3.3698229470000007,
+      "svgCount": 522,
+      "exact": 0,
+      "malformed": 0,
+      "errors": {},
+      "files": {
+        "worker": "fba2f1a393eff36b834db0287acf6a7ee3d5afd59faeeef16a96fac138a7a88a"
+      }
+    },
+    {
+      "id": "Omochice/pele.mbt",
+      "revision": "e15a52b17488e8503b1c2a66a517923442f0c7b8",
+      "inputs": 522,
+      "wallSeconds": 7.909481691000004,
+      "svgCount": 522,
+      "exact": 522,
+      "malformed": 0,
+      "errors": {},
+      "files": {
+        "plugin.wasm": "4c574ec0cf068db066b8e9b54dc3d8ffac722189654dbb6e43a117a590835974"
+      }
+    },
+    {
+      "id": "pietroppeter/nimaki",
+      "revision": "a5e6ce69459b09a43db644d09d9d2948db3e8d56",
+      "inputs": 522,
+      "wallSeconds": 20.385145684,
+      "svgCount": 522,
+      "exact": 522,
+      "malformed": 0,
+      "errors": {},
+      "files": {
+        "nimaki.js": "15d4889f1ceeeb851100da73e243926d95a15c00e3a04cd6a3492f38d0d44b76"
+      }
+    },
+    {
+      "id": "lazy-mutex/pelago",
+      "revision": "12676af43b6e9cd5046f5af0403a3666329eb001",
+      "inputs": 522,
+      "wallSeconds": 4.394333150999999,
+      "svgCount": 521,
+      "exact": 521,
+      "malformed": 0,
+      "errors": {
+        "Error: No drawing returned": 1
+      },
+      "files": {
+        "worker": "369ceb73b01d244c7ee8dd1907f5a7af962c8b23f42c5d63d9b65d0df9f5805c"
+      }
+    },
+    {
+      "id": "autistic-computer/pele-rs",
+      "revision": "2be4e4a50ef557b8dd76f5cc1d005ee14e1ebf93",
+      "inputs": 522,
+      "wallSeconds": 1.6138722419999976,
+      "svgCount": 248,
+      "exact": 0,
+      "malformed": 0,
+      "errors": {
+        "Error: No drawing returned": 274
+      },
+      "files": {
+        "worker": "d3a1da323b695aa60512873960d227046def0ac88f415b144d3344d29d0518d0"
+      }
+    },
+    {
+      "id": "tnorbye/pele",
+      "revision": "298f9f93f9e8e167fd22d3db05433a3febf57ce2",
+      "inputs": 522,
+      "wallSeconds": 33.676740783,
+      "svgCount": 522,
+      "exact": 522,
+      "malformed": 0,
+      "errors": {},
+      "files": {
+        "worker.jar": "17f5a81cb2db2cb4341a050842c97dcfa2c79c46f8a28f4445669c971562b874",
+        "renderer.jar": "e536ba705b866429ef79554ae9c56b660ff7333b7082eae3acb3a7116c376188"
+      }
+    }
+  ]
+}
