@@ -8,3 +8,6 @@ __pycache__/
 results/*
 !results/README.md
 !results/release/
+
+# Basalt baseline campaign, separate from the current release leagues.
+!results/basalt/

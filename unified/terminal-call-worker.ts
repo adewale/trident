@@ -6,7 +6,7 @@ import { JsonLineSession, SessionFailure } from './json-line-session.ts'
 import { tridentDirectory } from './trident-paths.ts'
 import { pythonRenderer } from './python-renderer.ts'
 
-export interface TimedCall { outcome: string; ms: number | null; controllerMs?: number; invalid?: string; error?: string; failureKind?: SessionFailure['kind'] }
+export interface TimedCall { outcome: string; ms: number | null; controllerMs?: number; invalid?: string; error?: string; strictXmlInvalid?: string; failureKind?: SessionFailure['kind'] }
 
 /** Timing is supplied by the worker's API clock, never synthesized from IPC time. */
 export class TerminalCallWorker {
@@ -16,7 +16,7 @@ export class TerminalCallWorker {
   private session: JsonLineSession
   private readonly epoch = randomUUID()
   private sequence = 0
-  private admit?: (output: unknown, source: string) => { valid: boolean; reason?: string }
+  private admit?: (output: unknown, source: string) => { valid: boolean; reason?: string; strictXmlInvalid?: string }
   private verifyRuntime = () => {}
   constructor(peer: PreparedCommunity, file: string, invocation?: string[], admit?: TerminalCallWorker['admit']) {
     this.admit = admit
@@ -46,7 +46,7 @@ export class TerminalCallWorker {
     const { outcome, ms } = value
     if (outcome !== 'completed' || !this.admit) return { outcome, ms, ...(typeof value.invalid === 'string' ? { invalid: value.invalid } : {}), ...(typeof value.error === 'string' ? { error: value.error } : {}) }
     const validity = this.admit(value.output, source)
-    return validity.valid ? { outcome: 'completed', ms } : { outcome: 'invalid', ms, invalid: validity.reason }
+    return validity.valid ? { outcome: 'completed', ms, ...(validity.strictXmlInvalid ? { strictXmlInvalid: validity.strictXmlInvalid } : {}) } : { outcome: 'invalid', ms, invalid: validity.reason }
   }
   async close() { await this.session.close(); this.verifyRuntime() }
 }

@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test'
 import { mkdirSync, writeFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { join, resolve } from 'node:path'
+import { DrawingWorker } from '../fidelity/drawing/worker.ts'
 import { TerminalCallWorker, terminalCliCall } from '../unified/davebench-terminal.ts'
 import { terminalTextValidity } from '../unified/davebench-validity.ts'
 import { davebenchRankings, type DavebenchRun } from '../unified/davebench.ts'
@@ -82,4 +83,20 @@ test('terminal rankings retain their own completion-first comparison independent
   const ranked = davebenchRankings(runs, 10)
   expect(ranked.terminal.map(row => [row.project, row.rank])).toEqual([['fixture/complete', 1], ['fixture/fast', 2]])
   expect(ranked.svg).toEqual([]); expect(ranked.png).toEqual([])
+})
+
+
+test('documented Mermaid ASCII objects reach both timed and retained drawing consumers as text', async () => {
+  const root = temp.dir(), module = join(root, 'mermaid.mjs')
+  writeFileSync(join(root, 'package.json'), '{"name":"mermaid","version":"13.0.0","type":"module"}')
+  writeFileSync(module, `export function initialize(){};export async function render(id,source,options){if(options.format!=='ascii')throw Error('wrong output requested');return{format:'ascii',text:'A ──► B',columns:7,rows:1}}`)
+  const peer: any = { node: { id: 'mermaid-js/mermaid@13', benchmark: { adapter: 'mermaid' } }, artifact: { kind: 'node', root, module, version: '13.0.0' } }
+  const timed = new TerminalCallWorker(peer, join(root, 'operand.json'), undefined, terminalTextValidity)
+  const drawing = new DrawingWorker(['node', resolve(import.meta.dirname, '../fidelity/drawing/terminal-worker.mjs')])
+  try {
+    await timed.ready
+    expect((await timed.call('flowchart TD\nA-->B', 'timed', 2000)).outcome).toBe('completed')
+    expect((await drawing.call({ type: 'init', peer })).ok).toBe(true)
+    expect(await drawing.call({ source: 'flowchart TD\nA-->B' })).toMatchObject({ ok: true, text: 'A ──► B' })
+  } finally { await timed.close(); await drawing.close() }
 })

@@ -4749,6 +4749,61 @@
       }
     },
     {
+      "id": "mermaid-js/mermaid@13",
+      "name": "Mermaid 13",
+      "categories": [
+        "renderer",
+        "parser"
+      ],
+      "relation": "release-line",
+      "repo": "https://github.com/mermaid-js/mermaid",
+      "license": "MIT",
+      "runtime": "TypeScript; Node and browser, no DOM required",
+      "outputs": [
+        "svg",
+        "terminal",
+        "parse"
+      ],
+      "packages": [
+        {
+          "registry": "npm",
+          "name": "mermaid",
+          "version": "13.0.0"
+        }
+      ],
+      "roles": [
+        "peer"
+      ],
+      "notes": "Separate 13.x performance row of Mermaid, not an independent engine or the pinned syntax oracle. Prepared from npm in its own versioned prefix. The ZenUML oracle addon does not apply.",
+      "evidence": [
+        "https://mermaid.ai/open-source/v13/",
+        "https://www.npmjs.com/package/mermaid/v/13.0.0"
+      ],
+      "benchmark": {
+        "adapter": "mermaid",
+        "package": "mermaid",
+        "outputs": [
+          "svg",
+          "terminal",
+          "parse"
+        ],
+        "moduleOutputs": [
+          "svg",
+          "terminal",
+          "parse"
+        ],
+        "version": "13.0.0",
+        "versionMajor": 13,
+        "versionPolicy": "recorded"
+      },
+      "benchmarkEligibility": {
+        "classification": "release-line",
+        "engineScope": "same-project-major-release",
+        "adapterReview": "existing browser mermaid binding; Node binding requires execution",
+        "reason": "Named major-version comparison against the unchanged Mermaid 12 syntax oracle; no scores are inherited."
+      }
+    },
+    {
       "id": "mermaid-js/mermaid",
       "categories": [
         "renderer",
