@@ -15,8 +15,7 @@ const input = probe.map(source => JSON.stringify({source})).join('\n') + '\n'
 
 for (const dir of dirs) {
   try {
-    const {id, adapter} = JSON.parse(readFileSync(join(dir, 'receipt.json')))
-    if (adapter === 'al') throw Error('Remote AL verification requires separate operator tests')
+    const {id} = JSON.parse(readFileSync(join(dir, 'receipt.json')))
     const result = spawnSync(process.execPath, [fileURLToPath(new URL('run.mjs', import.meta.url)), dir],
       {input, encoding: 'utf8', timeout: 45_000, killSignal: 'SIGKILL'})
     if (result.error) throw result.error

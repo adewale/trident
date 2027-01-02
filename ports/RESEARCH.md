@@ -1,6 +1,6 @@
 # Lessons from the Pele ports
 
-These links refer to the exact release, tag or source revision in [the inventory](inventory.json), checked 2 January 2027. They describe upstream methods and claims. They do not represent new Trident timings. A release can lag a repository's default branch. The benchmark should always record both the upstream identity and which API or output format ran.
+These links refer to the exact release, tag or source revision reviewed for this survey, checked 2 January 2027. Graphite-Note/MermaidDiagrams and hougaard/AL-Mermaid are included for research only. They are unsupported in Trident. The links describe upstream methods and claims. They do not represent new Trident timings. A release can lag a repository's default branch. The benchmark should always record both the upstream identity and which API or output format ran.
 
 ## Where comparisons can mislead
 

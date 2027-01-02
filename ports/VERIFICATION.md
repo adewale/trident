@@ -1,6 +1,6 @@
 # Port verification on Linux
 
-The [522-case documentation sweep](README.md#what-is-measured) reached **21 of 23** new adapter targets on 2 January 2027. The other targets have adapters and pinned inputs but no completed run. All 522 reference inputs rendered successfully in Pele 1.13.0. [Raw counts, worker hashes and wall times](verification.json) are available for review.
+The [522-case documentation sweep](README.md#what-is-measured) covered **all 21** additional adapters on 2 January 2027. All 522 reference inputs rendered successfully in Pele 1.13.0. [Raw counts, worker hashes and wall times](verification.json) are available for review.
 
 This was one pass on a shared, heavily loaded four-CPU Linux x86-64 host with Node 24.22.3. Each worker started fresh and stayed alive for the pass. Wall time includes Node launch, receipt checks, native startup where applicable, transport and rendering. Compilation and the subsequent XML and exact-output checks are excluded. Concurrent builds and other tests affected latency. Use the times for rough scheduling only. These are separate from Trident's full workloads, cache tests and ranking runs.
 
@@ -29,12 +29,3 @@ This was one pass on a shared, heavily loaded four-CPU Linux x86-64 host with No
 | DivyanshGolyan/pele-zig | adf1f2b9 | 522 | 522 | 1.332 |
 
 A nonempty response must carry an SVG root and pass strict XML parsing. Exact means the complete SVG string equals Pele's output at a fixed time. Different themes, identifiers, CSS or geometry can all produce a mismatch. No pixel comparison, layout score or diagnostic equivalence follows from this check. The fastest incomplete row illustrates why raw totals can reward early refusals.
-
-## Unverified targets
-
-These have no assigned completion count or timing. A passed type-check confirms the compiler accepted the interface. It does not test linking, rendering or error handling.
-
-| Project | Pin | Reason |
-| --- | --- | --- |
-| hougaard/AL-Mermaid | 5477ed76 | Requires a Business Central deployment. |
-| Graphite-Note/MermaidDiagrams | 0.8.1 | Requires Apple frameworks and macOS 26. |

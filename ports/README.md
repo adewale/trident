@@ -1,8 +1,10 @@
 # Pele ports
 
-[Inventory](inventory.json) contains 23 additional adapter targets. The source revisions, archive URLs and SHA-256 hashes pin each input. See [what the projects test](RESEARCH.md), [the documentation run](VERIFICATION.md), [the wider comparison](WIDE.md) and [the cache experiment](CACHE.md) for coverage, exact matches, limitations and unverified builds.
+[Inventory](inventory.json) contains 21 additional adapter targets. The source revisions, archive URLs and SHA-256 hashes pin each input. See [what the projects test](RESEARCH.md), [the documentation run](VERIFICATION.md), [the wider comparison](WIDE.md) and [the cache experiment](CACHE.md) for coverage, exact matches and limitations.
 
 We started with [Siren's comparison](https://github.com/adewale/siren/blob/dabb458e8f9ea4f94098627c8e195bc2a58246ba/docs/PORTS.md), checked GitHub releases, tags and default branch commits, and searched for independent implementations. A latest release takes precedence over unreleased changes. A tag is identified separately when there is no GitHub release. Pelers has a prerelease tag. Projects without either use an immutable source revision. This is a survey of identifiable public ports as of 2 January 2027. It excludes duplicate forks and bindings that run Pele itself, such as [pele-r](https://github.com/eli-daniels/pele-r). Trident handles Pele, Siren, Bezel and Ondine separately.
+
+Trident does not support Graphite-Note/MermaidDiagrams or hougaard/AL-Mermaid. Graphite relies on Apple’s Core Graphics and Core Text frameworks, and AL-Mermaid runs inside Microsoft Dynamics 365 Business Central. Neither runtime is available on the Linux benchmark host.
 
 ## Prepare and use a worker
 
@@ -22,8 +24,6 @@ node --test ports/run.test.mjs
 * **Dart** needs a Dart 3.13+ SDK and compiles an AOT executable. The run used 3.14.5.
 * **Kotlin** needs Java 21 and `KOTLINC` set to a Kotlin compiler executable or `kotlinc` on PATH. Use 2.4.21 for tnorbye's published library JAR and 2.2.10 for Reaziii's source.
 * **Zig** uses 0.17.1 in ReleaseSafe mode.
-* **Swift** requires macOS 26 and Swift 6.2 with Core Graphics and Core Text. The script creates a local Swift package against the pinned MermaidDiagrams source and builds its executable. This path is unverified on Linux.
-* **AL** requires Business Central 28 with runtime 17. The script only prepares the upstream source and a separate local extension template. In a test tenant compile and install the upstream app, then the extension, and expose codeunit 50187 as an OData V4 unbound action. For an authorized manual test only, set `TRIDENT_AL_DRAW_URL` to that action's complete HTTPS URL and `TRIDENT_AL_ACCESS_TOKEN` to a short-lived authorized token before running `ports/run.mjs`. This sends source to that tenant. Deployment, responses and the exact deployed version remain unverified. Keep network timings separate. The automated local checks exclude this adapter.
 
 `receipt.json` records the selected inventory row, output hashes and preparation time. Use a fresh build for each source change. The runtime checks for local file changes against this receipt. A locally editable receipt cannot authenticate an untrusted build. The prepared source and compiled outputs retain their upstream licensing terms.
 
@@ -31,7 +31,7 @@ node --test ports/run.test.mjs
 
 `run.mjs` consumes one JSON object per line with a string `source` and returns a line with `svg` or `error`. The programmatic equivalent is `createRenderer(directory)`, then sequential `await renderer.render(source)` and `renderer.close()` in a finally block. The wrapper has no response cache. Native workers exchange a little-endian unsigned 32-bit UTF-8 byte count followed by the bytes. Zero output length indicates a refusal. The bridge rejects malformed roots, truncated streams, process failures, oversized frames and native requests beyond 30 seconds. Synchronous JS and WASM require a supervising process for timeouts. The checks and sweep below provide one.
 
-Workers keep their library state for the session. The clock is set to 1768478400000 milliseconds since the Unix epoch with TZ=UTC for local probes. Rust wraps CLOCK_REALTIME and checks it on startup. Monotonic timing remains real. There is no equivalent AL clock override. All inputs use public rendering defaults where possible, with themeable Pelago and CSS-variable Dart output. Limu builds a scene then encodes SVG. Pelers parses then renders. Rune uses the core library. The probes exclude editor integrations, GUI paint, browser fonts and Typst document embedding.
+Workers keep their library state for the session. The clock is set to 1768478400000 milliseconds since the Unix epoch with TZ=UTC for local probes. Rust wraps CLOCK_REALTIME and checks it on startup. Monotonic timing remains real. All inputs use public rendering defaults where possible, with themeable Pelago and CSS-variable Dart output. Limu builds a scene then encodes SVG. Pelers parses then renders. Rune uses the core library. The probes exclude editor integrations, GUI paint, browser fonts and Typst document embedding.
 
 `check.mjs` exercises a flowchart, an invalid header, a sequence and the same flowchart again. To reproduce the separate 522-document sweep, supply the [Pele 1.13.0 corpus](https://github.com/obsidianmd/pele/tree/3a2f075ee0c3d914f0fad3545fc0f193693975ac/tests/corpus) directory and the `dist/pele.js` file from [pele@1.13.0](https://registry.npmjs.org/pele/-/pele-1.13.0.tgz). Install Trident's pinned dependencies for XML validation.
 

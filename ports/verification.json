@@ -288,16 +288,5 @@
       }
     }
   ],
-  "unverified": [
-    {
-      "id": "hougaard/AL-Mermaid",
-      "revision": "5477ed765775dfb70e293a63ad7bb963870bd253",
-      "reason": "Requires a Business Central deployment."
-    },
-    {
-      "id": "Graphite-Note/MermaidDiagrams",
-      "revision": "b7d193333cd248d14e20fc58ca891b3bcd19ec5f",
-      "reason": "Requires Apple frameworks and macOS 26."
-    }
-  ]
+  "unverified": []
 }

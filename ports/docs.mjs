@@ -45,7 +45,7 @@ for (const dir of dirs) {
     if (core) {
       const { verifyBenchmarkArtifact } = await import('../unified/benchmark-versions.ts')
       verifyBenchmarkArtifact(record, record.node)
-    } else if (record.adapter === 'al') throw Error('Remote AL requires separate operator tests')
+    }
     const identity = core
       ? {id: record.node.id, version: record.artifact.version, revision: record.artifact.revision,
          moduleSha256: sha(readFileSync(record.artifact.module)), closure: record.artifact.installedClosureSha256}

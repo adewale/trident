@@ -1,15 +1,5 @@
 [
   {
-    "id": "hougaard/AL-Mermaid",
-    "key": "al",
-    "revision": "5477ed765775dfb70e293a63ad7bb963870bd253",
-    "kind": "source",
-    "tag": null,
-    "url": "https://codeload.github.com/hougaard/AL-Mermaid/tar.gz/5477ed765775dfb70e293a63ad7bb963870bd253",
-    "sha256": "72a6e470517238516acd1c43e0380d1182a985492012e1e19050191492dfd7f0",
-    "adapter": "al"
-  },
-  {
     "id": "Broderick-Westrope/pele-go",
     "key": "broderick",
     "revision": "72158c71b817c6ca40c847a1e5e09f4232a98035",
@@ -168,16 +158,6 @@
     "url": "https://codeload.github.com/autistic-computer/pele-rs/tar.gz/2be4e4a50ef557b8dd76f5cc1d005ee14e1ebf93",
     "sha256": "54e53ab0f8d6247a15160210e42ee2dd721a24fa3e8b92c125cf046ea7f2e1ea",
     "adapter": "rust"
-  },
-  {
-    "id": "Graphite-Note/MermaidDiagrams",
-    "key": "swift",
-    "revision": "b7d193333cd248d14e20fc58ca891b3bcd19ec5f",
-    "kind": "tag",
-    "tag": "0.8.1",
-    "url": "https://codeload.github.com/Graphite-Note/MermaidDiagrams/tar.gz/b7d193333cd248d14e20fc58ca891b3bcd19ec5f",
-    "sha256": "293b4f9ef3cc09b85a2578cb294f950021980701ef9228f3fc261c920f079cc8",
-    "adapter": "swift"
   },
   {
     "id": "tnorbye/pele",

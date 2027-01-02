@@ -18,7 +18,7 @@ function verify(dir) {
   if (!project || Object.keys(project).some(field => project[field] !== receipt[field])) {
     throw Error('Unknown or stale port identity')
   }
-  const files = { al: ['extension/Trident.Codeunit.al', 'extension/app.json'], javascript: ['nimaki.js'], wasm: ['plugin.wasm'], kotlin: ['worker.jar', 'renderer.jar'] }
+  const files = { javascript: ['nimaki.js'], wasm: ['plugin.wasm'], kotlin: ['worker.jar', 'renderer.jar'] }
   const expected = project.key === 'vijay'
     ? readdirSync(join(dir, 'source/package'), { recursive: true })
       .filter(name => /\.(js|json|wasm)$/.test(name)).map(name => join('source/package', name))
@@ -95,26 +95,6 @@ function native(dir, project) {
   }
 }
 
-// External Business Central deployment, always reported separately from local API calls.
-function businessCentral() {
-  const endpoint = new URL(process.env.TRIDENT_AL_DRAW_URL)
-  if (endpoint.protocol !== 'https:') throw Error('Use the HTTPS Business Central action URL')
-  const token = process.env.TRIDENT_AL_ACCESS_TOKEN
-  if (!token) throw Error('Business Central access token required')
-  return {
-    async render(source) {
-      const response = await fetch(endpoint, {
-        method: 'POST', redirect: 'error', signal: AbortSignal.timeout(30_000),
-        headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ source })
-      })
-      if (!response.ok) throw Error('Business Central draw returned ' + response.status)
-      return (await response.json()).value
-    },
-    close() {}
-  }
-}
-
 function compatibilityRenderer(dir) {
   const root = join(dir, 'source/package')
   let api
@@ -137,7 +117,6 @@ export function createRenderer(path) {
   const draw = plugin ? releasedRenderer(plugin, dir, now) : null
   let worker
   if (project.key === 'vijay') worker = compatibilityRenderer(dir)
-  else if (project.adapter === 'al') worker = businessCentral()
   else if (!plugin) worker = native(dir, project)
   let closed = false
   return {

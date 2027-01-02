@@ -1,6 +1,6 @@
 # Wider port comparison
 
-Of the 21 additional Linux workers, **19 drew every documentation input and nine matched every documentation SVG**. When coverage expanded, 11 agreed with all of Pele’s admission decisions and three matched every successful SVG. The two other adapters require macOS or Business Central and have no results here.
+Of the 21 additional Linux workers, **19 drew every documentation input and nine matched every documentation SVG**. When coverage expanded, 11 agreed with all of Pele’s admission decisions and three matched every successful SVG.
 
 A perfect documentation run did not guarantee wider coverage. **Zig matched all 522 documentation SVGs but missed 2,517 inputs Pele drew in the wider test.** Of those misses, 2,463 were in the Mermaid 13 set, 40 in DaveBench and 14 in Drawing Correctness. This independently reproduces [Siren's result for the same revision](https://github.com/adewale/siren/blob/dabb458e8f9ea4f94098627c8e195bc2a58246ba/evaluation/ports/resources/zig/build.sh). Among Zig's misses, Pele classified 658 as flowcharts, 243 as sequences, 208 as state diagrams, 201 as requirements and 167 as Git graphs. Rune, MoonBit and tnorbye matched every successful SVG across all four sets and agreed on every rejection.
 

@@ -139,28 +139,6 @@ def prepare(row, dest, archive, check_only=False):
             WORKERS / f'{key.title()}.kt', '-classpath', 'renderer.jar',
             '-include-runtime', '-d', 'worker.jar', cwd=dest)
         files = ['worker.jar', 'renderer.jar']
-    elif kind == 'swift':
-        if sys.platform != 'darwin':
-            raise RuntimeError('MermaidDiagrams requires macOS 26 and Swift 6.2')
-        (dest / 'Sources').mkdir()
-        shutil.copyfile(WORKERS / 'main.swift', dest / 'Sources/main.swift')
-        (dest / 'Package.swift').write_text(f'''// swift-tools-version: 6.2
-import PackageDescription
-let package = Package(
-    name: "TridentSwift", platforms: [.macOS("26.0")],
-    dependencies: [.package(name: "MermaidDiagrams", path: "source/{src.name}")],
-    targets: [.executableTarget(name: "worker", dependencies: [
-        .product(name: "MermaidDiagrams", package: "MermaidDiagrams")
-    ], path: "Sources")])
-''')
-        run('swift', 'build', '-c', 'release', '--product', 'worker', cwd=dest)
-        shutil.copy(dest / '.build/release/worker', dest / 'worker')
-    elif kind == 'al':
-        # Package the local extension for the operator. No deployment is automatic.
-        (dest / 'extension').mkdir()
-        files = ['extension/Trident.Codeunit.al', 'extension/app.json']
-        for name in files:
-            shutil.copyfile(WORKERS / Path(name).name, dest / name)
     elif kind == 'javascript':
         files = ['nimaki.js']
     elif key == 'vijay':
@@ -171,7 +149,7 @@ let package = Package(
             shutil.copyfile(src / 'pele.wasm', dest / 'plugin.wasm')
         files = ['plugin.wasm']
     else:
-        raise ValueError('Host-specific port requires its host adapter')
+        raise ValueError('Unknown port adapter')
     if check_only:
         print(json.dumps({'id': row['id'], 'revision': row['revision'], 'typechecked': True}))
         return
