@@ -183,3 +183,28 @@ test('Agentic HEAD authored note wrap and nowrap flags survive the ordered editi
   expect(() => inherited[1].wrap).toThrow('unsupported:')
   expect(() => inherited[5].wrap).toThrow('unsupported:')
 })
+
+test('Agentic fragment labels keep explicit wrap flags and leave omitted flags unsupported', () => {
+  const fragment = { fragmentKind: 'alt', label: 'outer', wrap: false, branches: [
+    { messages: [] }, { messages: [], label: 'other', wrap: true }, { messages: [], label: 'last' },
+  ] }
+  const editingModel = { kind: 'sequence', participants: [], messages: [], statements: [{ kind: 'fragment', fragment }] }
+  const messages = sourceView('sequence', { editingModel }).getMessages()
+  expect(messages.map((item: any) => item.message)).toEqual(['outer', 'other', 'last', ''])
+  expect(messages[0].wrap).toBe(false)
+  expect(messages[1].wrap).toBe(true)
+  expect(() => messages[2].wrap).toThrow('unsupported:')
+  expect(() => messages[3].wrap).toThrow('unsupported:')
+})
+
+test('Agentic preserves same-slot nested fragments and reports invalid statement positions', () => {
+  const fragment = (label: string) => ({ kind: 'fragment', fragment: { fragmentKind: 'loop', label, branches: [{ messages: [] }] } })
+  const branch = { messages: [], statements: [{ before: 0, statement: fragment('one') }, { before: 0, statement: fragment('two') }] }
+  const editingModel = { kind: 'sequence', participants: [], messages: [], statements: [{ kind: 'fragment', fragment: { fragmentKind: 'loop', label: 'outer', branches: [branch] } }] }
+  const entries = () => sourceView('sequence', { editingModel }).getMessages()
+  expect(entries().map((item: any) => item.message)).toEqual(['outer', 'one', '', 'two', '', ''])
+  for (const before of [-1, 0.5, 1]) {
+    branch.statements[0]!.before = before
+    expect(entries).toThrow('gap:')
+  }
+})
